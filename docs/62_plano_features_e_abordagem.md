@@ -73,21 +73,29 @@ nuvem; textura e fenologia são os blocos com maior ganho documentado em florest
 
 ## 3. Alometria: as variáveis das equações também são parte do modelo
 
-O target não nasce do nada: ele é `f(DAP, H, WD, palmeiras)` via equações. O catálogo
-`data/reference/alometria_alvo.csv` registra:
+O target não nasce do nada: ele é `f(DAP, H, WD, palmeiras)` via equações. O registro
+completo está em **`data/reference/equacoes_alometricas.csv`** (227 equações: 222 do
+painel SFB + 5 padrão/auxiliares), com variáveis, domínio (DAP mín/máx), fonte e uso.
+O catálogo de variáveis é `data/reference/alometria_alvo.csv`; o que falta por fonte está
+em `data/reference/variaveis_faltantes.csv`.
 
 | Variável | Unidade | Papel | Disponibilidade |
 |---|---|---|---|
-| DAP | cm | variável primária de todas as equações | campo (IFN não publica árvore-a-árvore) |
-| Altura total (H) | m | Chave 2014 e equações locais | campo; estimar por H–DBH quando ausente e marcar |
-| Densidade da madeira (WD) | g/cm³ | obrigatória na Chave 2014 | não publicada; usar GWDD/TRY por gênero e declarar |
-| Palmeiras | ind./ha | equação própria (Goodman 2013) | campo |
+| DAP | cm | variável primária de 220/222 equações SFB | campo (IFN interno; painel publica só AGB por UA) |
+| Altura total (H) | m | 124 equações SFB + Chave 2014 | medida no IFN interno; estimar por H–DAP e marcar |
+| Densidade da madeira (WD) | g/cm³ | Chave 2014 e 1 equação SFB | não publicada; prior por gênero (GWDD/TRY) |
+| Palmeiras | ind./ha | equação própria (Goodman 2013) | campo; coeficientes pendentes |
 | Área da parcela | ha | converte biomassa total em Mg/ha | parcial (bloqueio do RAINFOR) |
 
-**Equações confirmadas no target** (SFB, selecionadas por bioma×tipologia) ficam registradas
-em `agb_equacao`; para novas bases, usar **um protocolo único** (Chave 2014 + WD local +
-H medida/estimada) e registrar a equação e as variáveis usadas em cada observação. Nunca
-aplicar equação específica de uma parcela em outra sem checar domínio (DAP, tipologia).
+O target usa a **mediana entre as equações do painel** (com mín/máx como faixa); a lista
+completa permite auditar quais equações entram em cada UA e quais variáveis cada uma exige.
+Para novas bases, usar um protocolo único (Chave 2014 + WD local + H medida/estimada) e
+registrar equação, variáveis e imputações. Nunca aplicar equação específica de uma parcela
+em outra sem checar domínio (DAP, bioma, tipologia).
+
+**Distinção de papéis (docs/66):** inventário é **evidência observada**; satélite é
+**covariável** que espacializa/temporaliza; equação é **mediação**. A classe
+MapBiomas/IBGE afeta a atribuição espacial, não a veracidade da medição.
 
 ## 4. Abordagem recomendada
 
@@ -170,9 +178,17 @@ operacional, cobertura wall-to-wall e ciclos de atualização.
    (`docs/65`): 58 UAs Tier B, 26 features, hash `d85879e…`; S1, clima e solo pendentes.
 5. ~~Rodar E3/E4 com CV espacial~~ **E3 feito; E4 parcial**: R² 0,774/RMSE 42,6 contra
    baseline 0,323/73,8 (200 km/25 km), mas R² within-bioma negativo; sem bioma, R² 0,721
-   e S2 (NBR/NDII/NDMI) assume. Curva de aprendizado não conclusiva (CV muda com n).
-6. Adicionar S1 (VV/VH), textura, fenologia S2 e clima; repetir a ablação completa.
-7. Ingerir Maracá (quando o dataset de biomassa estiver em `data/raw`) e RAINFOR (após área).
+   e S2 (NBR/NDII/NDMI) assume.
+6. ~~Adicionar S1 (VV/VH), textura e repetir a ablação~~ **feito** (`docs/67`):
+   S1+textura não melhoram no estado atual (S1 sozinho R² 0,579; com S2 0,602);
+   melhor conjunto é S2+terreno+histórico (R² 0,773/RMSE 42,7).
+7. ~~Curva de aprendizado~~ **feita com folds fixos**: RMSE 69,5 (n=10) → 43,0 (n=50);
+   regime limitado por dados.
+8. **Transferência entre biomas falha** (Cerrado→Amazônia viés −135 Mg/ha;
+   Amazônia→Cerrado +133): modelo por bioma + calibração local (ADR-0002/0017).
+9. **Evidência e equações** (`docs/66`): 227 equações registradas e variáveis faltantes;
+   implementar `field-validation` e expandir a amostra para as 788 UAs Tier B.
+10. Ingerir Maracá (quando o dataset de biomassa estiver em `data/raw`) e RAINFOR (após área).
 
 ### 9.1 Achado da execução que ajusta o plano
 

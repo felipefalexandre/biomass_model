@@ -256,7 +256,7 @@ Store: `E:\Mapbiomas\biomass\inventory_store\observations.csv` → **7.576 obser
 - Model registry: `E:\Mapbiomas\biomass\model_registry`; F0 block200 e LOO como
   **challengers**, nenhum champion.
 - `docs/57_setup_nova_maquina.md`: instalação, credenciais, dados, reconstrução e testes do zero.
-- Testes: `python -m pytest` → **84 passed** (2026-11-27).
+- Testes: `python -m pytest` → **88 passed** (2026-11-30).
 - Nenhuma credencial ou dado bruto foi commitado.
 
 ### 10.5 Próximos passos
@@ -291,7 +291,7 @@ Store: `E:\Mapbiomas\biomass\inventory_store\observations.csv` → **7.576 obser
   pegadas IFN; GCA é validação estrutural, nunca feature (`docs/64`).
 - CLI: `target-consolidate`, `features-catalog` e `target-observations`.
 - Testes: `tests/test_targets.py`, `tests/test_feature_catalog.py`,
-  `tests/test_target_observations.py` (16 novos).
+  `tests/test_target_observations.py`, `tests/test_texture.py` (20 novos).
 
 ### 11.2 Execução real
 
@@ -333,3 +333,18 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Limitações: S2 de uma data, suporte de 1 km, sem validação independente.
 - Detalhes: `docs/65`; figura `docs/figuras/e3_piloto_58.png`.
 
+### 11.6 Segunda rodada: S1, ablação e domínio (2026-11-30)
+
+- S1 RTC e textura GLCM implementados e extraídos para 58 UAs (S2 13 + textura 5 +
+  S1 11 + textura 5 + terreno 3 + histórico 6).
+- Ablação (200/25): melhor é **S2+terreno+histórico** (R² 0,773; RMSE 42,7);
+  S1 piora (R² 0,579 sozinho; 0,602 com S2); `all` 0,694.
+- Transferência entre biomas falha: Cerrado→Amazônia R² −5,46 (viés −134,9);
+  Amazônia→Cerrado R² −61,6 (viés +132,8). Modelo por bioma + calibração local.
+- Curva com folds fixos: RMSE 69,5 (n=10) → 43,0 (n=50); baseline ~71–76.
+  Regime limitado por dados.
+- **Evidência observada e equações:** `docs/66`; registro com 227 equações
+  (`data/reference/equacoes_alometricas.csv`) e variáveis faltantes
+  (`data/reference/variaveis_faltantes.csv`).
+- Detalhes: `docs/67`; figuras `ablation.png`, `domain_transfer.png`,
+  `learning_curve.png`.

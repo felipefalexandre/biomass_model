@@ -23,12 +23,12 @@ Indice S2,IRECI,inverted red-edge chlorophyll index, S2,(B7-B4)/(B5/B6),baixa,si
 Textura S2,GLCM media/variancia/entropia,textura de dossel, S2 indices,GLCM em janelas 3x3/5x5/9x9,alta,sim,permitida,2,multiplas escalas
 Fenologia S2,metricas temporais,amplitude/sazonalidade/harmonicos, serie S2,percentis e harmonicos anuais,alta,sim,permitida,2,S2 2015+
 Optico Landsat,Landsat bands/indices,serie historica 1984+, Landsat C2 L2,bandas e indices anuais,alta,sim,permitida,2,para features historicas e legado
-SAR S1,VV,single co-polarized backscatter, Sentinel-1 RTC,dB medio/anual,alta,sim,permitida,1,
-SAR S1,VH,single cross-polarized backscatter, Sentinel-1 RTC,dB medio/anual,alta,sim,permitida,1,
-SAR S1,VH/VV,razao de polarizacao, S1,VH-VV em dB,alta,sim,permitida,1,
-SAR S1,RVI,radar vegetation index, S1,4*VH/(VV+VH),media,sim,permitida,1,
-SAR S1,textura SAR,GLCM em VV/VH, S1,janelas 3x3/5x5,media,sim,permitida,2,estrutura vertical
-SAR S1,angulo de incidencia,geometria de aquisicao, S1,metadado,baixa,sim,permitida,3,correcao
+SAR S1,VV,single co-polarized backscatter, Sentinel-1 RTC,dB medio/anual,alta,sim,permitida,1,"piloto 2026-11-30: mediana anual unica nao melhorou (S2+S1 R2 0,60 vs S2 0,68); testar multi-temporal e angulo"
+SAR S1,VH,single cross-polarized backscatter, Sentinel-1 RTC,dB medio/anual,alta,sim,permitida,1,"piloto 2026-11-30: mediana anual unica nao melhorou (S2+S1 R2 0,60 vs S2 0,68); testar multi-temporal e angulo"
+SAR S1,VH/VV,razao de polarizacao, S1,VH-VV em dB,alta,sim,permitida,1,"piloto 2026-11-30: mediana anual unica nao melhorou (S2+S1 R2 0,60 vs S2 0,68); testar multi-temporal e angulo"
+SAR S1,RVI,radar vegetation index, S1,4*VH/(VV+VH),media,sim,permitida,1,"piloto 2026-11-30: mediana anual unica nao melhorou (S2+S1 R2 0,60 vs S2 0,68); testar multi-temporal e angulo"
+SAR S1,textura SAR,GLCM em VV/VH, S1,janelas 3x3/5x5,media,sim,permitida,2,"piloto 2026-11-30: mediana anual unica nao melhorou (S2+S1 R2 0,60 vs S2 0,68); testar multi-temporal e angulo"
+SAR S1,angulo de incidencia,geometria de aquisicao, S1,metadado,baixa,sim,permitida,3,"piloto 2026-11-30: mediana anual unica nao melhorou (S2+S1 R2 0,60 vs S2 0,68); testar multi-temporal e angulo"
 Terreno,elevacao,MDE Copernicus GLO-30, DEM,banda,alta,sim,permitida,1,
 Terreno,declividade,slope, DEM,derivada,alta,sim,permitida,1,
 Terreno,aspecto,orientacao, DEM,derivada,media,sim,permitida,2,

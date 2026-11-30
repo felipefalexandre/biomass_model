@@ -2,6 +2,8 @@
 
 **Status:** executado como piloto de pipeline; **não é validação operacional**. Os
 números servem para decidir onde investir, não para afirmar acurácia do produto.
+A segunda rodada (S1, textura, ablação, transferência e curva com folds fixos) está em
+`docs/67`.
 
 ## 1. Desenho
 
