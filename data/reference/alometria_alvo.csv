@@ -1,10 +1,11 @@
-variavel,unidade,necessaria_para,equacoes_que_usam,disponibilidade_no_ifn,observacao
-DAP,diametro a 1.30 m (cm),variavel primaria de todas as equacoes,Chave 2014; Chave 2005; equacoes do painel SFB,sim (arvore-a-arvore interno; painel publica so o resultado por UA),DAP>=10 cm nas subunidades; 5-10 cm na subparcela 10
-Altura total (H),m,equacoes que usam H (Chave 2014; Chave 2005 com H; equacoes locais),Chave 2014; Chave 2005; varias equacoes do painel,sim (medida no campo; nao publicada por arvore),H medida no campo; quando ausente, estimar por H-DBH (Feldpausch 2012) e marcar
-Densidade da madeira (WD),g/cm3,equacoes que usam WD,Chave 2014 (obrigatoria),nao (nao publicada por arvore),usar banco global (GWDD/TRY) por genero/especie; documentar fonte e incerteza
-Especie/genero,texto,para WD e equacoes especificas,equacoes por especie/tipologia,parcial (IFN botanico e Darwin Core de especies),permite prior de WD; nao e feature de satelite
-Palmeiras,individuos/ha,equacao propria (Goodman 2013),Goodman et al. 2013,sim (contadas no campo; nao publicadas),nao usar equacao de dicotiledoneas
-Lianas,individuos/ha,equacao propria quando medida,literatura (Schnitzer et al.),parcial,registrar quando houver
-Area da parcela,ha,converter biomassa total em Mg/ha,todas,parcial (painel: area por tipologia; RAINFOR: 0,25 ou 1 ha nao identificado),bloqueio atual do RAINFOR
-Subunidades (n),numero,area amostral e erro padrao,painel SFB,sim,1-4; registrar
-Idade/sucessao,anos,estratificacao e covariavel,equacoes nao usam; modelo usa,parcial,idade secundaria via MapBiomas
+variavel,unidade,papel,equacoes_que_usam,disponibilidade_no_ifn,como_obter,incerteza_tipica,registro
+DAP,cm,variavel primaria da maioria das equacoes,220 das 222 equacoes SFB; Chave 2005/2014,sim no IFN interno; painel publica so AGB por UA,medicao de campo (DAP>=5 ou 10 cm),erro de medicao ~1-5%,equacoes_alometricas.csv
+Altura total (H),m,necessaria em 123 equacoes SFB e na Chave 2014,123 SFB + Chave 2014 + Goodman,medida no IFN interno; nao publicada por arvore,medicao de campo; quando ausente H-DAP (Feldpausch 2012),"+-20% em H -> ~+-19,5% AGB (expoente 0,976)",equacoes_alometricas.csv; variaveis_faltantes.csv
+Densidade da madeira (WD),g/cm3,necessaria na Chave 2014 e em 1 equacao SFB,AGB_Chave; AGB_Chave_2014,nao publicada,prior por genero/especie (GWDD/TRY; IFN botanico; floristico Maraca),"+-10% em WD -> ~+-9,7% AGB",equacoes_alometricas.csv; variaveis_faltantes.csv
+Especie/genero,texto,define WD e equacoes especificas,AGB_Chave; equacoes por especie/tipologia,parcial (IFN botanico; Maraca floristico),Darwin Core / lista floristica; nao e covariavel de satelite,prior de WD com incerteza de genero,equacoes_alometricas.csv
+Palmeiras,individuos/ha,equacao propria (nao usar dicotiledoneas),AGB_Goodman_2013_palmeiras,contadas no campo; nao publicadas,contagem por parcela; coeficientes a transcrever,pendente,equacoes_alometricas.csv
+Lianas,individuos/ha,equacao propria quando medida,literatura (Schnitzer et al.),parcial,medicao de campo; registrar quando houver,pendente,
+Area da parcela,ha,converte biomassa total em Mg/ha,todas as equacoes,sim por tipologia no painel; RAINFOR sem area identificada,"metadados da parcela; se desconhecida, nao usar como Mg/ha","0,25 vs 1 ha = fator 4",variaveis_faltantes.csv
+Volume (V),m3,equacao de volume do SFB (Eq.228),Eq.228,nao publicado,medicao/equacao de volume; raro,pendente,equacoes_alometricas.csv
+Subunidades (n),numero,area amostral e erro padrao,painel SFB,sim,metadados da UA,1-4 subunidades,
+Idade/sucessao,anos,estratificacao e covariavel; nao entra na equacao,nenhuma,parcial,MapBiomas (idade desde conversao),incerta,

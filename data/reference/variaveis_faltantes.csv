@@ -1,0 +1,10 @@
+dataset,dap,altura,densidade_madeira,area_parcela,especie_genero,palmeiras,o_que_falta,como_obter,impacto
+IFN_painel_publico,sim (interno),sim (interno),nao,por tipologia,parcial,sim,DAP/H por arvore nao publicados; WD ausente,interno SFB ou acordo de acesso,medio
+RAINFOR,sim,nao,nao,"nao (0,25 ou 1 ha)",nao,nao,"H, WD, area por parcela",ForestPlots.net/autores; H-DAP e WD por genero,alto
+PLOS_2018,sim,parcial,nao,nao informado,parcial,nao,"H, WD, area por sitio",contato com autores; H-DAP; WD por genero,alto
+CEDAR_Manaus,sim,parcial,nao,sim (100x60 m),parcial,nao,"H, WD",H-DAP; WD por genero,medio
+ORNL_SLB,sim,parcial,nao,sim,parcial,nao,"H, WD",H-DAP; WD por genero,medio
+Maraca_biomassa,parcial,nao,nao,sim (500 m2),sim (floristico),sim,"DAP/H por arvore, WD",censo 4 + floristico; WD por genero,medio
+Vourlitis,sim,sim,nao,pendente,parcial,nao,"area, WD",metadados/contato; WD por genero,medio
+IFN_botanico,nao,nao,nao,nao,sim,nao,DAP/H/AGB,nao e inventario dendrometrico,alto
+JCarbon,nao,nao,nao,nao (30/1984),texto,nao,"area, data, DAP/H",recuperar formularios originais,alto

@@ -327,8 +327,10 @@ def _cmd_features_observations(args: argparse.Namespace) -> int:
         optical_dir=args.optical_dir, optical_pattern=args.optical_pattern,
         optical_path=args.optical_path, dem_dir=args.dem_dir,
         dem_pattern=args.dem_pattern, dem_path=args.dem_path,
+        s1_dir=args.s1_dir, s1_pattern=args.s1_pattern, s1_path=args.s1_path,
         era5_path=args.era5, mapbiomas_dir=args.mapbiomas_dir,
-        half_m=args.half_m, history=not args.no_history,
+        half_m=args.half_m, texture=args.texture,
+        history=not args.no_history,
         history_start=args.history_start, history_end=args.history_end,
         fallback_year=args.fallback_year, max_rows=args.max_rows,
         fitofisionomia_vector=args.fitofisionomia_vector,
@@ -977,12 +979,17 @@ def build_parser() -> argparse.ArgumentParser:
     fobs.add_argument("--optical-dir", default=None)
     fobs.add_argument("--optical-pattern", default=None)
     fobs.add_argument("--optical-path", default=None)
+    fobs.add_argument("--s1-dir", default=None)
+    fobs.add_argument("--s1-pattern", default=None)
+    fobs.add_argument("--s1-path", default=None)
     fobs.add_argument("--dem-dir", default=None)
     fobs.add_argument("--dem-pattern", default=None)
     fobs.add_argument("--dem-path", default=None)
     fobs.add_argument("--era5", default=None)
     fobs.add_argument("--mapbiomas-dir", default=None)
     fobs.add_argument("--half-m", type=float, default=500.0)
+    fobs.add_argument("--texture", action="store_true",
+                      help="adiciona GLCM de S2 (NIR) e S1 (VH)")
     fobs.add_argument("--no-history", action="store_true")
     fobs.add_argument("--history-start", type=int, default=2004)
     fobs.add_argument("--history-end", type=int, default=2018)

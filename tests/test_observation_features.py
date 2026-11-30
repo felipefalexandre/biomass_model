@@ -95,3 +95,37 @@ def test_build_observation_features_with_landsat_and_history(tmp_path):
     assert table.loc[0, "mb_history_years"] == 8
     assert table.loc[0, "mb_domain_years"] == 8
     assert not bool(table.loc[0, "feature_na"])
+
+
+def test_build_observation_features_with_s1_and_texture(tmp_path):
+    checker = (np.indices((10, 10)).sum(axis=0) % 2) * 0.5 + 0.2
+    optical = tmp_path / "s2.tif"
+    bands = np.stack([
+        np.full((10, 10), 0.1), np.full((10, 10), 0.1),
+        np.full((10, 10), 0.1), checker,
+        np.full((10, 10), 0.2), np.full((10, 10), 0.2),
+    ])
+    _write_raster(optical, bands,
+                  ["blue", "green", "red", "nir", "swir16", "swir22"])
+
+    s1 = tmp_path / "s1.tif"
+    s1_bands = np.stack([
+        np.full((10, 10), -12.0), checker - 8.0,
+        np.full((10, 10), 3.0), np.full((10, 10), 0.4),
+        np.full((10, 10), 6.0),
+    ])
+    _write_raster(s1, s1_bands, ["vv_db", "vh_db", "vh_vv_db", "rvi", "nobs"])
+
+    obs = _observation(-49.95, -9.95)
+    out = tmp_path / "features.csv"
+    summary = build_observation_features(
+        obs, out, optical_path=optical, s1_path=s1, texture=True,
+        history=False, half_m=500,
+    )
+    table = pd.read_csv(out)
+    assert summary["rows_out"] == 1
+    for column in ("s2_ndvi", "s1_vv_db", "s1_vh_db", "s2_tex_contrast",
+                   "s1_tex_contrast"):
+        assert column in table.columns
+        assert np.isfinite(table.loc[0, column])
+    assert not bool(table.loc[0, "feature_na"])

@@ -208,6 +208,30 @@ def window_mean(
     return means, counts
 
 
+def window_array(
+    path: str | Path,
+    lon: float,
+    lat: float,
+    half_m: float = 500.0,
+    index: int = 1,
+) -> np.ndarray:
+    """Janela de uma banda em torno do ponto, em unidades nativas do raster."""
+    with rasterio.open(path) as ds:
+        x, y = _coords_in_crs(np.array([lon]), np.array([lat]), ds.crs)[0]
+        px_x, px_y = abs(ds.transform.a), abs(ds.transform.e)
+        if ds.crs.is_geographic:
+            mx = px_x * 111_320.0 * np.cos(np.deg2rad(lat))
+            my = px_y * 110_574.0
+        else:
+            mx, my = px_x, px_y
+        hx = max(1, int(round(half_m / mx)))
+        hy = max(1, int(round(half_m / my)))
+        col, row = (~ds.transform) @ (x, y)
+        win = Window(int(col) - hx, int(row) - hy, 2 * hx + 1, 2 * hy + 1)
+        arr = ds.read(index, window=win, boundless=True, masked=True).astype("float64")
+    return np.ma.filled(arr, np.nan)
+
+
 def window_slope_mean(dem_path: str | Path, lon: float, lat: float,
                       half_m: float = 500.0) -> float:
     with rasterio.open(dem_path) as ds:

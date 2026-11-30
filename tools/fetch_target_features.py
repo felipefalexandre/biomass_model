@@ -24,6 +24,7 @@ from pathlib import Path
 import pandas as pd
 
 from biomass_model.datasets.dem import fetch_dem
+from biomass_model.datasets.s1 import fetch_s1
 from biomass_model.datasets.s2 import fetch_window
 
 
@@ -40,6 +41,22 @@ def _try_s2(lon: float, lat: float, year: int, out: Path, *,
         except Exception:
             continue
     return None
+
+
+def _try_s1(lon: float, lat: float, year: int, out: Path, *,
+            size: int, max_items: int) -> tuple[dict | None, int | None]:
+    for delta in (0, -1, 1, -2, 2):
+        candidate = year + delta
+        start, end = f"{candidate}-01-01", f"{candidate}-12-31"
+        try:
+            result = fetch_s1(
+                lon, lat, start, end, out, size=size,
+                max_items=max_items, manifest=False,
+            )
+            return result, candidate
+        except Exception:
+            continue
+    return None, None
 
 
 def _with_retries(func, *args, attempts: int = 3, **kwargs):
@@ -62,6 +79,9 @@ def main() -> int:
     ap.add_argument("--half", type=float, default=0.02,
                     help="meia-janela do DEM em graus (~2,2 km)")
     ap.add_argument("--max-cloud", type=float, default=80.0)
+    ap.add_argument("--s1", action="store_true",
+                    help="baixa tambem Sentinel-1 RTC (VV/VH)")
+    ap.add_argument("--s1-max-items", type=int, default=8)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--only", default=None,
                     help="lista de sites separada por virgula")
@@ -82,9 +102,11 @@ def main() -> int:
         table = table.head(args.limit)
 
     out_dir = Path(args.out_dir)
-    s2_dir, dem_dir = out_dir / "s2", out_dir / "dem"
+    s2_dir, dem_dir, s1_dir = out_dir / "s2", out_dir / "dem", out_dir / "s1"
     s2_dir.mkdir(parents=True, exist_ok=True)
     dem_dir.mkdir(parents=True, exist_ok=True)
+    if args.s1:
+        s1_dir.mkdir(parents=True, exist_ok=True)
     status_path = (
         Path(args.status_file) if args.status_file
         else out_dir / "fetch_status.csv"
@@ -98,9 +120,11 @@ def main() -> int:
         year = int(str(row["reference_date"])[:4])
         s2_path = s2_dir / f"{site}.tif"
         dem_path = dem_dir / f"{site}.tif"
+        s1_path = s1_dir / f"{site}.tif"
         record = {"site": site, "lon": lon, "lat": lat,
                   "year_target": year, "s2_year": None, "s2_item": None,
                   "s2_cloud": None, "s2_ok": False, "dem_ok": False,
+                  "s1_year": None, "s1_items": None, "s1_ok": not args.s1,
                   "error": ""}
         try:
             if args.overwrite or not (s2_path.exists() and s2_path.stat().st_size > 0):
@@ -120,19 +144,39 @@ def main() -> int:
                 _with_retries(fetch_dem, lon, lat, dem_path,
                               half=args.half, manifest=False)
             record["dem_ok"] = True
+            if args.s1 and (
+                args.overwrite
+                or not (s1_path.exists() and s1_path.stat().st_size > 0)
+            ):
+                s1_result, s1_year = _try_s1(
+                    lon, lat, year, s1_path, size=args.size,
+                    max_items=args.s1_max_items,
+                )
+                if s1_result is None:
+                    raise RuntimeError("sem cena S1 em ±2 anos")
+                record.update({
+                    "s1_year": s1_year,
+                    "s1_items": s1_result.get("n_items"),
+                    "s1_ok": True,
+                })
+            elif args.s1:
+                record["s1_ok"] = True
         except Exception as exc:  # noqa: BLE001
             record["error"] = f"{type(exc).__name__}: {exc}"
         rows.append(record)
         pd.DataFrame(rows).to_csv(status_path, index=False, encoding="utf-8")
         print(f"[{pos}/{len(table)}] {site} s2={record['s2_ok']} "
               f"({record['s2_year']}) dem={record['dem_ok']} "
-              f"{record['error'][:80]}", flush=True)
+              f"s1={record['s1_ok']} {record['error'][:80]}", flush=True)
 
     status = pd.DataFrame(rows)
     print("\nresumo:")
-    print(status[["s2_ok", "dem_ok"]].sum().to_string())
+    print(status[["s2_ok", "dem_ok", "s1_ok"]].sum().to_string())
     print(f"status: {status_path}")
-    return 0 if status["s2_ok"].all() and status["dem_ok"].all() else 1
+    required = status["s2_ok"] & status["dem_ok"]
+    if args.s1:
+        required &= status["s1_ok"]
+    return 0 if required.all() else 1
 
 
 if __name__ == "__main__":

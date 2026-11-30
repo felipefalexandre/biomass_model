@@ -20,10 +20,12 @@ from .features import (
     load_era5,
     mapbiomas_class,
     terrain_features,
+    window_array,
     window_mean,
     window_slope_mean,
 )
 from .inventory.schema import normalize_observations
+from .texture import texture_features
 
 FEATURE_PREFIXES = ("s2_", "s1_", "ls_", "era5_", "mb_")
 DEFAULT_OPTICAL_NAMES = ("blue", "green", "red", "nir08", "swir16", "swir22", "nobs")
@@ -81,8 +83,15 @@ def _year_from_row(row: pd.Series, fallback_year: int | None) -> int | None:
     return fallback_year
 
 
-def _optical_features(path: str | Path, lon: float, lat: float, *, prefix: str,
-                      half_m: float) -> dict[str, float]:
+def _band_features(
+    path: str | Path,
+    lon: float,
+    lat: float,
+    *,
+    prefix: str,
+    half_m: float,
+) -> tuple[dict[str, float], dict[str, float]]:
+    """Medias de banda e fracao valida, com o prefixo da fonte (s2, s1, ls)."""
     with rasterio.open(path) as ds:
         names = list(ds.descriptions or ())
         if not any(names):
@@ -99,6 +108,32 @@ def _optical_features(path: str | Path, lon: float, lat: float, *, prefix: str,
         out[f"{prefix}_{name.lower()}"] = float(value)
     if counts.size:
         out[f"{prefix}_valid_fraction"] = float(counts.min() / max(counts.max(), 1.0))
+    return out, values
+
+
+def _texture_for_path(
+    path: str | Path,
+    lon: float,
+    lat: float,
+    *,
+    prefix: str,
+    half_m: float,
+    preferred: tuple[str, ...] = ("nir", "nir08", "vh_db"),
+) -> dict[str, float]:
+    """GLCM na banda mais informativa disponivel (NIR/VH)."""
+    with rasterio.open(path) as ds:
+        names = [str(name).lower() for name in (ds.descriptions or ())]
+    index = next(
+        (names.index(candidate) + 1 for candidate in preferred if candidate in names),
+        1,
+    )
+    array = window_array(path, lon, lat, half_m=half_m, index=index)
+    return texture_features(array, prefix=prefix)
+
+
+def _optical_features(path: str | Path, lon: float, lat: float, *, prefix: str,
+                      half_m: float) -> dict[str, float]:
+    out, values = _band_features(path, lon, lat, prefix=prefix, half_m=half_m)
 
     def take(*candidates: str) -> float | None:
         for candidate in candidates:
@@ -217,12 +252,16 @@ def build_observation_features(
     optical_dir: str | Path | None = None,
     optical_pattern: str | None = None,
     optical_path: str | Path | None = None,
+    s1_dir: str | Path | None = None,
+    s1_pattern: str | None = None,
+    s1_path: str | Path | None = None,
     dem_dir: str | Path | None = None,
     dem_pattern: str | None = None,
     dem_path: str | Path | None = None,
     era5_path: str | Path | None = None,
     mapbiomas_dir: str | Path | None = None,
     half_m: float = 500.0,
+    texture: bool = False,
     history: bool = True,
     history_start: int = 2004,
     history_end: int = 2018,
@@ -299,6 +338,28 @@ def build_observation_features(
             try:
                 record.update(_optical_features(opt_path, row["lon"], row["lat"],
                                                 prefix=prefix, half_m=half_m))
+                if texture:
+                    record.update(_texture_for_path(
+                        opt_path, row["lon"], row["lat"],
+                        prefix=prefix, half_m=half_m,
+                    ))
+            except Exception:
+                pass
+
+        s1_file = _format_path(s1_pattern, s1_dir, row, year)
+        if s1_file is None and s1_path is not None:
+            s1_file = Path(s1_path)
+        if s1_file is not None and Path(s1_file).exists():
+            try:
+                bands, _ = _band_features(
+                    s1_file, row["lon"], row["lat"], prefix="s1", half_m=half_m,
+                )
+                record.update(bands)
+                if texture:
+                    record.update(_texture_for_path(
+                        s1_file, row["lon"], row["lat"],
+                        prefix="s1", half_m=half_m, preferred=("vh_db", "vv_db"),
+                    ))
             except Exception:
                 pass
 
