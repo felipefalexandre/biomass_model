@@ -1,17 +1,17 @@
 """Monta candidatos de validação externa a partir dos inventários modernos ORNL.
 
-Descobertas que motivam a auditoria (docs/76):
+Desenho oficial (Tabela 1 de ``comp/Forest_Inventory_Brazil.pdf``; docs/76):
 
-- **FN_A01 2015**: o UTM vem com separador de milhar (ex.: ``70.661.811.988.124``); a parte
-  inteira tem 6 digitos (E) e 7 digitos (N). O desenho e aninhado (DBH >= 35 cm em 0,25 ha;
-  DBH >= 10 cm em subparcela). O readme diz "2 x 50m", mas 22 arvores de 10-35 cm numa
-  subparcela de 0,01 ha dariam ~2.200 fustes/ha (impossivel), entao a **area da subparcela
-  e ambigua**. As coordenadas so podem ser validadas para a parcela 1 (unico poligono do KMZ).
-- **PAR_A01 2018**: desenho 20x50 m explicito (0,10 ha), mas apenas ~14% das arvores com
-  DBH >= 10 cm tem altura; AGB por Chave 3-var nao e calculavel sem imputacao.
+- **FN_A01 2015**: parcela 50x50 m (0,25 ha) para DBH >= 35 cm e **subparcela 5x50 m
+  (0,025 ha)** para DBH >= 10 cm. O readme diz "2 x 50m" (erro); a densidade de 10-35 cm a
+  0,025 ha fica em ~440 fustes/ha, coerente. O UTM vem com separador de milhar
+  (ex.: ``70.661.811.988.124``): parte inteira de 6 digitos (E) e 7 (N). Coordenadas so
+  validadas na parcela 1 (unico poligono do KMZ).
+- **PAR_A01 2018**: parcela 50x50 m e subparcela 20x50 m (0,10 ha), mas apenas ~14% das
+  arvores com DBH >= 10 cm tem altura; AGB por Chave 3-var nao e calculavel sem imputacao.
 
-Por isso as linhas saem com ``fit_for_use="excluded"`` e o resumo JSON traz a sensibilidade da
-AGBD a area da subparcela. Isso documenta o motivo de nao servirem para validação ainda.
+As linhas de sítio com bloqueio saem com ``fit_for_use="excluded"``; o resumo JSON mantém a
+sensibilidade da AGBD à área da subparcela.
 
 Uso:
   python tools/build_ornl_modern_validation.py \
@@ -37,12 +37,12 @@ from biomass_model.allometry import liana_agb, palm_agb
 from biomass_model.allometry.wood_density import enrich, load_wood_density
 from biomass_model.inventory.schema import normalize_observations
 
-#: Area da subparcela documentada no readme (ha) e limiar de DBH da parcela grande (cm).
+#: Area da subparcela oficial (Tabela 1 do pacote ORNL) e limiar de DBH da parcela grande (cm).
 SITE_CONFIG = {
     "FN_A01_2015_Inventory.csv": dict(
-        site="FN_A01", year=2015, documented_subplot_ha=0.01,  # "2 x 50m"
+        site="FN_A01", year=2015, documented_subplot_ha=0.025,  # 5 x 50m (Tabela 1)
         dbh_big_cm=35.0,
-        note="readme diz 2x50m, mas a densidade observada exige subparcela maior",
+        note="parcela 0,25 ha (>=35cm) + subparcela 5x50m=0,025 ha (>=10cm); readme '2x50' e erro",
     ),
     "PAR_A01_2018_Inventory.csv": dict(
         site="PAR_A01", year=2018, documented_subplot_ha=0.10,  # 20 x 50m
@@ -52,7 +52,7 @@ SITE_CONFIG = {
 }
 
 #: Areas plausiveis para a analise de sensibilidade (ha).
-SENSITIVITY_AREAS = (0.01, 0.10, 0.25)
+SENSITIVITY_AREAS = (0.01, 0.025, 0.10, 0.25)
 
 
 def _read(path: Path) -> pd.DataFrame:
@@ -260,14 +260,17 @@ def build_site(path: Path, cfg: dict, coords: pd.DataFrame, wood: pd.DataFrame,
     kmz = _kmz_centroids(kmz_path)
     table = _plot_table(d, cfg, lon0, lat0)
 
-    reasons = []
+    excluded = []
+    caveats = []
     if stats["h_coverage"] < 0.90:
-        reasons.append(f"altura disponivel em apenas {100 * stats['h_coverage']:.0f}% das arvores")
-    if cfg["site"] == "FN_A01":
-        reasons.append("area da subparcela ambigua (readme 2x50m vs densidade observada)")
-        reasons.append("coordenadas validadas so na parcela 1 (KMZ)")
+        excluded.append(f"altura disponivel em apenas {100 * stats['h_coverage']:.0f}% das arvores")
     if table.empty:
-        reasons.append("sem parcelas utilizaveis")
+        excluded.append("sem parcelas utilizaveis")
+    if cfg["site"] == "FN_A01":
+        caveats.append("readme dizia 2x50m; desenho oficial 5x50m (Tabela 1) confirmado pela densidade")
+        caveats.append("coordenadas validadas por KMZ so na parcela 1; demais por reconstrucao UTM")
+    usable = len(excluded) == 0
+    role = "validation" if usable else "excluded"
 
     obs = []
     for _, row in table.iterrows():
@@ -289,14 +292,13 @@ def build_site(path: Path, cfg: dict, coords: pd.DataFrame, wood: pd.DataFrame,
             "fitofisionomia": "",
             "fitofisionomia_group": "",
             "mapbiomas_class": np.nan,
-            # valor de menor suposicao: censo na parcela de 0,25 ha (sem escalar subparcela).
-            # O valor aninhado documentado e a sensibilidade ficam nas flags/JSON.
-            "agb_mg_ha": float(row["agbd_naive"]),
+            # AGBD aninhada com a area oficial da subparcela (5x50m = 0,025 ha no FN).
+            "agb_mg_ha": float(row["agbd_documented"]),
             "agb_uncertainty_mg_ha": np.nan,
             "uncertainty_type": "",
             "uncertainty_components": "wsd=GWDD;height=Htot/Hcom",
             "biomass_definition": "aboveground woody, trees DBH>=10cm; palms/lians excluded",
-            "method": "ornl_modern_chave2005_wsd",
+            "method": "ornl_modern_nested_chave2005_wsd",
             "allometric_equation": "Chave 2005 (3-var) + WSD GWDD; palms/lians excluded",
             "quality_flags": (
                 f"n_big={row['n_big']};n_small={row['n_small']};"
@@ -305,14 +307,15 @@ def build_site(path: Path, cfg: dict, coords: pd.DataFrame, wood: pd.DataFrame,
                 f"wd_species_share={row['wd_species_share']:.2f};"
                 f"agbd_naive={row['agbd_naive']:.1f};"
                 f"agbd_nested_documented={row['agbd_documented']:.1f};"
-                f"excluded_reasons={'|'.join(reasons)}"
+                f"excluded_reasons={'|'.join(excluded)};"
+                f"caveats={'|'.join(caveats)}"
             ),
             "license": "NASA open data",
             "citation": "ORNL DAAC, doi:10.3334/ORNLDAAC/2007",
-            "model_status": "excluded",
+            "model_status": role,
             "independent": "true",
             "evidence_tier": "T2",
-            "fit_for_use": "excluded",
+            "fit_for_use": role,
             "support_type": "plot",
             "spatial_use": "point",
             "notes": f"site={cfg['site']};year={cfg['year']};{cfg['note']}",
@@ -328,8 +331,9 @@ def build_site(path: Path, cfg: dict, coords: pd.DataFrame, wood: pd.DataFrame,
         "support_stats": stats,
         "sensitivity": _sensitivity(d, cfg),
         "coordinate_validation": _coordinate_validation(path, cfg, lon0, lat0, kmz),
-        "excluded_reasons": reasons,
-        "usable_for_validation": len(reasons) == 0,
+        "excluded_reasons": excluded,
+        "caveats": caveats,
+        "usable_for_validation": usable,
     }
     return normalize_observations(pd.DataFrame(obs)), summary
 

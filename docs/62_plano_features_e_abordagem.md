@@ -195,10 +195,11 @@ operacional, cobertura wall-to-wall e ciclos de atualização.
     piora (−0,10 → −0,33) e o holdout é interno. **Não promovido.**
 11. ~~`train-field --biome` e WSD por espécie/gênero~~ **feito**: filtro de bioma no
     treino e lookup GWDD (`wood_density.csv`; 8.224 espécies, 1.673 gêneros).
-12. **ORNL moderno**: QC (`docs/75`) e revisão de suporte (`docs/76`). FN 2015 tem
-    área de subparcela ambígua (AGBD p50 77–282 conforme a suposição) e PAR 2018 tem
-    altura em só 14% das árvores; ambos ficam `excluded`. Próximo: confirmar a área da
-    subparcela do FN e obter alturas do PAR antes de qualquer predição/validação.
+12. **ORNL moderno**: desenho resolvido pela Tabela 1 oficial (`docs/76`): FN 2015 usa
+    subparcela de 5×50 m = 0,025 ha (não 2×50). **FN 2015 validado** como primeiro sítio
+    externo (`docs/77`): viés no domínio −6,2 Mg/ha, mas R² ≈ 0 e alta biomassa subestimada;
+    modelo não promovido. PAR 2018 segue bloqueado (altura em 14%). Próximo: obter alturas
+    do PAR e atacar a falta de habilidade de ordenação / alta biomassa.
     DUC/TAP_A03/SAN_A01b seguem com AGBD impossível.
 13. **Evidência e equações** (`docs/66`): 230 equações registradas e variáveis faltantes;
     `field-validation` implementado; expandir a amostra para as 788 UAs Tier B.

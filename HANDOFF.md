@@ -456,3 +456,17 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   de 22 cm rendia ~100 Mg; agora 19 kg). Teste novo; registro de equações atualizado.
 - 71 parcelas geradas com `fit_for_use=excluded`; nenhuma predição/métrica CEOS calculada.
 - Detalhes: `docs/76`; resumo em `data/processed/validation_base/ornl_modern_plots.summary.json`.
+
+### 11.15 Primeira validação externa (FN 2015) (2026-12-01)
+
+- **Desenho resolvido** pela Tabela 1 oficial: FN usa subparcela **5×50 m = 0,025 ha**
+  (readme “2×50 m” é erro). Densidade de 10–35 cm ≈ 440 fustes/ha confirma.
+- FN AGBD (Chave 2005 + WSD, sem palmeiras/lianas): p50 **146 Mg/ha** (31 parcelas).
+- Features: S2 **2017 (lag 2)** — mesmo protocolo do treino para inventários de 2015 —,
+  DEM e MapBiomas local; `half_m=500`. Modelo `amazon_maraca`, **FN fora do treino**.
+- **Resultado externo (domínio classe 3):** viés **−6,2 Mg/ha**, RMSE 67,1, R² **−0,05**;
+  AOA 29/31. Por célula de 1 km: viés −2,2, RMSE 69,0, R² −0,05.
+- Previsões estreitas (135–173) vs observado 2,8–315,8 → modelo **regride à média** e
+  **subestima alta biomassa**; 3 parcelas classe 21 (fora do domínio) com viés +142.
+- Agrupamentos com viés oposto (A +50, B −31). **Modelo não promovido.**
+- Detalhes: `docs/77`; reprodução no próprio doc.
