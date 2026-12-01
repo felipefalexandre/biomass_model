@@ -41,7 +41,8 @@ def _row(**overrides):
 
 def test_schema_has_evidence_and_support_columns():
     out = normalize_observations(pd.DataFrame([_row()]))
-    for column in ("evidence_tier", "fit_for_use", "support_type", "spatial_use"):
+    for column in ("evidence_tier", "fit_for_use", "support_type", "spatial_use",
+                   "biomass_definition", "independent", "uncertainty_components"):
         assert column in out.columns
         assert out.loc[0, column] == ""
 

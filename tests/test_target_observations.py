@@ -63,6 +63,9 @@ def test_target_to_observations_maps_schema_and_status():
     assert first["spatial_use"] == "buffer"
     assert "upscaled_to_1km" in third["quality_flags"]
     assert "spatial_use_30m_aggregate" in third["quality_flags"]
+    assert first["biomass_definition"].startswith("aboveground")
+    assert first["independent"] == "false"
+    assert "equation_half_range=" in first["uncertainty_components"]
 
 
 def test_sample_is_stratified_and_reproducible():

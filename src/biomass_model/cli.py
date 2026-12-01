@@ -354,6 +354,69 @@ def _cmd_harmonization_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_ceos_check(args: argparse.Namespace) -> int:
+    import pandas as pd
+
+    from .validation.ceos import ceos_metrics, screen_reference_plots
+
+    reference = pd.read_csv(args.reference)
+    screened = screen_reference_plots(
+        reference, map_year=args.map_year, plot_col=args.plot_col,
+        min_area_ha=args.min_area,
+        max_temporal_lag_years=args.max_lag,
+        max_location_accuracy_m=args.max_accuracy,
+        min_coord_decimals=args.min_decimals,
+        require_independent=not args.allow_dependent,
+    )
+    report = {
+        "reference": args.reference,
+        "map_year": args.map_year,
+        "n": int(len(screened)),
+        "levels": {
+            str(k): int(v) for k, v in screened["ceos_level"].value_counts().items()
+        },
+        "criteria_pass": {
+            column: int(screened[column].sum())
+            for column in screened.columns if column.startswith("criterion_")
+        },
+        "n_fail_distribution": {
+            str(int(k)): int(v)
+            for k, v in screened["n_fail"].value_counts().sort_index().items()
+        },
+    }
+    if args.predictions:
+        pred = pd.read_csv(args.predictions)
+        if "plot_id" not in pred.columns or args.pred_col not in pred.columns:
+            raise ValueError("predicoes exigem 'plot_id' e a coluna de predicao")
+        merged = screened.merge(pred, on="plot_id", how="inner")
+        lower = merged[args.lo_col] if args.lo_col and args.lo_col in merged else None
+        upper = merged[args.hi_col] if args.hi_col and args.hi_col in merged else None
+        report["metrics"] = ceos_metrics(
+            merged["agb_mg_ha"], merged[args.pred_col],
+            lower=lower, upper=upper,
+        )
+        report["n_matched"] = int(len(merged))
+
+    candidates = int((screened["ceos_level"] == "full").sum())
+    report["ceos_stage_hint"] = (
+        "candidato a stage 2 (>30 plots full e independentes)"
+        if candidates >= 30 else
+        "stage 1 (amostra <30 plots full ou dependente)"
+    )
+    if args.out:
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        screened.to_csv(out, index=False, encoding="utf-8")
+        report["screened_out"] = str(out)
+        report_path = out.with_suffix(".json")
+        report_path.write_text(
+            json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        report["report"] = str(report_path)
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_features_observations(args: argparse.Namespace) -> int:
     from .observation_features import build_observation_features
 
@@ -984,6 +1047,27 @@ def build_parser() -> argparse.ArgumentParser:
                       default="data/reference/inventarios_esquema.csv")
     haud.add_argument("--out", default=None)
     haud.set_defaults(func=_cmd_harmonization_audit)
+
+    cchk = sub.add_parser(
+        "ceos-check",
+        help="triagem de parcelas e metricas no protocolo CEOS de AGB")
+    cchk.add_argument("--reference", required=True,
+                      help="CSV de parcelas de referencia")
+    cchk.add_argument("--plot-col", default="plot_id")
+    cchk.add_argument("--map-year", type=int, default=None)
+    cchk.add_argument("--predictions", default=None,
+                      help="CSV com plot_id e pred (opcional)")
+    cchk.add_argument("--pred-col", default="pred")
+    cchk.add_argument("--lo-col", default="lo")
+    cchk.add_argument("--hi-col", default="hi")
+    cchk.add_argument("--min-area", type=float, default=0.25)
+    cchk.add_argument("--max-lag", type=float, default=2.0)
+    cchk.add_argument("--max-accuracy", type=float, default=30.0)
+    cchk.add_argument("--min-decimals", type=int, default=4)
+    cchk.add_argument("--allow-dependent", action="store_true",
+                      help="nao exigir coluna independent=True")
+    cchk.add_argument("--out", default=None)
+    cchk.set_defaults(func=_cmd_ceos_check)
 
     pfield = sub.add_parser("predict-field", help="prediz AGB com modelo campo-first")
     pfield.add_argument("--model", required=True)

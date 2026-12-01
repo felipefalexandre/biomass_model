@@ -119,12 +119,19 @@ def target_to_observations(target: pd.DataFrame | str | Path) -> pd.DataFrame:
             "agb_mg_ha": agb,
             "agb_uncertainty_mg_ha": half_range,
             "uncertainty_type": "half_range_equations",
+            "uncertainty_components": (
+                f"equation_half_range={half_range:.3f};"
+                f"position={accuracy:.1f};model=na;"
+                "within_pixel_sampling=na;harmonization=na"
+            ),
+            "biomass_definition": "aboveground woody (tree+palm)",
             "method": "ifn_painel_biomassa_carbono",
             "allometric_equation": "AGB_Chave (SFB)",
             "quality_flags": ";".join(flags),
             "license": LICENSE,
             "citation": CITATION,
             "model_status": "validation" if tier == "A" else "training",
+            "independent": "false",
             "evidence_tier": "T1",
             "fit_for_use": "target;validation",
             "support_type": "plot",

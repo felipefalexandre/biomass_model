@@ -33,12 +33,15 @@ OBSERVATION_COLUMNS = [
     "agb_mg_ha",
     "agb_uncertainty_mg_ha",
     "uncertainty_type",
+    "uncertainty_components",
+    "biomass_definition",
     "method",
     "allometric_equation",
     "quality_flags",
     "license",
     "citation",
     "model_status",
+    "independent",
     "evidence_tier",
     "fit_for_use",
     "support_type",
@@ -137,9 +140,10 @@ def normalize_observations(df: pd.DataFrame) -> pd.DataFrame:
     for col in (
         "observation_id", "site", "source", "source_version", "observation_type",
         "reference_date", "geometry_wkt", "crs", "biome", "fitofisionomia",
-        "fitofisionomia_group", "uncertainty_type", "method", "allometric_equation",
-        "quality_flags", "license", "citation", "model_status", "evidence_tier",
-        "fit_for_use", "support_type", "spatial_use", "notes",
+        "fitofisionomia_group", "uncertainty_type", "uncertainty_components",
+        "biomass_definition", "method", "allometric_equation",
+        "quality_flags", "license", "citation", "model_status", "independent",
+        "evidence_tier", "fit_for_use", "support_type", "spatial_use", "notes",
     ):
         out[col] = out[col].map(_as_text).astype("object")
 
