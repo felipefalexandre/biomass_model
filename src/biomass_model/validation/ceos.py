@@ -90,11 +90,12 @@ def screen_reference_plots(
         _nonempty(out, "allometric_equation")
         & _nonempty(out, "biomass_definition")
         & year.notna()
-        & area.notna()
     )
     allometry = _nonempty(out, "allometric_equation")
     if "allometry_in_domain" in out.columns:
-        allometry &= _as_bool_series(out["allometry_in_domain"])
+        domain = out["allometry_in_domain"]
+        known = domain.notna()
+        allometry &= (~known | _as_bool_series(domain))
     definition = out["biomass_definition"].astype(str).str.lower().str.contains(
         "above|acima|agb", regex=True, na=False,
     ) if "biomass_definition" in out.columns else pd.Series(False, index=out.index)
@@ -103,9 +104,10 @@ def screen_reference_plots(
         (accuracy <= float(max_location_accuracy_m))
         | (decimals >= float(min_coord_decimals))
     )
+    temporal_checked = map_year is not None
     temporal_ok = (
         (year - float(map_year)).abs() <= float(max_temporal_lag_years)
-        if map_year is not None else pd.Series(False, index=out.index)
+        if temporal_checked else pd.Series(True, index=out.index)
     )
     if require_independent:
         independent = (
@@ -121,6 +123,7 @@ def screen_reference_plots(
     out["criterion_area"] = area_ok
     out["criterion_coords"] = coord_ok
     out["criterion_temporal"] = temporal_ok
+    out["temporal_checked"] = temporal_checked
     out["criterion_independent"] = independent
     criteria = [column for column in out.columns if column.startswith("criterion_")]
     out["n_fail"] = (~out[criteria]).sum(axis=1)

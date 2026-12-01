@@ -354,6 +354,18 @@ def _cmd_harmonization_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_validation_base(args: argparse.Namespace) -> int:
+    from .validation_base import build_validation_base
+
+    report = build_validation_base(
+        plos=args.plos, ceda=args.ceda,
+        ornl_agb=args.ornl_agb, ornl_coords=args.ornl_coords,
+        map_year=args.map_year, out_dir=args.out_dir,
+    )
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_ceos_check(args: argparse.Namespace) -> int:
     import pandas as pd
 
@@ -1068,6 +1080,21 @@ def build_parser() -> argparse.ArgumentParser:
                       help="nao exigir coluna independent=True")
     cchk.add_argument("--out", default=None)
     cchk.set_defaults(func=_cmd_ceos_check)
+
+    vbase = sub.add_parser(
+        "validation-base",
+        help="monta a base independente e aplica a triagem CEOS")
+    vbase.add_argument("--plos", default=None,
+                       help="xlsx S3 do PLOS 2018")
+    vbase.add_argument("--ceda", default=None,
+                       help="shapefile CEDA Manaus 2014")
+    vbase.add_argument("--ornl-agb", default=None,
+                       help="CSV ornl_agb_sites.csv")
+    vbase.add_argument("--ornl-coords", default=None,
+                       help="CSV ornl_sites_coords.csv")
+    vbase.add_argument("--map-year", type=int, default=None)
+    vbase.add_argument("--out-dir", default="data/processed/validation_base")
+    vbase.set_defaults(func=_cmd_validation_base)
 
     pfield = sub.add_parser("predict-field", help="prediz AGB com modelo campo-first")
     pfield.add_argument("--model", required=True)

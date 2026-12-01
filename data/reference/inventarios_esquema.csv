@@ -1,10 +1,10 @@
 source,tipo_dado,suporte_nativo,geometria_nativa,dap,altura,densidade_madeira,area,data,coordenada,agb,variaveis_arvore,equacao,evidence_tier,fit_for_use,status,limitacao
 IFN_painel_SFB,AGB por UA,"plot (0,4/0,8 ha) agregado por UA",point,"interno, nao publico","interno, nao publico",nao,por tipologia,ano (parte ausente),"2-3 casas (~1,1 km ou ~111 m)",Mg/ha,nao,222 equacoes SFB,T1/T2,target;validation,ingerido,coordenada grossa; sem arvore-a-arvore
 IFN_interno,arvore-a-arvore,plot,point,sim,sim,nao,sim,sim,depende da campanha,calculada,sim,a selecionar,T1/T3,target;equation;validation,acesso restrito,nao publico
-PLOS_2018,AGB por sitio,sitio/parcela,point,parcial,parcial,nao,nao informado,sim,sitio,Mg/ha,parcial,destrutivas,T2,validation,ingerido (store),area/suporte nao informado
-CEDA_Manaus,AGB por parcela,plot 100x60 m,polygon/point,parcial,parcial,nao,sim,2014,sim,Mg/ha,parcial,informada,T2,validation,ingerido (store),H/WD parciais
-ORNL_SLB,transecto/arvore,transect,line/point,sim,parcial,nao,derivada,ano aprox.,sitio,Mg/ha,sim,por sitio,T2/T3,validation;equation,ingerido (store),area derivada; H/WD parciais
-RAINFOR,arvore-a-arvore (DAP),"plot 0,25/1 ha (nao identificado)",point,sim,nao,nao,nao,2017-2019,"2 casas (~1,1 km)",nao,DAP,a executar,T3,equation,"baixado, bloqueado para densidade","area, H, WD ausentes"
+PLOS_2018,AGB por sitio,sitio/parcela,point,parcial,parcial,nao,nao informado,sim,sitio,Mg/ha,parcial,destrutivas,T2,validation,base de validacao (conditional; area ausente),area/suporte nao informado
+CEDA_Manaus,AGB por parcela,plot 100x60 m,polygon/point,parcial,parcial,nao,sim,2014,sim,Mg/ha,parcial,informada,T2,validation,base de validacao (conditional; alometria a documentar),H/WD parciais
+ORNL_SLB,transecto/arvore,transect,line/point,sim,parcial,nao,derivada,ano aprox.,sitio,Mg/ha,sim,por sitio,T2/T3,validation;equation,base de validacao (conditional; area ausente),area derivada; H/WD parciais
+RAINFOR,arvore-a-arvore (DAP),"plot 0,25/1 ha (nao identificado)",point,sim,nao,nao,nao,2017-2019,"2 casas (~1,1 km)",nao,DAP,a executar,T3,equation,T3 executado; sem densidade,"area, H, WD ausentes"
 Maraca_biomassa,AGB/C por parcela,plot 50x10 m (500 m2),point,parcial,nao,nao,sim (500 m2),censo 4,sim (lat/lon/UTM),Mg/500 m2,por classe,Chave 2014,T2,validation,pendente download,DAP/H por arvore nao disponiveis no dataset de biomassa
 Maraca_floristico,ocorrencia de especies,ocorrencia,point,nao,nao,nao,nao,censo,sim,nao,especie,nao,T4,context,baixado (DwC),nao e inventario dendrometrico
 Vourlitis,DAP/altura/AGB por arvore,parcela,point,sim,sim,nao,pendente,2011-2018,sim,por arvore,sim,informada,T2/T3,validation;equation,pendente download,area e WD a confirmar
