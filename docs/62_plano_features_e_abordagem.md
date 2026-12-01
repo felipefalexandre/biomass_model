@@ -186,9 +186,13 @@ operacional, cobertura wall-to-wall e ciclos de atualização.
    regime limitado por dados.
 8. **Transferência entre biomas falha** (Cerrado→Amazônia viés −135 Mg/ha;
    Amazônia→Cerrado +133): modelo por bioma + calibração local (ADR-0002/0017).
-9. **Evidência e equações** (`docs/66`): 227 equações registradas e variáveis faltantes;
-   implementar `field-validation` e expandir a amostra para as 788 UAs Tier B.
-10. Ingerir Maracá (quando o dataset de biomassa estiver em `data/raw`) e RAINFOR (após área).
+9. ~~E8/E9: por bioma, por classe e partial pooling~~ **feito** (`docs/73`):
+   `per_biome` é o melhor (CV R² 0,796/RMSD 40,6; holdout viés −65,8/RMSD 95,7);
+   `per_class` e prior hierárquico não melhoram; global sem bioma colapsa.
+   **Decisão:** adotar modelo por bioma; não separar por classe/fitofisionomia agora.
+10. **Evidência e equações** (`docs/66`): 230 equações registradas e variáveis faltantes;
+    `field-validation` implementado; expandir a amostra para as 788 UAs Tier B.
+11. Ingerir Maracá (feito: 9 células CEOS-full 2019) e RAINFOR (após área).
 
 ### 9.1 Achado da execução que ajusta o plano
 

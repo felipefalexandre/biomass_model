@@ -396,3 +396,16 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Conclusão: o gargalo é **falta de dados de alta biomassa**, não transformação do alvo.
 - ORNL moderno exige WSD/AGB por árvore; próximo passo é WSD por espécie/gênero.
 - Detalhes: `docs/72`; Maracá continua holdout.
+
+### 11.10 E8/E9: bioma, classe e partial pooling (2026-12-01)
+
+- `per_biome` é o melhor: CV R² 0,796/RMSD 40,6; holdout Maracá viés **−65,8**,
+  RMSD **95,7**, R² −0,89.
+- `per_stratum` empata; `per_class` e prior hierárquico não melhoram; global sem
+  categórica de bioma colapsa (viés −190).
+- Dentro da Amazônia, todos os cenários têm CV R² negativo; o ganho global vem do
+  contraste entre biomas.
+- **Decisão:** adotar modelo por bioma; não separar por classe/fitofisionomia agora.
+- O próximo ganho é dado de alta biomassa (ORNL com WSD, RAINFOR, Maracá), não mais
+  estratificação.
+- Detalhes: `docs/73`; figura `docs/figuras/e8_e9.png`.
