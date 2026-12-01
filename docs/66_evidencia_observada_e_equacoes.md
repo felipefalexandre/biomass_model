@@ -130,6 +130,9 @@ o caso vira diagnóstico (classe, dossel, perturbação, equação fora de domí
    (T4).
 5. **Sensibilidade:** repetir sem as fontes de baixa qualidade; se a conclusão mudar,
    declarar.
+6. **CEOS:** a triagem de parcelas, o estágio 0–4 e o orçamento de incerteza seguem o
+   protocolo Duncanson et al. (2021); ver `docs/69`. O produto está em estágio 0/1 até
+   cumprir os P0 (base independente, incerteza decomposta, inferência híbrida).
 
 ## 8. Próximos passos
 

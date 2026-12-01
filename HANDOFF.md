@@ -294,7 +294,7 @@ Store: `E:\Mapbiomas\biomass\inventory_store\observations.csv` → **7.576 obser
   `tests/test_target_observations.py`, `tests/test_texture.py`,
   `tests/test_support.py`, `tests/test_evidence.py`,
   `tests/test_evidence_schema.py`, `tests/test_field_validation.py`,
-  `tests/test_harmonization.py`.
+  `tests/test_harmonization.py`, `tests/test_ceos.py`.
 
 ### 11.2 Execução real
 
@@ -367,4 +367,8 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Cartões de fonte: `data/reference/inventarios_esquema.csv` (14 fontes/produtos);
   comando `harmonization-audit` reporta tiers, status e lacunas.
 - Princípios de harmonização e não-promoção de suporte: `docs/68`.
-- Testes: 104 passed.
+- **CEOS/Duncanson et al. (2021):** `docs/69`; comando `ceos-check` (triagem de
+  parcelas, métricas de desvio sistemático/RMSD por classe e orçamento de incerteza).
+  Triagem das 60 UAs do target: 0 `full`, 60 `conditional` (permitindo dependência);
+  0/60 independentes, 0/60 com coordenada de 4–6 casas. **Estágio CEOS 0/1**.
+- Testes: 109 passed.

@@ -151,7 +151,7 @@ python -m biomass_model.cli target-observations \
 - Tier A entra como `validation`; Tier B como `training`;
 - metadados de suporte: `evidence_tier=T1`, `support_type=plot`,
   `spatial_use=buffer` (1 km), com flags `spatial_use_30m_aggregate` e `upscaled_to_1km`;
-- SHA-256 da amostra: `c4c30ad5814c7668f4a56adab86227d6b5aa5b8822f378eceb14f816ace65238`.
+- SHA-256 da amostra: `ccf434ab0697dc5ae691e37ad243fec78ab2bcfa9e11ca1059ee1a6e85e4b188`.
 
 A amostra é um **piloto de pipeline**, não uma amostra probabilística do domínio; a
 estratificação fina (bioma × fitofisionomia) fica para o desenho de validação.

@@ -114,3 +114,11 @@ python -m biomass_model.cli mrv-check --csv <predicoes.csv> avalia G6 (faixas, d
 
 Um ano/região só é publicado como base MRV se G0–G7 estiverem completos. Sem campo independente,
 o produto pode existir como **experimental**, explicitamente marcado, mas não como base MRV.
+
+### 7.5 Alinhamento CEOS (Duncanson et al., 2021)
+
+G2 e G3 seguem o protocolo CEOS (`docs/69`). O produto está em **estágio 0/1**: a validação
+atual é na mesma fonte do target e as coordenadas do IFN têm 2–3 casas, abaixo do critério
+4–6 casas. Para G2, são exigidas ≥30 parcelas independentes triadas (`ceos-check`); para
+G3, a incerteza deve ser decomposta em mapa, parcela, posição, amostragem no pixel e
+harmonização. Sem isso, o produto permanece experimental, mesmo com métricas de CV.
