@@ -61,7 +61,21 @@ Para cada CSV moderno do bundle ORNL:
 4. Manter a regra: sítio de validação externa não entra no treino.
 5. Só então expandir o treino de alta biomassa com os sítios aprovados.
 
-## 6. Arquivos
+## 6. Revisão posterior (ver `docs/76`)
+
+Esta QC usou o censo ingênuo (tudo em 0,25 ha) e a alometria de palmeira com bug de unidade.
+A revisão em `docs/76` mostrou que:
+
+- FN e PAR têm **desenho aninhado** (≥35 cm em 0,25 ha; 10–35 cm em subparcela); a AGBD
+  correta não é a divisão simples por 0,25 ha;
+- a **área da subparcela do FN é ambígua** (“2×50 m” no readme, mas a densidade observada
+  exige área maior), e a AGBD mediana varia de 77 a 282 Mg/ha conforme a suposição;
+- **PAR 2018 tem altura em apenas 14%** das árvores, então a AGB não é calculável;
+- a equação de palmeira estava com o DAP em cm onde a calibração é em metros (corrigida).
+
+Por isso **FN e PAR não estão aptos a validação externa** ainda; ver `docs/76`.
+
+## 7. Arquivos
 
 - `tools/audit_ornl_modern.py`;
 - `data/processed/validation_base/ornl_modern_qc.csv`;

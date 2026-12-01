@@ -188,7 +188,7 @@ def _standard_registry() -> pd.DataFrame:
             "tipo": "equacao_palmeira",
             "autor": "Adaptador ORNL (docs/38)",
             "fonte": "src/biomass_model/allometry/__init__.py",
-            "equacao": "exp(0.9285*ln(DAP^2)+5.7236)*1.05001/1000",
+            "equacao": "exp(0.9285*ln((DAP/100)^2)+5.7236)*1.05001/1000",
             "variaveis": "DAP",
             "requer_dap": True, "requer_h": False, "requer_wd": False,
             "requer_volume": False,
@@ -198,7 +198,7 @@ def _standard_registry() -> pd.DataFrame:
             "peso": "Seco", "presente_no_painel": False,
             "uso": "calculo_agb",
             "status": "padrao", "versao": VERSION,
-            "observacao": "Coeficientes do adaptador ORNL; nao e a equacao de Goodman.",
+            "observacao": "Coeficientes do adaptador ORNL; DAP em metros (convertido de cm); nao e a equacao de Goodman.",
         },
         {
             "equation_id": "AGB_liana_ORNL",

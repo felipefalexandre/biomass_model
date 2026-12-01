@@ -442,3 +442,17 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Nenhum sítio ORNL entrou no treino ainda; FN/PAR são candidatos a **validação
   externa** após extração de features e split por sítio.
 - Detalhes: `docs/75`; QC em `data/processed/validation_base/ornl_modern_qc.csv`.
+
+### 11.14 Limites da validação externa ORNL (2026-12-01)
+
+- `tools/build_ornl_modern_validation.py` reconstroi o UTM do FN (separador de milhar),
+  aplica desenho aninhado, exclui palmeiras/lianas, valida por KMZ e faz sensibilidade.
+- **FN 2015**: UTM reconstruído valida na parcela 1 (erro 14,9 m vs KMZ); mas a **área da
+  subparcela é ambígua** (“2×50 m” no readme) e a AGBD p50 varia **77 → 282 Mg/ha** com a
+  suposição (0,25 → 0,01 ha). FN aparece em dois agrupamentos (~100 km). **Não usável.**
+- **PAR 2018**: desenho 20×50 m claro, mas **altura em apenas 14%** das árvores
+  (221/1.556). AGB por Chave 3-var não calculável sem imputação. **Não usável.**
+- **Bug corrigido**: `palm_agb` usava DAP em cm numa equação calibrada em metros (palmeira
+  de 22 cm rendia ~100 Mg; agora 19 kg). Teste novo; registro de equações atualizado.
+- 71 parcelas geradas com `fit_for_use=excluded`; nenhuma predição/métrica CEOS calculada.
+- Detalhes: `docs/76`; resumo em `data/processed/validation_base/ornl_modern_plots.summary.json`.

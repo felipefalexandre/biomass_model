@@ -29,10 +29,19 @@ def chave2005(dbh_cm: float, height_m: float, wood_density_g_cm3: float) -> floa
 
 
 def palm_agb(dbh_cm: float) -> float:
+    """AGB de palmeira individual em Mg.
+
+    A equacao do adaptador ORNL foi calibrada com o diametro em **metros**. O DAP chega em
+    cm e e convertido antes de aplicar ``exp(0.9285*ln(D^2)+5.7236)*1.05001/1000``. Usar o
+    DAP em cm diretamente superestimava a AGB em varias ordens de grandeza (uma palmeira de
+    22 cm rendia ~100 Mg). Coeficientes do adaptador ORNL (ver docs/66); nao e a equacao de
+    Goodman.
+    """
     dbh = float(dbh_cm)
     if not np.isfinite(dbh) or dbh <= 0:
         return float("nan")
-    return float(np.exp(0.9285 * np.log(dbh ** 2) + 5.7236) * 1.05001 / 1e3)
+    dbh_m = dbh / 100.0
+    return float(np.exp(0.9285 * np.log(dbh_m ** 2) + 5.7236) * 1.05001 / 1e3)
 
 
 def liana_agb(dbh_cm: float) -> float:

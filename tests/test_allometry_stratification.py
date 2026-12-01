@@ -20,6 +20,15 @@ def test_tree_agb_life_forms():
     assert np.isfinite(tree_agb(10, life_form="L"))
 
 
+def test_palm_agb_units_are_plausible():
+    # DAP em cm: uma palmeira de 30 cm deve render poucos kg, nunca centenas de Mg.
+    for d in (10, 20, 30, 50):
+        agb = palm_agb(d)
+        assert np.isfinite(agb) and agb > 0
+        assert agb < 0.5  # Mg; nenhuma palmeira plausivel passa de ~500 kg
+    assert palm_agb(20) < palm_agb(40)
+
+
 def test_normalize_name_removes_accents_and_punctuation():
     assert normalize_name("Floresta Ombrófila Densa") == "floresta ombrofila densa"
     assert normalize_name("Cerrado Típico (sensu stricto)") == "cerrado tipico sensu stricto"

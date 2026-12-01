@@ -195,9 +195,11 @@ operacional, cobertura wall-to-wall e ciclos de atualização.
     piora (−0,10 → −0,33) e o holdout é interno. **Não promovido.**
 11. ~~`train-field --biome` e WSD por espécie/gênero~~ **feito**: filtro de bioma no
     treino e lookup GWDD (`wood_density.csv`; 8.224 espécies, 1.673 gêneros).
-12. **ORNL moderno**: QC feito (`docs/75`); FN 2015 e PAR 2018 passam em
-    plausibilidade; DUC/TAP_A03/SAN_A01b têm AGBD impossível. Próximo: features e
-    split por sítio para validação externa.
+12. **ORNL moderno**: QC (`docs/75`) e revisão de suporte (`docs/76`). FN 2015 tem
+    área de subparcela ambígua (AGBD p50 77–282 conforme a suposição) e PAR 2018 tem
+    altura em só 14% das árvores; ambos ficam `excluded`. Próximo: confirmar a área da
+    subparcela do FN e obter alturas do PAR antes de qualquer predição/validação.
+    DUC/TAP_A03/SAN_A01b seguem com AGBD impossível.
 13. **Evidência e equações** (`docs/66`): 230 equações registradas e variáveis faltantes;
     `field-validation` implementado; expandir a amostra para as 788 UAs Tier B.
 14. Ingerir RAINFOR (após área) e manter um holdout externo final.
