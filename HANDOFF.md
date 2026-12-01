@@ -409,3 +409,15 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - O próximo ganho é dado de alta biomassa (ORNL com WSD, RAINFOR, Maracá), não mais
   estratificação.
 - Detalhes: `docs/73`; figura `docs/figuras/e8_e9.png`.
+
+### 11.11 Modelo por bioma com Maracá no treino (2026-12-01)
+
+- Split de Maracá por trilha: L1–L4 (6 células) treino; L5–L6 (3 células) holdout
+  espacial interno.
+- `amazon_maraca` (IFN Amazônia + 6 células) vs `amazon_baseline` (só IFN), no mesmo
+  holdout: viés **−3,0 vs −59,8 Mg/ha**; RMSD **63,7 vs 84,0**; R² −0,27 vs −1,21.
+- Mas a CV da Amazônia piora (−0,10 → −0,33): Maracá é um cluster pequeno; o holdout é
+  interno, não independente de sítio. **Não promovido.**
+- `cerrado` (IFN) segue fraco: CV R² 0,04/RMSD 8,0.
+- Conclusão: high-biomass ajuda, mas faltam sítios externos e CV estável.
+- Detalhes: `docs/74`; figura `docs/figuras/biome_models.png`.

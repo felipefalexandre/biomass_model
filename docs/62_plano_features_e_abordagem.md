@@ -190,9 +190,12 @@ operacional, cobertura wall-to-wall e ciclos de atualização.
    `per_biome` é o melhor (CV R² 0,796/RMSD 40,6; holdout viés −65,8/RMSD 95,7);
    `per_class` e prior hierárquico não melhoram; global sem bioma colapsa.
    **Decisão:** adotar modelo por bioma; não separar por classe/fitofisionomia agora.
-10. **Evidência e equações** (`docs/66`): 230 equações registradas e variáveis faltantes;
+10. ~~Modelo por bioma com Maracá no treino~~ **feito** (`docs/74`): split por trilha
+    6 treino/3 holdout; `amazon_maraca` reduz viés de −59,8 para −3,0 Mg/ha, mas CV
+    piora (−0,10 → −0,33) e o holdout é interno. **Não promovido.**
+11. **Evidência e equações** (`docs/66`): 230 equações registradas e variáveis faltantes;
     `field-validation` implementado; expandir a amostra para as 788 UAs Tier B.
-11. Ingerir Maracá (feito: 9 células CEOS-full 2019) e RAINFOR (após área).
+12. Ingerir Maracá (feito: 9 células CEOS-full 2019) e RAINFOR (após área).
 
 ### 9.1 Achado da execução que ajusta o plano
 

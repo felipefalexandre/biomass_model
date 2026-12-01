@@ -99,3 +99,10 @@ O prior do cenário hierárquico é calculado **somente no treino de cada fold**
 2. Adicionar **ORNL moderno com WSD** e **RAINFOR** ao treino de alta biomassa.
 3. Repetir E8/E9 com a amostra expandida e validação leave-one-site-out.
 4. Só então testar fitofisionomia fina com n mínimo.
+
+### 8.1 Execução seguinte (docs/74)
+
+O primeiro modelo por bioma com Maracá no treino foi executado: split por trilha
+(6 células treino / 3 holdout). `amazon_maraca` reduz o viés do holdout de −59,8 para
+−3,0 Mg/ha (RMSD 84,0 → 63,7), mas a CV da Amazônia piora (−0,10 → −0,33) e o holdout é
+espacial interno, não independente de sítio. **Não promovido.** Detalhes: `docs/74`.
