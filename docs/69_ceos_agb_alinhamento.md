@@ -42,6 +42,22 @@ A triagem CEOS aplicada às 60 UAs do target confirma o diagnóstico:
 Ou seja: o target é **treino/calibração**, não uma base de validação CEOS. Ele serve para
 ensinar o modelo; não serve, sozinho, para afirmar acurácia independente.
 
+### 2.1 Base independente construída (2026-12-01)
+
+Montamos a primeira base independente (`docs/70`):
+
+| Fonte | n | CEOS full | conditional | fail |
+|---|---:|---:|---:|---:|
+| PLOS 2018 | 77 | 0 | 77 | 0 |
+| CEDA Manaus 2014 | 23 | 0 | 23 | 0 |
+| ORNL SLB | 5 | 0 | 3 | 2 |
+| **Total** | **105** | **0** | **103** | **2** |
+
+As causas são objetivas: área ausente em PLOS/ORNL e alometria não documentada em
+CEDA/PLOS. A base é histórica (1988–2014) e **não valida pointwise o mapa S2 atual**;
+serve para um mapa histórico Landsat ou para fontes modernas 2015+ (RAINFOR, Maracá,
+Vourlitis, GEDI).
+
 ## 3. Matriz de aderência
 
 | Critério CEOS | Nosso estado | Aderência | Ação |

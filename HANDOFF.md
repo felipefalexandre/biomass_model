@@ -370,5 +370,17 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **CEOS/Duncanson et al. (2021):** `docs/69`; comando `ceos-check` (triagem de
   parcelas, métricas de desvio sistemático/RMSD por classe e orçamento de incerteza).
   Triagem das 60 UAs do target: 0 `full`, 60 `conditional` (permitindo dependência);
-  0/60 independentes, 0/60 com coordenada de 4–6 casas. **Estágio CEOS 0/1**.
-- Testes: 109 passed.
+  0/60 independentes, 0/60 com coordenada de 4-6 casas. **Estágio CEOS 0/1**.
+- Testes: 111 passed.
+
+### 11.8 Base de validação independente (2026-12-01)
+
+- `validation-base`: PLOS 77 + CEDA 23 + ORNL 5 = **105** registros independentes;
+  **0 full, 103 conditional, 2 fail**; estágio CEOS 1.
+- Motivos: área ausente (PLOS/ORNL) e alometria não documentada (CEDA/PLOS).
+- Período 1988–2014; S2 em CEDA só foi encontrado em 2017 (3 anos de defasagem).
+  O modelo S2 atual **não valida pointwise** essa base; precisa de Landsat histórico
+  ou fontes 2015+ (RAINFOR, Maracá, Vourlitis, GEDI).
+- `ceos-check --predictions` já calcula desvio sistemático/RMSD por classe quando
+  houver predições no suporte correto.
+- Detalhes: `docs/70`.
