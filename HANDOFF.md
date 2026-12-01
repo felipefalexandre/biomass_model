@@ -431,3 +431,14 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   incompleto em vários sítios. Próximo passo: parser por arquivo com WSD e
   `wsd_rank`/`agb_calculada`; ainda não entrou no treino.
 - Testes: 115 passed.
+
+### 11.13 QC do ORNL moderno (2026-12-01)
+
+- `tools/audit_ornl_modern.py` calcula AGBD por parcela com WSD e Chave 2005.
+- **FN 2015** (31 parcelas; p50 70,7; máx 485,8) e **PAR 2018** (40; p50 13,7;
+  máx 324,8) passam em plausibilidade.
+- ANA/TAP_A01 limítrofes (máx ~610/503); **DUC/TAP_A03/SAN_A01b** com AGBD impossível
+  (>3.000 Mg/ha); TAC com layout não reconhecido.
+- Nenhum sítio ORNL entrou no treino ainda; FN/PAR são candidatos a **validação
+  externa** após extração de features e split por sítio.
+- Detalhes: `docs/75`; QC em `data/processed/validation_base/ornl_modern_qc.csv`.

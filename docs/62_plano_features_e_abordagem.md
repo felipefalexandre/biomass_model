@@ -195,8 +195,9 @@ operacional, cobertura wall-to-wall e ciclos de atualização.
     piora (−0,10 → −0,33) e o holdout é interno. **Não promovido.**
 11. ~~`train-field --biome` e WSD por espécie/gênero~~ **feito**: filtro de bioma no
     treino e lookup GWDD (`wood_density.csv`; 8.224 espécies, 1.673 gêneros).
-12. **ORNL moderno**: parser por arquivo usando WSD e `wsd_rank`; adicionar 2015–2018
-    ao treino/validação externa.
+12. **ORNL moderno**: QC feito (`docs/75`); FN 2015 e PAR 2018 passam em
+    plausibilidade; DUC/TAP_A03/SAN_A01b têm AGBD impossível. Próximo: features e
+    split por sítio para validação externa.
 13. **Evidência e equações** (`docs/66`): 230 equações registradas e variáveis faltantes;
     `field-validation` implementado; expandir a amostra para as 788 UAs Tier B.
 14. Ingerir RAINFOR (após área) e manter um holdout externo final.

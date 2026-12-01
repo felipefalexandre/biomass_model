@@ -84,10 +84,10 @@ O CEOS exige que a validação não tenha participado de treino/calibração/sel
   (8.224 espécies, 1.673 gêneros, média global 0,613 g/cm³) e módulo
   `allometry/wood_density.py` com lookup espécie → gênero → global → fallback,
   registrando `wd_rank`, `wd_n` e `wd_sd`.
-- **ORNL moderno**: o bundle foi baixado; os CSVs 2015–2018 têm layouts
-  heterogêneos (DBH/Htot por ano, alguns com `Htot` incompleto). O próximo passo é
-  um parser por arquivo que use o lookup de WSD e marque `wsd_rank`/`agb_calculada`.
-  Não foi adicionado ao treino ainda para não inventar AGB.
+- **ORNL moderno**: o bundle foi baixado; o QC (`docs/75`) mostra que apenas
+  **FN 2015** e **PAR 2018** passam em plausibilidade; DUC/TAP_A03/SAN_A01b têm AGBD
+  impossível e TAC tem layout não reconhecido. Os sítios aprovados ainda precisam de
+  features e de um split por sítio antes de entrar no treino/validação.
 
 ## 9. Arquivos
 
