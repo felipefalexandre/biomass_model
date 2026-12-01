@@ -382,7 +382,17 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **Maracá 2019** (129 parcelas de 0,05 ha agregadas em 9 células de 1 km) é a primeira
   base moderna CEOS-full. Validação independente do modelo S2: viés **−96,2 Mg/ha**,
   RMSD 120,5, R² **−2,00**, AOA 3/9; subestima fortemente a biomassa alta (`docs/71`).
-- ORNL: token ativo e shapefiles públicos baixados; pacote protegido 2015–2018 deu
-  **403** (autorizar app ORNL DAAC no Earthdata). Vourlitis baixado, mas sem coordenadas.
+- ORNL: o 403 era redirect (303) para URL assinada; via `earthaccess` o bundle
+  (13,9 MB, 127 arquivos) foi baixado. CSVs modernos 2015–2018 têm DBH/H/espécie/UTM,
+  mas não AGB/WSD; precisam de WSD por espécie/gênero (`docs/72`).
+- Vourlitis baixado, mas sem coordenadas.
 - `ceos-check --predictions` calcula desvio sistemático/RMSD por classe.
 - Detalhes: `docs/70` e `docs/71`.
+
+### 11.9 Alta biomassa: transformações e ORNL (2026-12-01)
+
+- Experimento com Maracá como holdout: `raw_amazon` reduz viés para −65,8 Mg/ha
+  (RMSD 95,7), mas ainda é ruim; `log`, `sqrt` e pesos pioram ou não mudam.
+- Conclusão: o gargalo é **falta de dados de alta biomassa**, não transformação do alvo.
+- ORNL moderno exige WSD/AGB por árvore; próximo passo é WSD por espécie/gênero.
+- Detalhes: `docs/72`; Maracá continua holdout.

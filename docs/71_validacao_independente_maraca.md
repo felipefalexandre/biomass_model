@@ -73,8 +73,11 @@ Por classe de biomassa:
 3. **Modelo por bioma e por estrato de biomassa**, com peso para a cauda alta.
 4. **Manter Maracá como holdout** até o modelo ser retreinado sem ele; depois usar
    validação leave-one-site-out.
-5. **ORNL moderno:** o token está ativo, mas o pacote protegido retornou 403; é preciso
-   autorizar o app “ORNL DAAC” no perfil Earthdata para baixar as medições 2015–2018.
+5. **ORNL moderno:** o bundle foi baixado via `earthaccess`; os CSVs 2015–2018 têm
+   DBH/H/espécie, mas não AGB/WSD. Precisa de WSD por espécie/gênero para virar
+   validação (ver `docs/72`).
+6. **Transformações de alvo não resolvem:** `log`, `sqrt` e pesos pioraram ou não
+   mudaram o viés; o gargalo é dado, não função de perda (`docs/72`).
 
 ## 6. Conclusão
 

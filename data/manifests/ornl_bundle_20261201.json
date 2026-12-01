@@ -1,0 +1,11 @@
+{
+  "dataset": "ornl_forest_inventory_brazil_2007",
+  "source": "https://doi.org/10.3334/ORNLDAAC/2007",
+  "bundle": "data\\raw\\inventarios\\ornl\\bundle\\Forest_Inventory_Brazil_2007.zip",
+  "bytes": 13897119,
+  "sha256": "559bcb9a23c4a0ba6095b9094754a951ac952070a48d9fe55da5c9016892a30f",
+  "license": "NASA open data",
+  "access": "Earthdata Login (earthaccess session; redirect 303 to signed URL)",
+  "created_at": "2026-12-01",
+  "notes": "bundle protegido; 31 sitios/anos; CSVs modernos sem AGB/WSD"
+}

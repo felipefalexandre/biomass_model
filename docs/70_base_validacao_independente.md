@@ -53,9 +53,10 @@ alometria documentada). PLOS/CEDA/ORNL continuam condicionais ou fail:
    representatividade do pixel nem calcular Mg/ha de forma rastreável.
 2. **Alometria não documentada** em CEDA e PLOS — o dado existe, mas o metadado
    mínimo do CEOS não está no arquivo.
-3. **ORNL moderno:** o token está ativo e os shapefiles públicos baixaram, mas o
-   pacote protegido com as medições 2015–2018 retornou 403; falta autorizar o app
-   “ORNL DAAC” no perfil Earthdata.
+3. **ORNL moderno:** o 403 era redirect (303) para URL assinada; via `earthaccess`
+   o bundle de 13,9 MB foi baixado (31 sítios/anos, 2015–2018). Porém os CSVs modernos
+   não têm AGB nem WSD; precisam de WSD por espécie/gênero e execução de equação
+   (ver `docs/72`).
 4. **Vourlitis:** baixado (árvore-a-árvore, 2011–2018), mas sem coordenadas no
    arquivo; serve para execução de equação (T3), não para validação espacial.
 
