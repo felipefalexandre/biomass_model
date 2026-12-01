@@ -490,3 +490,14 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   do treino + mudança de domínio (`docs/79`).
 - Item (3): PAR 2018 sem alturas; alternativa é imputação H–D explícita (PAR 2013, 690
   pares), a decidir.
+
+### 11.18 Segundo sítio externo: PAR 2018 (H–D explícita) (2026-12-01)
+
+- PAR 2018 sem altura em 86% das árvores; H–D explícita do PAR 2013
+  (`H = 2,989·DBH^0,531`, R² 0,50, n=687), marcada por parcela (`HD_PAR2013`).
+- AGBD observada: p50 **68,4 Mg/ha** (5,3–210,2), 40 parcelas, todas MapBiomas classe 3.
+- Features S2 **2018** + DEM + MapBiomas; modelo `amazon_maraca`, PAR fora do treino.
+- **Resultado:** previsto p50 203,6; viés **+131,9**; RMSE 138,8; R² **−8,79**; AOA 38/40.
+- Contraste: FN íntegro viés −6; PAR degradado viés +132 → erro dominado pela degradação.
+- **Não promovido.** Próximo: incluir sítios degradados no treino (e/ou distúrbio).
+- Detalhes: `docs/80`.

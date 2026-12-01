@@ -195,11 +195,11 @@ operacional, cobertura wall-to-wall e ciclos de atualização.
     piora (−0,10 → −0,33) e o holdout é interno. **Não promovido.**
 11. ~~`train-field --biome` e WSD por espécie/gênero~~ **feito**: filtro de bioma no
     treino e lookup GWDD (`wood_density.csv`; 8.224 espécies, 1.673 gêneros).
-12. **ORNL moderno**: desenho resolvido pela Tabela 1 oficial (`docs/76`): FN 2015 usa
-    subparcela de 5×50 m = 0,025 ha (não 2×50). **FN 2015 validado** como primeiro sítio
-    externo (`docs/77`): viés no domínio −6,2 Mg/ha, mas R² ≈ 0 e alta biomassa subestimada;
-    modelo não promovido. PAR 2018 segue bloqueado (altura em 14%). Próximo: obter alturas
-    do PAR e atacar a falta de habilidade de ordenação / alta biomassa.
+12. **ORNL moderno**: desenho resolvido pela Tabela 1 (`docs/76`). **FN 2015 validado**
+    (`docs/77`): viés −6,2 no domínio, R² ≈ 0. Suporte 30 m não resolve (`docs/78`);
+    S1+textura piora (`docs/79`). **PAR 2018** validado como sensibilidade com H–D explícita
+    (`docs/80`): viés **+132**, R² −8,8. Conclusão: o modelo falha em floresta degradada e
+    regride à média; próximo é incluir sítios degradados no treino.
     DUC/TAP_A03/SAN_A01b seguem com AGBD impossível.
 13. **Evidência e equações** (`docs/66`): 230 equações registradas e variáveis faltantes;
     `field-validation` implementado; expandir a amostra para as 788 UAs Tier B.

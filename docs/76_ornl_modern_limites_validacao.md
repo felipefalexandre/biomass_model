@@ -31,11 +31,13 @@ consistente com os dados.
   `prov_s2_lag = 2`).
 - Validação externa executada em `docs/77`.
 
-## 3. PAR 2018: bloqueado
+## 3. PAR 2018: altura parcial → usado como sensibilidade
 
 O desenho é explícito (20×50 m), mas a **altura existe em apenas 221 de 1.556 árvores
-(14%)** com DBH ≥ 10 cm. AGB por Chave 3-var não é calculável sem imputação. Não se fez
-imputação silenciosa.
+(14%)** com DBH ≥ 10 cm. AGB por Chave 3-var não é calculável direto para 86% das árvores.
+Para não imputar silenciosamente, foi usada uma **relação H–D explícita** ajustada no PAR 2013
+(`H = 2,989·DBH^0,531`, R² 0,50), marcada por parcela (`HD_PAR2013`). O resultado é tratado
+como **sensibilidade**, não como alvo de referência; ver `docs/80`.
 
 ## 4. Correção da alometria de palmeira
 
