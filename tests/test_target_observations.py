@@ -58,6 +58,11 @@ def test_target_to_observations_maps_schema_and_status():
     assert "reference_date_year_only" in first["quality_flags"]
     assert first["fitofisionomia_group"] == "forest"
     assert third["fitofisionomia_group"] == "savanna"
+    assert first["evidence_tier"] == "T1"
+    assert first["support_type"] == "plot"
+    assert first["spatial_use"] == "buffer"
+    assert "upscaled_to_1km" in third["quality_flags"]
+    assert "spatial_use_30m_aggregate" in third["quality_flags"]
 
 
 def test_sample_is_stratified_and_reproducible():

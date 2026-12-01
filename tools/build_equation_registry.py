@@ -85,6 +85,7 @@ def _sfb_registry() -> pd.DataFrame:
             "presente_no_painel": code in in_panel,
             "uso": "componente_da_mediana_do_target",
             "status": "catalogo",
+            "unidade_agb": "conferir_na_fonte",
             "versao": VERSION,
             "observacao": str(row["observacao"]) if pd.notna(row["observacao"]) else "",
         })
@@ -166,6 +167,57 @@ def _standard_registry() -> pd.DataFrame:
             "observacao": "Modelo H-DAP por regiao; coeficientes a transcrever.",
         },
         {
+            "equation_id": "AGB_Chave_2005_3var",
+            "tipo": "padrao_pantropical",
+            "autor": "Chave et al. (2005)",
+            "fonte": "https://doi.org/10.1007/s00442-005-0100-x",
+            "equacao": "0.0509*WD*DAP^2*H/1000",
+            "variaveis": "DAP;H;WD",
+            "requer_dap": True, "requer_h": True, "requer_wd": True,
+            "requer_volume": False,
+            "bioma": "Pantropical", "tipologia": "floresta",
+            "d_min_cm": 5.0, "d_max_cm": float("nan"),
+            "r2": "", "syx": "", "compartimento": "AGB",
+            "peso": "Seco", "presente_no_painel": False,
+            "uso": "checagem_de_consistencia",
+            "status": "padrao", "versao": VERSION,
+            "observacao": "Equacao ja implementada em allometry.chave2005 (Mg/arvore).",
+        },
+        {
+            "equation_id": "AGB_palmeira_ORNL",
+            "tipo": "equacao_palmeira",
+            "autor": "Adaptador ORNL (docs/38)",
+            "fonte": "src/biomass_model/allometry/__init__.py",
+            "equacao": "exp(0.9285*ln(DAP^2)+5.7236)*1.05001/1000",
+            "variaveis": "DAP",
+            "requer_dap": True, "requer_h": False, "requer_wd": False,
+            "requer_volume": False,
+            "bioma": "Amazonia", "tipologia": "palmeiras",
+            "d_min_cm": 0.0, "d_max_cm": float("nan"),
+            "r2": "", "syx": "", "compartimento": "AGB",
+            "peso": "Seco", "presente_no_painel": False,
+            "uso": "calculo_agb",
+            "status": "padrao", "versao": VERSION,
+            "observacao": "Coeficientes do adaptador ORNL; nao e a equacao de Goodman.",
+        },
+        {
+            "equation_id": "AGB_liana_ORNL",
+            "tipo": "equacao_liana",
+            "autor": "Adaptador ORNL (docs/38)",
+            "fonte": "src/biomass_model/allometry/__init__.py",
+            "equacao": "exp(-1.484+2.657*ln(DAP))/1000",
+            "variaveis": "DAP",
+            "requer_dap": True, "requer_h": False, "requer_wd": False,
+            "requer_volume": False,
+            "bioma": "Amazonia", "tipologia": "lianas",
+            "d_min_cm": 0.0, "d_max_cm": float("nan"),
+            "r2": "", "syx": "", "compartimento": "AGB",
+            "peso": "Seco", "presente_no_painel": False,
+            "uso": "calculo_agb",
+            "status": "padrao", "versao": VERSION,
+            "observacao": "Coeficientes do adaptador ORNL.",
+        },
+        {
             "equation_id": "WD_GWDD_genero",
             "tipo": "prior_densidade",
             "autor": "Zanne et al. (2009); Chave et al. (2009)",
@@ -183,7 +235,11 @@ def _standard_registry() -> pd.DataFrame:
             "observacao": "Prior por genero/especie; documentar fonte e incerteza.",
         },
     ]
-    return pd.DataFrame(standards)
+    frame = pd.DataFrame(standards)
+    frame["unidade_agb"] = frame["compartimento"].map(
+        lambda value: "Mg/arvore" if value == "AGB" else ""
+    )
+    return frame
 
 
 def _missing_table() -> pd.DataFrame:

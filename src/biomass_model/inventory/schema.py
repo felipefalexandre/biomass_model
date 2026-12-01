@@ -39,6 +39,10 @@ OBSERVATION_COLUMNS = [
     "license",
     "citation",
     "model_status",
+    "evidence_tier",
+    "fit_for_use",
+    "support_type",
+    "spatial_use",
     "notes",
 ]
 
@@ -68,6 +72,20 @@ VALID_MODEL_STATUS = {
     "validation",
     "benchmark",
     "excluded",
+}
+
+#: Aptidao da evidencia observada (docs/66).
+VALID_EVIDENCE_TIERS = {"T1", "T2", "T3", "T4", "T5"}
+VALID_FIT_FOR_USE = {
+    "target", "validation", "equation", "context", "benchmark", "excluded",
+}
+
+VALID_SUPPORT_TYPES = {
+    "tree", "point", "plot", "transect", "polygon", "raster_cell", "admin", "none",
+}
+VALID_SPATIAL_USE = {
+    "point", "buffer", "aggregate", "distribution", "no_location",
+    "not_applicable",
 }
 
 
@@ -120,7 +138,8 @@ def normalize_observations(df: pd.DataFrame) -> pd.DataFrame:
         "observation_id", "site", "source", "source_version", "observation_type",
         "reference_date", "geometry_wkt", "crs", "biome", "fitofisionomia",
         "fitofisionomia_group", "uncertainty_type", "method", "allometric_equation",
-        "quality_flags", "license", "citation", "model_status", "notes",
+        "quality_flags", "license", "citation", "model_status", "evidence_tier",
+        "fit_for_use", "support_type", "spatial_use", "notes",
     ):
         out[col] = out[col].map(_as_text).astype("object")
 
@@ -173,6 +192,28 @@ def validate_observations(df: pd.DataFrame) -> dict[str, list[str]]:
     bad_status = sorted(status - VALID_MODEL_STATUS)
     if bad_status:
         warnings.append(f"status de modelo não reconhecidos: {bad_status}")
+
+    tiers = set(df["evidence_tier"].astype(str).str.strip())
+    bad_tiers = sorted(tiers - VALID_EVIDENCE_TIERS - {""})
+    if bad_tiers:
+        warnings.append(f"evidence_tier não reconhecidos: {bad_tiers}")
+
+    roles = set()
+    for value in df["fit_for_use"].astype(str):
+        roles.update(token.strip() for token in value.split(";") if token.strip())
+    bad_roles = sorted(roles - VALID_FIT_FOR_USE)
+    if bad_roles:
+        warnings.append(f"fit_for_use não reconhecidos: {bad_roles}")
+
+    support = set(df["support_type"].astype(str).str.strip())
+    bad_support = sorted(support - VALID_SUPPORT_TYPES - {""})
+    if bad_support:
+        warnings.append(f"support_type não reconhecidos: {bad_support}")
+
+    spatial = set(df["spatial_use"].astype(str).str.strip())
+    bad_spatial = sorted(spatial - VALID_SPATIAL_USE - {""})
+    if bad_spatial:
+        warnings.append(f"spatial_use não reconhecidos: {bad_spatial}")
 
     agb = pd.to_numeric(df["agb_mg_ha"], errors="coerce")
     bad_agb = int((~np.isfinite(agb)).sum())

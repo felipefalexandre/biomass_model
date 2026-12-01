@@ -27,6 +27,7 @@ from shapely.geometry import Point
 
 from .inventory.schema import normalize_observations
 from .stratification import classify_fitofisionomia
+from .support import spatial_summary
 
 CITATION = "SFB. Painel de Biomassa e Carbono (IFN), CC BY."
 LICENSE = "CC BY"
@@ -75,7 +76,22 @@ def target_to_observations(target: pd.DataFrame | str | Path) -> pd.DataFrame:
             (agb_max - agb_min) / 2.0
             if np.isfinite(agb_min) and np.isfinite(agb_max) else np.nan
         )
-        flags = [f"target_tier_{tier}", f"suporte_{support}"]
+        accuracy = _location_accuracy_m(getattr(row, "precisao_decimais", np.nan))
+        area_ha = float(getattr(row, "area_pegada_ha", np.nan))
+        spatial = spatial_summary(
+            "plot", location_accuracy_m=accuracy, support_area_ha=area_ha,
+        )
+        spatial_value = (
+            spatial["spatial_use_30m"] if tier == "A"
+            else spatial["spatial_use_1km"]
+        )
+        flags = [f"target_tier_{tier}", f"suporte_{support}",
+                 f"coord_accuracy_{accuracy:.1f}m" if np.isfinite(accuracy)
+                 else "coord_accuracy_ausente",
+                 f"spatial_use_30m_{spatial['spatial_use_30m']}",
+                 f"spatial_use_1km_{spatial['spatial_use_1km']}"]
+        if tier == "B":
+            flags.append("upscaled_to_1km")
         if year:
             flags.append("reference_date_year_only")
         spread = getattr(row, "spread_razao", np.nan)
@@ -92,10 +108,8 @@ def target_to_observations(target: pd.DataFrame | str | Path) -> pd.DataFrame:
             "crs": "EPSG:4326",
             "lon": float(row.lon),
             "lat": float(row.lat),
-            "location_accuracy_m": _location_accuracy_m(
-                getattr(row, "precisao_decimais", np.nan)
-            ),
-            "support_area_ha": float(getattr(row, "area_pegada_ha", np.nan)),
+            "location_accuracy_m": accuracy,
+            "support_area_ha": area_ha,
             "biome": str(row.bioma),
             "fitofisionomia": str(row.fitofisionomia),
             "fitofisionomia_group": _fitofisionomia_group(
@@ -111,6 +125,10 @@ def target_to_observations(target: pd.DataFrame | str | Path) -> pd.DataFrame:
             "license": LICENSE,
             "citation": CITATION,
             "model_status": "validation" if tier == "A" else "training",
+            "evidence_tier": "T1",
+            "fit_for_use": "target;validation",
+            "support_type": "plot",
+            "spatial_use": spatial_value,
             "notes": f"target consolidado; tier={tier}; suporte={support}",
         })
     return normalize_observations(pd.DataFrame(rows))

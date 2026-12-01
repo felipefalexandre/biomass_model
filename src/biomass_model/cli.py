@@ -319,6 +319,41 @@ def _cmd_target_observations(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_field_validation(args: argparse.Namespace) -> int:
+    from .field_validation import run_field_validation
+
+    report = run_field_validation(
+        args.trees, args.out,
+        equation=args.equation, plot_col=args.plot_col,
+        dap_col=args.dap_col, dap_unit=args.dap_unit,
+        height_col=args.height_col, wd_col=args.wd_col,
+        area_col=args.area_col, date_col=args.date_col,
+        lon_col=args.lon_col, lat_col=args.lat_col,
+        coord_decimals=args.coord_decimals,
+        min_dap_cm=args.min_dap_cm,
+        predictions=args.predictions, pred_id_col=args.pred_id_col,
+        pred_col=args.pred_col,
+    )
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_harmonization_audit(args: argparse.Namespace) -> int:
+    from .harmonization import audit_sources, load_source_schema
+
+    frame = load_source_schema(args.schema)
+    report = audit_sources(frame)
+    if args.out:
+        out = Path(args.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(
+            json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        report["out"] = str(out)
+    print(json.dumps(report, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_features_observations(args: argparse.Namespace) -> int:
     from .observation_features import build_observation_features
 
@@ -915,6 +950,40 @@ def build_parser() -> argparse.ArgumentParser:
     tobs.add_argument("--by", default="bioma,fitofisionomia_group",
                       help="colunas de estrato para a amostra")
     tobs.set_defaults(func=_cmd_target_observations)
+
+    fval = sub.add_parser(
+        "field-validation",
+        help="executa equacao alometrica em arvores e valida o suporte nativo")
+    fval.add_argument("--trees", required=True)
+    fval.add_argument("--out", required=True,
+                      help="prefixo de saida (_trees.csv, _plots.csv, _report.json)")
+    fval.add_argument("--equation", default="AGB_Chave_2005_moist",
+                      choices=["AGB_Chave_2014", "AGB_Chave_2005_moist",
+                               "AGB_Chave_2005_3var", "AGB_palmeira_ORNL",
+                               "AGB_liana_ORNL"])
+    fval.add_argument("--plot-col", default="plot_id")
+    fval.add_argument("--dap-col", default="dap_cm")
+    fval.add_argument("--dap-unit", default="cm", choices=["cm", "mm"])
+    fval.add_argument("--height-col", default=None)
+    fval.add_argument("--wd-col", default=None)
+    fval.add_argument("--area-col", default=None)
+    fval.add_argument("--date-col", default=None)
+    fval.add_argument("--lon-col", default=None)
+    fval.add_argument("--lat-col", default=None)
+    fval.add_argument("--coord-decimals", type=int, default=None)
+    fval.add_argument("--min-dap-cm", type=float, default=5.0)
+    fval.add_argument("--predictions", default=None)
+    fval.add_argument("--pred-id-col", default=None)
+    fval.add_argument("--pred-col", default="pred")
+    fval.set_defaults(func=_cmd_field_validation)
+
+    haud = sub.add_parser(
+        "harmonization-audit",
+        help="audita os cartoes de fonte e o que falta para cada uso")
+    haud.add_argument("--schema",
+                      default="data/reference/inventarios_esquema.csv")
+    haud.add_argument("--out", default=None)
+    haud.set_defaults(func=_cmd_harmonization_audit)
 
     pfield = sub.add_parser("predict-field", help="prediz AGB com modelo campo-first")
     pfield.add_argument("--model", required=True)
