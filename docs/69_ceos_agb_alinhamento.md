@@ -51,12 +51,13 @@ Montamos a primeira base independente (`docs/70`):
 | PLOS 2018 | 77 | 0 | 77 | 0 |
 | CEDA Manaus 2014 | 23 | 0 | 23 | 0 |
 | ORNL SLB | 5 | 0 | 3 | 2 |
-| **Total** | **105** | **0** | **103** | **2** |
+| **Maracá/PPBio 2019** | **9** | **9** | 0 | 0 |
+| **Total** | **114** | **9** | **103** | **2** |
 
-As causas são objetivas: área ausente em PLOS/ORNL e alometria não documentada em
-CEDA/PLOS. A base é histórica (1988–2014) e **não valida pointwise o mapa S2 atual**;
-serve para um mapa histórico Landsat ou para fontes modernas 2015+ (RAINFOR, Maracá,
-Vourlitis, GEDI).
+As 9 células de Maracá (censo 4, 2019) são CEOS-full: 129 parcelas de 0,05 ha
+agregadas em células de 1 km com ≥0,25 ha. As demais causas são área ausente
+(PLOS/ORNL) e alometria não documentada (CEDA/PLOS). A base histórica (1988–2014)
+não valida o mapa S2 atual; Maracá 2019 valida, com as ressalvas de `docs/71`.
 
 ## 3. Matriz de aderência
 

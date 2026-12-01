@@ -294,7 +294,8 @@ Store: `E:\Mapbiomas\biomass\inventory_store\observations.csv` → **7.576 obser
   `tests/test_target_observations.py`, `tests/test_texture.py`,
   `tests/test_support.py`, `tests/test_evidence.py`,
   `tests/test_evidence_schema.py`, `tests/test_field_validation.py`,
-  `tests/test_harmonization.py`, `tests/test_ceos.py`.
+  `tests/test_harmonization.py`, `tests/test_ceos.py`,
+  `tests/test_validation_base.py`.
 
 ### 11.2 Execução real
 
@@ -371,16 +372,17 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   parcelas, métricas de desvio sistemático/RMSD por classe e orçamento de incerteza).
   Triagem das 60 UAs do target: 0 `full`, 60 `conditional` (permitindo dependência);
   0/60 independentes, 0/60 com coordenada de 4-6 casas. **Estágio CEOS 0/1**.
-- Testes: 111 passed.
+- Testes: 112 passed.
 
 ### 11.8 Base de validação independente (2026-12-01)
 
-- `validation-base`: PLOS 77 + CEDA 23 + ORNL 5 = **105** registros independentes;
-  **0 full, 103 conditional, 2 fail**; estágio CEOS 1.
+- `validation-base`: PLOS 77 + CEDA 23 + ORNL 5 + **Maracá 9 células** = **114**;
+  **9 full (Maracá 2019), 103 conditional, 2 fail**; estágio CEOS 1.
 - Motivos: área ausente (PLOS/ORNL) e alometria não documentada (CEDA/PLOS).
-- Período 1988–2014; S2 em CEDA só foi encontrado em 2017 (3 anos de defasagem).
-  O modelo S2 atual **não valida pointwise** essa base; precisa de Landsat histórico
-  ou fontes 2015+ (RAINFOR, Maracá, Vourlitis, GEDI).
-- `ceos-check --predictions` já calcula desvio sistemático/RMSD por classe quando
-  houver predições no suporte correto.
-- Detalhes: `docs/70`.
+- **Maracá 2019** (129 parcelas de 0,05 ha agregadas em 9 células de 1 km) é a primeira
+  base moderna CEOS-full. Validação independente do modelo S2: viés **−96,2 Mg/ha**,
+  RMSD 120,5, R² **−2,00**, AOA 3/9; subestima fortemente a biomassa alta (`docs/71`).
+- ORNL: token ativo e shapefiles públicos baixados; pacote protegido 2015–2018 deu
+  **403** (autorizar app ORNL DAAC no Earthdata). Vourlitis baixado, mas sem coordenadas.
+- `ceos-check --predictions` calcula desvio sistemático/RMSD por classe.
+- Detalhes: `docs/70` e `docs/71`.
