@@ -193,9 +193,13 @@ operacional, cobertura wall-to-wall e ciclos de atualização.
 10. ~~Modelo por bioma com Maracá no treino~~ **feito** (`docs/74`): split por trilha
     6 treino/3 holdout; `amazon_maraca` reduz viés de −59,8 para −3,0 Mg/ha, mas CV
     piora (−0,10 → −0,33) e o holdout é interno. **Não promovido.**
-11. **Evidência e equações** (`docs/66`): 230 equações registradas e variáveis faltantes;
+11. ~~`train-field --biome` e WSD por espécie/gênero~~ **feito**: filtro de bioma no
+    treino e lookup GWDD (`wood_density.csv`; 8.224 espécies, 1.673 gêneros).
+12. **ORNL moderno**: parser por arquivo usando WSD e `wsd_rank`; adicionar 2015–2018
+    ao treino/validação externa.
+13. **Evidência e equações** (`docs/66`): 230 equações registradas e variáveis faltantes;
     `field-validation` implementado; expandir a amostra para as 788 UAs Tier B.
-12. Ingerir Maracá (feito: 9 células CEOS-full 2019) e RAINFOR (após área).
+14. Ingerir RAINFOR (após área) e manter um holdout externo final.
 
 ### 9.1 Achado da execução que ajusta o plano
 

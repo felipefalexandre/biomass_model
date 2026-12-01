@@ -76,11 +76,25 @@ O CEOS exige que a validação não tenha participado de treino/calibração/sel
 4. **Modelo por bioma como padrão** (`train-field --biome`), com model card.
 5. Só promover quando o viés cair em sítio externo e a CV não degradar.
 
-## 8. Arquivos
+## 8. Implementado nesta rodada
+
+- **`train-field --biome`**: filtro de bioma no treino, com `biome_filter` no
+  bundle/métricas; teste de fumaça na suíte.
+- **WSD por espécie/gênero**: `data/reference/wood_density.csv` gerado do GWDD
+  (8.224 espécies, 1.673 gêneros, média global 0,613 g/cm³) e módulo
+  `allometry/wood_density.py` com lookup espécie → gênero → global → fallback,
+  registrando `wd_rank`, `wd_n` e `wd_sd`.
+- **ORNL moderno**: o bundle foi baixado; os CSVs 2015–2018 têm layouts
+  heterogêneos (DBH/Htot por ano, alguns com `Htot` incompleto). O próximo passo é
+  um parser por arquivo que use o lookup de WSD e marque `wsd_rank`/`agb_calculada`.
+  Não foi adicionado ao treino ainda para não inventar AGB.
+
+## 9. Arquivos
 
 - `data/processed/features/biome_models/amazon_baseline.joblib`;
 - `amazon_maraca.joblib`; `cerrado.joblib`;
 - `biome_models.csv` e `biome_models.json`;
 - `maraca_validation.csv`;
 - `docs/figuras/biome_models.png`;
-- ferramenta `tools/train_biome_models.py`.
+- ferramenta `tools/train_biome_models.py`;
+- `data/reference/wood_density.csv` e `src/biomass_model/allometry/wood_density.py`.

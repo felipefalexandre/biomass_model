@@ -57,6 +57,21 @@ def test_train_field_model_spatial_buffer(tmp_path):
     assert payload["target"] == "agb_mg_ha"
 
 
+def test_train_field_model_biome_filter(tmp_path):
+    frame = _feature_table()
+    frame.loc[frame.index[:15], "biome"] = "Amazônia"
+    csv = tmp_path / "features.csv"
+    frame.to_csv(csv, index=False)
+    result = train_field_model(
+        csv, tmp_path / "amazon", biome="Amazônia",
+        block_size_m=100_000, buffer_m=20_000,
+        n_estimators=50, min_samples_leaf=1, min_test=2, use_categoricals=False,
+    )
+    assert result["n"] == 15
+    assert result["biome_filter"] == "Amazônia"
+    assert result["overall"]["n"] == 15
+
+
 def test_train_field_model_ridge(tmp_path):
     csv = tmp_path / "features.csv"
     _feature_table().to_csv(csv, index=False)

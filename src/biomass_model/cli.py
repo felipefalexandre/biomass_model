@@ -459,6 +459,7 @@ def _cmd_train_field(args: argparse.Namespace) -> int:
 
     result = train_field_model(
         args.csv, args.out_dir, target=args.target,
+        biome=args.biome,
         block_size_m=args.block_size_m, buffer_m=args.buffer_m,
         n_estimators=args.trees, min_samples_leaf=args.min_samples_leaf,
         min_test=args.min_test, max_folds=args.max_folds, seed=args.seed,
@@ -1192,6 +1193,8 @@ def build_parser() -> argparse.ArgumentParser:
     tfield.add_argument("--csv", required=True)
     tfield.add_argument("--out-dir", required=True)
     tfield.add_argument("--target", default="agb_mg_ha")
+    tfield.add_argument("--biome", default=None,
+                        help="opcional: treina so um bioma, ex.: 'Amazonia' ou 'Cerrado'")
     tfield.add_argument("--block-size-m", type=float, default=100000.0)
     tfield.add_argument("--buffer-m", type=float, default=25000.0)
     tfield.add_argument("--trees", type=int, default=400)

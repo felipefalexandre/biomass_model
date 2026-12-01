@@ -372,7 +372,7 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   parcelas, métricas de desvio sistemático/RMSD por classe e orçamento de incerteza).
   Triagem das 60 UAs do target: 0 `full`, 60 `conditional` (permitindo dependência);
   0/60 independentes, 0/60 com coordenada de 4-6 casas. **Estágio CEOS 0/1**.
-- Testes: 112 passed.
+- Testes: 115 passed.
 
 ### 11.8 Base de validação independente (2026-12-01)
 
@@ -421,3 +421,13 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - `cerrado` (IFN) segue fraco: CV R² 0,04/RMSD 8,0.
 - Conclusão: high-biomass ajuda, mas faltam sítios externos e CV estável.
 - Detalhes: `docs/74`; figura `docs/figuras/biome_models.png`.
+
+### 11.12 `--biome` e WSD (2026-12-01)
+
+- `train-field --biome` implementado (filtro + `biome_filter` no bundle/métricas).
+- GWDD processado: `data/reference/wood_density.csv` (8.224 espécies, 1.673 gêneros,
+  média global 0,613 g/cm³) e `allometry/wood_density.py` (espécie→gênero→global).
+- ORNL moderno: bundle baixado; CSVs 2015–2018 têm layouts heterogêneos e Htot
+  incompleto em vários sítios. Próximo passo: parser por arquivo com WSD e
+  `wsd_rank`/`agb_calculada`; ainda não entrou no treino.
+- Testes: 115 passed.

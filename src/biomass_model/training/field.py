@@ -166,6 +166,7 @@ def train_field_model(
     out_dir: str | Path,
     *,
     target: str = "agb_mg_ha",
+    biome: str | None = None,
     block_size_m: float = 100_000.0,
     buffer_m: float = 25_000.0,
     n_estimators: int = 400,
@@ -184,6 +185,13 @@ def train_field_model(
         target = "agbd"
     if target not in df.columns:
         raise KeyError(f"alvo {target!r} ausente")
+    if biome:
+        wanted = str(biome).strip().casefold()
+        if "biome" not in df.columns:
+            raise KeyError("filtro --biome exige coluna 'biome'")
+        df = df[df["biome"].astype(str).str.strip().str.casefold() == wanted].reset_index(drop=True)
+        if len(df) < 10:
+            raise ValueError(f"filtro de bioma {biome!r} deixou menos de 10 linhas")
     if "feature_na" in df.columns:
         dropped_na = int(df["feature_na"].astype(bool).sum())
         df = df[~df["feature_na"].astype(bool)].reset_index(drop=True)
@@ -308,6 +316,7 @@ def train_field_model(
             "conformal_coverage": conformal_coverage,
             "algorithm": algorithm,
             "field_first": True,
+            "biome_filter": biome,
         },
     }
     joblib.dump(bundle, out.with_suffix(".joblib"))
@@ -336,6 +345,7 @@ def train_field_model(
     result = {
         "csv": str(csv_path),
         "target": target,
+        "biome_filter": biome,
         "n": int(len(df)),
         "features": features,
         "n_features": len(features),
