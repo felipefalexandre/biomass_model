@@ -256,7 +256,7 @@ Store: `E:\Mapbiomas\biomass\inventory_store\observations.csv` → **7.576 obser
 - Model registry: `E:\Mapbiomas\biomass\model_registry`; F0 block200 e LOO como
   **challengers**, nenhum champion.
 - `docs/57_setup_nova_maquina.md`: instalação, credenciais, dados, reconstrução e testes do zero.
-- Testes: `python -m pytest` → **88 passed** (2026-11-30).
+- Testes: `python -m pytest` → **100 passed** (2026-12-01).
 - Nenhuma credencial ou dado bruto foi commitado.
 
 ### 10.5 Próximos passos
@@ -290,8 +290,11 @@ Store: `E:\Mapbiomas\biomass\inventory_store\observations.csv` → **7.576 obser
 - `tools/gca_index_overlap.py`: mede sobreposição do Global Canopy Atlas (INV12) com as
   pegadas IFN; GCA é validação estrutural, nunca feature (`docs/64`).
 - CLI: `target-consolidate`, `features-catalog` e `target-observations`.
-- Testes: `tests/test_targets.py`, `tests/test_feature_catalog.py`,
-  `tests/test_target_observations.py`, `tests/test_texture.py` (20 novos).
+- Testes novos: `tests/test_targets.py`, `tests/test_feature_catalog.py`,
+  `tests/test_target_observations.py`, `tests/test_texture.py`,
+  `tests/test_support.py`, `tests/test_evidence.py`,
+  `tests/test_evidence_schema.py`, `tests/test_field_validation.py`,
+  `tests/test_harmonization.py`.
 
 ### 11.2 Execução real
 
@@ -343,8 +346,25 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   Amazônia→Cerrado R² −61,6 (viés +132,8). Modelo por bioma + calibração local.
 - Curva com folds fixos: RMSE 69,5 (n=10) → 43,0 (n=50); baseline ~71–76.
   Regime limitado por dados.
-- **Evidência observada e equações:** `docs/66`; registro com 227 equações
+- **Evidência observada e equações:** `docs/66`; registro com 230 equações
   (`data/reference/equacoes_alometricas.csv`) e variáveis faltantes
   (`data/reference/variaveis_faltantes.csv`).
 - Detalhes: `docs/67`; figuras `ablation.png`, `domain_transfer.png`,
   `learning_curve.png`.
+
+### 11.7 Evidência, suporte e validação de campo (2026-12-01)
+
+- Esquema canônico ganhou `evidence_tier`, `fit_for_use`, `support_type` e
+  `spatial_use`; `support.py` classifica o uso em 30 m e 1 km (point/buffer/
+  aggregate/distribution/no_location).
+- `field-validation`: executa equações vetadas em árvores, agrega por parcela e
+  **não copia coordenada de parcela para árvore**; sem área não calcula Mg/ha.
+- RAINFOR executado: 8.729 árvores, 7.959 válidas, 770 abaixo de 5 cm; 29 parcelas;
+  9.461,7 Mg no total; **sem densidade** (área desconhecida); T3, equação apenas.
+- Registro de equações: **230** (222 SFB + 8 padrão/auxiliares), incluindo
+  Chave 2005 3var, palmeira e liana do adaptador ORNL; `field-validation` só executa
+  equações vetadas.
+- Cartões de fonte: `data/reference/inventarios_esquema.csv` (14 fontes/produtos);
+  comando `harmonization-audit` reporta tiers, status e lacunas.
+- Princípios de harmonização e não-promoção de suporte: `docs/68`.
+- Testes: 104 passed.

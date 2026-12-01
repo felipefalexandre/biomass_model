@@ -149,7 +149,9 @@ python -m biomass_model.cli target-observations \
 - precisão da coordenada: 55,66 m (3 casas) e 556,6 m (2 casas), conforme o enriquecimento;
 - data: 1º de janeiro do ano do inventário, com flag `reference_date_year_only`;
 - Tier A entra como `validation`; Tier B como `training`;
-- SHA-256 da amostra: `6c0274b72bad2ac20806fa8c805097b2c39611a695ca32a301d53d54ecfd6303`.
+- metadados de suporte: `evidence_tier=T1`, `support_type=plot`,
+  `spatial_use=buffer` (1 km), com flags `spatial_use_30m_aggregate` e `upscaled_to_1km`;
+- SHA-256 da amostra: `c4c30ad5814c7668f4a56adab86227d6b5aa5b8822f378eceb14f816ace65238`.
 
 A amostra é um **piloto de pipeline**, não uma amostra probabilística do domínio; a
 estratificação fina (bioma × fitofisionomia) fica para o desenho de validação.

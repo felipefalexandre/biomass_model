@@ -1,7 +1,8 @@
 # 66 — Evidência observada, covariáveis e equações (contrato científico)
 
 **Data:** 2026-11-30 · **Status:** princípio registrado; registro de equações e
-variáveis faltantes implementado.
+variáveis faltantes implementado. A harmonização operacional (suporte/geometria) está em
+`docs/68`.
 
 ## 1. O princípio
 
@@ -79,14 +80,16 @@ A mesma fonte pode estar em T2 para distribuição e T4 para composição. O que
 
 ## 5. Registro de equações
 
-`data/reference/equacoes_alometricas.csv` (227 linhas, versão 2026-11-30):
+`data/reference/equacoes_alometricas.csv` (230 linhas, versão 2026-12-01):
 
 - **222 equações do painel SFB**, exatamente as que alimentam o intervalo do target;
 - 220 exigem DAP; 124 exigem H; 1 exige WD; 1 é só H (Eq.211); 1 usa volume (Eq.228);
 - todas as 222 estão marcadas `presente_no_painel=True`;
-- 5 equações padrão/auxiliares:
+- 8 equações padrão/auxiliares:
   - `AGB_Chave_2014` (DAP;H;WD) — padrão pantropical, coeficientes conhecidos;
   - `AGB_Chave_2005_moist` (DAP) — alternativa sem H/WD;
+  - `AGB_Chave_2005_3var` (DAP;H;WD) — já implementada em `allometry.chave2005`;
+  - `AGB_palmeira_ORNL` (DAP) e `AGB_liana_ORNL` (DAP) — coeficientes do adaptador ORNL;
   - `AGB_Goodman_2013_palmeiras` — **coeficientes pendentes**;
   - `H_Feldpausch_2012` — modelo H–DAP, **coeficientes pendentes**;
   - `WD_GWDD_genero` — prior de densidade, não é equação de AGB.
@@ -130,12 +133,14 @@ o caso vira diagnóstico (classe, dossel, perturbação, equação fora de domí
 
 ## 8. Próximos passos
 
-1. Adicionar `evidence_tier` e `fit_for_use` ao esquema canônico de observações.
-2. Implementar `field-validation`: executar a equação escolhida em inventários
-   árvore-a-árvore, com flags de imputação e incerteza.
+1. ~~Adicionar `evidence_tier` e `fit_for_use` ao esquema canônico~~ **feito**;
+   `support_type`/`spatial_use` também entraram (`docs/68`).
+2. ~~Implementar `field-validation`~~ **feito**: executa equação em árvores, agrega por
+   parcela e preserva o suporte (sem copiar coordenada de parcela para árvore).
 3. Resolver os bloqueios de área (RAINFOR) e biomassa (Maracá) para subir essas fontes
    de T5/T4 para T2.
 4. Rodar a sensibilidade do E3 com/sem evidência de baixa qualidade e comparar com a
    execução de equações onde houver variáveis.
 5. Manter o registro de equações versionado; qualquer nova equação entra com fonte,
    domínio e variáveis.
+6. Implementar `harmonization-audit` e pesos/efeitos de fonte (`docs/68`).

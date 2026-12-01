@@ -74,7 +74,7 @@ nuvem; textura e fenologia são os blocos com maior ganho documentado em florest
 ## 3. Alometria: as variáveis das equações também são parte do modelo
 
 O target não nasce do nada: ele é `f(DAP, H, WD, palmeiras)` via equações. O registro
-completo está em **`data/reference/equacoes_alometricas.csv`** (227 equações: 222 do
+completo está em **`data/reference/equacoes_alometricas.csv`** (230 equações: 222 do
 painel SFB + 5 padrão/auxiliares), com variáveis, domínio (DAP mín/máx), fonte e uso.
 O catálogo de variáveis é `data/reference/alometria_alvo.csv`; o que falta por fonte está
 em `data/reference/variaveis_faltantes.csv`.
@@ -93,7 +93,7 @@ Para novas bases, usar um protocolo único (Chave 2014 + WD local + H medida/est
 registrar equação, variáveis e imputações. Nunca aplicar equação específica de uma parcela
 em outra sem checar domínio (DAP, bioma, tipologia).
 
-**Distinção de papéis (docs/66):** inventário é **evidência observada**; satélite é
+**Distinção de papéis (docs/66/68):** inventário é **evidência observada**; satélite é
 **covariável** que espacializa/temporaliza; equação é **mediação**. A classe
 MapBiomas/IBGE afeta a atribuição espacial, não a veracidade da medição.
 
