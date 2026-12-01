@@ -360,6 +360,9 @@ def _cmd_validation_base(args: argparse.Namespace) -> int:
     report = build_validation_base(
         plos=args.plos, ceda=args.ceda,
         ornl_agb=args.ornl_agb, ornl_coords=args.ornl_coords,
+        maraca_location=args.maraca_location,
+        maraca_biomass=args.maraca_biomass,
+        maraca_min_plots=args.maraca_min_plots,
         map_year=args.map_year, out_dir=args.out_dir,
     )
     print(json.dumps(report, indent=2, ensure_ascii=False))
@@ -1092,6 +1095,12 @@ def build_parser() -> argparse.ArgumentParser:
                        help="CSV ornl_agb_sites.csv")
     vbase.add_argument("--ornl-coords", default=None,
                        help="CSV ornl_sites_coords.csv")
+    vbase.add_argument("--maraca-location", default=None,
+                       help="location_plot.xlsx do Maraca")
+    vbase.add_argument("--maraca-biomass", default=None,
+                       help="biomass_carbon.xlsx do Maraca")
+    vbase.add_argument("--maraca-min-plots", type=int, default=5,
+                       help="minimo de parcelas por celula de 1 km (0,25 ha)")
     vbase.add_argument("--map-year", type=int, default=None)
     vbase.add_argument("--out-dir", default="data/processed/validation_base")
     vbase.set_defaults(func=_cmd_validation_base)

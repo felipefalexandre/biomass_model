@@ -61,6 +61,92 @@ def _ceda(path: str | Path) -> pd.DataFrame:
     return frame
 
 
+def _maraca(
+    location_path: str | Path,
+    biomass_path: str | Path,
+    *,
+    min_plots: int = 5,
+    max_agbd: float = 500.0,
+) -> pd.DataFrame:
+    """Agrega as 129 parcelas de Maraca (censo 4, 2019) em celulas de 1 km.
+
+    Cada parcela tem 500 m2; a celula entra apenas com >=5 parcelas (>=0,25 ha),
+    o minimo do CEOS para tropics. A AGBD e a media das parcelas (areas iguais).
+    """
+    location = pd.read_excel(location_path)
+    biomass = pd.read_excel(biomass_path)
+    total_col = [c for c in biomass.columns if c.startswith("biomass_total")][0]
+    biomass = biomass[["plotID", total_col]].rename(
+        columns={total_col: "agb_total_mg_plot"}
+    )
+    frame = location.merge(biomass, on="plotID", how="inner")
+    frame["agb_mg_ha"] = pd.to_numeric(
+        frame["agb_total_mg_plot"], errors="coerce"
+    ) * 20.0
+    frame = frame[frame["agb_mg_ha"].between(0, max_agbd)].copy()
+    frame["cell_lon"] = np.floor(frame["long_W_wgs84"] / 0.01) * 0.01
+    frame["cell_lat"] = np.floor(frame["lat_N_wgs84"] / 0.01) * 0.01
+    frame["cell"] = (
+        frame["cell_lon"].round(2).astype(str) + "_"
+        + frame["cell_lat"].round(2).astype(str)
+    )
+    rows = []
+    for cell, group in frame.groupby("cell"):
+        if len(group) < min_plots:
+            continue
+        area_ha = len(group) * 0.05
+        agb = group["agb_mg_ha"].astype(float)
+        rows.append({
+            "observation_id": f"maraca:{cell}",
+            "site": f"maraca:{cell}",
+            "source": "MARACA_PPBIO",
+            "source_version": "census4_2019",
+            "observation_type": "field",
+            "reference_date": "2019-01-01",
+            "geometry_wkt": Point(
+                float(group["long_W_wgs84"].mean()),
+                float(group["lat_N_wgs84"].mean()),
+            ).wkt,
+            "crs": "EPSG:4326",
+            "lon": float(group["long_W_wgs84"].mean()),
+            "lat": float(group["lat_N_wgs84"].mean()),
+            "location_accuracy_m": location_accuracy_from_decimals(6),
+            "support_area_ha": area_ha,
+            "biome": "Amazônia",
+            "fitofisionomia": "Floresta ecotonal",
+            "fitofisionomia_group": "forest",
+            "mapbiomas_class": 3.0,
+            "agb_mg_ha": float(agb.mean()),
+            "agb_uncertainty_mg_ha": float(agb.std(ddof=1) / np.sqrt(len(agb))),
+            "uncertainty_type": "se_plots",
+            "biomass_definition": "aboveground woody (tree+palm)",
+            "method": "field_census_C4_1km_cell",
+            "allometric_equation": "Chave 2014 + Goodman 2013 (palms)",
+            "quality_flags": (
+                "maraca_ppbio;cell_1km;census4_2019;allometry_documented;"
+                "agbd_plausibility_filtered;reference_date_year_only"
+            ),
+            "license": "CC BY 4.0",
+            "citation": (
+                "Santos et al. (2020), Mendeley Data, "
+                "doi:10.17632/2j354jtddx.2"
+            ),
+            "model_status": "validation",
+            "independent": "true",
+            "evidence_tier": "T2",
+            "fit_for_use": "validation",
+            "support_type": "raster_cell",
+            "spatial_use": "point",
+            "notes": f"n_plots={len(group)}; area_ha={area_ha:.2f}; cell={cell}",
+        })
+    result = normalize_observations(pd.DataFrame(rows))
+    result["coord_decimals"] = 6
+    result["allometry_in_domain"] = True
+    result["spatial_use_30m"] = "aggregate"
+    result["spatial_use_1km"] = "point"
+    return result
+
+
 def _ornl(agb_path: str | Path, coords_path: str | Path) -> pd.DataFrame:
     agb = pd.read_csv(agb_path)
     coords = pd.read_csv(coords_path)
@@ -120,16 +206,17 @@ def _standardize(frame: pd.DataFrame, source: str) -> pd.DataFrame:
         frame["independent"] = "true"
     if "coord_decimals" not in frame.columns:
         frame["coord_decimals"] = np.nan
-    spatial = [
-        spatial_summary(
-            "plot",
-            location_accuracy_m=row.location_accuracy_m,
-            support_area_ha=row.support_area_ha,
-        )
-        for row in frame.itertuples(index=False)
-    ]
-    frame["spatial_use_30m"] = [item["spatial_use_30m"] for item in spatial]
-    frame["spatial_use_1km"] = [item["spatial_use_1km"] for item in spatial]
+    if "spatial_use_30m" not in frame.columns or "spatial_use_1km" not in frame.columns:
+        spatial = [
+            spatial_summary(
+                "plot",
+                location_accuracy_m=row.location_accuracy_m,
+                support_area_ha=row.support_area_ha,
+            )
+            for row in frame.itertuples(index=False)
+        ]
+        frame["spatial_use_30m"] = [item["spatial_use_30m"] for item in spatial]
+        frame["spatial_use_1km"] = [item["spatial_use_1km"] for item in spatial]
     frame["source_group"] = source
     return frame
 
@@ -140,6 +227,9 @@ def build_validation_base(
     ceda: str | Path | None = None,
     ornl_agb: str | Path | None = None,
     ornl_coords: str | Path | None = None,
+    maraca_location: str | Path | None = None,
+    maraca_biomass: str | Path | None = None,
+    maraca_min_plots: int = 5,
     map_year: int | None = None,
     out_dir: str | Path = "data/processed/validation_base",
 ) -> dict[str, Any]:
@@ -148,6 +238,12 @@ def build_validation_base(
         frames.append(_standardize(_plos(plos), "PLOS2018"))
     if ceda:
         frames.append(_standardize(_ceda(ceda), "CEDA_MANAUS"))
+    if maraca_location and maraca_biomass:
+        frames.append(_standardize(
+            _maraca(maraca_location, maraca_biomass,
+                    min_plots=maraca_min_plots),
+            "MARACA_PPBIO",
+        ))
     if ornl_agb and ornl_coords:
         frames.append(_standardize(_ornl(ornl_agb, ornl_coords), "ORNL_SLB"))
     if not frames:
