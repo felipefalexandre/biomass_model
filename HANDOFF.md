@@ -478,3 +478,15 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   previsão segue estreita (139–170) vs observado 2,8–315,8.
 - Conclusão: suporte **não** é o gargalo; o modelo regride à média. Próximo: feature
   estrutural que separe alta biomassa (`docs/78`).
+
+### 11.17 Feature estrutural (S1 + GLCM) na alta biomassa (2026-12-01)
+
+- Sinal univariado (30 m, classe 3, n=28): SWIR16 −0,54; S1 VV −0,46; S1 VH −0,45; textura
+  de contraste S1 +0,35; **nada sobrevive a Bonferroni** e SWIR/NIR já estão no modelo.
+- Challenger `amazon_s1tex` (35 linhas, +16 features S1/textura, mesmo protocolo):
+  CV **−0,37** (base ~−0,33); FN domínio viés −9,7, RMSE 70,5, R² **−0,17**, AOA 19/28
+  (base: −6,2 / 67,1 / −0,05 / 26/28). **Piora em tudo; não promovido.**
+- Conclusão: alta biomassa não se resolve com uma feature estrutural; é tamanho/diversidade
+  do treino + mudança de domínio (`docs/79`).
+- Item (3): PAR 2018 sem alturas; alternativa é imputação H–D explícita (PAR 2013, 690
+  pares), a decidir.
