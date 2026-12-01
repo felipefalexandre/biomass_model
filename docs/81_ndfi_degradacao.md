@@ -68,6 +68,10 @@ fenologia. Para AGB em floresta degradada, continuamos sem referência de campo.
 
 ## 5. Limitações e próximos passos
 
+> **Implementado no produto:** `inference/map.py` (`predict_map_30m`/`predict_map`) aplica a
+> máscara NDFI (classe 3), faz `AGB=NaN` e grava `ndfi`/`degraded_mask`; CLI `annual-map`
+> tem `--ndfi-threshold`/`--no-ndfi-mask`. Ver `docs/83`.
+
 > Avaliação de NDFI como **feature** e como **desconto de biomassa**: ver `docs/82`. Resumo:
 > como feature não ajuda (treino sem NDFI < 0,5); como desconto é in-sample/circular; fica como
 > máscara até haver dados de campo degradados.

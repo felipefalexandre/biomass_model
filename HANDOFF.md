@@ -501,3 +501,14 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Contraste: FN íntegro viés −6; PAR degradado viés +132 → erro dominado pela degradação.
 - **Não promovido.** Próximo: incluir sítios degradados no treino (e/ou distúrbio).
 - Detalhes: `docs/80`.
+
+### 11.19 NDFI como máscara no produto (2026-12-01)
+
+- `ndfi.py`: `ndfi_from_band_stack` (6 bandas S2) e `degradation_mask` (só classe 3).
+- `inference/map.py`: `build_features_30m`/`build_cell_features` calculam NDFI;
+  `predict_map_30m`/`predict_map` aplicam a máscara, fazem `AGB=NaN` nos degradados e gravam
+  as bandas `ndfi` e `degraded_mask`; JSON inclui `ndfi_threshold`/`n_degraded`.
+- CLI `annual-map`: `--ndfi-threshold` (default 0,5) e `--no-ndfi-mask`.
+- Classe 4 (Cerrado) **não** usa o limiar (NDFI baixo é natural em savana).
+- Produto C exclui os degradados via `isfinite(AGB)`.
+- Testes: 121 passed. Detalhes: `docs/83`; ADR-0035 atualizado.

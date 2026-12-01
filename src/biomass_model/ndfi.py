@@ -74,3 +74,40 @@ def mean_ndfi(path: str, *, scl_invalid=DEFAULT_SCL_INVALID) -> float:
     values = ndfi_from_s2(path, scl_invalid=scl_invalid)
     finite = values[np.isfinite(values)]
     return float(np.mean(finite)) if finite.size else float("nan")
+
+
+def ndfi_from_band_stack(bands: dict[str, np.ndarray]) -> np.ndarray | None:
+    """NDFI por pixel a partir de um dicionario {nome_banda: array 2D}.
+
+    Requer as seis bandas de reflectancia em ``S2_BANDS``. Retorna array 2D com NaN onde
+    faltar banda/valor; ``None`` se alguma banda estiver ausente.
+    """
+    if not all(b in bands for b in S2_BANDS):
+        return None
+    refl = np.stack([np.asarray(bands[b], dtype="float64").ravel() for b in S2_BANDS])
+    shape = np.asarray(bands[S2_BANDS[0]]).shape
+    valid = np.isfinite(refl).all(axis=0)
+    out = np.full(refl.shape[1], np.nan, dtype="float64")
+    if valid.any():
+        out[valid] = ndfi_from_fractions(sma_fractions(refl[:, valid]))
+    return out.reshape(shape)
+
+
+def degradation_mask(
+    mapbiomas_class: np.ndarray,
+    ndfi: np.ndarray,
+    threshold: float,
+    *,
+    forest_classes: tuple[int, ...] = (3,),
+) -> np.ndarray:
+    """Mascara booleana de degradacao (ADR-0035).
+
+    Aplica o limiar de NDFI **apenas** nas classes florestais (padrao: classe 3). Savana
+    (classe 4) nao entra, pois NDFI baixo e natural em Cerrado. Pixels sem NDFI valido nao
+    sao marcados como degradados (ja caem pela fracao valida do S2).
+    """
+    cls = np.asarray(mapbiomas_class, dtype="float64")
+    nd = np.asarray(ndfi, dtype="float64")
+    forest = np.isin(cls, list(forest_classes))
+    with np.errstate(invalid="ignore"):
+        return forest & np.isfinite(nd) & (nd < threshold)

@@ -121,14 +121,16 @@ def _cmd_region_conformal(args: argparse.Namespace) -> int:
 def _cmd_annual_map(args: argparse.Namespace) -> int:
     from .inference.map import predict_map
 
+    threshold = None if args.no_ndfi_mask else args.ndfi_threshold
     if args.resolution == 30:
         from .inference.map import predict_map_30m
         info = predict_map_30m(args.model, args.s2, args.dem, args.era5,
                                args.mapbiomas_dir, args.year, args.out,
-                               training_csv=args.training_csv, residual_csv=args.residuals)
+                               training_csv=args.training_csv, residual_csv=args.residuals,
+                               ndfi_threshold=threshold)
     else:
         info = predict_map(args.model, args.s2, args.dem, args.era5, args.mapbiomas_dir,
-                           args.year, args.out, block=args.block)
+                           args.year, args.out, block=args.block, ndfi_threshold=threshold)
     print(json.dumps(info, indent=2))
     return 0
 
@@ -1245,6 +1247,10 @@ def build_parser() -> argparse.ArgumentParser:
     amap.add_argument("--resolution", type=int, default=30)
     amap.add_argument("--training-csv", default=None)
     amap.add_argument("--residuals", default=None)
+    amap.add_argument("--ndfi-threshold", type=float, default=0.5,
+                      help="limiar de NDFI para mascarar degradacao em floresta (classe 3)")
+    amap.add_argument("--no-ndfi-mask", action="store_true",
+                      help="desativa a mascara de degradacao por NDFI")
     amap.set_defaults(func=_cmd_annual_map)
 
     mint = sub.add_parser("map-intervals", help="adiciona IC90 a um mapa por pixel")

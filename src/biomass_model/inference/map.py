@@ -14,6 +14,11 @@ from rasterio.enums import Resampling
 
 from ..features import (S2_BANDS, era5_features, load_era5, mapbiomas_class,
                         terrain_features)
+from ..ndfi import degradation_mask, ndfi_from_band_stack
+
+
+def _band_dict(arrays: np.ndarray, names: list[str]) -> dict[str, np.ndarray]:
+    return {str(name).lower(): arrays[i] for i, name in enumerate(names)}
 
 
 def _block_mean(arr: np.ndarray, nb: int, block: int) -> np.ndarray:
@@ -78,6 +83,9 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
     cells["mapbiomas_class"] = mapbiomas_class(mapbiomas_dir, year, lon, lat)
     for i, name in enumerate(names):
         cells[f"s2_{name}"] = data[f"s2_{name}"]
+    ndfi_img = ndfi_from_band_stack(_band_dict(arrays, names))
+    if ndfi_img is not None:
+        cells["ndfi"] = _block_mean(ndfi_img.astype("float32"), nb, block).ravel()
     cells["_nb"] = nb
     return cells, {"nb": nb, "crs": str(crs), "transform": transform,
                    "cell_size_m": abs(transform.a) * block}
@@ -85,7 +93,9 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
 
 def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | Path,
                 era5_nc: str | Path, mapbiomas_dir: str | Path, year: int,
-                out: str | Path, block: int = 33) -> dict[str, Any]:
+                out: str | Path, block: int = 33,
+                ndfi_threshold: float | None = 0.5,
+                ndfi_forest_classes: tuple[int, ...] = (3,)) -> dict[str, Any]:
     import joblib
 
     bundle = joblib.load(model_path)
@@ -100,23 +110,32 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
     valid = cells["mapbiomas_class"].isin([3, 4]).to_numpy()
     if "s2_valid_fraction" in cells:
         valid = valid & (cells["s2_valid_fraction"].to_numpy() > 0.3)
+    degraded = np.zeros(len(cells), dtype=bool)
+    if ndfi_threshold is not None and "ndfi" in cells:
+        degraded = degradation_mask(cells["mapbiomas_class"].to_numpy(),
+                                    cells["ndfi"].to_numpy(), ndfi_threshold,
+                                    forest_classes=ndfi_forest_classes)
+    valid = valid & ~degraded
     pred = np.where(valid, pred, np.nan)
+    ndfi_layer = (cells["ndfi"].to_numpy() if "ndfi" in cells
+                  else np.full(len(cells), np.nan))
+    s2_vf = (cells["s2_valid_fraction"].to_numpy() if "s2_valid_fraction" in cells
+             else np.ones(len(cells)))
 
     nb = int(meta["nb"])
+    layers = [pred, valid.astype("float32"), s2_vf, ndfi_layer, degraded.astype("float32")]
+    names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi", "degraded_mask"]
     profile = {
-        "driver": "GTiff", "width": nb, "height": nb, "count": 3,
+        "driver": "GTiff", "width": nb, "height": nb, "count": len(layers),
         "dtype": "float32", "crs": meta["crs"], "transform": meta["transform"],
         "compress": "deflate", "predictor": 3, "nodata": np.nan,
     }
     out_path = Path(out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with rasterio.open(out_path, "w", **profile) as dst:
-        dst.write(pred.reshape(nb, nb).astype("float32"), 1)
-        dst.write(valid.reshape(nb, nb).astype("float32"), 2)
-        dst.write(cells["s2_valid_fraction"].to_numpy().reshape(nb, nb).astype("float32"), 3)
-        dst.set_band_description(1, "agbd_mg_ha")
-        dst.set_band_description(2, "domain_mask")
-        dst.set_band_description(3, "s2_valid_fraction")
+        for i, (layer, name) in enumerate(zip(layers, names), start=1):
+            dst.write(layer.reshape(nb, nb).astype("float32"), i)
+            dst.set_band_description(i, name)
 
     info = {
         "year": year, "resolution_m": meta["cell_size_m"], "n_cells": int(nb * nb),
@@ -124,6 +143,9 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
         "agbd_mean": float(np.nanmean(pred)), "agbd_min": float(np.nanmin(pred)),
         "agbd_max": float(np.nanmax(pred)), "out": str(out_path),
         "model": str(model_path), "features": len(feats),
+        "ndfi_threshold": ndfi_threshold,
+        "ndfi_forest_classes": list(ndfi_forest_classes),
+        "n_degraded": int(degraded.sum()),
         "note": "protótipo: sem IC/AOA; treinar e validar antes de uso MRV",
     }
     out_path.with_suffix(".json").write_text(json.dumps(info, indent=2, ensure_ascii=False),
@@ -157,12 +179,16 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
     cells["mapbiomas_class"] = mapbiomas_class(mapbiomas_dir, year, lon, lat)
     for i, name in enumerate(names):
         cells[f"s2_{name}"] = arr[i].ravel().astype("float32")
+    ndfi_img = ndfi_from_band_stack(_band_dict(arr, names))
+    if ndfi_img is not None:
+        cells["ndfi"] = ndfi_img.ravel()
     return cells, {"w": w, "h": h, "crs": str(crs), "transform": transform}
 
 
 def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, year,
                     out, res_m=30.0, chunk=100_000, training_csv=None,
-                    residual_csv=None):
+                    residual_csv=None, ndfi_threshold: float | None = 0.5,
+                    ndfi_forest_classes: tuple[int, ...] = (3,)):
     import joblib
     from scipy.spatial import cKDTree
 
@@ -179,13 +205,22 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
         pred[i:i + chunk] = model.predict(X[i:i + chunk])
     pred = np.clip(pred, 0, 600)
     valid = cells["mapbiomas_class"].isin([3, 4]).to_numpy()
-    if "s2_valid_fraction" in cells:
-        valid = valid & (cells["s2_valid_fraction"].to_numpy() > 0.3)
+    s2_vf = (cells["s2_valid_fraction"].to_numpy() if "s2_valid_fraction" in cells
+             else np.ones(len(cells)))
+    valid = valid & (s2_vf > 0.3)
+    degraded = np.zeros(len(cells), dtype=bool)
+    if ndfi_threshold is not None and "ndfi" in cells:
+        degraded = degradation_mask(cells["mapbiomas_class"].to_numpy(),
+                                    cells["ndfi"].to_numpy(), ndfi_threshold,
+                                    forest_classes=ndfi_forest_classes)
+    valid = valid & ~degraded
     pred = np.where(valid, pred, np.nan)
+    ndfi_layer = (cells["ndfi"].to_numpy() if "ndfi" in cells
+                  else np.full(len(cells), np.nan))
 
-    layers = [pred, valid.astype("float32"),
-              cells["s2_valid_fraction"].to_numpy().astype("float32")]
-    names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction"]
+    layers = [pred, valid.astype("float32"), s2_vf, ndfi_layer,
+              degraded.astype("float32")]
+    names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi", "degraded_mask"]
     extra = {}
     if training_csv:
         tr = pd.read_csv(training_csv)
@@ -229,7 +264,9 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
             "agbd_mean": float(np.nanmean(pred)), "agbd_min": float(np.nanmin(pred)),
             "agbd_max": float(np.nanmax(pred)), "out": str(out_path),
             "model": str(model_path), "features": len(feats),
-            "bands": names, **extra,
+            "bands": names, "ndfi_threshold": ndfi_threshold,
+            "ndfi_forest_classes": list(ndfi_forest_classes),
+            "n_degraded": int(degraded.sum()), **extra,
             "note": "prototipo 30 m; AOA/IC OOF; sem calibracao/validacao de campo"}
     out_path.with_suffix(".json").write_text(json.dumps(info, indent=2, ensure_ascii=False),
                                              encoding="utf-8")
