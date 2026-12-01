@@ -512,3 +512,12 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Classe 4 (Cerrado) **não** usa o limiar (NDFI baixo é natural em savana).
 - Produto C exclui os degradados via `isfinite(AGB)`.
 - Testes: 121 passed. Detalhes: `docs/83`; ADR-0035 atualizado.
+
+### 11.20 Produto C: área excluída por motivo (2026-12-01)
+
+- `polygon_raster_stats`: novo `degraded_band` e `excluded_by_reason_ha`
+  (`outside_domain_class`, `degraded_ndfi`, `outside_aoa`, `nodata_or_cloud`) +
+  `raster_inside_area_ha`; CLI `polygon --degraded-band`.
+- `add_intervals`: preserva todas as bandas (não perde `ndfi`/`degraded_mask`) e anexa
+  `agbd_lo90`/`agbd_hi90`.
+- Testes: **123 passed** (novos testes de motivo e de preservação de bandas).

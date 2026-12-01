@@ -274,30 +274,29 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
 
 
 def add_intervals(map_tif, residual_csv, out, coverage=0.90):
-    # Adiciona IC90 por pixel usando residuos OOF (colunas agbd e pred).
+    # Adiciona IC90 por pixel usando residuos OOF (colunas agbd e pred), preservando
+    # todas as bandas existentes (ex.: ndfi e degraded_mask do mapa de AGB).
     import pandas as pd
     df = pd.read_csv(residual_csv)
     d = (df["agbd"] - df["pred"]).abs().dropna()
     q = float(d.quantile(coverage))
     with rasterio.open(map_tif) as src:
-        agbd = src.read(1)
-        mask = src.read(2)
-        valid = src.read(3)
+        arr = src.read()
+        desc = list(src.descriptions or [f"band{i}" for i in range(1, src.count + 1)])
+        agbd = arr[0]
+        n = src.count
         profile = src.profile.copy()
-        profile.update(count=5)
+        profile.update(count=n + 2)
         out_path = Path(out)
         out_path.parent.mkdir(parents=True, exist_ok=True)
         with rasterio.open(out_path, "w", **profile) as dst:
-            dst.write(agbd, 1)
-            dst.write(mask, 2)
-            dst.write(valid, 3)
-            dst.write(agbd - q, 4)
-            dst.write(agbd + q, 5)
-            dst.set_band_description(1, "agbd_mg_ha")
-            dst.set_band_description(2, "domain_mask")
-            dst.set_band_description(3, "s2_valid_fraction")
-            dst.set_band_description(4, "agbd_lo90")
-            dst.set_band_description(5, "agbd_hi90")
+            for i in range(n):
+                dst.write(arr[i], i + 1)
+                dst.set_band_description(i + 1, desc[i])
+            dst.write(agbd - q, n + 1)
+            dst.write(agbd + q, n + 2)
+            dst.set_band_description(n + 1, "agbd_lo90")
+            dst.set_band_description(n + 2, "agbd_hi90")
     return {"out": str(out), "q90": q, "coverage_nominal": coverage,
             "residual_n": int(len(d)),
             "note": "IC de residuos OOF; nao inclui erro GEDI/campo"}

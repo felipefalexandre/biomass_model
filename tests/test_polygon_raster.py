@@ -1,6 +1,7 @@
 import json
 
 import numpy as np
+import pandas as pd
 import rasterio
 from rasterio.transform import from_origin
 from shapely.geometry import box
@@ -68,6 +69,53 @@ def test_polygon_domain_filter_and_by_class(tmp_path):
     assert np.isclose(result["total_mg"], 5.4)
     classes = {int(c["code"]): c for c in result["by_class"]}
     assert int(classes[3]["n_cells"]) == 6
+
+
+def test_polygon_excluded_by_reason_including_degraded(tmp_path):
+    raster = tmp_path / "map.tif"
+    profile = dict(driver="GTiff", width=3, height=3, count=3, dtype="float32",
+                   crs="EPSG:3857", transform=from_origin(0, 90, 30, 30), nodata=np.nan)
+    agbd = np.array([[10, 10, 10], [10, np.nan, 10], [10, 10, np.nan]], dtype="float32")
+    klass = np.array([[3, 3, 3], [3, 3, 15], [3, 3, 3]], dtype="float32")
+    deg = np.array([[0, 0, 0], [0, 1, 0], [0, 0, 0]], dtype="float32")
+    with rasterio.open(raster, "w", **profile) as dst:
+        dst.write(agbd, 1)
+        dst.write(klass, 2)
+        dst.write(deg, 3)
+        dst.set_band_description(1, "agbd_mg_ha")
+        dst.set_band_description(2, "mapbiomas_class")
+        dst.set_band_description(3, "degraded_mask")
+    vector = tmp_path / "poly.geojson"
+    _polygon(vector, box(0, 0, 90, 90))
+    result = polygon_raster_stats(raster, vector, class_band=2, degraded_band=3,
+                                  domain_classes=(3,), n_boot=20)
+    reasons = result["excluded_by_reason_ha"]
+    assert np.isclose(result["raster_inside_area_ha"], 0.81)
+    assert np.isclose(reasons["outside_domain_class"], 0.09)
+    assert np.isclose(reasons["degraded_ndfi"], 0.09)
+    assert np.isclose(reasons["nodata_or_cloud"], 0.09)
+    assert np.isclose(reasons["outside_aoa"], 0.0)
+
+
+def test_add_intervals_preserves_existing_bands(tmp_path):
+    from biomass_model.inference.map import add_intervals
+
+    raster = tmp_path / "map.tif"
+    profile = dict(driver="GTiff", width=2, height=2, count=5, dtype="float32",
+                   crs="EPSG:3857", transform=from_origin(0, 60, 30, 30), nodata=np.nan)
+    names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi", "degraded_mask"]
+    with rasterio.open(raster, "w", **profile) as dst:
+        for i, name in enumerate(names, start=1):
+            dst.write(np.full((2, 2), float(i), dtype="float32"), i)
+            dst.set_band_description(i, name)
+    resid = tmp_path / "res.csv"
+    pd.DataFrame({"agbd": [10.0, 12.0], "pred": [9.0, 13.0]}).to_csv(resid, index=False)
+    out = tmp_path / "out.tif"
+    add_intervals(raster, resid, out)
+    with rasterio.open(out) as ds:
+        assert ds.count == 7
+        assert list(ds.descriptions)[:5] == names
+        assert list(ds.descriptions)[5:] == ["agbd_lo90", "agbd_hi90"]
 
 
 def test_polygon_with_separate_class_and_fitofisionomia_rasters(tmp_path):

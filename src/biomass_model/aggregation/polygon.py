@@ -188,6 +188,7 @@ def polygon_raster_stats(
     class_band: int | None = None,
     fitofisionomia_band: int | None = None,
     aoa_band: int | None = None,
+    degraded_band: int | None = None,
     class_raster: str | Path | None = None,
     fitofisionomia_raster: str | Path | None = None,
     aoa_raster: str | Path | None = None,
@@ -252,6 +253,13 @@ def polygon_raster_stats(
         fit_parts: list[np.ndarray] = []
         aoa_parts: list[np.ndarray] = []
         polygon_area_ha = float(geom_r.area / 10000.0)
+        reason_counts = {
+            "outside_domain_class": 0, "degraded_ndfi": 0,
+            "outside_aoa": 0, "nodata_or_cloud": 0,
+        }
+        inside_cells = 0
+        has_class = class_band is not None or class_raster is not None
+        has_aoa = aoa_band is not None or aoa_raster is not None
 
         for start_row in range(row_off, row_end, chunk_rows):
             height = min(chunk_rows, row_end - start_row)
@@ -260,7 +268,8 @@ def polygon_raster_stats(
             bands = [value_band]
             for band, raster in ((class_band, class_raster),
                                  (fitofisionomia_band, fitofisionomia_raster),
-                                 (aoa_band, aoa_raster)):
+                                 (aoa_band, aoa_raster),
+                                 (degraded_band, None)):
                 if band is not None and raster is None and band not in bands:
                     bands.append(band)
             array = src.read(bands, window=win, masked=True).astype("float64")
@@ -288,6 +297,21 @@ def polygon_raster_stats(
             aoa = aux_array("aoa", aoa_band)
             if (aoa_band is not None or aoa_raster is not None) and require_aoa:
                 valid &= aoa > 0.5
+
+            # area excluida por motivo (centro de celula; aproximado, motivos podem sobrepor)
+            degraded = data[degraded_band] if degraded_band is not None else np.zeros(shape)
+            inside_cells += int(inside.sum())
+            not_class = (inside & ~np.isin(klass, list(domain_classes))
+                         if (has_class and require_domain) else np.zeros(shape, dtype=bool))
+            is_deg = (inside & (degraded > 0.5)
+                      if degraded_band is not None else np.zeros(shape, dtype=bool))
+            not_aoa = (inside & (aoa <= 0.5)
+                       if (has_aoa and require_aoa) else np.zeros(shape, dtype=bool))
+            nodata = inside & ~np.isfinite(value) & ~not_class & ~is_deg & ~not_aoa
+            reason_counts["outside_domain_class"] += int(not_class.sum())
+            reason_counts["degraded_ndfi"] += int(is_deg.sum())
+            reason_counts["outside_aoa"] += int(not_aoa.sum())
+            reason_counts["nodata_or_cloud"] += int(nodata.sum())
 
             rows, cols = np.nonzero(valid & ~boundary)
             if len(rows):
@@ -372,6 +396,10 @@ def polygon_raster_stats(
         "polygon_area_ha": polygon_area_ha,
         "area_analyzed_ha": float(overall.get("area_ha", np.nan)),
         "area_excluded_ha": float(max(0.0, polygon_area_ha - overall.get("area_ha", np.nan))),
+        "raster_inside_area_ha": float(inside_cells * cell_area_ha),
+        "excluded_by_reason_ha": {
+            k: float(v * cell_area_ha) for k, v in reason_counts.items()
+        },
         "mean_agbd_mg_ha": overall.get("mean_agbd_mg_ha"),
         "median_agbd_mg_ha": overall.get("median_agbd_mg_ha"),
         "total_mg": overall.get("total_mg"),
@@ -387,6 +415,7 @@ def polygon_raster_stats(
         "class_band": class_band,
         "fitofisionomia_band": fitofisionomia_band,
         "aoa_band": aoa_band,
+        "degraded_band": degraded_band,
         "fitofisionomia_groups": list(fitofisionomia_groups) if fitofisionomia_groups else None,
         "domain_classes": list(domain_classes),
         "block_size_m": block_size_m,
@@ -395,6 +424,8 @@ def polygon_raster_stats(
             "IC do total cobre variabilidade espacial das predições (block bootstrap), "
             "não erro de referência, alometria ou calibração.",
             "Área elegível depende da máscara de domínio/AOA do raster.",
+            "Área por motivo é aproximada por centro de célula; os motivos podem se sobrepor "
+            "e não somam necessariamente area_excluded_ha.",
         ],
     }
     if out:

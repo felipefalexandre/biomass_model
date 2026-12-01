@@ -44,6 +44,21 @@ AGB = NaN onde AGB fora do domínio  OU  degradado
 O Produto C (`polygon_raster_stats`) usa `isfinite(agbd)` como critério de área elegível, então
 os pixels degradados (NaN) **não entram** no estoque/área analisada.
 
+### 3.1 Produto C: área excluída por motivo
+
+`polygon_raster_stats` ganhou `--degraded-band` (ex.: 5 = `degraded_mask`) e passou a reportar:
+
+- `raster_inside_area_ha` — área do polígono dentro da extensão do raster;
+- `excluded_by_reason_ha` — `{outside_domain_class, degraded_ndfi, outside_aoa, nodata_or_cloud}`.
+
+A contagem é **aproximada por centro de célula**; os motivos podem se sobrepor e não somam
+necessariamente `area_excluded_ha`.
+
+### 3.2 `add_intervals` preserva as bandas
+
+`add_intervals` antes assumia 3 bandas e sobrescrevia as bandas 4–5. Agora lê todas as bandas
+existentes, **preserva** `ndfi`/`degraded_mask` e anexa `agbd_lo90`/`agbd_hi90` ao final.
+
 ## 4. Limitações
 
 - NDFI vem do **composto anual** (mediana), o que reduz nuvem, mas não substitui uma máscara SCL

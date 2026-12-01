@@ -560,6 +560,7 @@ def _cmd_polygon(args: argparse.Namespace) -> int:
         class_band=args.class_band,
         fitofisionomia_band=args.fitofisionomia_band,
         aoa_band=args.aoa_band,
+        degraded_band=args.degraded_band,
         class_raster=args.class_raster,
         fitofisionomia_raster=args.fitofisionomia_raster,
         aoa_raster=args.aoa_raster,
@@ -1226,6 +1227,8 @@ def build_parser() -> argparse.ArgumentParser:
                       help="grupos elegiveis, ex.: forest,savanna,campestre")
     poly.add_argument("--aoa-raster", default=None)
     poly.add_argument("--aoa-band", type=int, default=None)
+    poly.add_argument("--degraded-band", type=int, default=None,
+                      help="banda 1=degradado do mapa (ex.: 5 = degraded_mask)")
     poly.add_argument("--domain-classes", default="3,4")
     poly.add_argument("--allow-outside-domain", action="store_true")
     poly.add_argument("--require-aoa", action="store_true")
