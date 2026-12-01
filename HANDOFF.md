@@ -470,3 +470,11 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   **subestima alta biomassa**; 3 parcelas classe 21 (fora do domínio) com viés +142.
 - Agrupamentos com viés oposto (A +50, B −31). **Modelo não promovido.**
 - Detalhes: `docs/77`; reprodução no próprio doc.
+
+### 11.16 Sensibilidade ao suporte 1 km × 50 m × 30 m (2026-12-01)
+
+- Mesmas features/rasters, mudando só a janela: `half_m` 500/15/10 (~1 km/~50 m/~30 m).
+- Domínio (classe 3, n=28): R² **−0,054 → +0,006 → +0,001**; RMSE **67,0 → 65,1 → 65,3**;
+  previsão segue estreita (139–170) vs observado 2,8–315,8.
+- Conclusão: suporte **não** é o gargalo; o modelo regride à média. Próximo: feature
+  estrutural que separe alta biomassa (`docs/78`).
