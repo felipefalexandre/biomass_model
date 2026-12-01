@@ -256,3 +256,8 @@ registro. Resumo dos temas:
 - 0032: ingestão canônica e evolutiva de inventários.
 - 0033: registro de modelos e promoção champion/challenger.
 - 0034: evolução incremental do repositório, sem reestruturação integral.
+
+
+## ADR-0035 (2026-12-01)
+
+- ADR-0035: ver ADR/0035-dominio-vegetacao-estavel.md (domínio = vegetação nativa estável e não degradada; NDFI/Souza et al. 2005 como proxy de degradação; degradação validada adiada).

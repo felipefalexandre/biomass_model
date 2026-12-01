@@ -48,3 +48,4 @@ canônico. Qualquer mudança de decisão deve:
 | [0032](0032-ingestao-canonica-inventarios.md) | Ingestão canônica de inventários | aceito |
 | [0033](0033-champion-challenger.md) | Registro de modelos e champion/challenger | aceito |
 | [0034](0034-evolucao-incremental.md) | Evolução incremental do repositório (sem big-bang) | aceito |
+| [0035](0035-dominio-vegetacao-estavel.md) | Domínio: vegetação nativa estável; degradação mascarada por NDFI | aceito |
