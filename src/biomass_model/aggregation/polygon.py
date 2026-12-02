@@ -388,18 +388,25 @@ def polygon_raster_stats(
                           n_boot=n_boot, seed=seed, labels=fit_labels) \
         if (fitofisionomia_band is not None or fitofisionomia_raster is not None) else []
 
+    inside_area_ha = float(inside_cells * cell_area_ha)
+    reason_area_ha = {k: float(v * cell_area_ha) for k, v in reason_counts.items()}
+    analyzed_area_ha = float(overall.get("area_ha", np.nan))
+    degraded_area_ha = float(reason_area_ha.get("degraded_ndfi", 0.0))
     result = {
         "raster": str(raster_path),
         "year": year,
         "polygon_crs": str(geom_crs),
         "raster_crs": str(raster_crs),
         "polygon_area_ha": polygon_area_ha,
-        "area_analyzed_ha": float(overall.get("area_ha", np.nan)),
-        "area_excluded_ha": float(max(0.0, polygon_area_ha - overall.get("area_ha", np.nan))),
-        "raster_inside_area_ha": float(inside_cells * cell_area_ha),
-        "excluded_by_reason_ha": {
-            k: float(v * cell_area_ha) for k, v in reason_counts.items()
-        },
+        "area_analyzed_ha": analyzed_area_ha,
+        "area_excluded_ha": float(max(0.0, polygon_area_ha - analyzed_area_ha)),
+        "raster_inside_area_ha": inside_area_ha,
+        "excluded_by_reason_ha": reason_area_ha,
+        "degraded_area_ha": degraded_area_ha,
+        "degraded_fraction": (degraded_area_ha / inside_area_ha
+                              if inside_area_ha > 0 else np.nan),
+        "analyzed_fraction": (analyzed_area_ha / inside_area_ha
+                              if inside_area_ha > 0 else np.nan),
         "mean_agbd_mg_ha": overall.get("mean_agbd_mg_ha"),
         "median_agbd_mg_ha": overall.get("median_agbd_mg_ha"),
         "total_mg": overall.get("total_mg"),

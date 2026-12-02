@@ -95,6 +95,9 @@ def test_polygon_excluded_by_reason_including_degraded(tmp_path):
     assert np.isclose(reasons["degraded_ndfi"], 0.09)
     assert np.isclose(reasons["nodata_or_cloud"], 0.09)
     assert np.isclose(reasons["outside_aoa"], 0.0)
+    assert np.isclose(result["degraded_area_ha"], 0.09)
+    assert np.isclose(result["degraded_fraction"], 0.09 / 0.81)
+    assert np.isclose(result["analyzed_fraction"], 0.54 / 0.81)
 
 
 def test_add_intervals_preserves_existing_bands(tmp_path):

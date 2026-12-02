@@ -559,3 +559,10 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   classe 50,85 ha; AGB 182,0 Mg/ha; total 12.776,6 Mg; IC90 12.661–12.915 (20 blocos).
 - Área íntegra (centro): analisada 158,7 ha; degradada 0,09 ha; AGB 188,0; total 29.822,2 Mg.
 - Detalhes: `docs/87`. Produto C reporta área excluída **por motivo**.
+
+### 11.25 Produto C: fração degradada/analisada (2026-12-02)
+
+- `polygon_raster_stats` agora reporta `degraded_area_ha`, `degraded_fraction` e
+  `analyzed_fraction` além de `excluded_by_reason_ha`.
+- Área degradada PAR_A01_21: degradada 23,8%, analisada 44,0%; íntegra: 0,1% e ~100%.
+- Testes: **128 passed**. Detalhes: `docs/87`.

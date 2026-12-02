@@ -23,6 +23,10 @@
 | Degradada | 182,0 Mg/ha | 181,7 | 12.776,6 Mg (0,0128 Tg) | 12.661–12.915 Mg | 780 | 20 |
 | Íntegra | 188,0 Mg/ha | 187,8 | 29.822,2 Mg (0,0298 Tg) | 29.669–29.990 Mg | 1.763 | 25 |
 
+O JSON agora também traz as frações: na área degradada, **degradada 23,8%** e **analisada
+44,0%**; na íntegra, degradada 0,1% e analisada ~100% (`degraded_area_ha`,
+`degraded_fraction`, `analyzed_fraction`).
+
 ## 3. Leitura
 
 1. **A máscara funciona no produto:** na área degradada, **37,7 ha (24%)** foram excluídos por
