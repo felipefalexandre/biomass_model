@@ -182,8 +182,10 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
              else np.ones(len(cells)))
 
     nb = int(meta["nb"])
-    layers = [pred, valid.astype("float32"), s2_vf, ndfi_layer, degraded.astype("float32")]
-    names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi", "degraded_mask"]
+    layers = [pred, valid.astype("float32"), s2_vf, ndfi_layer, degraded.astype("float32"),
+              cells["mapbiomas_class"].to_numpy().astype("float32")]
+    names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi",
+             "degraded_mask", "mapbiomas_class"]
     profile = {
         "driver": "GTiff", "width": nb, "height": nb, "count": len(layers),
         "dtype": "float32", "crs": meta["crs"], "transform": meta["transform"],
@@ -286,8 +288,10 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
                   else np.full(len(cells), np.nan))
 
     layers = [pred, valid.astype("float32"), s2_vf, ndfi_layer,
-              degraded.astype("float32")]
-    names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi", "degraded_mask"]
+              degraded.astype("float32"),
+              cells["mapbiomas_class"].to_numpy().astype("float32")]
+    names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi",
+             "degraded_mask", "mapbiomas_class"]
     extra = {}
     if training_csv:
         tr = pd.read_csv(training_csv)

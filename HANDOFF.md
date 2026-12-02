@@ -550,3 +550,12 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   `n_degraded` = 419 (degradada) e **1** (íntegra). `p10` super-exclui (505 no íntegro);
   mediana anual dilui (2).
 - Default do `s2-ndfi` = **`median`**. Testes: **128 passed**. Detalhes: `docs/86`.
+
+### 11.24 Produto C com máscara de degradação (2026-12-02)
+
+- Mapa 30 m passou a gravar a banda **`mapbiomas_class`** (banda 6); fluxo
+  `s2-ndfi (median) → annual-map --ndfi-raster → polygon --class-band 6 --degraded-band 5`.
+- Área degradada (PAR_A01_21, 158,8 ha): analisada 70,2 ha; **degradada 37,71 ha**; fora de
+  classe 50,85 ha; AGB 182,0 Mg/ha; total 12.776,6 Mg; IC90 12.661–12.915 (20 blocos).
+- Área íntegra (centro): analisada 158,7 ha; degradada 0,09 ha; AGB 188,0; total 29.822,2 Mg.
+- Detalhes: `docs/87`. Produto C reporta área excluída **por motivo**.

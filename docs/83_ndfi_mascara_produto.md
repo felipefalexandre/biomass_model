@@ -39,6 +39,7 @@ AGB = NaN onde AGB fora do domínio  OU  degradado
 | 3 `s2_valid_fraction` | fração válida do S2 |
 | 4 `ndfi` | NDFI do composto anual |
 | 5 `degraded_mask` | 1 = floresta classe 3 abaixo do limiar |
+| 6 `mapbiomas_class` | classe MapBiomas do ano (para o Produto C: `--class-band 6`) |
 | + | `aoa_inside`/`aoa_distance` e `agbd_lo90`/`agbd_hi90` quando solicitados |
 
 O Produto C (`polygon_raster_stats`) usa `isfinite(agbd)` como critério de área elegível, então
