@@ -46,7 +46,8 @@ Por isso o default do `s2-ndfi` passou a ser **`median`**.
 - NDFI de **estação seca** (default jun–out; ajustar por região — no Cerrado, definir `--start`
   e `--end`).
 - `--stat median` (default), `--min-obs 2` (ou 3 para áreas mais nubladas).
-- Limiar de máscara **calibrável** (0,5 neste teste); reportar a sensibilidade.
+- Limiar de máscara **0,55** (calibrado em FN/PAR; `docs/88`); reportar a sensibilidade e
+  recalibrar por bioma (o teste de multi-temporal usou 0,5).
 - Ideal: multi-anos/série temporal de NDFI para robustez (Souza et al. 2019).
 
 ## 5. Limitações

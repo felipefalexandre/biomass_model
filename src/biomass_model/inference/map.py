@@ -145,7 +145,7 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
 def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | Path,
                 era5_nc: str | Path, mapbiomas_dir: str | Path, year: int,
                 out: str | Path, block: int = 33,
-                ndfi_threshold: float | None = 0.5,
+                ndfi_threshold: float | None = 0.55,
                 ndfi_forest_classes: tuple[int, ...] = (3,),
                 ndfi_raster: str | Path | None = None) -> dict[str, Any]:
     import joblib
@@ -250,7 +250,7 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
 
 def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, year,
                     out, res_m=30.0, chunk=100_000, training_csv=None,
-                    residual_csv=None, ndfi_threshold: float | None = 0.5,
+                    residual_csv=None, ndfi_threshold: float | None = 0.55,
                     ndfi_forest_classes: tuple[int, ...] = (3,),
                     ndfi_raster: str | Path | None = None):
     import joblib

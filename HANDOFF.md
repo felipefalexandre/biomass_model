@@ -566,3 +566,12 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   `analyzed_fraction` além de `excluded_by_reason_ha`.
 - Área degradada PAR_A01_21: degradada 23,8%, analisada 44,0%; íntegra: 0,1% e ~100%.
 - Testes: **128 passed**. Detalhes: `docs/87`.
+
+### 11.26 Calibração do limiar de NDFI (2026-12-02)
+
+- `ndfi_calibration.best_threshold`: limiar que maximiza acurácia balanceada (FN intacto × PAR
+  degradado; NDFI por parcela, data única).
+- Ótimo **0,551** (adoção **0,55**): balanced acc 0,894; recall degradado 0,95; especificidade
+  íntegro 0,84 (TP 38, FP 5, TN 26, FN 2).
+- Default do `annual-map --ndfi-threshold` = **0,55**. Recalibrar com multi-temporal e Cerrado.
+- Testes: **130 passed**. Detalhes: `docs/88`.

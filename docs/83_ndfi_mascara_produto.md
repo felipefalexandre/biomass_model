@@ -27,8 +27,9 @@ AGB = NaN onde AGB fora do domínio  OU  degradado
 - **Só classe 3 (floresta).** A classe 4 (savana/Cerrado) **não** usa o limiar de NDFI, porque
   NDFI baixo é natural em savana (solo/NPV); aplicá-lo excluiria o Cerrado inteiro.
 - Pixels sem NDFI válido não são marcados como degradados (já caem pela fração válida do S2).
-- Limiar padrão **0,5**; referências observadas: FN (íntegro) p25 ≈ 0,66; PAR (degradado)
-  p75 ≈ 0,44. **Calibrar por bioma/sensor/estação** e, idealmente, usar NDFI multi-temporal.
+- Limiar padrão **0,55** (calibrado em FN/PAR; `docs/88`); referências observadas: FN (íntegro)
+  p25 ≈ 0,66; PAR (degradado) p75 ≈ 0,44. **Calibrar por bioma/sensor/estação** e, idealmente,
+  usar NDFI multi-temporal.
 
 ## 3. Bandas de saída do mapa
 

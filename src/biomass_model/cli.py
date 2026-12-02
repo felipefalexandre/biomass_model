@@ -1277,8 +1277,9 @@ def build_parser() -> argparse.ArgumentParser:
     amap.add_argument("--resolution", type=int, default=30)
     amap.add_argument("--training-csv", default=None)
     amap.add_argument("--residuals", default=None)
-    amap.add_argument("--ndfi-threshold", type=float, default=0.5,
-                      help="limiar de NDFI para mascarar degradacao em floresta (classe 3)")
+    amap.add_argument("--ndfi-threshold", type=float, default=0.55,
+                      help="limiar de NDFI para mascarar degradacao em floresta (classe 3); "
+                           "0,55 calibrado em FN/PAR (docs/88)")
     amap.add_argument("--no-ndfi-mask", action="store_true",
                       help="desativa a mascara de degradacao por NDFI")
     amap.add_argument("--ndfi-raster", default=None,
