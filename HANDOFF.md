@@ -600,3 +600,15 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Artefatos: `docs/figuras/recalibracao_clima_biomas.png`,
   `data/reference/climate/recalibracao_clima_biomas.csv`.
 - Detalhes: `docs/90`.
+
+### 11.29 Clima multi-ano (2026-12-02)
+
+- `add_multi_year_features` (janelas finais no ano, sem vazamento) + CLI `merge-multiyear`;
+  cache `data/reference/climate/merge_features_multiyear.csv` (17 features climáticas).
+- `amazon_multiclim`: CV R² **−0,697** (base −0,329); externo FN viés −0,4, PAR viés +120,5,
+  RMSE 127,9 (base 138,8). `cerrado_multiclim`: CV −0,56 (base +0,04).
+- Multi-ano **melhora marginalmente o externo** e **piora muito a CV** (overfit 42 features em
+  29–35 linhas). **Não promovido.**
+- Artefatos: `docs/figuras/recalibracao_clima_multiyear.png`,
+  `data/reference/climate/recalibracao_clima_multiyear.csv`.
+- Testes: **133 passed**. Detalhes: `docs/91`.

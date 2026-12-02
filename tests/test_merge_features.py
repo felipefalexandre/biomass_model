@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from biomass_model.datasets.merge import annual_climate_features
+from biomass_model.datasets.merge import add_multi_year_features, annual_climate_features
 
 
 def test_annual_climate_features_basic():
@@ -18,6 +18,26 @@ def test_annual_climate_features_basic():
     # baseline 2000-2001 = (3660+3650)/2 = 3655 -> anomalia -5
     assert abs(row["clim_precip_anom_mm"] + 5) < 1
     assert row["clim_dry_months"] == 0
+
+
+def test_add_multi_year_features_trailing_window():
+    annual = pd.DataFrame({
+        "observation_id": ["a"] * 6,
+        "year": [2000, 2001, 2002, 2003, 2004, 2005],
+        "clim_precip_annual_mm": [100, 90, 80, 110, 120, 70],
+        "clim_precip_anom_mm": [-10, -20, -30, 0, 10, -40],
+        "clim_precip_anom_frac": [-0.1, -0.2, -0.3, 0.0, 0.1, -0.4],
+        "clim_precip_dry_anom_mm": [0, 0, 0, 0, 0, 0],
+    })
+    out = add_multi_year_features(annual, windows=(3,))
+    row = out[out.year == 2005].iloc[0]
+    assert np.isclose(row["clim_anom_3y_mm"], 0 + 10 - 40)
+    assert np.isclose(row["clim_dry_years_3y"], 1)
+    assert np.isclose(row["clim_precip_3y_mean_mm"], (110 + 120 + 70) / 3)
+    assert np.isclose(row["clim_anom_3y_frac"], (0 + 0.1 - 0.4) / 3)
+    assert row["clim_consec_dry_years"] == 1
+    early = out[out.year == 2001].iloc[0]
+    assert np.isnan(early["clim_anom_3y_mm"])
 
 
 def test_annual_climate_features_requires_valid_days():

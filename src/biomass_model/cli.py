@@ -639,6 +639,20 @@ def _cmd_merge_features(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_merge_multiyear(args: argparse.Namespace) -> int:
+    import pandas as pd
+
+    from .datasets.merge import add_multi_year_features
+
+    annual = pd.read_csv(args.input)
+    windows = tuple(int(x) for x in args.windows.split(",") if x.strip())
+    out = add_multi_year_features(annual, windows=windows)
+    out.to_csv(args.out, index=False, encoding="utf-8")
+    print(json.dumps({"rows": int(len(out)), "windows": list(windows),
+                      "out": args.out}, indent=2))
+    return 0
+
+
 def _cmd_ceda(args: argparse.Namespace) -> int:
     from .datasets.ceda import fetch_ceda_manaus
 
@@ -808,6 +822,12 @@ def build_parser() -> argparse.ArgumentParser:
     mfeat.add_argument("--dry-months", default="6,7,8,9,10")
     mfeat.add_argument("--baseline", default="2000,2020")
     mfeat.set_defaults(func=_cmd_merge_features)
+
+    mmy = sub.add_parser("merge-multiyear", help="features multi-ano do cache anual MERGE")
+    mmy.add_argument("--input", required=True)
+    mmy.add_argument("--out", required=True)
+    mmy.add_argument("--windows", default="3,5")
+    mmy.set_defaults(func=_cmd_merge_multiyear)
 
     ceda = sub.add_parser("ceda-manaus", help="parcelas AGB CEDA/NCEO Manaus 2014")
     ceda.add_argument("--out-dir", required=True)

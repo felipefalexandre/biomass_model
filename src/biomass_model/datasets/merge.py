@@ -75,6 +75,56 @@ def annual_climate_features(
     return pd.DataFrame(rows)
 
 
+def add_multi_year_features(
+    annual: pd.DataFrame,
+    *,
+    windows=(3, 5),
+) -> pd.DataFrame:
+    """Deriva features multi-ano (janelas finais no ano) a partir da tabela anual.
+
+    Para cada (observacao, ano) calcula, usando apenas anos <= ano (sem vazamento futuro):
+    - ``clim_anom_{w}y_mm`` e ``clim_anom_{w}y_frac`` (soma/media das anomalias anuais);
+    - ``clim_precip_{w}y_mean_mm`` (media da chuva anual);
+    - ``clim_dry_anom_{w}y_mm`` (soma da anomalia da estacao seca);
+    - ``clim_dry_years_{w}y`` (nº de anos mais secos que a climatologia, anomalia < 0);
+    - ``clim_consec_dry_years`` (anos secos consecutivos terminando no ano).
+    """
+    rows = []
+    for oid, g in annual.groupby("observation_id"):
+        g = g.sort_values("year").set_index("year")
+        for y in g.index:
+            row = g.loc[y].to_dict()
+            row["observation_id"] = oid
+            row["year"] = int(y)
+            for w in windows:
+                years = list(range(int(y) - int(w) + 1, int(y) + 1))
+                sub = g.reindex(years)
+                valid = int(sub["clim_precip_annual_mm"].notna().sum())
+                if valid < w:
+                    row[f"clim_anom_{w}y_mm"] = np.nan
+                    row[f"clim_anom_{w}y_frac"] = np.nan
+                    row[f"clim_precip_{w}y_mean_mm"] = np.nan
+                    row[f"clim_dry_anom_{w}y_mm"] = np.nan
+                    row[f"clim_dry_years_{w}y"] = np.nan
+                else:
+                    row[f"clim_anom_{w}y_mm"] = float(sub["clim_precip_anom_mm"].sum())
+                    row[f"clim_anom_{w}y_frac"] = float(sub["clim_precip_anom_frac"].mean())
+                    row[f"clim_precip_{w}y_mean_mm"] = float(sub["clim_precip_annual_mm"].mean())
+                    row[f"clim_dry_anom_{w}y_mm"] = float(sub["clim_precip_dry_anom_mm"].sum())
+                    row[f"clim_dry_years_{w}y"] = int(
+                        (sub["clim_precip_anom_mm"] < 0).sum())
+            consec = 0
+            for yy in range(int(y), int(y) - 10, -1):
+                if yy in g.index and np.isfinite(g.loc[yy, "clim_precip_anom_mm"]) \
+                        and g.loc[yy, "clim_precip_anom_mm"] < 0:
+                    consec += 1
+                else:
+                    break
+            row["clim_consec_dry_years"] = consec
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
 def _nearest_index(coord: np.ndarray, value: float) -> int:
     return int(np.argmin(np.abs(coord - float(value))))
 
