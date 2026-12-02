@@ -642,3 +642,16 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Artefatos: `docs/figuras/benchmark_eba_par5km.png`,
   `data/reference/benchmark/benchmark_eba_par5km.csv`.
 - Detalhes: `docs/94`. Próximo: auditoria P0 (folds/OOF, contrato treino↔mapa, referência/lacunas).
+
+### 11.33 Auditoria P0: cobertura OOF e folds (2026-12-02)
+
+- CV anterior tinha cobertura OOF **34% (Amazon)** e **41% (Cerrado)**; corrigido com
+  `validation/spatial.spatial_cv_folds` (buffered, cobertura total; agrupa blocos se > max_folds).
+- `train_field_model` registra `oof_coverage`, `n_oof`, `n_without_fold`, `promotion_ready`,
+  `promotion_blockers`; promoção bloqueada se cobertura < 0,8 ou CV sem buffer.
+- Métricas corrigidas (OOF completo): **amazon_maraca R² 0,022/RMSE 69,3** (antes −0,329/86,7);
+  **cerrado R² 0,319/14,0** (antes 0,038/7,99); amazon_baseline −0,117/61,1.
+- Holdout Maracá inalterado (viés −2,99; RMSD 63,74; R² −0,27).
+- Manifesto: `data/reference/audit/folds_manifest.csv`/json (35/35 e 29/29 OOF).
+- **Métricas de clima com n=12 (docs/88–91) ficam superadas**; recomputar com os folds congelados.
+- Testes: **135 passed**. Detalhes: `docs/95`.

@@ -42,7 +42,10 @@ def test_train_field_model_spatial_buffer(tmp_path):
         n_estimators=50, min_samples_leaf=1, min_test=3, use_categoricals=False,
     )
     assert result["n"] == 30
-    assert result["cv_mode"] in {"spatial_block_buffer", "groupkfold_no_buffer"}
+    assert result["cv_mode"] in {"spatial_block_buffer", "spatial_group_buffer",
+                                 "groupkfold_no_buffer"}
+    assert result["oof_coverage"] == 1.0
+    assert result["promotion_ready"] is True
     assert "ls_ndvi" in result["features"]
     assert result["overall"]["n"] == 30
     assert "uncertainty" in result

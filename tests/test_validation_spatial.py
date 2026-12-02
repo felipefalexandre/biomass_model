@@ -1,6 +1,8 @@
+import numpy as np
 import pandas as pd
 
-from biomass_model.validation.spatial import assign_spatial_blocks, spatial_block_folds
+from biomass_model.validation.spatial import (assign_spatial_blocks, spatial_block_folds,
+                                              spatial_cv_folds)
 
 
 def _points():
@@ -27,3 +29,22 @@ def test_spatial_block_folds_remove_buffer():
         assert fold["n_train"] > 0
         assert fold["n_test"] >= 3
         assert not set(fold["train_idx"]) & set(fold["test_idx"])
+
+
+def test_spatial_cv_folds_full_coverage():
+    folds, mode = spatial_cv_folds(_points(), block_size_m=100_000, buffer_m=25_000,
+                                   max_folds=50)
+    tested = np.concatenate([np.asarray(f["test_idx"]) for f in folds])
+    assert len(tested) == 9
+    assert len(set(tested.tolist())) == 9
+    assert mode == "spatial_block_buffer"
+    for fold in folds:
+        assert not set(fold["train_idx"]) & set(fold["test_idx"])
+
+
+def test_spatial_cv_folds_groups_when_too_many_blocks():
+    df = _points()
+    folds, mode = spatial_cv_folds(df, block_size_m=100_000, buffer_m=25_000, max_folds=2)
+    tested = np.concatenate([np.asarray(f["test_idx"]) for f in folds])
+    assert mode == "spatial_group_buffer"
+    assert len(set(tested.tolist())) == len(df)

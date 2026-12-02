@@ -12,7 +12,7 @@ import pandas as pd
 from ..applicability import fit_aoa
 from ..observation_features import FEATURE_PREFIXES
 from ..uncertainty.conformal import cross_conformal
-from ..validation.spatial import assign_spatial_blocks, spatial_block_folds
+from ..validation.spatial import assign_spatial_blocks, spatial_cv_folds
 
 
 def _metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
@@ -221,26 +221,9 @@ def train_field_model(
 
     cv_warning = None
     try:
-        folds = spatial_block_folds(
-            df, block_size_m=block_size_m, buffer_m=buffer_m, min_test=min_test,
+        folds, cv_mode = spatial_cv_folds(
+            df, block_size_m=block_size_m, buffer_m=buffer_m, max_folds=max_folds,
         )
-        cv_mode = "spatial_block_buffer"
-        coverage = sum(f["n_test"] for f in folds) / max(len(df), 1)
-        if coverage < 0.3 and min_test > 1:
-            folds = spatial_block_folds(
-                df, block_size_m=block_size_m, buffer_m=buffer_m, min_test=1,
-            )
-            cv_mode = "spatial_block_buffer_loo"
-            cv_warning = f"min_test reduzido para 1 (cobertura inicial {coverage:.2f})"
-        n_before = len(folds)
-        if n_before > max_folds:
-            folds = _group_folds(
-                df, X, y, block_size_m=block_size_m, buffer_m=buffer_m,
-                max_folds=max_folds,
-            )
-            cv_mode = "groupkfold_no_buffer"
-            msg = f"{n_before} folds excedem max_folds={max_folds}"
-            cv_warning = f"{cv_warning}; {msg}" if cv_warning else msg
     except ValueError as exc:
         folds = _group_folds(
             df, X, y, block_size_m=block_size_m, buffer_m=buffer_m,
@@ -273,6 +256,14 @@ def train_field_model(
         fold_rows.append(metrics)
 
     mask = np.isfinite(oof)
+    n_oof = int(mask.sum())
+    oof_coverage = n_oof / max(len(df), 1)
+    promotion_blockers = []
+    if oof_coverage < 0.8:
+        promotion_blockers.append(f"OOF coverage {oof_coverage:.2f} < 0.8")
+    if "no_buffer" in cv_mode:
+        promotion_blockers.append("CV sem buffer")
+    promotion_ready = len(promotion_blockers) == 0
     overall = _metrics(y[mask], oof[mask])
     baseline = _metrics(y[mask], baseline_oof[mask])
     by_group = []
@@ -308,6 +299,11 @@ def train_field_model(
             "block_size_m": block_size_m,
             "buffer_m": buffer_m,
             "max_folds": max_folds,
+            "oof_coverage": oof_coverage,
+            "n_oof": n_oof,
+            "n_without_fold": int(len(df) - n_oof),
+            "promotion_ready": promotion_ready,
+            "promotion_blockers": promotion_blockers,
             "n": int(len(df)),
             "n_features": len(features),
             "dropped_feature_na": dropped_na,
@@ -357,6 +353,11 @@ def train_field_model(
         "block_size_m": block_size_m,
         "buffer_m": buffer_m,
         "max_folds": max_folds,
+        "oof_coverage": oof_coverage,
+        "n_oof": n_oof,
+        "n_without_fold": int(len(df) - n_oof),
+        "promotion_ready": promotion_ready,
+        "promotion_blockers": promotion_blockers,
         "overall": overall,
         "baseline": baseline,
         "uncertainty": uncertainty,

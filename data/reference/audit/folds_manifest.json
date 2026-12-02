@@ -1,0 +1,34 @@
+{
+  "datasets": [
+    {
+      "dataset": "amazon_maraca",
+      "csv": "data\\processed\\features\\biome_models\\amazon_maraca.csv",
+      "n_rows": 35,
+      "n_oof": 35,
+      "oof_coverage": 1.0,
+      "n_folds": 20,
+      "n_blocks": 22,
+      "cv_mode": "spatial_group_buffer",
+      "block_size_m": 200000.0,
+      "buffer_m": 25000.0,
+      "max_folds": 20,
+      "promotion_ready": true,
+      "promotion_blockers": []
+    },
+    {
+      "dataset": "cerrado",
+      "csv": "data\\processed\\features\\biome_models\\cerrado.csv",
+      "n_rows": 29,
+      "n_oof": 29,
+      "oof_coverage": 1.0,
+      "n_folds": 17,
+      "n_blocks": 17,
+      "cv_mode": "spatial_block_buffer",
+      "block_size_m": 200000.0,
+      "buffer_m": 25000.0,
+      "max_folds": 20,
+      "promotion_ready": true,
+      "promotion_blockers": []
+    }
+  ]
+}
