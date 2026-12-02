@@ -578,3 +578,15 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   (FN 0,91; PAR média 0,13 / mediana 0,63), mas limiar ótimo **enviesado** pela seleção extrema
   (0,17 na média, 0,72 na mediana); default mantido em 0,55.
 - Testes: **130 passed**. Detalhes: `docs/88`.
+
+### 11.27 MERGE/CPTEC: módulo de chuva e recalibração (2026-12-02)
+
+- `datasets/merge.py`: `annual_climate_features`, `build_precip_features`, `build_precip_cache`
+  (idempotente); CLI `merge-features`; prefixo `clim_` em `FEATURE_PREFIXES`.
+- Cache: 135 pontos × 26 anos = 3.510 linhas em `data/reference/climate/merge_features.csv`.
+- Challenger `amazon_clim` (6 features `clim_`): CV R² **−0,385** (base −0,329); externo
+  melhora leve — FN viés −1,2 (base −6,2), PAR viés +123,1 (base +131,9), RMSE 130,2 (base
+  138,8). **Não promovido.**
+- Clima é regional (0,1°) e não resolve intra-sítio/degradacao; gargalo segue o treino.
+- Artefatos: `docs/figuras/recalibracao_clima.png`, `data/reference/climate/recalibracao_clima.csv`.
+- Testes: **132 passed**. Detalhes: `docs/89`.

@@ -621,6 +621,24 @@ def _cmd_s2_ndfi(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_merge_features(args: argparse.Namespace) -> int:
+    import pandas as pd
+
+    from .datasets.merge import build_precip_cache
+
+    points = pd.read_csv(args.points)
+    dry = tuple(int(x) for x in args.dry_months.split(",") if x.strip())
+    baseline = tuple(int(x) for x in args.baseline.split(","))
+    table = build_precip_cache(
+        args.nc, points, args.out, dry_months=dry, baseline=baseline,
+        start_year=args.start_year, end_year=args.end_year,
+    )
+    print(json.dumps({"rows": int(len(table)),
+                      "points": int(table["observation_id"].nunique()),
+                      "out": args.out}, indent=2))
+    return 0
+
+
 def _cmd_ceda(args: argparse.Namespace) -> int:
     from .datasets.ceda import fetch_ceda_manaus
 
@@ -780,6 +798,16 @@ def build_parser() -> argparse.ArgumentParser:
                      help="reducao multi-temporal; median e o mais robusto (p10 super-exclui)")
     snd.add_argument("--min-obs", type=int, default=2)
     snd.set_defaults(func=_cmd_s2_ndfi)
+
+    mfeat = sub.add_parser("merge-features", help="features de chuva do MERGE por ponto/ano")
+    mfeat.add_argument("--nc", required=True, help="NetCDF MERGE/CPTEC")
+    mfeat.add_argument("--points", required=True, help="CSV com observation_id,lon,lat")
+    mfeat.add_argument("--out", required=True, help="CSV de cache (idempotente)")
+    mfeat.add_argument("--start-year", type=int, default=2000)
+    mfeat.add_argument("--end-year", type=int, default=2025)
+    mfeat.add_argument("--dry-months", default="6,7,8,9,10")
+    mfeat.add_argument("--baseline", default="2000,2020")
+    mfeat.set_defaults(func=_cmd_merge_features)
 
     ceda = sub.add_parser("ceda-manaus", help="parcelas AGB CEDA/NCEO Manaus 2014")
     ceda.add_argument("--out-dir", required=True)

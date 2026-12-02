@@ -27,7 +27,7 @@ from .features import (
 from .inventory.schema import normalize_observations
 from .texture import texture_features
 
-FEATURE_PREFIXES = ("s2_", "s1_", "ls_", "era5_", "mb_")
+FEATURE_PREFIXES = ("s2_", "s1_", "ls_", "era5_", "mb_", "clim_")
 DEFAULT_OPTICAL_NAMES = ("blue", "green", "red", "nir08", "swir16", "swir22", "nobs")
 
 
