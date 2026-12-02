@@ -612,3 +612,13 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Artefatos: `docs/figuras/recalibracao_clima_multiyear.png`,
   `data/reference/climate/recalibracao_clima_multiyear.csv`.
 - Testes: **133 passed**. Detalhes: `docs/91`.
+
+### 11.30 Mapa/Produto C em ~5 km (2026-12-02)
+
+- `s2-annual` size=512 (~5,1 km) + `s2-ndfi` (median) + DEM + `annual-map` 30 m (PAR 2018,
+  modelo base, limiar 0,55): 28.900 pixels, 15.055 válidos, 1.411 degradados.
+- Produto C: polígono 2.601 ha; analisada 1.355 ha (52,1%); **degradada 127 ha (4,9%;
+  8,6% da classe 3/4)**; fora de classe 1.119 ha; AGB 185,8; total 251.806,9 Mg;
+  IC90 249.313–254.865 (35 blocos).
+- Artefatos: `docs/figuras/produto_c_5km.png`, `data/reference/produto_c/produto_c_5km_resumo.csv`.
+- Detalhes: `docs/92`. Próximo: processar por tile/janelas e Produto C em escala municipal.

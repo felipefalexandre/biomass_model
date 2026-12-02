@@ -1,0 +1,2 @@
+area,polygon_area_ha,area_analyzed_ha,analyzed_fraction,degraded_area_ha,degraded_fraction,outside_domain_class_ha,mean_agbd_mg_ha,median_agbd_mg_ha,total_mg,total_tg,ci90_lo_mg,ci90_hi_mg,n_cells,n_blocks
+PAR_2018_5km,2601.0,1354.9500000000003,0.5209342560553635,126.99,0.0488235294117647,1119.06,185.84218895543808,186.4517059326145,251806.8739251709,0.25180687392517087,249313.29698999156,254865.29689618645,15055,35
