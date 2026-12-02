@@ -631,3 +631,14 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - `degrade_flag=0` (703): viés +67,3; R² −0,45. Benchmark, **não** validação (GEDI é modelo; 2018×2019–2023).
 - Artefatos: `docs/figuras/benchmark_gedi_par5km.png`, `data/reference/benchmark/benchmark_gedi_par5km.csv`.
 - Detalhes: `docs/93`. Próximo: benchmarks com CCI/Spawn/EBA e auditoria P0 (folds/OOF/paridade).
+
+### 11.32 Benchmark contra mapa global EBA (PAR, 5 km) (2026-12-02)
+
+- EBA (Zenodo 7647491) `biomass_Mgha_WGS84.tif`: **~250 m** (não 30 m), janela de 5 km reprojetada.
+- 14.702 pixels de floresta: EBA médio **80,0** vs modelo **185,9** → viés **+105,9**;
+  RMSE 115,5; R² **−5,65**; Spearman −0,04.
+- Coerente com GEDI (docs/93): dois benchmarks independentes mostram superestimação forte e sem
+  ordenação. Não é validação de campo.
+- Artefatos: `docs/figuras/benchmark_eba_par5km.png`,
+  `data/reference/benchmark/benchmark_eba_par5km.csv`.
+- Detalhes: `docs/94`. Próximo: auditoria P0 (folds/OOF, contrato treino↔mapa, referência/lacunas).

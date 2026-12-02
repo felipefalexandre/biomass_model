@@ -1,0 +1,36 @@
+{
+  "reference": "data\\raw\\references\\eba\\biomass_Mgha_WGS84.tif",
+  "reference_res_deg": 0.0022453330388110915,
+  "reference_res_m_approx": 249.9504738804507,
+  "map": "data\\processed\\validation_base\\par2018_agb_5km.tif",
+  "n_pixels_map": 28900,
+  "n_overlap_forest": 14702,
+  "n_overlap_forest_not_degraded": 14702,
+  "metrics_forest": {
+    "n": 14702,
+    "bias": 105.85502506100293,
+    "rmse": 115.50839391138719,
+    "mae": 105.93289303208773,
+    "r2": -5.653705250658135,
+    "pearson": -0.049047613255883325,
+    "spearman": -0.040277459409788226,
+    "ref_mean": 80.00371746520025,
+    "pred_mean": 185.8587425262032,
+    "ref_median": 70.48088073730469,
+    "pred_median": 186.4517059326172
+  },
+  "metrics_forest_not_degraded": {
+    "n": 14702,
+    "bias": 105.85502506100293,
+    "rmse": 115.50839391138719,
+    "mae": 105.93289303208773,
+    "r2": -5.653705250658135,
+    "pearson": -0.049047613255883325,
+    "spearman": -0.040277459409788226,
+    "ref_mean": 80.00371746520025,
+    "pred_mean": 185.8587425262032,
+    "ref_median": 70.48088073730469,
+    "pred_median": 186.4517059326172
+  },
+  "note": "benchmark: referencia global vs mapa do modelo; nao e validacao"
+}
