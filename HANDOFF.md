@@ -622,3 +622,12 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   IC90 249.313–254.865 (35 blocos).
 - Artefatos: `docs/figuras/produto_c_5km.png`, `data/reference/produto_c/produto_c_5km_resumo.csv`.
 - Detalhes: `docs/92`. Próximo: processar por tile/janelas e Produto C em escala municipal.
+
+### 11.31 Benchmark contra GEDI L4A (PAR, 5 km) (2026-12-02)
+
+- GEDI L4A 2019–2023 no bbox de 5 km: **1.378 footprints** (7 granulos); mapa 2018 (`amazon_maraca`).
+- 817 footprints com AGB do modelo; **561 (41%) excluídos** (degradado/fora de classe).
+- GEDI médio 72,3 vs modelo 186,7 → **viés +71,1 Mg/ha**; RMSE 124,9; **R² −0,53**; Spearman −0,16.
+- `degrade_flag=0` (703): viés +67,3; R² −0,45. Benchmark, **não** validação (GEDI é modelo; 2018×2019–2023).
+- Artefatos: `docs/figuras/benchmark_gedi_par5km.png`, `data/reference/benchmark/benchmark_gedi_par5km.csv`.
+- Detalhes: `docs/93`. Próximo: benchmarks com CCI/Spawn/EBA e auditoria P0 (folds/OOF/paridade).

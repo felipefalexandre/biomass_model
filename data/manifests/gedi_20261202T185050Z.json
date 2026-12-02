@@ -1,0 +1,57 @@
+{
+  "dataset": "gedi",
+  "created_at": "2026-12-02T18:50:50+00:00",
+  "git_commit": "aa3babd76785498f0b16567bcfa39f6e0661c645",
+  "python": "3.12.10",
+  "argv": [
+    "C:\\Users\\FerreiraF1\\Documents\\biomass_model\\src\\biomass_model\\cli.py",
+    "gedi",
+    "--west",
+    "-47.5436",
+    "--south",
+    "-3.3386",
+    "--east",
+    "-47.4976",
+    "--north",
+    "-3.2923",
+    "--start",
+    "2019-01-01",
+    "--end",
+    "2023-12-31",
+    "--out",
+    "data\\processed\\benchmark\\gedi_par_5km.csv",
+    "--work-dir",
+    "data\\processed\\benchmark\\gedi_work"
+  ],
+  "params": {
+    "bbox": [
+      -47.5436,
+      -3.3386,
+      -47.4976,
+      -3.2923
+    ],
+    "start": "2019-01-01",
+    "end": "2023-12-31",
+    "version": "V2_1",
+    "max_granules": null,
+    "min_sensitivity": 0.9,
+    "rows": 1378,
+    "granules_downloaded": 18,
+    "granules_used": 7,
+    "agbd_median": 28.541845321655273,
+    "degrade_zero_fraction": 0.8846153846153846,
+    "path": "data\\processed\\benchmark\\gedi_par_5km.csv"
+  },
+  "license": "NASA (aberto, atribuicao)",
+  "account": "Earthdata Login + token + app LP DAAC autorizada",
+  "source": "https://doi.org/10.5067/GEDI/GEDI04_A.002",
+  "notes": "HDF5 lidos no diretorio de trabalho; checksums no manifesto de download",
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "data\\processed\\benchmark\\gedi_par_5km.csv",
+      "bytes": 294427,
+      "sha256": "d014ca7b45ff2a2955a7f0294bbfeb5fc8b18874e2e4706bad21e96d5518a15a"
+    }
+  ]
+}
