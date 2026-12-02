@@ -521,3 +521,14 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - `add_intervals`: preserva todas as bandas (não perde `ndfi`/`degraded_mask`) e anexa
   `agbd_lo90`/`agbd_hi90`.
 - Testes: **123 passed** (novos testes de motivo e de preservação de bandas).
+
+### 11.21 `annual-map` ponta a ponta com NDFI (2026-12-02)
+
+- Rodou `s2-annual` (PAR 2018, 16 cenas) + `dem` + `annual-map` 30 m com `amazon_maraca`;
+  mapa com 5 bandas (`agbd`, `domain_mask`, `s2_valid_fraction`, `ndfi`, `degraded_mask`).
+- Correções: ERA5 opcional; categóricas no mapa (`cat_*`, grupo derivado da classe, bioma do
+  bundle); histórico MapBiomas do mapa = 2007..ano-1 (alinha ao treino).
+- **Achado:** NDFI da **mediana anual** dilui degradação — p50 0,78 e só **2 pixels** excluídos
+  no PAR, contra NDFI ~0,31 em data única. A máscara funciona, mas precisa de NDFI de **data
+  única (seca)** ou **multi-temporal** (`docs/84`).
+- Testes: **125 passed**. Próximo: `--ndfi-raster` (NDFI de data específica) no `annual-map`.

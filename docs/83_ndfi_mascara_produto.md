@@ -61,8 +61,9 @@ existentes, **preserva** `ndfi`/`degraded_mask` e anexa `agbd_lo90`/`agbd_hi90` 
 
 ## 4. Limitações
 
-- NDFI vem do **composto anual** (mediana), o que reduz nuvem, mas não substitui uma máscara SCL
-  robusta em 30 m.
+- NDFI vem do **composto anual** (mediana), o que reduz nuvem, mas **dilui a degradação**:
+  na área-teste PAR 2018 o NDFI mediano anual foi ~0,78 e mascará só 2 pixels, contra ~0,31 em
+  data única (`docs/84`). Preferir NDFI de **data única** (estação seca) ou **multi-temporal**.
 - Endmembers do MapBiomas são genéricos; calibrar/validar para S2.
 - Limiar único é simplificação; extração seletiva antiga/sob-dossel pode escapar e a recuperação
   reduz o sinal de NDFI.

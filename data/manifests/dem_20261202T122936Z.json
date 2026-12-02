@@ -1,0 +1,35 @@
+{
+  "dataset": "dem",
+  "created_at": "2026-12-02T12:29:36+00:00",
+  "git_commit": "553dd7131a8630d4dae6ee3a8e2e985a494882fe",
+  "python": "3.12.10",
+  "argv": [
+    "C:\\Users\\FerreiraF1\\Documents\\biomass_model\\src\\biomass_model\\cli.py",
+    "dem",
+    "--lon",
+    "-47.520515",
+    "--lat",
+    "-3.315559",
+    "--out",
+    "data\\processed\\validation_base\\dem_par2018.tif",
+    "--half",
+    "0.02"
+  ],
+  "params": {
+    "lon": -47.520515,
+    "lat": -3.315559,
+    "half_deg": 0.02
+  },
+  "license": "Copernicus DEM (aberto, atribuicao)",
+  "account": "nenhuma",
+  "source": "/vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S04_00_W048_00_DEM/Copernicus_DSM_COG_10_S04_00_W048_00_DEM.tif",
+  "notes": null,
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "data\\processed\\validation_base\\dem_par2018.tif",
+      "bytes": 73922,
+      "sha256": "5a7d10a6f9c836e108623c45b7d44817a890c6c38f2ddaf8cff16e78b5b56c00"
+    }
+  ]
+}

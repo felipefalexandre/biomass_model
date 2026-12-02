@@ -1,0 +1,71 @@
+{
+  "dataset": "s2_annual",
+  "created_at": "2026-12-02T12:29:21+00:00",
+  "git_commit": "553dd7131a8630d4dae6ee3a8e2e985a494882fe",
+  "python": "3.12.10",
+  "argv": [
+    "C:\\Users\\FerreiraF1\\Documents\\biomass_model\\src\\biomass_model\\cli.py",
+    "s2-annual",
+    "--lon",
+    "-47.520515",
+    "--lat",
+    "-3.315559",
+    "--year",
+    "2018",
+    "--out",
+    "data\\processed\\validation_base\\s2_annual_par2018.tif",
+    "--size",
+    "128",
+    "--max-items",
+    "20",
+    "--max-cloud",
+    "60"
+  ],
+  "params": {
+    "lon": -47.520515,
+    "lat": -3.315559,
+    "year": 2018,
+    "size": 128,
+    "max_items": 20,
+    "max_cloud": 60.0,
+    "items": [
+      "S2A_22MHB_20181020_0_L2A",
+      "S2B_22MHB_20181025_0_L2A",
+      "S2A_22MHB_20180920_0_L2A",
+      "S2B_22MHB_20181015_0_L2A",
+      "S2B_22MHB_20181227_0_L2A",
+      "S2B_22MHB_20181025_1_L2A",
+      "S2B_22MHB_20181005_0_L2A",
+      "S2A_22MHB_20181020_1_L2A",
+      "S2A_22MHB_20181010_0_L2A",
+      "S2B_22MHB_20181117_0_L2A",
+      "S2A_22MHB_20180910_0_L2A",
+      "S2B_22MHB_20180915_0_L2A",
+      "S2A_22MHB_20181023_0_L2A",
+      "S2A_22MHB_20181013_0_L2A",
+      "S2A_22MHB_20180910_1_L2A",
+      "S2B_22MHB_20181028_0_L2A",
+      "S2B_22MHB_20180905_0_L2A",
+      "S2A_22MHB_20181109_0_L2A",
+      "S2B_22MHB_20181028_1_L2A",
+      "S2B_22MHB_20180918_0_L2A"
+    ]
+  },
+  "license": "Copernicus Sentinel data policy (atribuicao)",
+  "account": "nenhuma",
+  "source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/22/M/HB/2018/10/S2A_22MHB_20181020_0_L2A/B04.tif",
+  "notes": null,
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "data\\processed\\validation_base\\s2_annual_par2018.tif",
+      "bytes": 652802,
+      "sha256": "2805865862a3f678035874aa9b5e2a103369cc07fafb83f5c9bbef4c42a9fae9"
+    },
+    {
+      "path": "data\\processed\\validation_base\\s2_annual_par2018.json",
+      "bytes": 1233,
+      "sha256": "658a45624b4c7457a1beaf790c007fda0e649f460fa8bf7cd92f74e4bbc8c89f"
+    }
+  ]
+}

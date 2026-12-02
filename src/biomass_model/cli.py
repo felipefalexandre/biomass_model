@@ -1242,7 +1242,7 @@ def build_parser() -> argparse.ArgumentParser:
     amap.add_argument("--model", required=True)
     amap.add_argument("--s2", required=True)
     amap.add_argument("--dem", required=True)
-    amap.add_argument("--era5", required=True)
+    amap.add_argument("--era5", default=None, help="opcional; ignorado se o modelo nao usa")
     amap.add_argument("--mapbiomas-dir", required=True)
     amap.add_argument("--year", type=int, required=True)
     amap.add_argument("--out", required=True)

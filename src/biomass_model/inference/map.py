@@ -21,6 +21,28 @@ def _band_dict(arrays: np.ndarray, names: list[str]) -> dict[str, np.ndarray]:
     return {str(name).lower(): arrays[i] for i, name in enumerate(names)}
 
 
+def _encode_categoricals(cells: pd.DataFrame, levels: dict) -> pd.DataFrame:
+    """Cria as colunas ``cat_*`` esperadas por modelos campo-first.
+
+    Para o mapa nao ha ``biome``/``fitofisionomia_group`` explicitos: deriva-se o grupo da
+    classe MapBiomas (3=forest, 4=savanna) e usa-se o unico nivel de bioma do bundle, se houver.
+    """
+    for col, categories in (levels or {}).items():
+        if col not in cells.columns:
+            if col == "fitofisionomia_group" and "mapbiomas_class" in cells:
+                cls = pd.to_numeric(cells["mapbiomas_class"], errors="coerce")
+                cells[col] = np.where(cls == 3, "forest",
+                                      np.where(cls == 4, "savanna", "unknown"))
+            elif col == "biome":
+                cells[col] = categories[0] if len(categories) == 1 else "unknown"
+            else:
+                cells[col] = "unknown"
+        values = cells[col].fillna("unknown").astype(str)
+        for category in categories:
+            cells[f"cat_{col}_{category}"] = (values == category).astype("float64")
+    return cells
+
+
 def _block_mean(arr: np.ndarray, nb: int, block: int) -> np.ndarray:
     """Média de blocos block×block; ignora NaN; usa o canto superior esquerdo."""
     out = np.full((nb, nb), np.nan, dtype="float32")
@@ -33,7 +55,9 @@ def _block_mean(arr: np.ndarray, nb: int, block: int) -> np.ndarray:
 
 
 def _mb_history(mapbiomas_dir: Path, lon: np.ndarray, lat: np.ndarray,
-                start: int = 2004, end: int = 2018) -> dict[str, np.ndarray]:
+                start: int = 2007, end: int = 2018) -> dict[str, np.ndarray]:
+    if end < start:
+        end = start
     years = list(range(start, end + 1))
     series = np.stack([mapbiomas_class(mapbiomas_dir, y, lon, lat) for y in years])
     in_dom = np.isin(series, [3, 4])
@@ -50,8 +74,6 @@ def _mb_history(mapbiomas_dir: Path, lon: np.ndarray, lat: np.ndarray,
         "mb_changes": changes.astype("float32"),
         "mb_years_since_change": since.astype("float32"),
     }
-    for y in (2004, 2010, 2014, 2018):
-        out[f"mb_class_{y}"] = series[years.index(y)].astype("float32")
     return out
 
 
@@ -75,10 +97,12 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
 
     cells = pd.DataFrame({"lon": lon, "lat": lat})
     cells = pd.concat([cells, terrain_features(dem_tif, lon, lat)], axis=1)
-    era5 = load_era5(era5_nc)
-    cells = pd.concat([cells, era5_features(era5, lon, lat,
-                                            pd.Series([f"{year}-07-01"] * len(lon)))], axis=1)
-    for k, v in _mb_history(Path(mapbiomas_dir), lon, lat).items():
+    if era5_nc is not None:
+        era5 = load_era5(era5_nc)
+        cells = pd.concat([cells, era5_features(era5, lon, lat,
+                                                pd.Series([f"{year}-07-01"] * len(lon)))], axis=1)
+    for k, v in _mb_history(Path(mapbiomas_dir), lon, lat, start=2007,
+                            end=year - 1).items():
         cells[k] = v
     cells["mapbiomas_class"] = mapbiomas_class(mapbiomas_dir, year, lon, lat)
     for i, name in enumerate(names):
@@ -101,10 +125,13 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
     bundle = joblib.load(model_path)
     if isinstance(bundle, dict):
         model, feats = bundle["model"], bundle["features"]
+        levels = bundle.get("categorical_levels", {}) or {}
     else:
         model, feats = bundle, list(bundle.feature_names_in_)
+        levels = {}
     cells, meta = build_cell_features(annual_tif, dem_tif, era5_nc, mapbiomas_dir,
                                       year, block=block)
+    cells = _encode_categoricals(cells, levels)
     X = cells.reindex(columns=feats).to_numpy(dtype="float64")
     pred = np.clip(model.predict(X), 0, 600)
     valid = cells["mapbiomas_class"].isin([3, 4]).to_numpy()
@@ -171,10 +198,12 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
 
     cells = pd.DataFrame({"lon": lon, "lat": lat})
     cells = pd.concat([cells, terrain_features(dem_tif, lon, lat)], axis=1)
-    era5 = load_era5(era5_nc)
-    cells = pd.concat([cells, era5_features(era5, lon, lat,
-                                            pd.Series([f"{year}-07-01"] * len(lon)))], axis=1)
-    for k, v in _mb_history(Path(mapbiomas_dir), lon, lat).items():
+    if era5_nc is not None:
+        era5 = load_era5(era5_nc)
+        cells = pd.concat([cells, era5_features(era5, lon, lat,
+                                                pd.Series([f"{year}-07-01"] * len(lon)))], axis=1)
+    for k, v in _mb_history(Path(mapbiomas_dir), lon, lat, start=2007,
+                            end=year - 1).items():
         cells[k] = v
     cells["mapbiomas_class"] = mapbiomas_class(mapbiomas_dir, year, lon, lat)
     for i, name in enumerate(names):
@@ -195,10 +224,13 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
     bundle = joblib.load(model_path)
     if isinstance(bundle, dict):
         model, feats = bundle["model"], bundle["features"]
+        levels = bundle.get("categorical_levels", {}) or {}
     else:
         model, feats = bundle, list(bundle.feature_names_in_)
+        levels = {}
     cells, meta = build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir,
                                      year, res_m=res_m)
+    cells = _encode_categoricals(cells, levels)
     X = cells.reindex(columns=feats).to_numpy(dtype="float32")
     pred = np.empty(len(X), dtype="float32")
     for i in range(0, len(X), chunk):
