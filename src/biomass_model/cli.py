@@ -122,16 +122,24 @@ def _cmd_annual_map(args: argparse.Namespace) -> int:
     from .inference.map import predict_map
 
     threshold = None if args.no_ndfi_mask else args.ndfi_threshold
+    params = {}
+    if getattr(args, "retention_r_min", None) is not None:
+        params["r_min"] = args.retention_r_min
+    if getattr(args, "retention_alpha", None) is not None:
+        params["alpha"] = args.retention_alpha
+    params = params or None
     if args.resolution == 30:
         from .inference.map import predict_map_30m
         info = predict_map_30m(args.model, args.s2, args.dem, args.era5,
                                args.mapbiomas_dir, args.year, args.out,
                                training_csv=args.training_csv, residual_csv=args.residuals,
-                               ndfi_threshold=threshold, ndfi_raster=args.ndfi_raster)
+                               ndfi_threshold=threshold, ndfi_raster=args.ndfi_raster,
+                               mask_degraded=args.mask_degraded, degradation_params=params)
     else:
         info = predict_map(args.model, args.s2, args.dem, args.era5, args.mapbiomas_dir,
                            args.year, args.out, block=args.block, ndfi_threshold=threshold,
-                           ndfi_raster=args.ndfi_raster)
+                           ndfi_raster=args.ndfi_raster, mask_degraded=args.mask_degraded,
+                           degradation_params=params)
     print(json.dumps(info, indent=2))
     return 0
 
@@ -1333,6 +1341,12 @@ def build_parser() -> argparse.ArgumentParser:
     amap.add_argument("--ndfi-raster", default=None,
                       help="raster NDFI de data unica (ou 6 bandas S2) para a mascara; "
                            "sobrepoe o NDFI do composto anual")
+    amap.add_argument("--mask-degraded", action="store_true",
+                      help="comportamento antigo: exclui degradacao (NDFI) em vez de estimar")
+    amap.add_argument("--retention-r-min", type=float, default=None,
+                      help="retencao minima de AGB em degradacao (default 0.10)")
+    amap.add_argument("--retention-alpha", type=float, default=None,
+                      help="curvatura severidade->retencao (default 1.0)")
     amap.set_defaults(func=_cmd_annual_map)
 
     mint = sub.add_parser("map-intervals", help="adiciona IC90 a um mapa por pixel")

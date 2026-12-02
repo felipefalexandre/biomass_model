@@ -260,4 +260,8 @@ registro. Resumo dos temas:
 
 ## ADR-0035 (2026-12-01)
 
-- ADR-0035: ver ADR/0035-dominio-vegetacao-estavel.md (domínio = vegetação nativa estável e não degradada; NDFI/Souza et al. 2005 como proxy de degradação; degradação validada adiada).
+- ADR-0035: ver ADR/0035-dominio-vegetacao-estavel.md (domínio = vegetação nativa estável e não degradada; NDFI/Souza et al. 2005 como proxy de degradação; degradação validada adiada). **Substituído parcialmente pelo ADR-0036** (item 2: mascarar → estimar).
+
+## ADR-0036 (2026-12-02)
+
+- ADR-0036: ver ADR/0036-estimativa-degradacao-temporal.md (AGB degradada experimental = potencial intacto × retenção por NDFI + trajetória MapBiomas t-1/t/t+1; sem validação de campo; bandas `agbd_intact_mg_ha`, `retention`, `degradation_state`).

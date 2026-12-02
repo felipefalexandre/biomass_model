@@ -1,7 +1,7 @@
 # ADR-0035 — Domínio de validade: vegetação nativa estável; degradação mascarada por NDFI
 
 - **Data:** 2026-12-01
-- **Status:** aceito (decisão do usuário); máscara NDFI implementada no mapa 30 m (`docs/83`)
+- **Status:** aceito (decisão do usuário); **substituído parcialmente por ADR-0036** (o item 2, de mascarar degradação, foi substituído por estimativa experimental); máscara NDFI original implementada no mapa 30 m (`docs/83`)
 - **Relaciona-se a:** ADR-0010 (domínio 3/4), ADR-0019 (AOA), ADR-0027 (referência), ADR-0031 (escopo)
 
 ## Contexto

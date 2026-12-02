@@ -124,6 +124,21 @@ def _mb_history(mapbiomas_dir: Path, lon: np.ndarray, lat: np.ndarray,
     return out
 
 
+def _mapbiomas_class_optional(raster_dir: str | Path, year: int,
+                              lon: np.ndarray, lat: np.ndarray) -> np.ndarray:
+    """Classe MapBiomas do ano, ou NaN se o raster do ano nao existir.
+
+    Usado para a trajetoria temporal (t-1, t+1); anos futuros podem nao estar disponiveis.
+    """
+    path = Path(raster_dir) / f"mapbiomas_col11_{year}.tif"
+    if not path.exists():
+        return np.full(len(lon), np.nan, dtype="float64")
+    try:
+        return mapbiomas_class(raster_dir, year, lon, lat).astype("float64")
+    except Exception:
+        return np.full(len(lon), np.nan, dtype="float64")
+
+
 def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
                         era5_nc: str | Path, mapbiomas_dir: str | Path,
                         year: int, block: int = 33) -> tuple[pd.DataFrame, dict[str, Any]]:
@@ -152,6 +167,8 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
                             end=year - 1).items():
         cells[k] = v
     cells["mapbiomas_class"] = mapbiomas_class(mapbiomas_dir, year, lon, lat)
+    cells["mb_class_prev"] = _mapbiomas_class_optional(mapbiomas_dir, year - 1, lon, lat)
+    cells["mb_class_next"] = _mapbiomas_class_optional(mapbiomas_dir, year + 1, lon, lat)
     for i, name in enumerate(names):
         cells[f"s2_{name}"] = data[f"s2_{name}"]
     cells = _add_evi(cells)
@@ -168,7 +185,9 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
                 out: str | Path, block: int = 33,
                 ndfi_threshold: float | None = 0.55,
                 ndfi_forest_classes: tuple[int, ...] = (3,),
-                ndfi_raster: str | Path | None = None) -> dict[str, Any]:
+                ndfi_raster: str | Path | None = None,
+                mask_degraded: bool = False,
+                degradation_params: dict | None = None) -> dict[str, Any]:
     import joblib
 
     bundle = joblib.load(model_path)
@@ -200,26 +219,59 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
     pred = np.clip(pred, clip[0], clip[1])
     s2_vf = (cells["s2_valid_fraction"].to_numpy() if "s2_valid_fraction" in cells
              else np.ones(len(cells)))
+    cls = cells["mapbiomas_class"].to_numpy(dtype="float64")
     outside_domain = ~cells["mapbiomas_class"].isin(list(domain_classes)).to_numpy()
     nodata = (~finite) | (s2_vf <= 0.3)
+    ndfi_layer = (cells["ndfi"].to_numpy(dtype="float64") if "ndfi" in cells
+                  else np.full(len(cells), np.nan))
     degraded = np.zeros(len(cells), dtype=bool)
     if ndfi_threshold is not None and "ndfi" in cells:
-        degraded = degradation_mask(cells["mapbiomas_class"].to_numpy(),
-                                    cells["ndfi"].to_numpy(), ndfi_threshold,
+        degraded = degradation_mask(cls, ndfi_layer, ndfi_threshold,
                                     forest_classes=ndfi_forest_classes)
-    valid = ~nodata & ~outside_domain & ~degraded
-    pred = np.where(valid, pred, np.nan)
-    ndfi_layer = (cells["ndfi"].to_numpy() if "ndfi" in cells
-                  else np.full(len(cells), np.nan))
+    base_valid = ~nodata & ~outside_domain
+    agb_potential = np.where(base_valid, pred, np.nan).astype("float64")
+
+    from ..degradation import (describe as _describe_degradation,
+                               estimate_degraded_agb, ndfi_reference,
+                               summarize_states)
+    ref_intact = ndfi_reference(ndfi_layer, cls, float(ndfi_threshold or 0.55))
+    anchor = float(ndfi_threshold) if ndfi_threshold is not None else ref_intact
+    prev_c = (cells["mb_class_prev"].to_numpy(dtype="float64")
+              if "mb_class_prev" in cells else np.full(len(cells), np.nan))
+    next_c = (cells["mb_class_next"].to_numpy(dtype="float64")
+              if "mb_class_next" in cells else np.full(len(cells), np.nan))
+    ysc = (cells["mb_years_since_change"].to_numpy(dtype="float64")
+           if "mb_years_since_change" in cells else None)
+    agb_estimate, retention, state = estimate_degraded_agb(
+        agb_potential, ndfi_layer, prev_c, cls, next_c, ndfi_ref=anchor,
+        years_since_change=ysc, forest_classes=(3,), params=degradation_params,
+    )
+    if mask_degraded:
+        agb_final = np.where(base_valid & ~degraded, agb_estimate, np.nan)
+    else:
+        agb_final = agb_estimate
+    valid = np.isfinite(agb_final)
 
     nb = int(meta["nb"])
-    layers = [pred, valid.astype("float32"), s2_vf, ndfi_layer, degraded.astype("float32"),
-              cells["mapbiomas_class"].to_numpy().astype("float32"), nodata.astype("float32")]
+    layers = [agb_final, valid.astype("float32"), s2_vf, ndfi_layer,
+              degraded.astype("float32"), cls.astype("float32"),
+              nodata.astype("float32"),
+              agb_potential.astype("float32"),
+              np.where(valid, retention, np.nan).astype("float32"),
+              state.astype("float32")]
     names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi",
-             "degraded_mask", "mapbiomas_class", "nodata_mask"]
+             "degraded_mask", "mapbiomas_class", "nodata_mask",
+             "agbd_intact_mg_ha", "retention", "degradation_state"]
     extra = {"feature_report": report, "prediction_clip": list(clip),
              "n_nodata": int(nodata.sum()),
-             "n_outside_domain": int(outside_domain.sum())}
+             "n_outside_domain": int(outside_domain.sum()),
+             "ndfi_anchor": anchor,
+             "ndfi_reference_intact": ref_intact,
+             "mask_degraded": bool(mask_degraded),
+             "degradation": _describe_degradation(),
+             "n_degraded_flag": int(degraded.sum()),
+             "n_degraded_estimated": int(((state == 2) & valid).sum()),
+             "degradation_states": summarize_states(state)}
     if bundle_aoa:
         from ..applicability import score_aoa
 
@@ -249,14 +301,16 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
 
     info = {
         "year": year, "resolution_m": meta["cell_size_m"], "n_cells": int(nb * nb),
-        "n_valid": int(np.isfinite(pred).sum()),
-        "agbd_mean": float(np.nanmean(pred)), "agbd_min": float(np.nanmin(pred)),
-        "agbd_max": float(np.nanmax(pred)), "out": str(out_path),
+        "n_valid": int(np.isfinite(agb_final).sum()),
+        "agbd_mean": float(np.nanmean(agb_final)),
+        "agbd_min": float(np.nanmin(agb_final)),
+        "agbd_max": float(np.nanmax(agb_final)), "out": str(out_path),
         "model": str(model_path), "features": len(feats),
         "ndfi_threshold": ndfi_threshold,
         "ndfi_forest_classes": list(ndfi_forest_classes),
         "n_degraded": int(degraded.sum()), **extra,
-        "note": "protótipo: treinar e validar antes de uso MRV",
+        "note": ("protótipo: AGB degradada experimental (NDFI+temporal; sem campo); "
+                 "treinar e validar antes de uso MRV"),
     }
     out_path.with_suffix(".json").write_text(json.dumps(info, indent=2, ensure_ascii=False),
                                              encoding="utf-8")
@@ -289,6 +343,8 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
                             end=year - 1).items():
         cells[k] = v
     cells["mapbiomas_class"] = mapbiomas_class(mapbiomas_dir, year, lon, lat)
+    cells["mb_class_prev"] = _mapbiomas_class_optional(mapbiomas_dir, year - 1, lon, lat)
+    cells["mb_class_next"] = _mapbiomas_class_optional(mapbiomas_dir, year + 1, lon, lat)
     for i, name in enumerate(names):
         cells[f"s2_{name}"] = arr[i].ravel().astype("float32")
     cells = _add_evi(cells)
@@ -302,7 +358,9 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
                     out, res_m=30.0, chunk=100_000, training_csv=None,
                     residual_csv=None, ndfi_threshold: float | None = 0.55,
                     ndfi_forest_classes: tuple[int, ...] = (3,),
-                    ndfi_raster: str | Path | None = None):
+                    ndfi_raster: str | Path | None = None,
+                    mask_degraded: bool = False,
+                    degradation_params: dict | None = None):
     import joblib
     from scipy.spatial import cKDTree
 
@@ -337,27 +395,58 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
     pred = np.clip(pred, clip[0], clip[1]).astype("float32")
     s2_vf = (cells["s2_valid_fraction"].to_numpy() if "s2_valid_fraction" in cells
              else np.ones(len(cells)))
+    cls = cells["mapbiomas_class"].to_numpy(dtype="float64")
     outside_domain = ~cells["mapbiomas_class"].isin(list(domain_classes)).to_numpy()
     nodata = (~finite) | (s2_vf <= 0.3)
+    ndfi_layer = (cells["ndfi"].to_numpy(dtype="float64") if "ndfi" in cells
+                  else np.full(len(cells), np.nan))
     degraded = np.zeros(len(cells), dtype=bool)
     if ndfi_threshold is not None and "ndfi" in cells:
-        degraded = degradation_mask(cells["mapbiomas_class"].to_numpy(),
-                                    cells["ndfi"].to_numpy(), ndfi_threshold,
+        degraded = degradation_mask(cls, ndfi_layer, ndfi_threshold,
                                     forest_classes=ndfi_forest_classes)
-    valid = ~nodata & ~outside_domain & ~degraded
-    pred = np.where(valid, pred, np.nan)
-    ndfi_layer = (cells["ndfi"].to_numpy() if "ndfi" in cells
-                  else np.full(len(cells), np.nan))
+    base_valid = ~nodata & ~outside_domain
+    agb_potential = np.where(base_valid, pred, np.nan).astype("float64")
 
-    layers = [pred, valid.astype("float32"), s2_vf, ndfi_layer,
-              degraded.astype("float32"),
-              cells["mapbiomas_class"].to_numpy().astype("float32"),
-              nodata.astype("float32")]
+    from ..degradation import (describe as _describe_degradation,
+                               estimate_degraded_agb, ndfi_reference,
+                               summarize_states)
+    ref_intact = ndfi_reference(ndfi_layer, cls, float(ndfi_threshold or 0.55))
+    anchor = float(ndfi_threshold) if ndfi_threshold is not None else ref_intact
+    prev_c = (cells["mb_class_prev"].to_numpy(dtype="float64")
+              if "mb_class_prev" in cells else np.full(len(cells), np.nan))
+    next_c = (cells["mb_class_next"].to_numpy(dtype="float64")
+              if "mb_class_next" in cells else np.full(len(cells), np.nan))
+    ysc = (cells["mb_years_since_change"].to_numpy(dtype="float64")
+           if "mb_years_since_change" in cells else None)
+    agb_estimate, retention, state = estimate_degraded_agb(
+        agb_potential, ndfi_layer, prev_c, cls, next_c, ndfi_ref=anchor,
+        years_since_change=ysc, forest_classes=(3,), params=degradation_params,
+    )
+    if mask_degraded:
+        agb_final = np.where(base_valid & ~degraded, agb_estimate, np.nan)
+    else:
+        agb_final = agb_estimate
+    valid = np.isfinite(agb_final)
+
+    layers = [agb_final, valid.astype("float32"), s2_vf, ndfi_layer,
+              degraded.astype("float32"), cls.astype("float32"),
+              nodata.astype("float32"),
+              agb_potential.astype("float32"),
+              np.where(valid, retention, np.nan).astype("float32"),
+              state.astype("float32")]
     names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi",
-             "degraded_mask", "mapbiomas_class", "nodata_mask"]
+             "degraded_mask", "mapbiomas_class", "nodata_mask",
+             "agbd_intact_mg_ha", "retention", "degradation_state"]
     extra = {"feature_report": report, "prediction_clip": list(clip),
              "n_nodata": int(nodata.sum()),
-             "n_outside_domain": int(outside_domain.sum())}
+             "n_outside_domain": int(outside_domain.sum()),
+             "ndfi_anchor": anchor,
+             "ndfi_reference_intact": ref_intact,
+             "mask_degraded": bool(mask_degraded),
+             "degradation": _describe_degradation(),
+             "n_degraded_flag": int(degraded.sum()),
+             "n_degraded_estimated": int(((state == 2) & valid).sum()),
+             "degradation_states": summarize_states(state)}
     if bundle_aoa:
         from ..applicability import score_aoa
 
@@ -395,7 +484,7 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
     if residual_csv:
         r = pd.read_csv(residual_csv)
         q = float((r["agbd"] - r["pred"]).abs().dropna().quantile(0.90))
-        layers += [pred - q, pred + q]
+        layers += [agb_final - q, agb_final + q]
         names += ["agbd_lo90", "agbd_hi90"]
         extra.update({"q90": q})
 
@@ -411,14 +500,16 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
             dst.write(layer.reshape(h, w).astype("float32"), i)
             dst.set_band_description(i, name)
     info = {"year": year, "resolution_m": res_m, "n_pixels": int(w * h),
-            "n_valid": int(np.isfinite(pred).sum()),
-            "agbd_mean": float(np.nanmean(pred)), "agbd_min": float(np.nanmin(pred)),
-            "agbd_max": float(np.nanmax(pred)), "out": str(out_path),
+            "n_valid": int(np.isfinite(agb_final).sum()),
+            "agbd_mean": float(np.nanmean(agb_final)),
+            "agbd_min": float(np.nanmin(agb_final)),
+            "agbd_max": float(np.nanmax(agb_final)), "out": str(out_path),
             "model": str(model_path), "features": len(feats),
             "bands": names, "ndfi_threshold": ndfi_threshold,
             "ndfi_forest_classes": list(ndfi_forest_classes),
             "n_degraded": int(degraded.sum()), **extra,
-            "note": "prototipo 30 m; AOA/IC OOF; sem calibracao/validacao de campo"}
+            "note": ("prototipo 30 m; AGB degradada experimental (NDFI+temporal; sem campo); "
+                     "AOA/IC OOF")}
     out_path.with_suffix(".json").write_text(json.dumps(info, indent=2, ensure_ascii=False),
                                              encoding="utf-8")
     return info

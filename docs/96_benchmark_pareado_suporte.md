@@ -7,6 +7,10 @@ maçã com banana), não para o EBA (a comparação já era pareada e o viés re
 Nos mesmos footprints, o modelo superestima EBA e GEDI, mas as duas referências também
 discordam entre si.
 
+> **Atualização (`docs/98`):** as comparações foram refeitas no mapa com **estimativa de
+> degradação** (ADR-0036, `par2018_agb_5km_degrad.tif`). Com ela, a correlação virou **+0,20**
+> (GEDI e EBA). Os números abaixo (mapa mascarado, AGB ~185,8) são a linha de base.
+
 ## 1. O que cada script fazia
 
 - **EBA** (`tools/make_global_map_benchmark.py`): reprojeta a janela EBA (~250 m) para a grade

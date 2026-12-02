@@ -53,6 +53,8 @@ def main() -> int:
         agbd = ds.read(1, masked=True).filled(np.nan)
         cls = ds.read(6, masked=True).filled(np.nan)
         deg = ds.read(5, masked=True).filled(np.nan)
+        state = (ds.read(10, masked=True).filled(np.nan) if ds.count >= 10
+                 else np.zeros(shape, dtype="float32"))
     to_wgs = Transformer.from_crs(map_crs, "EPSG:4326", always_xy=True)
     xs, ys = to_wgs.transform([mb.left, mb.right, mb.left, mb.right],
                               [mb.bottom, mb.bottom, mb.top, mb.top])
@@ -71,6 +73,8 @@ def main() -> int:
 
     forest = np.isfinite(on_grid) & np.isfinite(agbd) & np.isin(cls, [3, 4])
     not_deg = forest & ~(deg > 0.5)
+    intact = forest & (state == 1)
+    deg_est = forest & (state == 2)
     ref_valid = np.isfinite(on_grid)
     summary = {
         "reference": str(args.reference), "reference_res_deg": ref_res,
@@ -84,8 +88,12 @@ def main() -> int:
         "reference_median_all_valid": float(np.median(on_grid[ref_valid])) if ref_valid.any() else None,
         "n_overlap_forest": int(forest.sum()),
         "n_overlap_forest_not_degraded": int(not_deg.sum()),
+        "n_intact": int(intact.sum()),
+        "n_degraded_estimated": int(deg_est.sum()),
         "metrics_forest": _metrics(on_grid[forest], agbd[forest]) if forest.any() else {},
         "metrics_forest_not_degraded": _metrics(on_grid[not_deg], agbd[not_deg]) if not_deg.any() else {},
+        "metrics_intact": _metrics(on_grid[intact], agbd[intact]) if intact.any() else {},
+        "metrics_degraded_estimated": _metrics(on_grid[deg_est], agbd[deg_est]) if deg_est.any() else {},
         "note": ("benchmark: referencia global vs mapa do modelo, PAREADO nos mesmos pixels; "
                  "coverage_map_over_reference mostra quanto da area da referencia o mapa cobre; "
                  "nao e validacao"),
@@ -113,12 +121,17 @@ def main() -> int:
     plt.colorbar(im, ax=ax, fraction=0.046, pad=0.02, label="Mg/ha")
     ax = axes[1, 0]
     ax.scatter(on_grid[forest], agbd[forest], s=4, alpha=0.3, color="#2b6cb0")
+    ax.scatter(on_grid[deg_est], agbd[deg_est], s=6, alpha=0.55, color="#dd6b20",
+               label="degradado (estimado)")
+    ax.legend(fontsize=8)
     lim = [0, max(320, float(np.nanmax(on_grid[forest])) if forest.any() else 320)]
     ax.plot(lim, lim, "k--", lw=1); ax.set_xlim(lim); ax.set_ylim(lim)
     ax.set_xlabel(f"{args.label} (Mg/ha)"); ax.set_ylabel("Modelo (Mg/ha)")
     ax.set_title("Dispersão (pixels de floresta)"); ax.grid(alpha=0.25)
     ax = axes[1, 1]; ax.axis("off")
     m = summary["metrics_forest"]
+    mi = summary.get("metrics_intact", {})
+    md = summary.get("metrics_degraded_estimated", {})
     txt = (f"Pixels floresta: {summary['n_overlap_forest']}\n"
            f"Cobertura do mapa: {summary['coverage_map_over_reference']*100:.1f}%\n"
            f"{args.label} toda área: {summary['reference_mean_all_valid']:.1f}\n"
@@ -129,6 +142,8 @@ def main() -> int:
            f"MAE: {m.get('mae', float('nan')):.1f}\n"
            f"R2: {m.get('r2', float('nan')):.2f}\n"
            f"Spearman: {m.get('spearman', float('nan')):.2f}\n\n"
+           f"Intactos: n={summary.get('n_intact', 0)} viés {mi.get('bias', float('nan')):+.1f}\n"
+           f"Degradados: n={summary.get('n_degraded_estimated', 0)} viés {md.get('bias', float('nan')):+.1f}\n\n"
            "Benchmark pareado (não é validação de campo)")
     ax.text(0.02, 0.98, txt, va="top", fontsize=11, family="monospace"); ax.set_title("Resumo")
     fig.suptitle(f"Benchmark: {args.label} vs mapa do modelo (PAR, 5 km)", fontsize=13)

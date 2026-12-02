@@ -25,7 +25,7 @@ from rasterio.windows import from_bounds
 
 from biomass_model.features import sample_raster
 
-MAP = "data/processed/validation_base/par2018_agb_5km.tif"
+MAP = "data/processed/validation_base/par2018_agb_5km_degrad.tif"
 EBA = "data/raw/references/eba/biomass_Mgha_WGS84.tif"
 GEDI = "data/processed/benchmark/gedi_par_5km.csv"
 OUT = Path("data/reference/benchmark/diagnostico_suporte.json")
@@ -53,9 +53,11 @@ def _read_map():
         agbd = ds.read(1, masked=True).filled(np.nan).astype("float64")
         cls = ds.read(6, masked=True).filled(np.nan)
         deg = ds.read(5, masked=True).filled(np.nan)
+        state = (ds.read(10, masked=True).filled(np.nan) if ds.count >= 10
+                 else np.zeros((ds.height, ds.width)))
         transform, crs, bounds = ds.transform, ds.crs, ds.bounds
         shape = (ds.height, ds.width)
-    return agbd, cls, deg, transform, crs, bounds, shape
+    return agbd, cls, deg, state, transform, crs, bounds, shape
 
 
 def _read_eba_window(crs, bounds):
@@ -84,7 +86,7 @@ def _sample_native(arr, transform, lon, lat):
     return out
 
 
-def diagnostico_eba(agbd, cls, transform, crs, bounds, shape,
+def diagnostico_eba(agbd, cls, state, transform, crs, bounds, shape,
                     eba_native, win_transform, ref_crs, ref_res_m):
     # (1) EBA reprojetado para a grade 30 m (bilinear) = comparacao pareada pixel a pixel
     eba_on_30 = np.full(shape, np.nan, dtype="float32")
@@ -96,6 +98,8 @@ def diagnostico_eba(agbd, cls, transform, crs, bounds, shape,
     forest = np.isfinite(agbd) & np.isin(cls, [3, 4])
     paired30 = forest & np.isfinite(eba_on_30)
     eba_all_30 = np.isfinite(eba_on_30)
+    intact = paired30 & (np.asarray(state) == 1)
+    deg_est = paired30 & (np.asarray(state) == 2)
 
     # (2) EBA no suporte nativo (~250 m): agregar o nosso mapa para a grade do EBA
     agbd0 = np.where(np.isfinite(agbd), agbd, 0.0).astype("float32")
@@ -126,6 +130,8 @@ def diagnostico_eba(agbd, cls, transform, crs, bounds, shape,
         "eba_mean_toda_area_valida": float(eba_valid.mean()),
         "eba_median_toda_area_valida": float(np.median(eba_valid)),
         "pareado_30m": _metrics(eba_on_30[paired30], agbd[paired30]),
+        "pareado_intact": _metrics(eba_on_30[intact], agbd[intact]) if intact.any() else {},
+        "pareado_degraded": _metrics(eba_on_30[deg_est], agbd[deg_est]) if deg_est.any() else {},
         "pareado_nativo_250m": native_metrics,
         "nota": ("pareado_30m compara os MESMOS pixels; pareado_nativo agrega o mapa 30m "
                  "ao suporte do EBA. EBA e benchmark, nao campo."),
@@ -136,11 +142,12 @@ def diagnostico_gedi(agbd, eba_native, win_transform):
     g = pd.read_csv(GEDI)
     lon = g["lon_lowestmode"].to_numpy(float)
     lat = g["lat_lowestmode"].to_numpy(float)
-    vals = sample_raster(MAP, lon, lat, indexes=[1, 4, 5, 6], resampling=Resampling.nearest)
+    vals = sample_raster(MAP, lon, lat, indexes=[1, 4, 5, 6, 10], resampling=Resampling.nearest)
     g["our_agbd"] = vals[:, 0]
     g["our_ndfi"] = vals[:, 1]
     g["our_degraded"] = vals[:, 2]
     g["our_class"] = vals[:, 3]
+    g["our_state"] = vals[:, 4]
     g["eba_agbd"] = _sample_native(eba_native, win_transform, lon, lat)
 
     gedi_ok = np.isfinite(g["agbd"]) & (g["agbd"] >= 0)
@@ -149,6 +156,8 @@ def diagnostico_gedi(agbd, eba_native, win_transform):
     excluded = gedi_ok & ~our_ok
     forest = paired & g["our_class"].isin([3, 4])
     degrade0 = forest & g["degrade_zero"].astype(bool)
+    intact = paired & (g["our_state"] == 1)
+    deg_est = paired & (g["our_state"] == 2)
 
     model_valid_mean = float(np.nanmean(agbd[np.isfinite(agbd)]))
 
@@ -180,6 +189,10 @@ def diagnostico_gedi(agbd, eba_native, win_transform):
         "model_mean_no_mapa_todo": model_valid_mean,
         "model_mean_nos_footprints": float(g.loc[paired, "our_agbd"].mean()),
         "pareado": _metrics(g.loc[paired, "agbd"], g.loc[paired, "our_agbd"]),
+        "pareado_intact": _metrics(g.loc[intact, "agbd"], g.loc[intact, "our_agbd"])
+        if intact.any() else {},
+        "pareado_degraded": _metrics(g.loc[deg_est, "agbd"], g.loc[deg_est, "our_agbd"])
+        if deg_est.any() else {},
         "pareado_forest_degrade0": _metrics(g.loc[degrade0, "agbd"], g.loc[degrade0, "our_agbd"]),
         "tres_vias_mesmos_footprints": three_metrics,
         "nota": "todos os meandros usam os MESMOS footprints do conjunto indicado",
@@ -187,12 +200,12 @@ def diagnostico_gedi(agbd, eba_native, win_transform):
 
 
 def main() -> int:
-    agbd, cls, deg, transform, crs, bounds, shape = _read_map()
+    agbd, cls, deg, state, transform, crs, bounds, shape = _read_map()
     eba_native, win_transform, ref_crs, ref_res_m = _read_eba_window(crs, bounds)
     out = {
         "map": MAP,
         "map_valid_pixels": int(np.isfinite(agbd).sum()),
-        "eba": diagnostico_eba(agbd, cls, transform, crs, bounds, shape,
+        "eba": diagnostico_eba(agbd, cls, state, transform, crs, bounds, shape,
                                eba_native, win_transform, ref_crs, ref_res_m),
         "gedi": diagnostico_gedi(agbd, eba_native, win_transform),
     }

@@ -101,7 +101,7 @@ regenerado.
 ## 7. Testes e arquivos
 
 - Testes: `tests/test_contract.py` (contrato + EVI), `tests/test_train_field.py` (flags);
-  suíte **141 passed**.
+  suíte **147 passed**.
 - `src/biomass_model/contract.py`, `inference/map.py`, `training/inference.py`,
   `training/field.py`.
 - `tools/check_train_map_parity.py`; `data/reference/audit/parity_par2018.csv`/`.json`.

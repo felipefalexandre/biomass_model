@@ -51,12 +51,13 @@ def main() -> int:
     g = pd.read_csv(args.gedi)
     lon = g["lon_lowestmode"].to_numpy(float)
     lat = g["lat_lowestmode"].to_numpy(float)
-    vals = sample_raster(args.map, lon, lat, indexes=[1, 4, 5, 6],
+    vals = sample_raster(args.map, lon, lat, indexes=[1, 4, 5, 6, 10],
                          resampling=Resampling.nearest)
     g["our_agbd"] = vals[:, 0]
     g["our_ndfi"] = vals[:, 1]
     g["our_degraded"] = vals[:, 2]
     g["our_class"] = vals[:, 3]
+    g["our_state"] = vals[:, 4]
 
     with rasterio.open(args.map) as ds:
         bounds, crs, agbd_map = ds.bounds, ds.crs, ds.read(1, masked=True).filled(np.nan)
@@ -68,11 +69,15 @@ def main() -> int:
     deg0 = forest & g["degrade_zero"].astype(bool)
 
     excluded = gedi_ok & ~our_ok
+    intact = valid & (g["our_state"] == 1)
+    deg_est = valid & (g["our_state"] == 2)
     summary = {
         "n_footprints": int(len(g)),
         "n_gedi_valid": int(gedi_ok.sum()),
         "n_with_model_agb": int(valid.sum()),
         "n_model_excluded": int(excluded.sum()),
+        "n_intact": int(intact.sum()),
+        "n_degraded_estimated": int(deg_est.sum()),
         "n_degraded": int((g["our_degraded"] > 0.5).sum()),
         "gedi_mean_all_valid": float(g.loc[gedi_ok, "agbd"].mean()),
         "gedi_mean_paired": float(g.loc[valid, "agbd"].mean()) if valid.any() else None,
@@ -80,9 +85,12 @@ def main() -> int:
         "gedi_median_excluded": float(g.loc[excluded, "agbd"].median()) if excluded.any() else None,
         "metrics_all": _metrics(g.loc[valid, "agbd"], g.loc[valid, "our_agbd"]) if valid.any() else {},
         "metrics_forest": _metrics(g.loc[forest, "agbd"], g.loc[forest, "our_agbd"]) if forest.any() else {},
+        "metrics_intact": _metrics(g.loc[intact, "agbd"], g.loc[intact, "our_agbd"]) if intact.any() else {},
+        "metrics_degraded_estimated": _metrics(g.loc[deg_est, "agbd"], g.loc[deg_est, "our_agbd"])
+        if deg_est.any() else {},
         "metrics_forest_degrade0": _metrics(g.loc[deg0, "agbd"], g.loc[deg0, "our_agbd"]) if deg0.any() else {},
         "note": ("benchmark (GEDI L4A 2019-2023) vs mapa 2018; comparacao PAREADA por footprint; "
-                 "nao e validacao de campo"),
+                 "AGB degradada experimental; nao e validacao de campo"),
     }
     out_csv = Path(args.out_csv); out_csv.parent.mkdir(parents=True, exist_ok=True)
     g.to_csv(out_csv, index=False, encoding="utf-8")
@@ -104,6 +112,8 @@ def main() -> int:
     ax = axes[0, 1]
     ax.scatter(g.loc[forest, "agbd"], g.loc[forest, "our_agbd"], s=10, alpha=0.5,
                color="#2b6cb0", label="classe 3/4")
+    ax.scatter(g.loc[deg_est, "agbd"], g.loc[deg_est, "our_agbd"], s=14, alpha=0.7,
+               color="#dd6b20", label="degradado (estimado)")
     ax.scatter(g.loc[~our_ok & gedi_ok, "agbd"], np.zeros((~our_ok & gedi_ok).sum()),
                s=10, alpha=0.4, color="#c53030", label="excluído pelo modelo")
     lim = [0, max(320, float(g.loc[gedi_ok, "agbd"].max()))]
@@ -121,6 +131,8 @@ def main() -> int:
 
     ax = axes[1, 1]; ax.axis("off")
     m = summary["metrics_forest"]
+    mi = summary["metrics_intact"]
+    md = summary["metrics_degraded_estimated"]
     txt = (
         f"Footprints: {summary['n_footprints']}\n"
         f"GEDI válido: {summary['n_gedi_valid']}\n"
@@ -130,10 +142,10 @@ def main() -> int:
         f"Modelo médio (pareado): {m.get('pred_mean', float('nan')):.1f}\n"
         f"Excluídos, GEDI médio: {summary['gedi_mean_excluded']:.1f}\n"
         f"viés (modelo-GEDI): {m.get('bias', float('nan')):+.1f} Mg/ha\n"
-        f"RMSE: {m.get('rmse', float('nan')):.1f}\n"
-        f"MAE: {m.get('mae', float('nan')):.1f}\n"
-        f"R2: {m.get('r2', float('nan')):.2f}\n"
-        f"Spearman: {m.get('spearman', float('nan')):.2f}\n\n"
+        f"RMSE: {m.get('rmse', float('nan')):.1f}  MAE: {m.get('mae', float('nan')):.1f}\n"
+        f"R2: {m.get('r2', float('nan')):.2f}  Spearman: {m.get('spearman', float('nan')):.2f}\n\n"
+        f"Intactos: n={summary['n_intact']}  viés {mi.get('bias', float('nan')):+.1f}\n"
+        f"Degradados: n={summary['n_degraded_estimated']}  viés {md.get('bias', float('nan')):+.1f}\n\n"
         "Comparação pareada (mesmos footprints)\n(não é validação de campo)"
     )
     ax.text(0.02, 0.98, txt, va="top", fontsize=10, family="monospace")

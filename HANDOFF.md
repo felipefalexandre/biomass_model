@@ -688,3 +688,19 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   mesma máscara (15.055). Benchmarks de `docs/93/94/96` usam 185,8; sinal não muda, magnitudes a
   recalcular.
 - Testes: **141 passed**. Detalhes: `docs/97`.
+
+### 11.36 AGB degradada experimental (NDFI + trajetória temporal) (2026-12-02)
+
+- **Decisão (ADR-0036, substitui parcialmente ADR-0035):** não mascarar degradação; estimar
+  `agbd = agbd_intacta * retencao(severidade_ndfi, estado_temporal)`.
+- `degradation.py`: severidade ancorada no limiar 0,55; estado por MapBiomas t-1/t/t+1
+  (intact/degraded/recovering/deforested_next/outside); `r_min=0,10`, `alpha=1,0` (premissa,
+  configurável); classes 4 sem desconto NDFI; `deforested_next` excluído por ora.
+- Mapa novo `par2018_agb_5km_degrad.tif` (12 bandas; 1-6 antigas): **15.048 intactos**,
+  **1.014 degradados estimados**, 404 desmatados em t+1, 12.434 fora. Intacto ~190, degradado
+  **105,9** (potencial 203 × retenção ~0,52).
+- **Comparações refeitas (docs/98):** GEDI n=858 viés **+75,5**, r **+0,20**; EBA n=15.673 viés
+  **+107,5**, r **+0,20**. Antes (mascarado): GEDI +71,1 (r −0,15), EBA +105,9 (r −0,05).
+  **Ordenação melhorou** (r positivo); viés de nível no intacto continua alto (treino de floresta
+  cheia numa paisagem degradada).
+- Testes: **147 passed**. Detalhes: `docs/98`, `docs/97`.
