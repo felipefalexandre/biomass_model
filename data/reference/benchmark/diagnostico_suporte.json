@@ -1,0 +1,127 @@
+{
+  "map": "data/processed/validation_base/par2018_agb_5km.tif",
+  "map_valid_pixels": 15055,
+  "eba": {
+    "eba_res_m_aprox": 249.9504738804507,
+    "n_eba_native_cells": 420,
+    "eba_native_valid": 420,
+    "n_30m_eba_valid": 28220,
+    "cobertura_nosso_sobre_eba": 0.5209780297661233,
+    "eba_mean_toda_area_valida": 51.30809539698419,
+    "eba_median_toda_area_valida": 34.03500175476074,
+    "pareado_30m": {
+      "n": 14702,
+      "obs_mean": 80.00371746520025,
+      "pred_mean": 185.8587425262032,
+      "bias": 105.85502506100293,
+      "rmse": 115.50839391138719,
+      "mae": 105.93289303208773,
+      "r2": -5.653705250658135,
+      "pearson": -0.049047613255883325,
+      "spearman": -0.040277459409788226
+    },
+    "pareado_nativo_250m": {
+      "frac50": {
+        "valid_fraction_min": 0.5,
+        "n": 216,
+        "obs_mean": 82.34185214616635,
+        "pred_mean": 185.85285716586642,
+        "bias": 103.51100501970008,
+        "rmse": 114.68890508712026,
+        "mae": 103.58394047728291,
+        "r2": -4.573446668929359,
+        "pearson": -0.04579357971291692,
+        "spearman": -0.05587231804151226
+      },
+      "frac80": {
+        "valid_fraction_min": 0.8,
+        "n": 179,
+        "obs_mean": 90.69290527684728,
+        "pred_mean": 185.31706953847873,
+        "bias": 94.62416426163146,
+        "rmse": 106.39282908635607,
+        "mae": 94.71217576351911,
+        "r2": -3.8708815259150153,
+        "pearson": 0.005444359587822159,
+        "spearman": 0.014841085514615111
+      }
+    },
+    "nota": "pareado_30m compara os MESMOS pixels; pareado_nativo agrega o mapa 30m ao suporte do EBA. EBA e benchmark, nao campo."
+  },
+  "gedi": {
+    "n_footprints": 1378,
+    "n_gedi_valid": 1378,
+    "n_pareado": 817,
+    "n_excluido_pelo_mapa": 561,
+    "gedi_mean_todos_validos": 72.26027541557337,
+    "gedi_mean_pareado": 115.59675207032944,
+    "gedi_mean_excluido": 9.148151659894758,
+    "gedi_median_excluido": 0.68522316,
+    "model_mean_no_mapa_todo": 185.84218895543813,
+    "model_mean_nos_footprints": 186.72843040363588,
+    "pareado": {
+      "n": 817,
+      "obs_mean": 115.59675207032944,
+      "pred_mean": 186.72843040363588,
+      "bias": 71.13167833330644,
+      "rmse": 124.864707758213,
+      "mae": 105.7850176977758,
+      "r2": -0.5334461226589216,
+      "pearson": -0.15005940150010802,
+      "spearman": -0.15954419804690267
+    },
+    "pareado_forest_degrade0": {
+      "n": 703,
+      "obs_mean": 119.15750737533308,
+      "pred_mean": 186.4609506750853,
+      "bias": 67.3034432997522,
+      "rmse": 125.72625425984936,
+      "mae": 105.5896121812756,
+      "r2": -0.45236707720679736,
+      "pearson": -0.1591513112361403,
+      "spearman": -0.16528537003205276
+    },
+    "tres_vias_mesmos_footprints": {
+      "n": 794,
+      "eba_vs_gedi": {
+        "n": 794,
+        "obs_mean": 115.67733239402915,
+        "pred_mean": 84.83124701502341,
+        "bias": -30.846085379005746,
+        "rmse": 105.5505514242223,
+        "mae": 74.64906212875464,
+        "r2": -0.0924995935303321,
+        "pearson": 0.24756441741632915,
+        "spearman": 0.31083172079177324
+      },
+      "eba_vs_modelo": {
+        "n": 794,
+        "obs_mean": 84.83124701502341,
+        "pred_mean": 186.72712563387392,
+        "bias": 101.89587861885052,
+        "rmse": 113.98456950787778,
+        "mae": 101.94281204041066,
+        "r2": -4.231427844450773,
+        "pearson": -0.044412048689692084,
+        "spearman": -0.05138229040723274
+      },
+      "gedi_vs_modelo": {
+        "n": 794,
+        "obs_mean": 115.67733239402915,
+        "pred_mean": 186.72712563387392,
+        "bias": 71.04979323984477,
+        "rmse": 124.87618968975825,
+        "mae": 105.67329573785229,
+        "r2": -0.5291833071611836,
+        "pearson": -0.14103669316489828,
+        "spearman": -0.14817920847846644
+      },
+      "means": {
+        "gedi": 115.67733239402915,
+        "eba": 84.83124701502341,
+        "modelo": 186.72712563387392
+      }
+    },
+    "nota": "todos os meandros usam os MESMOS footprints do conjunto indicado"
+  }
+}

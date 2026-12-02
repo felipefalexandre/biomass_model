@@ -4,7 +4,10 @@
   "n_with_model_agb": 817,
   "n_model_excluded": 561,
   "n_degraded": 65,
-  "gedi_mean": 72.26027541557337,
+  "gedi_mean_all_valid": 72.26027541557337,
+  "gedi_mean_paired": 115.59675207032944,
+  "gedi_mean_excluded": 9.148151659894758,
+  "gedi_median_excluded": 0.68522316,
   "metrics_all": {
     "n": 817,
     "bias": 71.13167833330644,
@@ -38,5 +41,5 @@
     "obs_mean": 119.15750737533308,
     "pred_mean": 186.4609506750853
   },
-  "note": "benchmark (GEDI L4A 2019-2023) vs mapa 2018; nao e validacao de campo"
+  "note": "benchmark (GEDI L4A 2019-2023) vs mapa 2018; comparacao PAREADA por footprint; nao e validacao de campo"
 }

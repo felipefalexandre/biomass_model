@@ -4,6 +4,11 @@
   "reference_res_m_approx": 249.9504738804507,
   "map": "data\\processed\\validation_base\\par2018_agb_5km.tif",
   "n_pixels_map": 28900,
+  "map_valid_pixels": 15055,
+  "reference_valid_pixels": 28220,
+  "coverage_map_over_reference": 0.5209780297661233,
+  "reference_mean_all_valid": 51.5180549621582,
+  "reference_median_all_valid": 34.83818817138672,
   "n_overlap_forest": 14702,
   "n_overlap_forest_not_degraded": 14702,
   "metrics_forest": {
@@ -32,5 +37,5 @@
     "ref_median": 70.48088073730469,
     "pred_median": 186.4517059326172
   },
-  "note": "benchmark: referencia global vs mapa do modelo; nao e validacao"
+  "note": "benchmark: referencia global vs mapa do modelo, PAREADO nos mesmos pixels; coverage_map_over_reference mostra quanto da area da referencia o mapa cobre; nao e validacao"
 }

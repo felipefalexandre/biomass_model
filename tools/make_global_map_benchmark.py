@@ -71,15 +71,24 @@ def main() -> int:
 
     forest = np.isfinite(on_grid) & np.isfinite(agbd) & np.isin(cls, [3, 4])
     not_deg = forest & ~(deg > 0.5)
+    ref_valid = np.isfinite(on_grid)
     summary = {
         "reference": str(args.reference), "reference_res_deg": ref_res,
         "reference_res_m_approx": float(ref_res * 111_320.0),
         "map": str(args.map), "n_pixels_map": int(agbd.size),
+        "map_valid_pixels": int(np.isfinite(agbd).sum()),
+        "reference_valid_pixels": int(ref_valid.sum()),
+        "coverage_map_over_reference": float(np.isfinite(agbd[ref_valid]).mean())
+        if ref_valid.any() else None,
+        "reference_mean_all_valid": float(on_grid[ref_valid].mean()) if ref_valid.any() else None,
+        "reference_median_all_valid": float(np.median(on_grid[ref_valid])) if ref_valid.any() else None,
         "n_overlap_forest": int(forest.sum()),
         "n_overlap_forest_not_degraded": int(not_deg.sum()),
         "metrics_forest": _metrics(on_grid[forest], agbd[forest]) if forest.any() else {},
         "metrics_forest_not_degraded": _metrics(on_grid[not_deg], agbd[not_deg]) if not_deg.any() else {},
-        "note": "benchmark: referencia global vs mapa do modelo; nao e validacao",
+        "note": ("benchmark: referencia global vs mapa do modelo, PAREADO nos mesmos pixels; "
+                 "coverage_map_over_reference mostra quanto da area da referencia o mapa cobre; "
+                 "nao e validacao"),
     }
     out_csv = Path(args.out_csv); out_csv.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame([{"label": args.label, "n": summary["n_overlap_forest"],
@@ -111,14 +120,16 @@ def main() -> int:
     ax = axes[1, 1]; ax.axis("off")
     m = summary["metrics_forest"]
     txt = (f"Pixels floresta: {summary['n_overlap_forest']}\n"
-           f"{args.label} médio: {m.get('ref_mean', float('nan')):.1f}\n"
+           f"Cobertura do mapa: {summary['coverage_map_over_reference']*100:.1f}%\n"
+           f"{args.label} toda área: {summary['reference_mean_all_valid']:.1f}\n"
+           f"{args.label} pareado: {m.get('ref_mean', float('nan')):.1f}\n"
            f"Modelo médio: {m.get('pred_mean', float('nan')):.1f}\n"
            f"viés: {m.get('bias', float('nan')):+.1f}\n"
            f"RMSE: {m.get('rmse', float('nan')):.1f}\n"
            f"MAE: {m.get('mae', float('nan')):.1f}\n"
            f"R2: {m.get('r2', float('nan')):.2f}\n"
            f"Spearman: {m.get('spearman', float('nan')):.2f}\n\n"
-           "Benchmark (não é validação de campo)")
+           "Benchmark pareado (não é validação de campo)")
     ax.text(0.02, 0.98, txt, va="top", fontsize=11, family="monospace"); ax.set_title("Resumo")
     fig.suptitle(f"Benchmark: {args.label} vs mapa do modelo (PAR, 5 km)", fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.96))

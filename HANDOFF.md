@@ -655,3 +655,19 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Manifesto: `data/reference/audit/folds_manifest.csv`/json (35/35 e 29/29 OOF).
 - **Métricas de clima com n=12 (docs/88–91) ficam superadas**; recomputar com os folds congelados.
 - Testes: **135 passed**. Detalhes: `docs/95`.
+
+### 11.34 Benchmarks pareados e teste de suporte (2026-12-02)
+
+- **GEDI:** comparação válida é pareada por footprint — **115,6 vs 186,7** (viés **+71,1**).
+  O antigo "72,3 vs 186,7" misturava populações: os **561 footprints excluídos** pelo mapa têm
+  GEDI médio **9,1** (mediana 0,7) — são áreas desmatadas/degradadas.
+- **EBA:** já era pareado pixel a pixel; agregar o mapa ao suporte nativo (~250 m) mantém viés
+  **+95 a +106** (não é artefato de resolução). Cobertura do mapa sobre o EBA: **52,1%**; EBA em
+  toda a área 51,5 (mediana 34,8) vs 80,0 nos pixels pareados.
+- **3 vias nos mesmos 794 footprints:** GEDI 115,7; EBA 84,8; modelo 186,7. Viés modelo: **+71
+  (GEDI)** e **+102 (EBA)**. As duas referências divergem entre si (**−30,8**; r=0,25).
+- Sinal robusto: o modelo superestima e não ordena; o gargalo é representatividade/suporte do
+  treino, não o método de comparação.
+- Artefatos: `tools/benchmark_support_diagnostic.py`,
+  `data/reference/benchmark/diagnostico_suporte.json`, `benchmark_gedi_pareado.csv`; figuras
+  atualizadas com médias pareadas. Detalhes: `docs/96`.

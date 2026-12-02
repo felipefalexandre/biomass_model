@@ -3,6 +3,11 @@
 **Status:** benchmark executado. O mapa de 2018 está **muito acima** do GEDI L4A (2019–2023) na
 área de Paragominas e **não ordena** os footprints. É um **benchmark**, não validação de campo.
 
+> **Correção (docs/96):** a comparação válida é **pareada por footprint**: GEDI **115,6** vs
+> modelo **186,7** (viés **+71,1**). O valor **72,3** é a média de *todos* os 1.378 footprints e
+> inclui **561 pontos desmatados/degradados** (GEDI médio 9,1; mediana 0,7) que o mapa exclui —
+> não deve ser comparado com o modelo nos 817 pareados.
+
 ## 1. Dados
 
 - **Mapa do modelo:** `par2018_agb_5km.tif` (30 m, PAR 2018, `amazon_maraca`), área ~5,1 km.
@@ -19,7 +24,9 @@
 | `degrade_flag=0` | 703 | 119,2 | 186,5 | +67,3 | 125,7 | 105,6 | −0,45 | −0,17 |
 
 - **1.378 footprints** válidos; **817** têm AGB do modelo; **561 (41%)** foram **excluídos** pelo
-  modelo (fora de classe 3/4 ou degradados). GEDI médio global: **72,3 Mg/ha**.
+  modelo (fora de classe 3/4 ou degradados). GEDI médio: **72,3** em todos, **115,6** nos 817
+  pareados e **9,1** (mediana 0,7) nos 561 excluídos. Ver `docs/96` para a decomposição e o
+  teste de 3 vias (EBA × GEDI × modelo nos mesmos footprints).
 - O modelo fica numa faixa estreita (~180–200) enquanto o GEDI vai de 0 a ~650.
 
 ## 3. Leitura

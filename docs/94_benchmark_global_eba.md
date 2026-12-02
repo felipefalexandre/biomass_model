@@ -3,6 +3,11 @@
 **Status:** benchmark executado. O mapa do modelo (~186 Mg/ha) está **muito acima** do EBA
 (~80 Mg/ha) na mesma área e **não correlaciona** com ele. Coerente com o GEDI (docs/93).
 
+> **Verificação de suporte (docs/96):** a comparação já é **pareada pixel a pixel** (só onde o
+> mapa tem valor e classe 3/4). Agregar o mapa ao suporte nativo do EBA (~250 m) mantém o viés
+> em **+95 a +106** — não é artefato de resolução. O mapa cobre **52,1%** da área válida do EBA;
+> em toda a área do EBA a média é 51,5 (mediana 34,8), e nos pixels pareados é 80,0.
+
 ## 1. Dados
 
 - **EBA** — Zenodo `10.5281/zenodo.7647491`, `biomass_Mgha_WGS84.tif`, mapa de AGB da Amazônia
