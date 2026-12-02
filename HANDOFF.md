@@ -590,3 +590,13 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Clima é regional (0,1°) e não resolve intra-sítio/degradacao; gargalo segue o treino.
 - Artefatos: `docs/figuras/recalibracao_clima.png`, `data/reference/climate/recalibracao_clima.csv`.
 - Testes: **132 passed**. Detalhes: `docs/89`.
+
+### 11.28 Clima no Cerrado e síntese (2026-12-02)
+
+- `cerrado_clim` (29 linhas, +6 features de chuva): CV R² **−0,239** vs base **+0,038**;
+  RMSE 9,06 vs 7,99. Clima **piora** a CV (overfit com 29 linhas). Não promovido.
+- Síntese: clima não melhora CV em nenhum bioma; no Amazonas externo há ganho marginal
+  (FN viés −1,2; PAR +123,1; RMSE 130,2). Gargalo segue treino (sem degradados).
+- Artefatos: `docs/figuras/recalibracao_clima_biomas.png`,
+  `data/reference/climate/recalibracao_clima_biomas.csv`.
+- Detalhes: `docs/90`.
