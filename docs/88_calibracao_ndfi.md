@@ -28,10 +28,26 @@ NDFI multi-temporal.
 A adoção de **0,55** é praticamente o ótimo e fica coerente com as âncoras multi-temporais
 (degradado p50 ≈ 0,35; intacto p50 ≈ 0,82; `docs/86`).
 
+### 2.1 Recalibração multi-temporal (subconjunto)
+
+5 parcelas FN mais íntegras e 5 PAR mais degradadas (NDFI multi-temporal, estatística median):
+
+| Grupo | NDFI (média da janela) p50 | NDFI (mediana da janela) p50 |
+|---|---:|---:|
+| FN (intacto) | 0,907 | 0,915 |
+| PAR (degradado) | **0,127** | **0,626** (0,354–0,720) |
+
+A separação é **perfeita** nessa amostra (balanced acc 1,0), mas o limiar ótimo **depende da
+estatística**: ~0,17 (média) ou ~0,72 (mediana). Como a amostra foi **extrema** (melhores FN ×
+piores PAR), o limiar fica **enviesado** — não serve como default global.
+
 ## 3. Decisão
 
-- Default do `annual-map --ndfi-threshold` passa a **0,55**.
+- Default do `annual-map --ndfi-threshold` = **0,55** (calibração representativa de data única,
+  71 parcelas). A amostra multi-temporal extrema **não** alterou o default.
 - A regra continua **só classe 3 (floresta)**; Cerrado (classe 4) não usa esse limiar.
+- Própria recalibração multi-temporal exige **amostra representativa** do gradiente de
+  degradação (não os extremos) e/ou **rótulos de campo**; fica como próximo passo.
 
 ## 4. Limitações
 

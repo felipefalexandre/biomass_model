@@ -574,4 +574,7 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Ótimo **0,551** (adoção **0,55**): balanced acc 0,894; recall degradado 0,95; especificidade
   íntegro 0,84 (TP 38, FP 5, TN 26, FN 2).
 - Default do `annual-map --ndfi-threshold` = **0,55**. Recalibrar com multi-temporal e Cerrado.
+- Recalibração multi-temporal (5 FN mais íntegras × 5 PAR mais degradadas): separação perfeita
+  (FN 0,91; PAR média 0,13 / mediana 0,63), mas limiar ótimo **enviesado** pela seleção extrema
+  (0,17 na média, 0,72 na mediana); default mantido em 0,55.
 - Testes: **130 passed**. Detalhes: `docs/88`.
