@@ -88,6 +88,30 @@ def test_train_field_model_ridge(tmp_path):
     assert (tmp_path / "ridge.joblib").exists()
 
 
+def test_predict_field_model_flags(tmp_path):
+    frame = _feature_table()
+    frame["mapbiomas_class"] = 3
+    csv = tmp_path / "features.csv"
+    frame.to_csv(csv, index=False)
+    train_field_model(
+        csv, tmp_path / "model", block_size_m=100_000, buffer_m=20_000,
+        n_estimators=30, min_samples_leaf=1, min_test=3, use_categoricals=False,
+    )
+    pred_in = frame.copy()
+    pred_in.loc[0, "ls_ndvi"] = np.nan
+    pred_in.loc[1, "mapbiomas_class"] = 15
+    out = tmp_path / "preds.csv"
+    summary = predict_field_model(tmp_path / "model.joblib", pred_in, out)
+    d = pd.read_csv(out)
+    assert bool(d.loc[0, "nodata_flag"]) is True
+    assert np.isnan(d.loc[0, "pred"])
+    assert bool(d.loc[1, "outside_domain_flag"]) is True
+    assert np.isnan(d.loc[1, "pred"])
+    assert summary["n_nodata"] == 1
+    assert summary["n_outside_domain"] == 1
+    assert "extrapolation_flag" in d.columns
+
+
 def test_predict_field_model(tmp_path):
     csv = tmp_path / "features.csv"
     _feature_table().to_csv(csv, index=False)

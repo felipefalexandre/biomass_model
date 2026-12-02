@@ -70,6 +70,25 @@ def _encode_categoricals(cells: pd.DataFrame, levels: dict) -> pd.DataFrame:
     return cells
 
 
+def _add_evi(cells: pd.DataFrame) -> pd.DataFrame:
+    """Adiciona ``s2_evi`` a partir das bandas (mesma formula do caminho tabular).
+
+    O raster anual nao traz EVI, mas o modelo campo-first usa ``s2_evi``; derivar de
+    nir/red/blue mantem a paridade treino<->mapa. Se as bandas nao existirem, nao faz nada.
+    """
+    needed = {"s2_nir", "s2_red", "s2_blue"}
+    if not needed <= set(cells.columns):
+        return cells
+    nir = pd.to_numeric(cells["s2_nir"], errors="coerce").to_numpy(dtype="float64")
+    red = pd.to_numeric(cells["s2_red"], errors="coerce").to_numpy(dtype="float64")
+    blue = pd.to_numeric(cells["s2_blue"], errors="coerce").to_numpy(dtype="float64")
+    denom = nir + 6 * red - 7.5 * blue + 1
+    with np.errstate(divide="ignore", invalid="ignore"):
+        evi = np.where(denom != 0, 2.5 * (nir - red) / denom, np.nan)
+    cells["s2_evi"] = evi.astype("float32")
+    return cells
+
+
 def _block_mean(arr: np.ndarray, nb: int, block: int) -> np.ndarray:
     """Média de blocos block×block; ignora NaN; usa o canto superior esquerdo."""
     out = np.full((nb, nb), np.nan, dtype="float32")
@@ -100,6 +119,7 @@ def _mb_history(mapbiomas_dir: Path, lon: np.ndarray, lat: np.ndarray,
         "mb_savanna_years": (series == 4).sum(axis=0).astype("float32"),
         "mb_changes": changes.astype("float32"),
         "mb_years_since_change": since.astype("float32"),
+        "mb_history_years": np.full(series.shape[1], float(len(years)), dtype="float32"),
     }
     return out
 
@@ -134,6 +154,7 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
     cells["mapbiomas_class"] = mapbiomas_class(mapbiomas_dir, year, lon, lat)
     for i, name in enumerate(names):
         cells[f"s2_{name}"] = data[f"s2_{name}"]
+    cells = _add_evi(cells)
     ndfi_img = ndfi_from_band_stack(_band_dict(arrays, names))
     if ndfi_img is not None:
         cells["ndfi"] = _block_mean(ndfi_img.astype("float32"), nb, block).ravel()
@@ -154,9 +175,13 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
     if isinstance(bundle, dict):
         model, feats = bundle["model"], bundle["features"]
         levels = bundle.get("categorical_levels", {}) or {}
+        contract = bundle.get("contract", {}) or {}
+        bundle_aoa = bundle.get("aoa")
     else:
         model, feats = bundle, list(bundle.feature_names_in_)
         levels = {}
+        contract = {}
+        bundle_aoa = None
     cells, meta = build_cell_features(annual_tif, dem_tif, era5_nc, mapbiomas_dir,
                                       year, block=block)
     if ndfi_raster is not None:
@@ -164,28 +189,52 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
                 "transform": meta["transform"], "crs": meta["crs"]}
         cells["ndfi"] = _ndfi_on_grid(ndfi_raster, grid)
     cells = _encode_categoricals(cells, levels)
-    X = cells.reindex(columns=feats).to_numpy(dtype="float64")
-    pred = np.clip(model.predict(X), 0, 600)
-    valid = cells["mapbiomas_class"].isin([3, 4]).to_numpy()
-    if "s2_valid_fraction" in cells:
-        valid = valid & (cells["s2_valid_fraction"].to_numpy() > 0.3)
+    from ..contract import check_features
+
+    X, finite, report = check_features(cells, feats, context="predict_map")
+    clip = contract.get("prediction_clip", [0.0, 600.0])
+    domain_classes = contract.get("domain_classes") or [3, 4]
+    pred = np.full(len(X), np.nan, dtype="float64")
+    if finite.any():
+        pred[finite] = model.predict(X[finite])
+    pred = np.clip(pred, clip[0], clip[1])
+    s2_vf = (cells["s2_valid_fraction"].to_numpy() if "s2_valid_fraction" in cells
+             else np.ones(len(cells)))
+    outside_domain = ~cells["mapbiomas_class"].isin(list(domain_classes)).to_numpy()
+    nodata = (~finite) | (s2_vf <= 0.3)
     degraded = np.zeros(len(cells), dtype=bool)
     if ndfi_threshold is not None and "ndfi" in cells:
         degraded = degradation_mask(cells["mapbiomas_class"].to_numpy(),
                                     cells["ndfi"].to_numpy(), ndfi_threshold,
                                     forest_classes=ndfi_forest_classes)
-    valid = valid & ~degraded
+    valid = ~nodata & ~outside_domain & ~degraded
     pred = np.where(valid, pred, np.nan)
     ndfi_layer = (cells["ndfi"].to_numpy() if "ndfi" in cells
                   else np.full(len(cells), np.nan))
-    s2_vf = (cells["s2_valid_fraction"].to_numpy() if "s2_valid_fraction" in cells
-             else np.ones(len(cells)))
 
     nb = int(meta["nb"])
     layers = [pred, valid.astype("float32"), s2_vf, ndfi_layer, degraded.astype("float32"),
-              cells["mapbiomas_class"].to_numpy().astype("float32")]
+              cells["mapbiomas_class"].to_numpy().astype("float32"), nodata.astype("float32")]
     names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi",
-             "degraded_mask", "mapbiomas_class"]
+             "degraded_mask", "mapbiomas_class", "nodata_mask"]
+    extra = {"feature_report": report, "prediction_clip": list(clip),
+             "n_nodata": int(nodata.sum()),
+             "n_outside_domain": int(outside_domain.sum())}
+    if bundle_aoa:
+        from ..applicability import score_aoa
+
+        aoa_inside = np.zeros(len(X), dtype=bool)
+        aoa_distance = np.full(len(X), np.nan, dtype="float64")
+        if finite.any():
+            d, inside = score_aoa(bundle_aoa, X[finite])
+            aoa_distance[finite] = d
+            aoa_inside[finite] = inside
+        aoa_inside = aoa_inside & valid
+        layers += [aoa_inside.astype("float32"), aoa_distance]
+        names += ["aoa_inside", "aoa_distance"]
+        extra.update({"aoa_threshold": float(bundle_aoa["threshold"]),
+                      "aoa_fraction": float(aoa_inside.mean()),
+                      "n_extrapolation": int((valid & ~aoa_inside).sum())})
     profile = {
         "driver": "GTiff", "width": nb, "height": nb, "count": len(layers),
         "dtype": "float32", "crs": meta["crs"], "transform": meta["transform"],
@@ -206,8 +255,8 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
         "model": str(model_path), "features": len(feats),
         "ndfi_threshold": ndfi_threshold,
         "ndfi_forest_classes": list(ndfi_forest_classes),
-        "n_degraded": int(degraded.sum()),
-        "note": "protótipo: sem IC/AOA; treinar e validar antes de uso MRV",
+        "n_degraded": int(degraded.sum()), **extra,
+        "note": "protótipo: treinar e validar antes de uso MRV",
     }
     out_path.with_suffix(".json").write_text(json.dumps(info, indent=2, ensure_ascii=False),
                                              encoding="utf-8")
@@ -242,6 +291,7 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
     cells["mapbiomas_class"] = mapbiomas_class(mapbiomas_dir, year, lon, lat)
     for i, name in enumerate(names):
         cells[f"s2_{name}"] = arr[i].ravel().astype("float32")
+    cells = _add_evi(cells)
     ndfi_img = ndfi_from_band_stack(_band_dict(arr, names))
     if ndfi_img is not None:
         cells["ndfi"] = ndfi_img.ravel()
@@ -260,40 +310,70 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
     if isinstance(bundle, dict):
         model, feats = bundle["model"], bundle["features"]
         levels = bundle.get("categorical_levels", {}) or {}
+        contract = bundle.get("contract", {}) or {}
+        bundle_aoa = bundle.get("aoa")
     else:
         model, feats = bundle, list(bundle.feature_names_in_)
         levels = {}
+        contract = {}
+        bundle_aoa = None
     cells, meta = build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir,
                                      year, res_m=res_m)
     if ndfi_raster is not None:
         cells["ndfi"] = _ndfi_on_grid(ndfi_raster, meta)
     cells = _encode_categoricals(cells, levels)
-    X = cells.reindex(columns=feats).to_numpy(dtype="float32")
-    pred = np.empty(len(X), dtype="float32")
-    for i in range(0, len(X), chunk):
-        pred[i:i + chunk] = model.predict(X[i:i + chunk])
-    pred = np.clip(pred, 0, 600)
-    valid = cells["mapbiomas_class"].isin([3, 4]).to_numpy()
+    from ..contract import check_features
+
+    X, finite, report = check_features(cells, feats, context="predict_map_30m")
+    clip = contract.get("prediction_clip", [0.0, 600.0])
+    domain_classes = contract.get("domain_classes") or [3, 4]
+    pred = np.full(len(X), np.nan, dtype="float32")
+    if finite.any():
+        for i in range(0, len(X), chunk):
+            idx = np.arange(i, min(i + chunk, len(X)))
+            sel = idx[finite[idx]]
+            if len(sel):
+                pred[sel] = model.predict(X[sel])
+    pred = np.clip(pred, clip[0], clip[1]).astype("float32")
     s2_vf = (cells["s2_valid_fraction"].to_numpy() if "s2_valid_fraction" in cells
              else np.ones(len(cells)))
-    valid = valid & (s2_vf > 0.3)
+    outside_domain = ~cells["mapbiomas_class"].isin(list(domain_classes)).to_numpy()
+    nodata = (~finite) | (s2_vf <= 0.3)
     degraded = np.zeros(len(cells), dtype=bool)
     if ndfi_threshold is not None and "ndfi" in cells:
         degraded = degradation_mask(cells["mapbiomas_class"].to_numpy(),
                                     cells["ndfi"].to_numpy(), ndfi_threshold,
                                     forest_classes=ndfi_forest_classes)
-    valid = valid & ~degraded
+    valid = ~nodata & ~outside_domain & ~degraded
     pred = np.where(valid, pred, np.nan)
     ndfi_layer = (cells["ndfi"].to_numpy() if "ndfi" in cells
                   else np.full(len(cells), np.nan))
 
     layers = [pred, valid.astype("float32"), s2_vf, ndfi_layer,
               degraded.astype("float32"),
-              cells["mapbiomas_class"].to_numpy().astype("float32")]
+              cells["mapbiomas_class"].to_numpy().astype("float32"),
+              nodata.astype("float32")]
     names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi",
-             "degraded_mask", "mapbiomas_class"]
-    extra = {}
-    if training_csv:
+             "degraded_mask", "mapbiomas_class", "nodata_mask"]
+    extra = {"feature_report": report, "prediction_clip": list(clip),
+             "n_nodata": int(nodata.sum()),
+             "n_outside_domain": int(outside_domain.sum())}
+    if bundle_aoa:
+        from ..applicability import score_aoa
+
+        aoa_inside = np.zeros(len(X), dtype=bool)
+        aoa_distance = np.full(len(X), np.nan, dtype="float32")
+        if finite.any():
+            d, inside = score_aoa(bundle_aoa, X[finite])
+            aoa_distance[finite] = d
+            aoa_inside[finite] = inside
+        aoa_inside = aoa_inside & valid
+        layers += [aoa_inside.astype("float32"), aoa_distance]
+        names += ["aoa_inside", "aoa_distance"]
+        extra.update({"aoa_threshold": float(bundle_aoa["threshold"]),
+                      "aoa_fraction": float(aoa_inside.mean()),
+                      "n_extrapolation": int((valid & ~aoa_inside).sum())})
+    elif training_csv:
         tr = pd.read_csv(training_csv)
         tr = tr[~tr["feature_na"].astype(bool)] if "feature_na" in tr else tr
         Xtr = tr.reindex(columns=feats).to_numpy(dtype="float64")

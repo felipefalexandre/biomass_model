@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from ..applicability import fit_aoa
+from ..contract import build_contract
 from ..observation_features import FEATURE_PREFIXES
 from ..uncertainty.conformal import cross_conformal
 from ..validation.spatial import assign_spatial_blocks, spatial_cv_folds
@@ -218,6 +219,10 @@ def train_field_model(
     if not np.isfinite(X).all():
         raise ValueError("features contêm NaN/inf; remova via feature_na ou impute explicitamente")
     aoa = fit_aoa(X)
+    support = "not_recorded"
+    if "support_type" in df.columns:
+        values = sorted(set(df["support_type"].dropna().astype(str)))
+        support = values[0] if len(values) == 1 else "mixed"
 
     cv_warning = None
     try:
@@ -292,6 +297,11 @@ def train_field_model(
         "features": features,
         "categorical_levels": categorical_levels,
         "aoa": aoa,
+        "contract": build_contract(
+            features, categorical_levels=categorical_levels, aoa=aoa,
+            domain_classes=domain_classes, prediction_clip=(0.0, 600.0),
+            support=support,
+        ),
         "target": target,
         "metadata": {
             "csv": str(csv_path),

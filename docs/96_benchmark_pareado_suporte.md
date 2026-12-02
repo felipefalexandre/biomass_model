@@ -108,3 +108,6 @@ python tools/make_global_map_benchmark.py --map data/processed/validation_base/p
 - Uma única área (PAR, ~5 km); não generaliza para Amazônia/Cerrado.
 - O EBA foi agregado por média de área; comparações por mediana/estrato ficam para etapa
   seguinte.
+- **Reprodutibilidade do mapa:** o mapa usado aqui tem AGB média **185,8**. O `docs/97` mostra
+  que o código corrigido (contrato + `s2_evi`) gera **190,1** (mesma máscara); o sinal de
+  superestimação não muda, mas as magnitudes devem ser recalculadas sobre o mapa regenerado.

@@ -671,3 +671,20 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Artefatos: `tools/benchmark_support_diagnostic.py`,
   `data/reference/benchmark/diagnostico_suporte.json`, `benchmark_gedi_pareado.csv`; figuras
   atualizadas com médias pareadas. Detalhes: `docs/96`.
+
+### 11.35 Contrato treino↔mapa e paridade real (2026-12-02)
+
+- `contract.py`: fonte/unidade/grupo/política de ausentes por feature; bundle com suporte, janela,
+  domínio, clipping e AOA. `check_features` falha alto em coluna ausente; inferência tabular e
+  raster separam NoData × fora do domínio × extrapolação; mapa grava `nodata_mask` (7ª banda).
+- **Paridade (PAR 2018)** achou duas features do modelo ausentes no raster: **`s2_evi`** (maior
+  importância, 29,4%) e **`mb_history_years`**. Corrigido em `inference/map.py` (`_add_evi` com a
+  mesma fórmula do tabular; `mb_history_years` no `_mb_history`). Agora `s2_evi` 2,903 vs 2,908 e
+  `mb_history_years` 11 vs 11; **nenhuma feature do modelo ausente**.
+- **Descompasso de suporte restante:** treino em janela 10 m × mapa em média 30 m →
+  `slope` −34%, `aspect` fora de fase, `s2_valid_fraction` 1,00 vs 0,77, `ndvi_amp` +36%.
+  Bandas/índices diferem 1–6% (shift de covariáveis).
+- **Mapa de 5 km não reprodutível:** antigo 185,8 vs regenerado **190,1** (média +4,3; máx 50,4),
+  mesma máscara (15.055). Benchmarks de `docs/93/94/96` usam 185,8; sinal não muda, magnitudes a
+  recalcular.
+- Testes: **141 passed**. Detalhes: `docs/97`.
