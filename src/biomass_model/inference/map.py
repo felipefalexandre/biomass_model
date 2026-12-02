@@ -21,6 +21,33 @@ def _band_dict(arrays: np.ndarray, names: list[str]) -> dict[str, np.ndarray]:
     return {str(name).lower(): arrays[i] for i, name in enumerate(names)}
 
 
+def _ndfi_on_grid(ndfi_raster: str | Path, meta: dict) -> np.ndarray:
+    """NDFI de um raster de data unica reamostrado para a grade do mapa.
+
+    Aceita tanto um raster com as 6 bandas S2 (calcula NDFI por SMA) quanto um raster de
+    NDFI ja pronto (banda 1). Reamostra para (h, w) de ``meta`` por media.
+    """
+    from rasterio.warp import reproject
+
+    with rasterio.open(ndfi_raster) as ds:
+        desc = [str(d).lower() for d in (ds.descriptions or ())]
+        if all(b in desc for b in S2_BANDS):
+            bands = [desc.index(b) + 1 for b in S2_BANDS]
+            refl = ds.read(bands).astype("float64")
+            stack = {b: refl[i] for i, b in enumerate(S2_BANDS)}
+            ndfi = ndfi_from_band_stack(stack)
+        else:
+            ndfi = ds.read(1).astype("float64")
+        src_transform, src_crs = ds.transform, ds.crs
+    dst = np.full((int(meta["h"]), int(meta["w"])), np.nan, dtype="float64")
+    reproject(
+        source=ndfi, destination=dst, src_transform=src_transform, src_crs=src_crs,
+        dst_transform=meta["transform"], dst_crs=meta["crs"],
+        resampling=Resampling.average,
+    )
+    return dst.ravel()
+
+
 def _encode_categoricals(cells: pd.DataFrame, levels: dict) -> pd.DataFrame:
     """Cria as colunas ``cat_*`` esperadas por modelos campo-first.
 
@@ -119,7 +146,8 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
                 era5_nc: str | Path, mapbiomas_dir: str | Path, year: int,
                 out: str | Path, block: int = 33,
                 ndfi_threshold: float | None = 0.5,
-                ndfi_forest_classes: tuple[int, ...] = (3,)) -> dict[str, Any]:
+                ndfi_forest_classes: tuple[int, ...] = (3,),
+                ndfi_raster: str | Path | None = None) -> dict[str, Any]:
     import joblib
 
     bundle = joblib.load(model_path)
@@ -131,6 +159,10 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
         levels = {}
     cells, meta = build_cell_features(annual_tif, dem_tif, era5_nc, mapbiomas_dir,
                                       year, block=block)
+    if ndfi_raster is not None:
+        grid = {"h": int(meta["nb"]), "w": int(meta["nb"]),
+                "transform": meta["transform"], "crs": meta["crs"]}
+        cells["ndfi"] = _ndfi_on_grid(ndfi_raster, grid)
     cells = _encode_categoricals(cells, levels)
     X = cells.reindex(columns=feats).to_numpy(dtype="float64")
     pred = np.clip(model.predict(X), 0, 600)
@@ -217,7 +249,8 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
 def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, year,
                     out, res_m=30.0, chunk=100_000, training_csv=None,
                     residual_csv=None, ndfi_threshold: float | None = 0.5,
-                    ndfi_forest_classes: tuple[int, ...] = (3,)):
+                    ndfi_forest_classes: tuple[int, ...] = (3,),
+                    ndfi_raster: str | Path | None = None):
     import joblib
     from scipy.spatial import cKDTree
 
@@ -230,6 +263,8 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
         levels = {}
     cells, meta = build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir,
                                      year, res_m=res_m)
+    if ndfi_raster is not None:
+        cells["ndfi"] = _ndfi_on_grid(ndfi_raster, meta)
     cells = _encode_categoricals(cells, levels)
     X = cells.reindex(columns=feats).to_numpy(dtype="float32")
     pred = np.empty(len(X), dtype="float32")

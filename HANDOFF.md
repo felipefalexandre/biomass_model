@@ -532,3 +532,12 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   no PAR, contra NDFI ~0,31 em data única. A máscara funciona, mas precisa de NDFI de **data
   única (seca)** ou **multi-temporal** (`docs/84`).
 - Testes: **125 passed**. Próximo: `--ndfi-raster` (NDFI de data específica) no `annual-map`.
+
+### 11.22 `--ndfi-raster` e máscara numa parcela degradada (2026-12-02)
+
+- `annual-map --ndfi-raster <raster>`: aceita 6 bandas S2 (calcula NDFI por SMA) ou NDFI
+  pronto (banda 1), reamostrado para a grade do mapa; sobrepõe o NDFI da mediana anual.
+- Teste por parcela degradada **PAR_A01_21** (AGBD 17,7; NDFI −0,06): `n_degraded = 472/1764`
+  (vs 2 no centro íntegro com mediana anual). Máscara valida.
+- Conclusão: usar NDFI de **data única (estação seca)** ou multi-temporal; mediana anual dilui.
+- Testes: **127 passed**. Detalhes: `docs/85`.

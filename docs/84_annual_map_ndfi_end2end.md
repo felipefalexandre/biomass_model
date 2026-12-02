@@ -54,10 +54,10 @@ seletiva, fogo), que é sazonal/transitório. O NDFI do Souza et al. (2005) é p
 3. Até resolver, a máscara está implementada e funcional, mas **subestima a degradação** quando
    alimentada com mediana anual.
 
-## 6. Próximo passo
+## 6. Próximo passo — **feito**
 
-Adicionar `--ndfi-raster` (ou uma opção de data para o NDFI) ao `annual-map`, gerar NDFI de uma
-data seca para a área-teste e reexecutar para confirmar que a área degradada é excluída.
+`--ndfi-raster` implementado e validado numa parcela degradada (PAR_A01_21): **472 pixels
+excluídos** (vs 2 com a mediana anual). Ver `docs/85`.
 
 ## 7. Arquivos
 

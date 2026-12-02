@@ -1,0 +1,50 @@
+{
+  "dataset": "s2",
+  "created_at": "2026-12-02T12:44:35+00:00",
+  "git_commit": "d81b75b405312f283319fd53fef1227130d58bb5",
+  "python": "3.12.10",
+  "argv": [
+    "C:\\Users\\FerreiraF1\\Documents\\biomass_model\\src\\biomass_model\\cli.py",
+    "s2",
+    "--lon",
+    "-47.520515",
+    "--lat",
+    "-3.315559",
+    "--start",
+    "2018-07-01",
+    "--end",
+    "2018-10-31",
+    "--out",
+    "data\\processed\\validation_base\\s2_par2018_dry.tif",
+    "--size",
+    "128",
+    "--max-cloud",
+    "40"
+  ],
+  "params": {
+    "lon": -47.520515,
+    "lat": -3.315559,
+    "start": "2018-07-01",
+    "end": "2018-10-31",
+    "size": 128,
+    "max_cloud": 40.0,
+    "item_id": "S2A_22MHB_20180722_0_L2A"
+  },
+  "license": "Copernicus Sentinel data policy (atribuicao)",
+  "account": "nenhuma",
+  "source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/22/M/HB/2018/7/S2A_22MHB_20180722_0_L2A/B04.tif",
+  "notes": null,
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "data\\processed\\validation_base\\s2_par2018_dry.tif",
+      "bytes": 342020,
+      "sha256": "01073624df2f0002d0932065fe6ea92a71e2eb009cba4bfc73f5c67a0c28cc9e"
+    },
+    {
+      "path": "data\\processed\\validation_base\\s2_par2018_dry.json",
+      "bytes": 1389,
+      "sha256": "7555f4360d4fabbed7f4a1bade4dc0e48a4f1fa5a0a04b9a671caea2f3f1fbab"
+    }
+  ]
+}
