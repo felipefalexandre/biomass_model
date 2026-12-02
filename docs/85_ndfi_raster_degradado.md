@@ -34,11 +34,11 @@ superestimando o PAR, por isso a importância de **mascarar**, não de reportar 
 3. A máscara **exclui** a área degradada; não tenta estimar AGB degradada (fora de escopo até
    haver dados de campo degradados — ADR-0035).
 
-## 4. Próximos passos
+## 4. Próximos passos — parcialmente feito
 
-1. Definir a **data/estação** de NDFI por ano de referência (ex.: fim da estação seca) e
-   documentar no protocolo.
-2. Avaliar **NDFI multi-temporal** (Souza et al. 2019) para reduzir ruído e recuperação.
+1. **NDFI multi-temporal** implementado (`s2-ndfi`, `docs/86`); o default virou **`median`** da
+   estação seca, que separa degradado (0,35) de íntegro (0,82) com 1 falso positivo.
+2. Definir a **data/estação** de NDFI por bioma (default jun–out; ajustar no Cerrado).
 3. Calibrar o limiar por bioma e reportar a área excluída por degradação no Produto C
    (`--degraded-band`).
 

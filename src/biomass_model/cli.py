@@ -610,6 +610,17 @@ def _cmd_s2_annual(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_s2_ndfi(args: argparse.Namespace) -> int:
+    from .datasets.ndfi_multitemporal import fetch_ndfi
+
+    result = fetch_ndfi(args.lon, args.lat, args.year, args.out,
+                        start=args.start, end=args.end, size=args.size,
+                        max_items=args.max_items, max_cloud=args.max_cloud,
+                        stat=args.stat, min_obs=args.min_obs)
+    print(json.dumps({k: v for k, v in result.items() if k != "items"}, indent=2))
+    return 0
+
+
 def _cmd_ceda(args: argparse.Namespace) -> int:
     from .datasets.ceda import fetch_ceda_manaus
 
@@ -754,6 +765,21 @@ def build_parser() -> argparse.ArgumentParser:
     s2a.add_argument("--max-items", type=int, default=30)
     s2a.add_argument("--max-cloud", type=float, default=40.0)
     s2a.set_defaults(func=_cmd_s2_annual)
+
+    snd = sub.add_parser("s2-ndfi", help="NDFI multi-temporal (SMA por cena + reducao)")
+    snd.add_argument("--lon", type=float, required=True)
+    snd.add_argument("--lat", type=float, required=True)
+    snd.add_argument("--year", type=int, required=True)
+    snd.add_argument("--out", required=True)
+    snd.add_argument("--start", default=None, help="default: {year}-06-01")
+    snd.add_argument("--end", default=None, help="default: {year}-10-31")
+    snd.add_argument("--size", type=int, default=128)
+    snd.add_argument("--max-items", type=int, default=20)
+    snd.add_argument("--max-cloud", type=float, default=60.0)
+    snd.add_argument("--stat", default="median", choices=["p10", "median", "min"],
+                     help="reducao multi-temporal; median e o mais robusto (p10 super-exclui)")
+    snd.add_argument("--min-obs", type=int, default=2)
+    snd.set_defaults(func=_cmd_s2_ndfi)
 
     ceda = sub.add_parser("ceda-manaus", help="parcelas AGB CEDA/NCEO Manaus 2014")
     ceda.add_argument("--out-dir", required=True)

@@ -16,6 +16,8 @@ NDFI ∈ [-1, 1]: floresta íntegra tende a +1 (GV alto, NPV/solo baixos); degra
 
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 
 #: Endmembers [blue, green, red, nir, swir1, swir2] em reflectância 0-10000 (MapBiomas).
@@ -91,6 +93,30 @@ def ndfi_from_band_stack(bands: dict[str, np.ndarray]) -> np.ndarray | None:
     if valid.any():
         out[valid] = ndfi_from_fractions(sma_fractions(refl[:, valid]))
     return out.reshape(shape)
+
+
+def reduce_ndfi(stack: np.ndarray, *, stat: str = "p10", min_obs: int = 2) -> np.ndarray:
+    """Reduz uma pilha (n_cenas, ...) de NDFI a uma cena robusta.
+
+    ``stat``: ``p10`` (percentil 10; sensível a dano de dossel), ``median`` ou ``min``.
+    Pixels com menos de ``min_obs`` observações válidas viram NaN.
+    """
+    arr = np.asarray(stack, dtype="float64")
+    if arr.ndim < 2:
+        raise ValueError("stack precisa ter ao menos 2 dimensões")
+    n = arr.shape[0]
+    flat = arr.reshape(n, -1)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        if stat == "min":
+            red = np.nanmin(flat, axis=0)
+        elif stat == "median":
+            red = np.nanmedian(flat, axis=0)
+        else:
+            red = np.nanpercentile(flat, 10, axis=0)
+    count = np.isfinite(flat).sum(axis=0)
+    red = np.where(count >= max(1, int(min_obs)), red, np.nan)
+    return red.reshape(arr.shape[1:])
 
 
 def degradation_mask(

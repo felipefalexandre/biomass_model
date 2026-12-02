@@ -541,3 +541,12 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   (vs 2 no centro íntegro com mediana anual). Máscara valida.
 - Conclusão: usar NDFI de **data única (estação seca)** ou multi-temporal; mediana anual dilui.
 - Testes: **127 passed**. Detalhes: `docs/85`.
+
+### 11.23 NDFI multi-temporal (2026-12-02)
+
+- `ndfi.reduce_ndfi` + `datasets/ndfi_multitemporal.py:fetch_ndfi` + CLI `s2-ndfi`
+  (estação seca, default jun–out; `--stat` p10/median/min; `--min-obs`).
+- Comparação (PAR 2018): multi-temporal **median** → NDFI 0,35 degradado vs 0,82 íntegro;
+  `n_degraded` = 419 (degradada) e **1** (íntegra). `p10` super-exclui (505 no íntegro);
+  mediana anual dilui (2).
+- Default do `s2-ndfi` = **`median`**. Testes: **128 passed**. Detalhes: `docs/86`.
