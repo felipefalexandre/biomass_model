@@ -1,7 +1,7 @@
-"""Metricas estruturais de LiDAR/GEDI (altura, cobertura, complexidade).
+"""Metricas estruturais de LiDAR/GEDI e ALS (CHM, cobertura, densidade).
 
 Usadas para avaliacao/estratificacao e como challenger estrutural — nunca como target.
-Ver ADR-0022/0027 e docs/101.
+Ver ADR-0022/0027, docs/101 e docs/103.
 """
 
 from __future__ import annotations
@@ -116,10 +116,7 @@ def gedi_metrics_at_points(gedi: pd.DataFrame, points: pd.DataFrame,
                                                        "rh25", "rh50", "rh75", "rh90",
                                                        "rh95", "rh98"),
                            ) -> pd.DataFrame:
-    """Agrega metricas GEDI (footprints) em torno de cada ponto de campo.
-
-    Usa todos os footprints dentro de ``radius_m``; retorna medias e a contagem.
-    """
+    """Agrega metricas GEDI (footprints) em torno de cada ponto de campo."""
     glon = gedi["lon_lowestmode"].to_numpy(float)
     glat = gedi["lat_lowestmode"].to_numpy(float)
     gx, gy = _local_xy(glon, glat)
@@ -135,3 +132,100 @@ def gedi_metrics_at_points(gedi: pd.DataFrame, points: pd.DataFrame,
                 rec[f"{m}_mean"] = float(np.nanmean(gedi.loc[sel, m])) if sel.any() else np.nan
         out.append(rec)
     return pd.DataFrame(out, index=points.index)
+
+
+def als_metrics_at_points(laz_paths, points: pd.DataFrame,
+                          lon_col: str = "lon", lat_col: str = "lat",
+                          radius_m: float = 25.0, crs: str = "EPSG:32723",
+                          ground_class: int = 2, veg_classes: tuple[int, ...] = (3, 4, 5),
+                          height_threshold: float = CANOPY_THRESHOLD_M,
+                          cell_m: float = 1.0) -> pd.DataFrame:
+    """Metricas estruturais de ALS (LAZ) numa janela circular por ponto.
+
+    - solo: classe ``ground_class``; altura da vegetacao = Z - mediana do solo na janela;
+    - CHM em ``cell_m`` (altura maxima por celula; celulas vazias = 0);
+    - cobertura = fracao de celulas >= ``height_threshold``; lacuna = 1 - cobertura;
+    - percentis de altura sobre o CHM (inclui zeros) e densidade de pontos (pontos/m2).
+    """
+    import laspy
+    from pyproj import Transformer
+    from scipy.spatial import cKDTree
+
+    lon = points[lon_col].to_numpy(float)
+    lat = points[lat_col].to_numpy(float)
+    to_crs = Transformer.from_crs("EPSG:4326", crs, always_xy=True)
+    px, py = to_crs.transform(lon, lat)
+    n = len(points)
+    ground: list[list[np.ndarray]] = [[] for _ in range(n)]
+    veg_xyz: list[list[np.ndarray]] = [[] for _ in range(n)]
+    counts = np.zeros(n, dtype=int)
+
+    for path in laz_paths:
+        las = laspy.read(path)
+        x = np.asarray(las.x)
+        y = np.asarray(las.y)
+        z = np.asarray(las.z)
+        if "classification" in las.point_format.dimension_names:
+            cls = np.asarray(las.classification)
+        else:
+            cls = np.zeros(len(x), dtype=int)
+        tree = cKDTree(np.c_[x, y])
+        idxs = tree.query_ball_point(np.c_[px, py], radius_m)
+        for i, idx in enumerate(idxs):
+            if not idx:
+                continue
+            idx = np.asarray(idx)
+            cc = cls[idx]
+            zz = z[idx]
+            g = zz[cc == ground_class]
+            v = np.isin(cc, veg_classes)
+            if g.size:
+                ground[i].append(g)
+            if v.any():
+                veg_xyz[i].append(np.column_stack([x[idx][v], y[idx][v], zz[v]]))
+            counts[i] += int(idx.size)
+        del las, x, y, z, cls, tree
+
+    area = np.pi * radius_m ** 2
+    side = int(np.ceil(2 * radius_m / cell_m))
+    rows = []
+    for i in range(n):
+        gz = np.concatenate(ground[i]) if ground[i] else np.array([])
+        vxyz = np.vstack(veg_xyz[i]) if veg_xyz[i] else np.empty((0, 3))
+        rec = {"als_n_points": int(counts[i]), "als_n_veg_points": int(len(vxyz)),
+               "als_point_density": float(len(vxyz) / area) if area > 0 else np.nan}
+        if gz.size:
+            g0 = float(np.median(gz))
+        elif len(vxyz):
+            g0 = float(np.min(vxyz[:, 2]))
+        else:
+            rows.append(rec)
+            continue
+        if len(vxyz) == 0:
+            rows.append(rec)
+            continue
+        h = vxyz[:, 2] - g0
+        ok = h >= 0
+        h = h[ok]
+        if h.size == 0:
+            rows.append(rec)
+            continue
+        local_x = vxyz[ok, 0] - px[i]
+        local_y = vxyz[ok, 1] - py[i]
+        col = np.clip(np.floor((local_x + radius_m) / cell_m).astype(int), 0, side - 1)
+        row = np.clip(np.floor((local_y + radius_m) / cell_m).astype(int), 0, side - 1)
+        chm = np.zeros((side, side), dtype="float64")
+        np.maximum.at(chm, (row, col), h)
+        m = chm_metrics(chm.ravel(), height_threshold=height_threshold)
+        rec.update({
+            "als_cover": m["cover"], "als_gap_fraction": m["gap_fraction"],
+            "als_height_p50": m["height_p50"], "als_height_p75": m["height_p75"],
+            "als_height_p90": m["height_p90"], "als_height_p95": m["height_p95"],
+            "als_height_p98": m["height_p98"], "als_height_max": m["height_max"],
+            "als_height_mean": m["height_mean"],
+        })
+        if m["height_p98"] and np.isfinite(m["height_p98"]) and m["height_p98"] > 0:
+            rec["als_p50_ratio"] = m["height_p50"] / m["height_p98"]
+            rec["als_p75_ratio"] = m["height_p75"] / m["height_p98"]
+        rows.append(rec)
+    return pd.DataFrame(rows, index=points.index)

@@ -29,9 +29,12 @@ from biomass_model.features import sample_raster
 
 STRUCT_COLS = ["cover_mean", "pai_mean", "fhd_normal_mean", "rh98_mean", "rh95_mean",
                "rh90_mean", "rh75_mean", "rh50_mean", "rh25_mean",
-               "rh75_ratio", "rh50_ratio", "rh25_ratio"]
-#: conjunto compacto e interpretavel (densidade/altura/sub-bosque)
-PREFERRED = ["cover_mean", "pai_mean", "fhd_normal_mean", "rh98_mean", "rh50_ratio"]
+               "rh75_ratio", "rh50_ratio", "rh25_ratio",
+               "als_cover", "als_gap_fraction", "als_height_p98", "als_height_p50",
+               "als_p50_ratio", "als_p75_ratio", "als_point_density"]
+#: conjunto compacto e interpretavel (densidade/altura/sub-bosque), ALS antes de GEDI
+PREFERRED = ["als_cover", "als_height_p98", "als_p50_ratio", "als_point_density",
+             "cover_mean", "pai_mean", "rh98_mean", "rh50_ratio"]
 
 
 def _metrics(obs, pred):
@@ -87,7 +90,9 @@ def main() -> int:
     pts = pd.read_csv(args.points)
     for path in args.structure:
         s = pd.read_csv(path)
-        cols = ["observation_id"] + [c for c in STRUCT_COLS if c in s.columns]
+        drop = {"observation_id", args.target_col, "lon", "lat", "site",
+                "fitofisionomia_group", "biome"}
+        cols = ["observation_id"] + [c for c in s.columns if c not in drop]
         pts = pts.merge(s[cols], on="observation_id", how="left")
     pts["ndfi"] = sample_raster(args.map, pts["lon"].to_numpy(float),
                                 pts["lat"].to_numpy(float), indexes=[4],
