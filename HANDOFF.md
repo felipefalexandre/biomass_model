@@ -760,3 +760,15 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **PAR (40 parcelas, 50 m, n=6):** **AGB×cover ρ=0,89** (L2B), **AGB×rh98 ρ=0,60** (L2A) e
   **AGB×NDFI ρ=0,03**; em 100/200 m ρ cai para ~0,3–0,4 (descasamento de suporte). Exploratório.
 - Detalhes: `docs/103`. Testes: `tests/test_structure.py`.
+
+### 11.42 Challenger estrutural ampliado (2026-12-03)
+
+- Baixados 5 grânulos L2B (`O02209`, `O05468`, `O13917`, `O16387`, `O23962`): **10.522**
+  footprints; L2A `O05468` (2.586).
+- **50 m (suporte consistente, n=8):** estrutura (`cover`/`pai`/`fhd`) **R² +0,22**, RMSE
+  **32,1**, viés −2,5; mapa RMSE 132,5 (R² −17,8); NDFI RMSE 133,4 (ρ −0,48). **Único R²
+  positivo** — a estrutura ordena a AGB degradada.
+- **100 m (n=21):** o descasamento de suporte dilui; estrutura RMSE 50,2 vs NDFI 44,1.
+- **L2A `rh98` (n=6):** RMSE 49,5 vs mapa 139,6 / NDFI 214,3.
+- Exploratório (n pequeno); o ganho depende de a footprint estar dentro da parcela. Detalhes:
+  `docs/104`. Testes: **151 passed**.

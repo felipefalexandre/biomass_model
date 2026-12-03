@@ -1,0 +1,31 @@
+{
+  "n_points": 40,
+  "sources": {
+    "gedi": {
+      "path": "data\\processed\\structure\\gedi_l2b_par_all.csv",
+      "n_footprints": 10522,
+      "columns": [
+        "cover",
+        "pai",
+        "fhd_normal"
+      ]
+    }
+  },
+  "correlations": {
+    "cover_mean": {
+      "n": 21,
+      "spearman": 0.3838908939071751,
+      "pearson": 0.26193308068227417
+    },
+    "pai_mean": {
+      "n": 21,
+      "spearman": 0.3384215832921121,
+      "pearson": 0.21750291162565305
+    },
+    "fhd_normal_mean": {
+      "n": 21,
+      "spearman": 0.4384540666452508,
+      "pearson": 0.2987252016914031
+    }
+  }
+}

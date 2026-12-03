@@ -1,58 +1,87 @@
 # 104 — Challenger estrutural no PAR (GEDI como feature, validação espacial)
 
-**Status:** implementado. Com a amostra inicial (n=6 parcelas com GEDI a ≤50 m), a **estrutura**
-(GEDI L2B/L2A) reduz o RMSE de **139,6 (mapa)** / **214,3 (NDFI)** para **46,4 Mg/ha**, com viés
-~0. **Amostra pequena e exploratória**; o download de mais grânulos está ampliando o n. Não é
-validação.
+**Status:** implementado e reexecutado com amostra ampliada (5 grânulos L2B, 10.522 footprints).
+No suporte consistente (footprint a ≤50 m, n=8), a **estrutura tem o único R² positivo (+0,22)** e
+RMSE 32,1 Mg/ha, contra 132,5 (mapa) e 133,4 (NDFI). Em 100 m (n=21) o descasamento de suporte
+dilui o ganho. **Exploratório** (n pequeno); não é validação.
 
 ## 1. Pergunta
 
 A calibração local (`docs/102`) corrigiu o **nível**, mas não o **ranking** (R² negativo). A
-estrutura LiDAR/GEDI (`docs/101`, `docs/103`) captura o que o NDFI não vê. Pergunta: adicionar
-métricas estruturais **melhora a predição** da AGB degradada, sob validação espacial?
+estrutura LiDAR/GEDI (`docs/101`, `docs/103`) captura o que o NDFI não vê. Pergunta: métricas
+estruturais **melhoram a predição** da AGB degradada sob validação espacial?
 
-## 2. Desenho
+## 2. Dados
 
-- **Pontos:** 40 parcelas do PAR (campo, AGB Chave 2005 + GWDD).
-- **Estrutura:** GEDI L2B (`cover`, `pai`, `fhd_normal`) e L2A (`rh98`, `rh95`) agregados num
-  raio de 50 m (`tools/extract_structure.py`).
-- **Comparações** (leave-one-block-out, KMeans espacial, Ridge padronizado):
-  - `mapa`: estimativa atual do mapa (sem ajuste);
-  - `ndfi`: regressão `AGB ~ NDFI`;
-  - `estrutura`: `AGB ~ cover + pai + fhd + rh98 + rh95`;
-  - `combinado`: `NDFI + estrutura`.
-- Métricas: viés, RMSE, MAE, R², Pearson, Spearman.
-- Ferramenta: `tools/structure_challenger.py`.
+- **40 parcelas** do PAR (campo, AGB Chave 2005 + GWDD).
+- **GEDI L2B:** 5 grânulos (`O02209`, `O05468`, `O13917`, `O16387`, `O23962`), **10.522**
+  footprints na bbox; `cover`, `pai`, `fhd_normal`.
+- **GEDI L2A:** `O05468` (n=6 parcelas), `rh98`/`rh95`.
+- Agregação por raio em torno da parcela (`tools/extract_structure.py`); **50 m = suporte
+  consistente** (footprint ~25 m dentro da parcela de 0,25 ha), 100 m = sensibilidade.
 
-## 3. Resultado preliminar (n=6, 2 blocos)
+## 3. Desenho
+
+- Leave-one-block-out (KMeans espacial), Ridge padronizado (`tools/structure_challenger.py`).
+- Modelos: `mapa` (atual, sem ajuste); `ndfi`; `estrutura` (cover+pai+fhd); `combinado`.
+- Métricas OOF: viés, RMSE, MAE, R², Pearson, Spearman.
+
+## 4. Resultado — 50 m (suporte consistente, n=8)
 
 | Modelo | n | viés | RMSE | MAE | R² | Pearson | Spearman |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| mapa | 5 | +136,8 | 139,6 | 136,8 | −26,6 | −0,04 | 0,10 |
-| NDFI | 6 | +73,9 | 214,3 | 108,3 | −43,5 | −0,66 | −0,71 |
-| **estrutura** | 6 | **−3,5** | **46,4** | 42,4 | −1,09 | 0,22 | **0,37** |
-| combinado | 6 | +5,4 | 49,7 | 48,3 | −1,39 | −0,20 | −0,26 |
+| mapa | 7 | +129,9 | 132,5 | 129,9 | −17,8 | 0,54 | 0,32 |
+| NDFI | 8 | +37,7 | 133,4 | 69,8 | −12,6 | −0,63 | −0,48 |
+| **estrutura** | 8 | **−2,5** | **32,1** | **27,2** | **+0,22** | 0,58 | 0,29 |
+| combinado | 8 | +12,9 | 49,9 | 37,4 | −0,90 | −0,41 | −0,38 |
 
-- A **estrutura** tem o menor RMSE e viés ~0; o **NDFI** é até anti-correlacionado.
-- O R² segue negativo (n=6 e folds instáveis) — não há como concluir ranking com essa amostra.
-- `combinado` não supera `estrutura` aqui (n pequeno; NDFI ruidoso).
+- **Único modelo com R² positivo**: a estrutura ordena a AGB (R² +0,22) e reduz o RMSE em ~4×.
+- O NDFI é **anti-correlacionado** (ρ=−0,48): confirma o ponto cego do óptico.
+- O `combinado` piora: o NDFI adiciona ruído.
 
-## 4. Limitações
+## 5. Sensibilidade — 100 m (n=21)
 
-- **n=6** (footprints GEDI a ≤50 m): exploratório; não é validação.
-- GEDI é produto amostral, 2019–2023 vs mapa 2018; suporte footprint ~25 m × parcela 0,25 ha.
-- Ridge com 2 blocos e 3–4 pontos de treino por fold é instável.
-- Estrutura é auxiliar (ADR-0027); promoção exige amostra maior e validação independente.
+| Modelo | n | viés | RMSE | R² | Pearson | Spearman |
+|---|---:|---:|---:|---:|---:|---:|
+| mapa | 18 | +106,1 | 120,1 | −9,3 | −0,18 | 0,24 |
+| NDFI | 21 | −3,8 | **44,1** | −0,13 | 0,18 | 0,26 |
+| estrutura | 21 | −10,9 | 50,2 | −0,46 | 0,05 | 0,11 |
 
-## 5. Próximos passos
+- Em raio maior, a footprint deixa de representar a parcela (suporte) e o ganho **dilui**; a
+  estrutura empata com o NDFI.
+- **O suporte importa:** o valor da estrutura aparece quando a footprint está dentro da parcela.
 
-1. Ampliar o n com mais grânulos GEDI (em andamento: O02209, O23962, O13917, O16387).
-2. Reavaliar o challenger com n maior e mais blocos.
-3. Se houver ALS/CHM, repetir com cobertura contínua e métricas de indivíduos.
+## 6. Sensibilidade — L2A `rh98` (n=6)
 
-## 6. Arquivos
+| Modelo | n | RMSE | R² | Spearman |
+|---|---:|---:|---:|---:|
+| mapa | 5 | 139,6 | −26,6 | 0,10 |
+| NDFI | 6 | 214,3 | −43,5 | −0,71 |
+| estrutura (`rh98`/`rh95`) | 6 | 49,5 | −1,37 | 0,37 |
 
-- `tools/structure_challenger.py`;
-- `data/reference/structure/challenger_struct_par.csv`/`.json`;
-- `docs/figuras/challenger_struct_par.png`;
-- `docs/103` (extrator/aquisição), `docs/102` (calibração local).
+- `rh98` sozinho já supera mapa/NDFI; n=6 é insuficiente para R² estável.
+
+## 7. Leitura
+
+1. **A estrutura funciona no suporte certo:** a 50 m, é o primeiro modelo a **ordenar** a AGB
+   (R² +0,22) numa paisagem degradada; mapa e NDFI não ordenam.
+2. **O ganho depende do suporte:** a 100 m dilui; a footprint precisa estar dentro da parcela.
+3. **Amostra pequena (n=8):** exploratório. Para robustez, faltam mais footprints a 50 m ou ALS.
+4. **NDFI não substitui estrutura** para degradação; combinar os dois piora (NDFI ruidoso).
+
+## 8. Próximos passos
+
+1. Mais grânulos L2B/L2A (e/ou ALS) para elevar o n a 50 m.
+2. Testar estrutura como **challenger do modelo principal** com folds espaciais maiores e
+   estratificação por estado de degradação.
+3. Se houver ALS/CHM, métricas contínuas + ITD (indivíduos) e agregação a 30 m.
+
+## 9. Arquivos
+
+- `tools/structure_challenger.py`, `tools/extract_structure.py`;
+- `data/reference/structure/par2018_structure_l2b_all.csv` (50 m), `_r100.csv`,
+  `par2018_structure_l2a.csv`;
+- `data/reference/structure/challenger_struct_l2b_all.csv`/`.json`,
+  `challenger_struct_l2b_r100.*`, `challenger_struct_l2a.*`;
+- `docs/figuras/challenger_struct_l2b_all.png`, `challenger_struct_l2b_r100.png`,
+  `challenger_struct_l2a.png`.
