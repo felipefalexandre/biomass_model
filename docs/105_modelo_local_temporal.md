@@ -1,10 +1,10 @@
 # 105 — Modelo local por polígono, janela temporal e LiDAR como densidade
 
-**Status:** primeira versão implementada. O **modelo local** (treinado nas parcelas da área)
-corrige o **nível**: mapa do PAR 2018 com AGB média **77,7** (vs **193** do modelo de bioma),
-OOF viés **+7,8** e RMSE 49,6. O **ranking** ainda é fraco (R² −0,25). A **janela temporal de
-índices de vegetação** (2018–2025) e o **LiDAR como densidade** entram para atacar o ranking e o
-estado atual.
+**Status:** implementado e executado. O **modelo local** corrige o **nível** (PAR 2018: 77,7 vs
+193 do bioma; OOF viés +7,8). A **janela temporal 2018–2025** foi construída (90 features); a
+**estrutura ALS** é o que **ordena** (Spearman 0,47) e, combinada aos índices, RMSE 54,9 e
+Spearman 0,49. O **estado atual (2025)** foi gerado (91,5 Mg/ha; +13,8 vs 2018), com ressalva de
+extrapolação temporal.
 
 ## 1. Arquitetura proposta (e implementada)
 
@@ -58,15 +58,46 @@ polígono -> parcelas dentro/na vizinhança -> modelo local (CV espacial)
 - Leitura: a estrutura é uma boa **dimensão de densidade/ranking**, mas o nível precisa ser
   alinhado ao período do inventário — o que a janela temporal de índices de vegetação faz.
 
-## 4. Janela temporal de índices de vegetação
+## 4. Janela temporal de índices de vegetação (2018–2025)
 
-- Compostos anuais S2 de **2018–2025** para a janela de 5 km (2018/2019 prontos; 2020–2025 em
-  construção).
-- `veg_multiyear.py` gera, por ponto: `veg_{indice}_{ano}` e `veg_{indice}_{mean,trend,min,max,
-  first,last,change,n_years}`.
-- Uso: treinar o modelo local com a **trajetória** (ex.: tendência de NDVI/NBR) e aplicar ao
-  **ano-alvo** (mais recente) para estimar o **estado atual** da área.
-- O LiDAR entra como densidade do snapshot (não série), complementando os índices que saturam.
+- Compostos anuais S2 **2018–2025** (median_nobs 17–23); `veg_multiyear.py` gera **90 features**
+  por ponto (`veg_{indice}_{ano}` + mean/trend/min/max/first/last/change/n_years).
+- Correlação com AGB (n=40): `ndvi_mean` 0,05; `ndvi_trend` 0,10; `nbr_trend` 0,07;
+  `ndvi_change` 0,14 — **fraca**, consistente com a saturação dos índices em floresta.
+- Challenger (CV espacial, n≈39):
+
+| Features | n | viés | RMSE | R² | Spearman |
+|---|---:|---:|---:|---:|---:|
+| mapa (bioma) | 36 | +117,9 | 128,3 | −9,4 | 0,18 |
+| NDFI (local) | 39 | −0,4 | 43,4 | −0,10 | 0,04 |
+| **estrutura ALS** | 39 | +7,1 | 61,8 | −1,23 | **0,47** |
+| índices temporais | 40 | −2,3 | 49,3 | −0,23 | −0,09 |
+| **ALS + índices** | 39 | +2,8 | **54,9** | −0,76 | **0,49** |
+
+- **A estrutura ordena; os índices temporais sozinhos não.** Combinados, reduzem o RMSE
+  (61,8 → 54,9) e mantêm o ranking (~0,49). O R² negativo indica problema de **escala/calibração**
+  (não de ordenação) — resolver com calibração local/quantílica.
+
+### 4.1 Estado atual (2025)
+
+- Modelo local (treinado nas parcelas de 2018) aplicado ao composto de 2025:
+
+| Ano | AGB média | Área | Estoque |
+|---|---:|---:|---:|
+| 2018 | 77,7 | 1.445,6 ha | 112.277 Mg |
+| **2025** | **91,5** | 1.427,0 ha | **130.571 Mg** |
+
+- Aumento de **+13,8 Mg/ha** em 7 anos (consistente com crescimento/recuperação), mas é
+  **extrapolação temporal**: o modelo foi treinado em 2018 e o histórico MapBiomas de 2025 tem
+  mais anos (deslocamento de covariáveis). Precisa de validação com inventário recente.
+
+## 4.2 LiDAR como densidade
+
+- O LiDAR entra como **densidade/estrutura do snapshot** (não série): ALS 2013 (PAR_A01) e GEDI
+  L2A/L2B (2019–2023). É o que fornece o **ranking** (Spearman ~0,47–0,49) que mapa/NDFI/índices
+  não têm.
+- O nível vem do **modelo local** (77,7 ≈ observado) e/ou da calibração; a estrutura não define o
+  nível absoluto sozinha (descompasso temporal).
 
 ## 5. Limitações
 
@@ -79,10 +110,15 @@ polígono -> parcelas dentro/na vizinhança -> modelo local (CV espacial)
 
 ## 6. Próximos passos
 
-1. Concluir os compostos 2020–2025 e calcular as features temporais nas parcelas.
-2. Rodar o challenger combinado (estrutura ALS/GEDI + tendência de índices) com CV espacial.
-3. Prever o **estado atual** (2025) com o modelo local e reportar a mudança vs 2018.
-4. Validar com parcelas retidas/outra área (ADR-0033) antes de qualquer promoção.
+1. **Calibração de escala/quantílica**: o ranking (Spearman ~0,5) é bom, mas o R² negativo indica
+   escala errada — mapear a distribuição prevista para a observada (local calibra o nível).
+2. **Alinhar o histórico MapBiomas** (features relativas ao ano, não contagens absolutas) para
+   reduzir o deslocamento de covariáveis entre 2018 e 2025.
+3. **Integrar a estrutura ao mapa**: CHM do ALS agregado a 30 m como feature de densidade
+   (wall-to-wall) + GEDI onde houver.
+4. **Validar** com inventário recente/outra área e parcelas retidas (ADR-0033) antes de promoção.
+5. Reconstruir o ciclo completo por polígono: treino local + estrutura + índices temporais →
+   estado atual, com relatório de mudança.
 
 ## 7. Arquivos
 
