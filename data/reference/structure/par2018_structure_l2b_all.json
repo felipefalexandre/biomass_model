@@ -3,7 +3,7 @@
   "sources": {
     "gedi": {
       "path": "data\\processed\\structure\\gedi_l2b_par_all.csv",
-      "n_footprints": 10522,
+      "n_footprints": 13352,
       "columns": [
         "cover",
         "pai",

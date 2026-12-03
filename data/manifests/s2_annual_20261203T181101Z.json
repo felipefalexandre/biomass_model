@@ -1,0 +1,72 @@
+{
+  "dataset": "s2_annual",
+  "created_at": "2026-12-03T18:11:01+00:00",
+  "git_commit": "96431f446462d67700a58a8bd2275eea8b9973e1",
+  "python": "3.12.10",
+  "argv": [
+    "C:\\Users\\FerreiraF1\\Documents\\biomass_model\\src\\biomass_model\\cli.py",
+    "s2-annual",
+    "--lon",
+    "-47.5206",
+    "--lat",
+    "-3.31545",
+    "--year",
+    "2019",
+    "--size",
+    "512",
+    "--out",
+    "data\\processed\\validation_base\\s2_annual_par_2019.tif"
+  ],
+  "params": {
+    "lon": -47.5206,
+    "lat": -3.31545,
+    "year": 2019,
+    "size": 512,
+    "max_items": 30,
+    "max_cloud": 40.0,
+    "items": [
+      "S2B_22MHB_20191010_0_L2A",
+      "S2B_22MHB_20190910_0_L2A",
+      "S2A_22MHB_20191207_0_L2A",
+      "S2B_22MHB_20190910_1_L2A",
+      "S2B_22MHB_20191010_1_L2A",
+      "S2A_22MHB_20191207_1_L2A",
+      "S2A_22MHB_20191028_0_L2A",
+      "S2B_22MHB_20191102_0_L2A",
+      "S2A_22MHB_20190905_0_L2A",
+      "S2A_22MHB_20191015_0_L2A",
+      "S2A_22MHB_20190915_0_L2A",
+      "S2B_22MHB_20191102_1_L2A",
+      "S2A_22MHB_20190915_1_L2A",
+      "S2B_22MHB_20190831_0_L2A",
+      "S2A_22MHB_20190905_1_L2A",
+      "S2A_22MHB_20191104_0_L2A",
+      "S2A_22MHB_20191028_1_L2A",
+      "S2A_22MHB_20191015_1_L2A",
+      "S2A_22MHB_20191018_0_L2A",
+      "S2A_22MHB_20191224_0_L2A",
+      "S2A_22MHB_20190816_0_L2A",
+      "S2B_22MHB_20190930_0_L2A",
+      "S2B_22MHB_20191119_0_L2A",
+      "S2B_22MHB_20190831_1_L2A",
+      "S2B_22MHB_20190920_0_L2A"
+    ]
+  },
+  "license": "Copernicus Sentinel data policy (atribuicao)",
+  "account": "nenhuma",
+  "source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/22/M/HB/2019/10/S2B_22MHB_20191010_0_L2A/B04.tif",
+  "notes": null,
+  "inputs": [],
+  "outputs": [
+    {
+      "path": "data\\processed\\validation_base\\s2_annual_par_2019.tif",
+      "bytes": 9985218,
+      "sha256": "2eea369525b503d18b19e759efc043e7e45d82a82e1e067911c225384f156533"
+    },
+    {
+      "path": "data\\processed\\validation_base\\s2_annual_par_2019.json",
+      "bytes": 1395,
+      "sha256": "3722851e8539f2db5b8bbc50da70344e4c30d41b55875ed80f3fed9f0b931afa"
+    }
+  ]
+}
