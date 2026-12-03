@@ -40,3 +40,23 @@ def test_feature_store_manifest(tmp_path):
     assert status["layers"]["veg"]["rows"] == 1
     assert status["layers"]["veg"]["missing"] == 1
     assert status["manifest"]["layers"]["veg"]["params"]["n_years"] == 8
+
+
+def test_stale_versions(tmp_path):
+    store = FeatureStore(tmp_path / "area")
+    store.register_observations(_obs())
+    store.upsert_layer("veg", pd.DataFrame({"observation_id": ["a"], "veg_ndvi_mean": [0.7]}),
+                       version="2018-2025")
+    assert store.stale_versions({"veg": "2018-2025"}) == {}
+    stale = store.stale_versions({"veg": "2019-2025", "climate": "1"})
+    assert "veg" in stale
+    assert stale["climate"] == "ausente"
+
+
+def test_register_observations_drops_features(tmp_path):
+    store = FeatureStore(tmp_path / "area")
+    frame = _obs()
+    frame["s2_ndvi"] = [0.5, 0.6]
+    store.register_observations(frame)
+    assert "s2_ndvi" not in store.observations().columns
+    assert "agb_mg_ha" in store.observations().columns

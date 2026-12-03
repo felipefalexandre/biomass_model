@@ -51,6 +51,11 @@ class FeatureStore:
     def register_observations(self, frame: pd.DataFrame) -> int:
         if "observation_id" not in frame.columns:
             raise ValueError("frame sem observation_id")
+        # a camada de observacoes guarda metadados/alvo; features vao para os layers
+        drop = [c for c in frame.columns
+                if c.startswith(("s2_", "s1_", "ls_", "mb_", "era5_", "clim_", "als_", "veg_"))
+                or c in ("elev", "slope", "aspect", "mapbiomas_class")]
+        frame = frame.drop(columns=drop, errors="ignore")
         if self.observations_path.exists():
             merged = pd.concat([pd.read_csv(self.observations_path), frame], ignore_index=True)
             merged = merged.drop_duplicates("observation_id", keep="last")
@@ -113,6 +118,23 @@ class FeatureStore:
             "manifest": (json.loads(self.manifest_path.read_text(encoding="utf-8"))
                          if self.manifest_path.exists() else {}),
         }
+
+    def stale_versions(self, expected: dict[str, str]) -> dict[str, str]:
+        """Compara a versao registrada de cada camada com a esperada.
+
+        Retorna ``{layer: motivo}`` para camadas ausentes/desatualizadas.
+        """
+        man = (json.loads(self.manifest_path.read_text(encoding="utf-8"))
+               if self.manifest_path.exists() else {})
+        layers = man.get("layers", {})
+        out: dict[str, str] = {}
+        for name, version in expected.items():
+            rec = layers.get(name)
+            if rec is None:
+                out[name] = "ausente"
+            elif str(rec.get("version")) != str(version):
+                out[name] = f"versao {rec.get('version')} != {version}"
+        return out
 
     def _record(self, name: str, version: str, params: dict | None, rows: int) -> None:
         man = (json.loads(self.manifest_path.read_text(encoding="utf-8"))

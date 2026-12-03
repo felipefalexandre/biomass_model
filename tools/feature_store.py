@@ -55,6 +55,14 @@ def main() -> int:
     p = sub.add_parser("export")
     p.add_argument("--out", required=True)
     p.add_argument("--layers", default=None)
+    p = sub.add_parser("stale")
+    p.add_argument("--expected", required=True, help="name=version,...")
+    p = sub.add_parser("build-climate")
+    p.add_argument("--nc", required=True)
+    p.add_argument("--cache", required=True)
+    p.add_argument("--start-year", type=int, default=2000)
+    p.add_argument("--end-year", type=int, default=2025)
+    p.add_argument("--force", action="store_true")
     sub.add_parser("status")
     args = ap.parse_args()
 
@@ -91,6 +99,35 @@ def main() -> int:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         out.to_csv(args.out, index=False, encoding="utf-8")
         print(f"export: {len(out)} rows, {out.shape[1]} cols -> {args.out}")
+    elif args.cmd == "stale":
+        expected = dict(item.split("=", 1) for item in args.expected.split(",") if item)
+        print(json.dumps(store.stale_versions(expected), indent=2, ensure_ascii=False))
+    elif args.cmd == "build-climate":
+        from biomass_model.datasets.merge import add_multi_year_features, build_precip_cache
+
+        obs = store.observations()
+        todo = obs if args.force else obs[obs["observation_id"].isin(store.missing("climate"))]
+        if len(todo):
+            pts = todo[["observation_id", "lon", "lat"]].copy()
+            cache = build_precip_cache(args.nc, pts, args.cache,
+                                       start_year=args.start_year, end_year=args.end_year)
+            annual = add_multi_year_features(cache, windows=(3, 5))
+            annual = annual[annual["observation_id"].isin(todo["observation_id"])]
+            if "reference_date" in todo.columns:
+                years = pd.to_datetime(todo["reference_date"], errors="coerce").dt.year
+            elif "year" in todo.columns:
+                years = todo["year"]
+            else:
+                years = pd.Series([None] * len(todo))
+            year_map = pd.Series(years.to_numpy(), index=todo["observation_id"].to_numpy())
+            annual["_obs_year"] = annual["observation_id"].map(year_map)
+            sel = annual[annual["year"] == annual["_obs_year"]].drop(columns=["_obs_year"])
+            n = store.upsert_layer("climate", sel,
+                                   version=f"{args.start_year}-{args.end_year}",
+                                   params={"windows": [3, 5]})
+            print(f"climate: {n} rows")
+        else:
+            print("climate: nada a fazer")
     elif args.cmd == "status":
         print(json.dumps(store.status(), indent=2, ensure_ascii=False))
     return 0
