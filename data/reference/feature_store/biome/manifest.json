@@ -1,10 +1,13 @@
 {
   "layers": {
     "static": {
-      "version": "1",
-      "params": {},
-      "rows": 67,
-      "updated": "2026-12-03T19:44:09.563835+00:00"
+      "version": "batch",
+      "params": {
+        "half_m": 15.0,
+        "size": 64
+      },
+      "rows": 68,
+      "updated": "2026-12-03T20:12:38.016131+00:00"
     }
   }
 }

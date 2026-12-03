@@ -1,0 +1,180 @@
+"""Preparacao operacional de features para o feature store.
+
+Funcoes reutilizaveis (chamadas pelo CLI `features-prepare`) para preparar amostras novas:
+- `prepare_static_features`: S2 anual + DEM + MapBiomas -> layer `static`, incremental.
+- `build_veg_layer`: indices multi-ano -> layer `veg`.
+- `build_climate_layer`: MERGE/CPTEC -> layer `climate`.
+
+Sao idempotentes: usam `FeatureStore.missing` para processar so o que falta; interrupcao e
+retomada sao seguras. Os fetchers/extratores sao injetaveis para teste sem rede.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, Callable
+
+import pandas as pd
+
+from .feature_store import FeatureStore
+
+
+def _safe(name: str) -> str:
+    return str(name).replace(":", "_").replace("/", "_").replace("\\", "_")
+
+
+def _todo(store: FeatureStore, layer: str, biome: str | None, limit: int | None,
+          default_year: int | None = None, force: bool = False) -> pd.DataFrame:
+    obs = store.observations()
+    if force:
+        todo = obs.copy()
+    else:
+        missing = set(store.missing(layer))
+        todo = obs[obs["observation_id"].isin(missing)].copy()
+    if biome:
+        todo = todo[todo["biome"].astype(str).str.contains(biome, case=False, na=False)]
+    if "reference_date" in todo.columns:
+        todo["year"] = pd.to_datetime(todo["reference_date"], errors="coerce").dt.year
+    elif "year" in todo.columns:
+        todo["year"] = todo["year"]
+    else:
+        todo["year"] = None
+    if default_year is not None:
+        todo["year"] = todo["year"].fillna(default_year)
+    todo = todo.dropna(subset=["year"])
+    if limit:
+        todo = todo.head(limit)
+    return todo
+
+
+def prepare_static_features(
+    store: FeatureStore,
+    *,
+    mapbiomas_dir: str | Path,
+    biome: str | None = None,
+    limit: int | None = None,
+    size: int = 64,
+    half_m: float = 15.0,
+    history_start: int = 2007,
+    work_dir: str | Path | None = None,
+    dry_run: bool = False,
+    default_year: int | None = None,
+    force: bool = False,
+    fetch_annual_fn: Callable | None = None,
+    fetch_dem_fn: Callable | None = None,
+    extract_fn: Callable | None = None,
+) -> dict[str, Any]:
+    """Prepara features estaticas (S2/DEM/MapBiomas) para as observacoes faltantes.
+
+    Cada observacao e processada individualmente (janela pequena), com cache de composto/DEM
+    e upsert no layer ``static``. Retomavel: observacoes ja presentes sao puladas.
+    """
+    from .datasets.dem import fetch_dem as _fetch_dem
+    from .datasets.s2 import fetch_annual as _fetch_annual
+    from .observation_features import build_observation_features as _build
+
+    def _s2(lon, lat, year, out, **kw):
+        return _fetch_annual(lon, lat, year, out, size=size)
+
+    def _dem(lon, lat, out, **kw):
+        return _fetch_dem(lon, lat, out, half=0.01)
+
+    def _extract(frame, out, **kw):
+        return _build(frame, out, **kw)
+
+    fetch_annual_fn = fetch_annual_fn or _s2
+    fetch_dem_fn = fetch_dem_fn or _dem
+    extract_fn = extract_fn or _extract
+
+    todo = _todo(store, "static", biome, limit, default_year, force)
+    summary: dict[str, Any] = {
+        "todo": int(len(todo)),
+        "biomes": todo["biome"].value_counts().to_dict() if "biome" in todo else {},
+    }
+    if dry_run:
+        cols = [c for c in ("observation_id", "lon", "lat", "year", "biome") if c in todo.columns]
+        summary["preview"] = todo[cols].head(20).to_dict("records")
+        summary["status"] = store.status()
+        return summary
+
+    work = Path(work_dir or "data/processed/batch_features")
+    work.mkdir(parents=True, exist_ok=True)
+    ok = failed = 0
+    errors: list[dict[str, Any]] = []
+    for _, row in todo.iterrows():
+        oid = row["observation_id"]
+        year = int(row["year"])
+        stem = f"{_safe(oid)}_{year}"
+        comp = work / f"{stem}_s2.tif"
+        dem = work / f"{stem}_dem.tif"
+        feat = work / f"{stem}_features.csv"
+        try:
+            if not comp.exists():
+                fetch_annual_fn(row["lon"], row["lat"], year, comp)
+            if not dem.exists():
+                fetch_dem_fn(row["lon"], row["lat"], dem)
+            extract_fn(pd.DataFrame([row]), feat, optical_path=comp, dem_path=dem,
+                       mapbiomas_dir=str(mapbiomas_dir), half_m=half_m,
+                       history=True, history_start=history_start, history_end=year - 1)
+            features = pd.read_csv(feat)
+            features["feature_year"] = year
+            store.upsert_layer("static", features, version="batch",
+                               params={"half_m": half_m, "size": size})
+            ok += 1
+        except Exception as exc:  # noqa: BLE001
+            failed += 1
+            errors.append({"observation_id": oid, "year": year,
+                           "error": f"{type(exc).__name__}: {str(exc)[:200]}"})
+
+    summary.update({"ok": ok, "failed": failed, "errors": errors[:20],
+                    "status": store.status()})
+    (work / "batch_summary.json").write_text(
+        __import__("json").dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    return summary
+
+
+def build_veg_layer(store: FeatureStore, composites: dict[int, str | Path],
+                    force: bool = False) -> int:
+    """Constroi o layer ``veg`` (indices multi-ano) para as observacoes faltantes."""
+    from .vegetation import annual_index_table, temporal_summary
+
+    obs = store.observations()
+    todo = obs if force else obs[obs["observation_id"].isin(store.missing("veg"))]
+    if not len(todo):
+        return 0
+    annual = annual_index_table(composites, todo["lon"].to_numpy(float),
+                                todo["lat"].to_numpy(float))
+    summ = temporal_summary(annual, sorted(composites))
+    frame = pd.concat([todo[["observation_id"]].reset_index(drop=True),
+                       annual.reset_index(drop=True), summ.reset_index(drop=True)], axis=1)
+    return store.upsert_layer("veg", frame,
+                              version="-".join(map(str, sorted(composites))),
+                              params={"n_years": len(composites)})
+
+
+def build_climate_layer(store: FeatureStore, nc_path: str | Path, cache_path: str | Path,
+                        *, start_year: int = 2000, end_year: int = 2025,
+                        force: bool = False) -> int:
+    """Constroi o layer ``climate`` (MERGE/CPTEC) para as observacoes faltantes."""
+    from .datasets.merge import add_multi_year_features, build_precip_cache
+
+    obs = store.observations()
+    todo = obs if force else obs[obs["observation_id"].isin(store.missing("climate"))]
+    if not len(todo):
+        return 0
+    pts = todo[["observation_id", "lon", "lat"]].copy()
+    cache = build_precip_cache(nc_path, pts, cache_path,
+                               start_year=start_year, end_year=end_year)
+    annual = add_multi_year_features(cache, windows=(3, 5))
+    annual = annual[annual["observation_id"].isin(todo["observation_id"])]
+    if "reference_date" in todo.columns:
+        years = pd.to_datetime(todo["reference_date"], errors="coerce").dt.year
+    elif "year" in todo.columns:
+        years = todo["year"]
+    else:
+        years = pd.Series([None] * len(todo))
+    year_map = pd.Series(years.to_numpy(), index=todo["observation_id"].to_numpy())
+    annual["_obs_year"] = annual["observation_id"].map(year_map)
+    sel = annual[annual["year"] == annual["_obs_year"]].drop(columns=["_obs_year"])
+    return store.upsert_layer("climate", sel, version=f"{start_year}-{end_year}",
+                              params={"windows": [3, 5]})
