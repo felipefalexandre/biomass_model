@@ -1,9 +1,9 @@
 # 103 — Extrator de métricas estruturais e aquisição LiDAR/GEDI L2
 
-**Status:** extrator implementado e GEDI L2B adquirido. O GEDI L2A está em aquisição (803 MB).
-Teste nas 40 parcelas do PAR: no suporte de 50 m, **`cover` GEDI correlaciona 0,89 com AGB**,
-enquanto o **NDFI correlaciona 0,03** — evidência de que estrutura captura a degradação que o
-óptico não vê. Amostra pequena (6 parcelas em 50 m); resultado **exploratório**.
+**Status:** extrator implementado e **GEDI L2B e L2A adquiridos**. Teste nas 40 parcelas do PAR:
+no suporte de 50 m, **`cover` L2B correlaciona 0,89** e **`rh98` L2A correlaciona 0,60** com a
+AGB, enquanto o **NDFI correlaciona 0,03** — evidência de que estrutura captura a degradação que
+o óptico não vê. Amostra pequena (6 parcelas em 50 m); resultado **exploratório**.
 
 ## 1. Extrator
 
@@ -27,7 +27,7 @@ O extrator **não usa estrutura como target**; serve para avaliação, estratifi
 | Produto | Grânulo | Tamanho | Footprints na bbox | Métricas |
 |---|---|---:|---:|---|
 | **GEDI L2B** | `GEDI02_B_2019334024909_O05468_...` | 203 MB | **2.624** (561 na janela 5 km) | `cover`, `pai`, `fhd_normal`, `rh100` |
-| **GEDI L2A** | `GEDI02_A_2019334024909_O05468_...` | 803 MB | (em aquisição) | `rh98`, `rh95`, `rh90`, `rh100` |
+| **GEDI L2A** | `GEDI02_A_2019334024909_O05468_...` | 803 MB | **2.586** | `rh98`, `rh95`, `rh90`, `rh100` |
 
 - Fonte: LP DAAC/ORNL, aberto (Earthdata). `GEDI02_B.002` e `GEDI02_A.002`.
 - Sem LiDAR aerotransportado (ALS) no projeto (RF02); o extrator aceita um CHM GeoTIFF quando
@@ -35,20 +35,23 @@ O extrator **não usa estrutura como target**; serve para avaliação, estratifi
 - O GCA (Global Canopy Atlas) permanece como **validação estrutural**, não feature
   (`tools/gca_index_overlap.py`, ADR-0022/0027).
 
-## 3. Resultado nas 40 parcelas do PAR (L2B)
+## 3. Resultado nas 40 parcelas do PAR (L2B e L2A)
 
 Parcelas com footprint GEDI no raio, e Spearman com a AGB observada (mesmos pontos):
 
-| Raio | n parcelas | AGB × `cover` | AGB × `pai` | AGB × `fhd` | AGB × NDFI |
+| Raio | n parcelas | AGB × `cover` (L2B) | AGB × `pai` (L2B) | AGB × `rh98` (L2A) | AGB × NDFI |
 |---:|---:|---:|---:|---:|---:|
-| **50 m** | **6** | **0,89** | **0,89** | 0,60 | **0,03** |
-| 100 m | 14 | 0,40 | 0,41 | 0,35 | 0,38 |
-| 200 m | 27 | 0,30 | 0,20 | 0,20 | 0,29 |
+| **50 m** | **6** | **0,89** | **0,89** | **0,60** | **0,03** |
+| 100 m | 14 | 0,40 | 0,41 | — | 0,38 |
+| 200 m | 27 | 0,30 | 0,20 | — | 0,29 |
 
-- **No suporte mais consistente (50 m), a cobertura GEDI ordena a AGB (ρ=0,89) enquanto o NDFI
-  não ordena (ρ=0,03)** — exatamente o ponto cego do óptico discutido em `docs/101`.
+- **No suporte mais consistente (50 m), dois produtos GEDI independentes ordenam a AGB**
+  (`cover` ρ=0,89; `rh98` ρ=0,60) **enquanto o NDFI não ordena** (ρ=0,03) — exatamente o ponto
+  cego do óptico discutido em `docs/101`.
 - Em raios maiores, o descasamento de suporte dilui a correlação (a footprint deixa de
   representar a parcela). O NDFI também sobe, mas a estrutura mantém vantagem no raio curto.
+- Exemplo (50 m): `rh98` de 3,6 m (AGB 5,3) a 36,5 m (AGB 64,2), com NDFI ~0,8 em quase todas —
+  o NDFI não separa a variação.
 - **Amostra pequena (n=6)**: exploratório; não é validação.
 
 ## 4. Limitações

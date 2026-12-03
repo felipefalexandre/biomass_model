@@ -33,15 +33,13 @@ BEAMS = ["BEAM0000", "BEAM0001", "BEAM0010", "BEAM0011",
 #: caminho relativo ao grupo BEAMxxxx de cada variavel
 VAR_PATHS = {
     "L2A": {
-        "rh98": "rh98", "rh95": "rh95", "rh90": "rh90", "rh75": "rh75", "rh100": "rh100",
-        "cover": "cover",
-        "lat_lowestmode": "geolocation/lat_lowestmode",
-        "lon_lowestmode": "geolocation/lon_lowestmode",
-        "elev_lowestmode": "geolocation/elev_lowestmode",
+        "lat_lowestmode": "lat_lowestmode",
+        "lon_lowestmode": "lon_lowestmode",
+        "elev_lowestmode": "elev_lowestmode",
         "quality_flag": "quality_flag",
-        "degrade_flag": "geolocation/degrade_flag",
+        "degrade_flag": "degrade_flag",
         "sensitivity": "sensitivity",
-        "solar_elevation": "geolocation/solar_elevation",
+        "solar_elevation": "solar_elevation",
         "shot_number": "shot_number",
         "beam": "beam",
     },
@@ -74,6 +72,20 @@ def _read_var(path: str | Path, beam: str, rel: str) -> np.ndarray:
         return ds.read(1).ravel()
 
 
+def _read_rh_percentiles(path: str | Path, beam: str,
+                         percentiles: tuple[int, ...] = (90, 95, 98, 100),
+                         ) -> dict[str, np.ndarray]:
+    """Le a matriz ``rh`` (n_shots, 101) do L2A e extrai colunas de percentil."""
+    uri = 'HDF5:"{}"://{}/rh'.format(Path(path).as_posix(), beam)
+    with rasterio.open(uri) as ds:
+        matrix = ds.read(1)  # (n_shots, 101)
+    out: dict[str, np.ndarray] = {}
+    for pct in percentiles:
+        if pct < matrix.shape[1]:
+            out[f"rh{pct}"] = matrix[:, pct].astype("float32")
+    return out
+
+
 def extract_granule_l2(path: str | Path, bbox: tuple[float, float, float, float],
                        product: str = "L2B", min_sensitivity: float = 0.5,
                        quality_only: bool = True) -> dict[str, np.ndarray]:
@@ -94,6 +106,11 @@ def extract_granule_l2(path: str | Path, bbox: tuple[float, float, float, float]
                 cols[var] = _read_var(path, beam, rel)
             except Exception:
                 continue
+        if product == "L2A":
+            try:
+                cols.update(_read_rh_percentiles(path, beam))
+            except Exception:
+                pass
         if "lat_lowestmode" not in cols or "lon_lowestmode" not in cols:
             continue
         n = len(cols["lat_lowestmode"])

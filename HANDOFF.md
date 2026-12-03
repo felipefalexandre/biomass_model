@@ -755,8 +755,8 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   altura) e agregação de footprints GEDI; `clean_gedi_l2` (fill −9999, cm→m).
 - `datasets/gedi_l2.py`: busca/download/extração **GEDI L2A/L2B** (campos corretos
   `geolocation/…`, `cover`, `pai`, `fhd_normal`, `rh*`), com manifesto.
-- **Adquirido:** L2B `O05468` (203 MB, 2.624 footprints; 561 na janela 5 km); L2A `O05468`
-  (803 MB) em aquisição. Sem ALS no projeto (RF02); extrator aceita CHM GeoTIFF.
-- **PAR (L2B, 40 parcelas):** em 50 m, n=6, **AGB×cover ρ=0,89** e **AGB×NDFI ρ=0,03**; em
-  100/200 m ρ cai para ~0,3–0,4 (descasamento de suporte). Exploratório (n pequeno).
+- **Adquirido:** L2B `O05468` (203 MB, 2.624 footprints; 561 na janela 5 km) e L2A `O05468`
+  (803 MB, 2.586 footprints). Sem ALS no projeto (RF02); extrator aceita CHM GeoTIFF.
+- **PAR (40 parcelas, 50 m, n=6):** **AGB×cover ρ=0,89** (L2B), **AGB×rh98 ρ=0,60** (L2A) e
+  **AGB×NDFI ρ=0,03**; em 100/200 m ρ cai para ~0,3–0,4 (descasamento de suporte). Exploratório.
 - Detalhes: `docs/103`. Testes: `tests/test_structure.py`.

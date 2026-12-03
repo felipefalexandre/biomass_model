@@ -1,0 +1,25 @@
+{
+  "n_points": 40,
+  "sources": {
+    "gedi": {
+      "path": "data\\processed\\structure\\gedi_l2a_par.csv",
+      "n_footprints": 2586,
+      "columns": [
+        "rh98",
+        "rh95"
+      ]
+    }
+  },
+  "correlations": {
+    "rh98_mean": {
+      "n": 6,
+      "spearman": 0.6,
+      "pearson": 0.6308421348407948
+    },
+    "rh95_mean": {
+      "n": 6,
+      "spearman": 0.6,
+      "pearson": 0.6321774501700194
+    }
+  }
+}
