@@ -1,0 +1,12 @@
+{
+  "n_tiles": 38,
+  "grid": "data/processed/validation_base/par2018_agb_5km_30m_degrad.tif",
+  "crs": "EPSG:32722",
+  "global_ground": 129.01471513836145,
+  "chm_median": 0.0,
+  "chm_p98": 39.268985748291016,
+  "chm_max": 85.74247741699219,
+  "density_median": 0.0,
+  "out_chm": "data/processed/validation_base/als_chm_30m.tif",
+  "out_density": "data/processed/validation_base/als_veg_density_30m.tif"
+}

@@ -360,7 +360,8 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
                     ndfi_forest_classes: tuple[int, ...] = (3,),
                     ndfi_raster: str | Path | None = None,
                     mask_degraded: bool = False,
-                    degradation_params: dict | None = None):
+                    degradation_params: dict | None = None,
+                    structure_rasters: dict | None = None):
     import joblib
     from scipy.spatial import cKDTree
 
@@ -379,6 +380,13 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
                                      year, res_m=res_m)
     if ndfi_raster is not None:
         cells["ndfi"] = _ndfi_on_grid(ndfi_raster, meta)
+    if structure_rasters:
+        from ..features import sample_raster
+
+        for name, path in structure_rasters.items():
+            cells[name] = sample_raster(
+                path, cells["lon"].to_numpy(float), cells["lat"].to_numpy(float),
+                indexes=[1], resampling=Resampling.nearest)[:, 0]
     cells = _encode_categoricals(cells, levels)
     from ..contract import check_features
 

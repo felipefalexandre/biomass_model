@@ -20,8 +20,10 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import rasterio
+from rasterio.enums import Resampling
 from rasterio.features import geometry_mask
 
+from biomass_model.features import sample_raster
 from biomass_model.inference.map import predict_map_30m
 from biomass_model.training.field import train_field_model
 
@@ -44,7 +46,15 @@ def main() -> int:
     ap.add_argument("--n-estimators", type=int, default=400)
     ap.add_argument("--target-col", default="agb_mg_ha")
     ap.add_argument("--ndfi-raster", default=None)
+    ap.add_argument("--structure-rasters", default=None,
+                    help="name=path,... (ex.: als_chm=.../als_chm_30m.tif)")
     args = ap.parse_args()
+
+    structure_rasters: dict[str, str] = {}
+    if args.structure_rasters:
+        for item in args.structure_rasters.split(","):
+            name, path = item.split("=", 1)
+            structure_rasters[name.strip()] = path.strip()
 
     gdf = gpd.read_file(args.polygon)
     if gdf.crs is None:
@@ -66,6 +76,11 @@ def main() -> int:
 
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    if structure_rasters:
+        for name, path in structure_rasters.items():
+            local[name] = sample_raster(path, local["lon"].to_numpy(float),
+                                        local["lat"].to_numpy(float), indexes=[1],
+                                        resampling=Resampling.nearest)[:, 0]
     local_csv = out / "local_training.csv"
     local.to_csv(local_csv, index=False, encoding="utf-8")
 
@@ -78,6 +93,7 @@ def main() -> int:
     info = predict_map_30m(
         out / "local_model.joblib", args.annual, args.dem, None, args.mapbiomas_dir,
         args.year, out / "local_map.tif", ndfi_raster=args.ndfi_raster,
+        structure_rasters=structure_rasters or None,
     )
 
     with rasterio.open(out / "local_map.tif") as ds:

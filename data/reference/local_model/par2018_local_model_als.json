@@ -1,0 +1,33 @@
+{
+  "polygon": "data\\processed\\validation_base\\poly_par2018_5km.geojson",
+  "year": 2018,
+  "n_plots": 40,
+  "n_valid_pixels": 16062,
+  "agb_mean": 75.60350799560547,
+  "agb_median": 78.36894226074219,
+  "area_ha": 1445.58,
+  "stock_mg": 109290.921875,
+  "cv": {
+    "cv_mode": "spatial_block_buffer",
+    "oof_coverage": 1.0,
+    "promotion_ready": true,
+    "overall": {
+      "n": 40,
+      "r2": -0.25204130284388837,
+      "rmse": 49.64427932133587,
+      "mae": 38.55057622899326,
+      "medae": 35.55880987035723,
+      "bias": 8.68581816864505,
+      "rmse_relative": 0.6806386934272701,
+      "mae_relative": 0.5285405326469,
+      "r2_after_bias": -0.21371457862181065
+    }
+  },
+  "map": {
+    "n_valid": 16062,
+    "agbd_mean": 75.60350340232154,
+    "ndfi_reference_intact": 0.7972330252329508,
+    "n_degraded_estimated": 1014
+  },
+  "caveat": "modelo local treinado nas parcelas do poligono; OOF espacial e a metrica honesta; nao e validacao independente"
+}
