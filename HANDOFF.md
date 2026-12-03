@@ -725,3 +725,26 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Viés **geral** ~+114..118 (EBA) e ~+82..85 (GEDI), dominado pelo intacto; insensível à retenção.
 - Mais desconto (0,05;0,5) aproxima dos benchmarks, mas seria calibração circular; manter default
   como premissa. Detalhes: `docs/100`, `docs/figuras/sensibilidade_retencao.png`.
+
+### 11.39 LiDAR/indivíduos como feature? (2026-12-03)
+
+- **Análise (docs/101):** estrutura LiDAR (altura, cobertura, lacunas, ITD) é o melhor sinal para
+  degradação; no PAR, 37 parcelas têm NDFI p50 **0,81** mas AGB média **77,6** → o óptico não vê
+  essa degradação.
+- **Ressalvas:** (i) não há ALS no projeto (RF02); só GEDI (amostral, auxiliar); (ii) AGB-LiDAR
+  como feature é circular — usar **métricas estruturais brutas**; AGB-LiDAR só como referência
+  secundária/avaliação (ADR-0027); (iii) suporte indivíduo→pixel.
+- **Recomendação:** adquirir ALS (ou GEDI L2A onde houver) e testar métricas estruturais como
+  challenger, com folds espaciais, por estado de degradação. Sem dados, GEDI fica auxiliar.
+
+### 11.40 Calibração local no PAR (campo, split espacial) (2026-12-03)
+
+- 37 parcelas válidas no mapa 30 m; observado 77,6, mapa 192,7 (viés +115,1). KMeans 5 blocos,
+  leave-one-block-out.
+- **OOF:** bruto +115,1/RMSE 126,6 → **razão +0,1/RMSE 47,9**, aditivo −0,0/55,2, IDW +3,0/58,9;
+  **linear instável** (inclinação −0,19; inverte o ranking).
+- **No mapa:** razão leva EBA +115,9 → **+0,5** (RMSE 125,5 → 43,5) e GEDI +83,7 → **−32,7**;
+  aditivo semelhante. **Nível corrigido; ranking não** (R² negativo).
+- **Cautela:** consome a validação externa do PAR; OOF por bloco é a métrica honesta; correção
+  regional. Detalhes: `docs/102`, `docs/figuras/calibracao_local_par.png`.
+- Testes: **147 passed**.
