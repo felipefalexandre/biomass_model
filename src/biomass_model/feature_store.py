@@ -1,0 +1,125 @@
+"""Feature store: base unica e reutilizavel de features por observacao/area.
+
+Camadas (layers) armazenadas em CSV por `observation_id`:
+- observations: metadados + alvo (fonte da verdade);
+- static: S2/MapBiomas/terreno do ano do inventario;
+- veg: indices multi-ano (tendencia/media);
+- climate/gedi/als: outras features estruturais/temporais.
+
+Idempotente e incremental:
+- `register_observations` faz upsert;
+- `upsert_layer` faz upsert por observation_id;
+- `missing(layer)` lista observacoes sem aquela camada;
+- `build` recomputa so o que falta (ou tudo com force), e um novo layer cobre todos os pontos.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pandas as pd
+
+#: metadados que ficam so na camada de observacoes (nao sao features)
+META_COLUMNS = {
+    "lon", "lat", "agb_mg_ha", "agbd", "agb_uncertainty_mg_ha", "site", "source",
+    "source_version", "observation_type", "reference_date", "year", "biome",
+    "fitofisionomia", "fitofisionomia_group", "model_status", "license", "citation",
+    "geometry_wkt", "crs", "support_area_ha", "evidence_tier", "fit_for_use",
+}
+
+
+class FeatureStore:
+    def __init__(self, root: str | Path):
+        self.root = Path(root)
+        self.layers_dir = self.root / "layers"
+        self.layers_dir.mkdir(parents=True, exist_ok=True)
+
+    @property
+    def observations_path(self) -> Path:
+        return self.root / "observations.csv"
+
+    @property
+    def manifest_path(self) -> Path:
+        return self.root / "manifest.json"
+
+    def observations(self) -> pd.DataFrame:
+        p = self.observations_path
+        return pd.read_csv(p) if p.exists() else pd.DataFrame(columns=["observation_id"])
+
+    def register_observations(self, frame: pd.DataFrame) -> int:
+        if "observation_id" not in frame.columns:
+            raise ValueError("frame sem observation_id")
+        if self.observations_path.exists():
+            merged = pd.concat([pd.read_csv(self.observations_path), frame], ignore_index=True)
+            merged = merged.drop_duplicates("observation_id", keep="last")
+        else:
+            merged = frame.drop_duplicates("observation_id")
+        merged.to_csv(self.observations_path, index=False, encoding="utf-8")
+        return len(merged)
+
+    def layer_path(self, name: str) -> Path:
+        return self.layers_dir / f"{name}.csv"
+
+    def read_layer(self, name: str) -> pd.DataFrame:
+        p = self.layer_path(name)
+        return pd.read_csv(p) if p.exists() else pd.DataFrame(columns=["observation_id"])
+
+    def upsert_layer(self, name: str, frame: pd.DataFrame, *, version: str,
+                     params: dict | None = None) -> int:
+        if "observation_id" not in frame.columns:
+            raise ValueError(f"layer {name} sem observation_id")
+        frame = frame.copy()
+        if name != "observations":
+            drop = [c for c in frame.columns if c in META_COLUMNS and c != "observation_id"]
+            if drop:
+                frame = frame.drop(columns=drop)
+        p = self.layer_path(name)
+        if p.exists():
+            merged = pd.concat([pd.read_csv(p), frame], ignore_index=True)
+            merged = merged.drop_duplicates("observation_id", keep="last")
+        else:
+            merged = frame.drop_duplicates("observation_id")
+        merged.to_csv(p, index=False, encoding="utf-8")
+        self._record(name, version, params, len(merged))
+        return len(merged)
+
+    def missing(self, name: str) -> list[str]:
+        obs = set(self.observations()["observation_id"])
+        have = set(self.read_layer(name)["observation_id"])
+        return sorted(obs - have)
+
+    def layer_names(self) -> list[str]:
+        return sorted(p.stem for p in self.layers_dir.glob("*.csv"))
+
+    def export(self, layers: list[str] | None = None) -> pd.DataFrame:
+        out = self.observations()
+        for name in layers or self.layer_names():
+            layer = self.read_layer(name)
+            if layer.empty:
+                continue
+            cols = [c for c in layer.columns if c != "observation_id"]
+            out = out.merge(layer[["observation_id", *cols]], on="observation_id", how="left")
+        return out
+
+    def status(self) -> dict:
+        return {
+            "root": str(self.root),
+            "n_observations": int(len(self.observations())),
+            "layers": {name: {"rows": int(len(self.read_layer(name))),
+                              "missing": len(self.missing(name))}
+                       for name in self.layer_names()},
+            "manifest": (json.loads(self.manifest_path.read_text(encoding="utf-8"))
+                         if self.manifest_path.exists() else {}),
+        }
+
+    def _record(self, name: str, version: str, params: dict | None, rows: int) -> None:
+        man = (json.loads(self.manifest_path.read_text(encoding="utf-8"))
+               if self.manifest_path.exists() else {"layers": {}})
+        man["layers"][name] = {
+            "version": str(version), "params": params or {}, "rows": int(rows),
+            "updated": datetime.now(timezone.utc).isoformat(),
+        }
+        self.manifest_path.write_text(json.dumps(man, indent=2, ensure_ascii=False),
+                                      encoding="utf-8")
