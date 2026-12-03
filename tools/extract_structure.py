@@ -16,8 +16,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from biomass_model.structure import (clean_gedi_l2, gedi_metrics_at_points,
-                                     sample_chm_at_points)
+from biomass_model.structure import (add_structure_ratios, clean_gedi_l2,
+                                     gedi_metrics_at_points, sample_chm_at_points)
 
 
 def main() -> int:
@@ -40,7 +40,8 @@ def main() -> int:
         sources["gedi"] = {"path": args.gedi_csv, "n_footprints": int(len(g)),
                            "columns": [c for c in ("cover", "rh98", "rh95", "pai", "fhd_normal")
                                        if c in g.columns]}
-        frames.append(gedi_metrics_at_points(g, points, radius_m=args.radius_m))
+        frames.append(add_structure_ratios(
+            gedi_metrics_at_points(g, points, radius_m=args.radius_m)))
     if args.chm:
         cm = sample_chm_at_points(args.chm, points["lon"], points["lat"], half_m=args.half_m)
         cm.columns = [f"chm_{c}" for c in cm.columns]
@@ -58,8 +59,8 @@ def main() -> int:
     if args.target_col in out.columns:
         target = pd.to_numeric(out[args.target_col], errors="coerce")
         for col in out.columns:
-            if col == args.target_col or not col.startswith(("cover_", "rh98_", "rh95_",
-                                                             "pai_", "fhd_normal_", "chm_")):
+            if col == args.target_col or not col.startswith(("cover_", "rh", "pai_",
+                                                             "fhd_normal_", "chm_")):
                 continue
             values = pd.to_numeric(out[col], errors="coerce")
             pair = pd.DataFrame({"y": target, "x": values}).dropna()

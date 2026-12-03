@@ -73,7 +73,7 @@ def _read_var(path: str | Path, beam: str, rel: str) -> np.ndarray:
 
 
 def _read_rh_percentiles(path: str | Path, beam: str,
-                         percentiles: tuple[int, ...] = (90, 95, 98, 100),
+                         percentiles: tuple[int, ...] = (10, 25, 50, 75, 90, 95, 98, 100),
                          ) -> dict[str, np.ndarray]:
     """Le a matriz ``rh`` (n_shots, 101) do L2A e extrai colunas de percentil."""
     uri = 'HDF5:"{}"://{}/rh'.format(Path(path).as_posix(), beam)

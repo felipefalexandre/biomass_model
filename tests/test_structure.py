@@ -44,3 +44,14 @@ def test_clean_gedi_l2_fill_and_units():
     assert np.isnan(out.loc[1, "pai"])
     assert out.loc[0, "rh100"] == 12.89
     assert out.loc[1, "rh100"] == 5.0
+
+
+def test_add_structure_ratios():
+    from biomass_model.structure import add_structure_ratios
+
+    table = pd.DataFrame({"rh98_mean": [20.0, 10.0], "rh50_mean": [10.0, 2.0],
+                          "rh25_mean": [5.0, 1.0]})
+    out = add_structure_ratios(table)
+    assert out.loc[0, "rh50_ratio"] == 0.5
+    assert out.loc[1, "rh50_ratio"] == 0.2
+    assert out.loc[0, "rh25_ratio"] == 0.25

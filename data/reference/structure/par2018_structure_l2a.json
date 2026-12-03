@@ -11,15 +11,55 @@
     }
   },
   "correlations": {
-    "rh98_mean": {
+    "rh25_mean": {
       "n": 6,
       "spearman": 0.6,
-      "pearson": 0.6308421348407948
+      "pearson": 0.729044114135216
+    },
+    "rh50_mean": {
+      "n": 6,
+      "spearman": 0.6,
+      "pearson": 0.6582852115902571
+    },
+    "rh75_mean": {
+      "n": 6,
+      "spearman": 0.6,
+      "pearson": 0.6065844558885856
+    },
+    "rh90_mean": {
+      "n": 6,
+      "spearman": 0.6,
+      "pearson": 0.6275431463580616
     },
     "rh95_mean": {
       "n": 6,
       "spearman": 0.6,
       "pearson": 0.6321774501700194
+    },
+    "rh98_mean": {
+      "n": 6,
+      "spearman": 0.6,
+      "pearson": 0.6308421348407948
+    },
+    "rh25_ratio": {
+      "n": 6,
+      "spearman": 0.8857142857142858,
+      "pearson": 0.795605471212014
+    },
+    "rh50_ratio": {
+      "n": 6,
+      "spearman": 0.8857142857142858,
+      "pearson": 0.710467025988968
+    },
+    "rh75_ratio": {
+      "n": 6,
+      "spearman": 0.6,
+      "pearson": 0.6529421681966386
+    },
+    "rh90_ratio": {
+      "n": 6,
+      "spearman": 0.7142857142857143,
+      "pearson": 0.6967788774473382
     }
   }
 }

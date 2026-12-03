@@ -27,7 +27,11 @@ from sklearn.preprocessing import StandardScaler
 
 from biomass_model.features import sample_raster
 
-STRUCT_COLS = ["cover_mean", "pai_mean", "fhd_normal_mean", "rh98_mean", "rh95_mean"]
+STRUCT_COLS = ["cover_mean", "pai_mean", "fhd_normal_mean", "rh98_mean", "rh95_mean",
+               "rh90_mean", "rh75_mean", "rh50_mean", "rh25_mean",
+               "rh75_ratio", "rh50_ratio", "rh25_ratio"]
+#: conjunto compacto e interpretavel (densidade/altura/sub-bosque)
+PREFERRED = ["cover_mean", "pai_mean", "fhd_normal_mean", "rh98_mean", "rh50_ratio"]
 
 
 def _metrics(obs, pred):
@@ -73,6 +77,8 @@ def main() -> int:
     ap.add_argument("--map", required=True)
     ap.add_argument("--n-blocks", type=int, default=5)
     ap.add_argument("--target-col", default="agb_mg_ha")
+    ap.add_argument("--features", default=None,
+                    help="lista separada por virgula; default = conjunto compacto PREFERRED")
     ap.add_argument("--out-csv", required=True)
     ap.add_argument("--out-json", required=True)
     ap.add_argument("--out-png", required=True)
@@ -91,6 +97,11 @@ def main() -> int:
                                         resampling=Resampling.nearest)[:, 0]
 
     struct_features = [c for c in STRUCT_COLS if c in pts.columns]
+    if args.features:
+        struct_features = [c.strip() for c in args.features.split(",") if c.strip() in pts.columns]
+    else:
+        available = [c for c in STRUCT_COLS if c in pts.columns and pts[c].notna().any()]
+        struct_features = [c for c in PREFERRED if c in available] or available
     sub = pts.dropna(subset=[args.target_col] + struct_features).reset_index(drop=True)
     if struct_features:
         sub = sub[sub[struct_features].notna().any(axis=1)].reset_index(drop=True)

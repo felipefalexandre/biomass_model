@@ -20,6 +20,20 @@ estruturais **melhoram a predição** da AGB degradada sob validação espacial?
 - Agregação por raio em torno da parcela (`tools/extract_structure.py`); **50 m = suporte
   consistente** (footprint ~25 m dentro da parcela de 0,25 ha), 100 m = sensibilidade.
 
+### 2.1 Features de densidade e estrutura vertical
+
+O LiDAR é usado como **feature de estrutura/densidade/indivíduos**, não como AGB pronta (o produto
+pode trazer AGB, mas não a usamos como alvo/variável):
+
+- **L2B:** `cover` (cobertura), `pai` (índice de área de planta ≈ densidade), `fhd_normal`
+  (diversidade vertical), `rh100`.
+- **L2A:** percentis `rh10/25/50/75/90/95/98/100` e razões verticais `rh25_ratio`, `rh50_ratio`,
+  `rh75_ratio` (`rhX/rh98`). Um `rh50_ratio` baixo indica material também no sub-bosque
+  (estrutura densa/heterogênea); alto indica dossel concentrado no topo.
+- **No PAR (50 m, n=6):** `rh25_ratio` e `rh50_ratio` têm **Spearman 0,886** com AGB — o perfil
+  vertical "sob a copa" separa o que o NDFI não separa. É a materialização da ideia de que o
+  LiDAR vê o que a fotografia de cima não vê.
+
 ## 3. Desenho
 
 - Leave-one-block-out (KMeans espacial), Ridge padronizado (`tools/structure_challenger.py`).

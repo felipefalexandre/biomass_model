@@ -91,10 +91,30 @@ def clean_gedi_l2(table: pd.DataFrame, fill_value: float = -9000.0) -> pd.DataFr
     return out
 
 
+def add_structure_ratios(table: pd.DataFrame, suffix: str = "_mean") -> pd.DataFrame:
+    """Razoes verticais (sub-bosque/densidade): rhX/rh98.
+
+    Um `rh50/rh98` alto indica dossel concentrado no topo; baixo indica material
+    tambem no sub-bosque (estrutura mais densa/heterogenea).
+    """
+    out = table.copy()
+    top_col = f"rh98{suffix}"
+    if top_col not in out.columns:
+        return out
+    top = pd.to_numeric(out[top_col], errors="coerce").replace(0, np.nan)
+    for pct in (10, 25, 50, 75, 90):
+        col = f"rh{pct}{suffix}"
+        if col in out.columns:
+            out[f"rh{pct}_ratio"] = pd.to_numeric(out[col], errors="coerce") / top
+    return out
+
+
 def gedi_metrics_at_points(gedi: pd.DataFrame, points: pd.DataFrame,
                            lon_col: str = "lon", lat_col: str = "lat",
                            radius_m: float = 50.0,
-                           metrics: tuple[str, ...] = ("cover", "rh98", "rh95", "pai", "fhd_normal"),
+                           metrics: tuple[str, ...] = ("cover", "pai", "fhd_normal",
+                                                       "rh25", "rh50", "rh75", "rh90",
+                                                       "rh95", "rh98"),
                            ) -> pd.DataFrame:
     """Agrega metricas GEDI (footprints) em torno de cada ponto de campo.
 
