@@ -70,3 +70,11 @@ NDFI mediano do degradado 0,30.
 `src/biomass_model/degradation.py`, `src/biomass_model/inference/map.py` (bandas
 `agbd_intact_mg_ha`, `retention`, `degradation_state`), `docs/97`, `docs/98`,
 `tools/make_gedi_benchmark.py`, `tools/make_global_map_benchmark.py`, `docs/88`.
+
+## Adendo — sensibilidade e suporte (2026-12-03)
+
+- **Suporte (docs/99):** treino re-extraído em 30 m; holdout Maracá melhorou (RMSD 63,7 → 57,7;
+  viés −3,0 → +0,5). `slope`/`aspect` seguem sensíveis ao sub-pixel.
+- **Sensibilidade (docs/100):** o viés degradado varia de +38/+46 (r_min=0,05, alpha=0,5) a
+  +92/+103 (0,20, 2,0) para EBA/GEDI; o viés geral (~+114/+83) é dominado pelo intacto. Os
+  parâmetros default permanecem **premissa**, não calibração de benchmark.

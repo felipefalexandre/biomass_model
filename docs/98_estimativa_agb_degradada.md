@@ -6,6 +6,11 @@ intacta com a severidade do NDFI e a **trajetória temporal** das classes do Map
 ordenação espacial contra GEDI/EBA **melhorou** (correlação de negativa para +0,20); o viés de
 nível no intacto continua alto. Decisão: **ADR-0036**.
 
+> **Atualização (`docs/99`/`docs/100`):** as comparações foram refeitas com o modelo de **30 m**
+> (alinhamento de suporte). Este documento descreve a primeira versão (10 m); o mapa de 30 m
+> tem intacto ~199, degradado ~103,5 e r +0,24/+0,26. A sensibilidade da retenção está em
+> `docs/100`.
+
 ## 1. Motivação
 
 Não há inventário de campo em áreas degradadas (decisão do usuário). O inventário serve para

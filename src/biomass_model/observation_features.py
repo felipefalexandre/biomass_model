@@ -162,10 +162,18 @@ def _optical_features(path: str | Path, lon: float, lat: float, *, prefix: str,
 
 
 def _terrain_features(dem_path: str | Path, lon: float, lat: float, *, half_m: float) -> dict[str, float]:
-    elev, _ = window_mean(dem_path, lon, lat, half_m=half_m, indexes=[1])
-    slope = window_slope_mean(dem_path, lon, lat, half_m=half_m)
-    aspect = float(terrain_features(dem_path, np.array([lon]), np.array([lat]))["aspect"].iloc[0])
-    return {"elev": float(elev[0]), "slope": float(slope), "aspect": aspect}
+    """Elevacao/declividade/aspecto na mesma definicao do mapa (`terrain_features`).
+
+    O mapa 30 m usa `terrain_features` (gradiente do DEM no ponto), nao janela; usar a mesma
+    funcao aqui remove o descompasso de suporte em `slope`/`aspect`. ``half_m`` permanece na
+    assinatura por compatibilidade das chamadas (nao afeta o terreno).
+    """
+    tf = terrain_features(dem_path, np.array([lon]), np.array([lat]))
+    return {
+        "elev": float(tf["elev"].iloc[0]),
+        "slope": float(tf["slope"].iloc[0]),
+        "aspect": float(tf["aspect"].iloc[0]),
+    }
 
 
 def _era5_features(era5: dict, lon: float, lat: float, year: int | None) -> dict[str, float]:

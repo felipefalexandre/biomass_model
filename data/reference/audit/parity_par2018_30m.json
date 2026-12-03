@@ -1,0 +1,43 @@
+{
+  "year": 2018,
+  "lon": -47.5206,
+  "lat": -3.31545,
+  "half_m": 15.0,
+  "mapbiomas_class_tabular": 3.0,
+  "mapbiomas_class_raster": 3.0,
+  "fitofisionomia_group_tabular": "forest",
+  "fitofisionomia_group_raster_derived": "forest",
+  "n_common": 26,
+  "only_tabular": [
+    "agb_mg_ha",
+    "agb_uncertainty_mg_ha"
+  ],
+  "only_raster": [
+    "mb_class_next",
+    "mb_class_prev",
+    "ndfi"
+  ],
+  "features_nonzero_delta": [
+    "aspect",
+    "elev",
+    "s2_blue",
+    "s2_evi",
+    "s2_green",
+    "s2_nbr",
+    "s2_ndii",
+    "s2_ndmi",
+    "s2_ndvi",
+    "s2_ndvi_amp",
+    "s2_ndvi_p10",
+    "s2_ndvi_p90",
+    "s2_nir",
+    "s2_nirv",
+    "s2_nobs",
+    "s2_red",
+    "s2_swir16",
+    "s2_swir22",
+    "s2_valid_fraction",
+    "slope"
+  ],
+  "out_csv": "data\\reference\\audit\\parity_par2018_30m.csv"
+}

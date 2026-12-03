@@ -1,0 +1,69 @@
+{
+  "n_footprints": 1378,
+  "n_gedi_valid": 1378,
+  "n_with_model_agb": 858,
+  "n_model_excluded": 520,
+  "n_intact": 816,
+  "n_degraded_estimated": 42,
+  "n_degraded": 65,
+  "gedi_mean_all_valid": 72.26027541557337,
+  "gedi_mean_paired": 111.21545991609459,
+  "gedi_mean_excluded": 7.984220989713385,
+  "gedi_median_excluded": 0.317766235,
+  "metrics_all": {
+    "n": 858,
+    "bias": 83.65713558640756,
+    "rmse": 128.25794998356207,
+    "mae": 110.05205353840834,
+    "r2": -0.6236834192621756,
+    "pearson": 0.26002641622678907,
+    "spearman": 0.17323458371207934,
+    "obs_mean": 111.21545991609459,
+    "pred_mean": 194.87259550250215
+  },
+  "metrics_forest": {
+    "n": 858,
+    "bias": 83.65713558640756,
+    "rmse": 128.25794998356207,
+    "mae": 110.05205353840834,
+    "r2": -0.6236834192621756,
+    "pearson": 0.26002641622678907,
+    "spearman": 0.17323458371207934,
+    "obs_mean": 111.21545991609459,
+    "pred_mean": 194.87259550250215
+  },
+  "metrics_intact": {
+    "n": 816,
+    "bias": 84.1173620466175,
+    "rmse": 129.71646312633493,
+    "mae": 111.77445158865036,
+    "r2": -0.6529966998091046,
+    "pearson": 0.2404095350048639,
+    "spearman": 0.09347116888098245,
+    "obs_mean": 115.57019911943523,
+    "pred_mean": 199.68756116605272
+  },
+  "metrics_degraded_estimated": {
+    "n": 42,
+    "bias": 74.71559293090066,
+    "rmse": 95.60295747307825,
+    "mae": 76.5883199908488,
+    "r2": -4.463526450957427,
+    "pearson": 0.5054907772769172,
+    "spearman": 0.6329512501655076,
+    "obs_mean": 26.609098251190478,
+    "pred_mean": 101.32469118209113
+  },
+  "metrics_forest_degrade0": {
+    "n": 737,
+    "bias": 80.82390693460185,
+    "rmse": 128.9621047428254,
+    "mae": 109.7947812421965,
+    "r2": -0.5350015355103659,
+    "pearson": 0.26062423556814773,
+    "spearman": 0.1723548211328525,
+    "obs_mean": 114.87093306571118,
+    "pred_mean": 195.69484000031304
+  },
+  "note": "benchmark (GEDI L4A 2019-2023) vs mapa 2018; comparacao PAREADA por footprint; AGB degradada experimental; nao e validacao de campo"
+}

@@ -704,3 +704,24 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   **Ordenação melhorou** (r positivo); viés de nível no intacto continua alto (treino de floresta
   cheia numa paisagem degradada).
 - Testes: **147 passed**. Detalhes: `docs/98`, `docs/97`.
+
+### 11.37 Alinhamento de suporte em 30 m (2026-12-03)
+
+- `_terrain_features` passou a usar `terrain_features` (ponto), igual ao mapa; IFN e Maracá
+  re-extraídos com `--half-m 15` (`features_ready_30m.csv`, `maraca_features_30m.csv`).
+- MS_232 preservado com valores originais (raster S2 local zerado).
+- **Holdout Maracá melhorou:** RMSD 63,7 → **57,7**; viés −3,0 → **+0,5**; R² −0,27 → **−0,04**.
+  CV oscilou (amazon_maraca −0,055; cerrado 0,177; baseline 0,060).
+- Resíduo de paridade: bandas 1–5%, `elev` 0,28 m; `slope` −42% e `aspect` seguem sensíveis ao
+  sub-pixel (ponto × centro da célula) — documentado.
+- Mapa `par2018_agb_5km_30m_degrad.tif`: intacto **199,2**, degradado **103,5**, geral **193,2**.
+- Comparações: GEDI viés **+83,7** (r **+0,26**); EBA **+115,9** (r **+0,24**). Ordenação melhorou,
+  viés de nível piorou (intacto mais alto). Detalhes: `docs/99`.
+
+### 11.38 Sensibilidade da retenção (2026-12-03)
+
+- Grid `r_min ∈ {0,05;0,10;0,20}` × `alpha ∈ {0,5;1;2}`; avalia contra GEDI/EBA.
+- Viés **degradado**: EBA +37,6 a +91,5; GEDI +45,9 a +102,9. Default (0,10;1,0): +66,3/+76,1.
+- Viés **geral** ~+114..118 (EBA) e ~+82..85 (GEDI), dominado pelo intacto; insensível à retenção.
+- Mais desconto (0,05;0,5) aproxima dos benchmarks, mas seria calibração circular; manter default
+  como premissa. Detalhes: `docs/100`, `docs/figuras/sensibilidade_retencao.png`.

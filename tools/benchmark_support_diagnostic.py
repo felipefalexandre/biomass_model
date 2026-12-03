@@ -200,6 +200,16 @@ def diagnostico_gedi(agbd, eba_native, win_transform):
 
 
 def main() -> int:
+    global MAP, OUT
+    import argparse
+
+    ap = argparse.ArgumentParser(description="diagnostico de pareamento/suporte dos benchmarks")
+    ap.add_argument("--map", default=MAP)
+    ap.add_argument("--out", default=str(OUT))
+    args = ap.parse_args()
+    MAP = args.map
+    OUT = Path(args.out)
+
     agbd, cls, deg, state, transform, crs, bounds, shape = _read_map()
     eba_native, win_transform, ref_crs, ref_res_m = _read_eba_window(crs, bounds)
     out = {
