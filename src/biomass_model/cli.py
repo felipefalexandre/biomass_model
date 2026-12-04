@@ -235,7 +235,7 @@ def _cmd_features_prepare(args: argparse.Namespace) -> int:
         store, mapbiomas_dir=args.mapbiomas_dir, biome=args.biome, limit=args.limit,
         size=args.size, half_m=args.half_m, history_start=args.history_start,
         work_dir=args.work_dir, dry_run=args.dry_run,
-        default_year=args.default_year, force=args.force,
+        default_year=args.default_year, force=args.force, max_cloud=args.max_cloud,
     )
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
@@ -1051,6 +1051,7 @@ def build_parser() -> argparse.ArgumentParser:
                        help="ano de referencia quando a observacao nao tem reference_date")
     fprep.add_argument("--force", action="store_true",
                        help="reprocessa mesmo as observacoes ja presentes no store")
+    fprep.add_argument("--max-cloud", type=int, default=40)
     fprep.add_argument("--dry-run", action="store_true")
     fprep.set_defaults(func=_cmd_features_prepare)
 

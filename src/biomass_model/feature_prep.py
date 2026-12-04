@@ -60,6 +60,7 @@ def prepare_static_features(
     dry_run: bool = False,
     default_year: int | None = None,
     force: bool = False,
+    max_cloud: int = 40,
     fetch_annual_fn: Callable | None = None,
     fetch_dem_fn: Callable | None = None,
     extract_fn: Callable | None = None,
@@ -74,7 +75,7 @@ def prepare_static_features(
     from .observation_features import build_observation_features as _build
 
     def _s2(lon, lat, year, out, **kw):
-        return _fetch_annual(lon, lat, year, out, size=size)
+        return _fetch_annual(lon, lat, year, out, size=size, max_cloud=max_cloud)
 
     def _dem(lon, lat, out, **kw):
         return _fetch_dem(lon, lat, out, half=0.01)
@@ -109,17 +110,33 @@ def prepare_static_features(
         dem = work / f"{stem}_dem.tif"
         feat = work / f"{stem}_features.csv"
         try:
+            used_year = year
             if not comp.exists():
-                fetch_annual_fn(row["lon"], row["lat"], year, comp)
+                used_year = None
+                for delta in (0, -1, 1, -2, 2, -3, 3):
+                    candidate = year + delta
+                    if candidate < 2015 or candidate > 2025:
+                        continue
+                    try:
+                        fetch_annual_fn(row["lon"], row["lat"], candidate, comp)
+                        used_year = candidate
+                        break
+                    except Exception:
+                        if comp.exists():
+                            comp.unlink()
+                        continue
+                if used_year is None:
+                    raise RuntimeError(f"nenhuma cena S2 em {year}+-3")
             if not dem.exists():
                 fetch_dem_fn(row["lon"], row["lat"], dem)
             extract_fn(pd.DataFrame([row]), feat, optical_path=comp, dem_path=dem,
                        mapbiomas_dir=str(mapbiomas_dir), half_m=half_m,
-                       history=True, history_start=history_start, history_end=year - 1)
+                       history=True, history_start=history_start, history_end=used_year - 1)
             features = pd.read_csv(feat)
-            features["feature_year"] = year
+            features["feature_year"] = used_year
             store.upsert_layer("static", features, version="batch",
-                               params={"half_m": half_m, "size": size})
+                               params={"half_m": half_m, "size": size,
+                                       "max_cloud": max_cloud})
             ok += 1
         except Exception as exc:  # noqa: BLE001
             failed += 1

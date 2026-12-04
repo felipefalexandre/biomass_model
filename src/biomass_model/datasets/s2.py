@@ -7,6 +7,7 @@ e a de menor cobertura de nuvem no periodo.
 from __future__ import annotations
 
 import json
+import os
 import warnings
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,9 @@ from rasterio.enums import Resampling
 from rasterio.windows import Window, from_bounds
 
 from ..manifest import build_manifest, write_manifest
+
+#: COGs publicos do Sentinel-2 no bucket `sentinel-cogs`: leitura anonima (sem assinatura).
+os.environ.setdefault("AWS_NO_SIGN_REQUEST", "YES")
 
 STAC_URL = "https://earth-search.aws.element84.com/v1"
 COLLECTION = "sentinel-2-l2a"
