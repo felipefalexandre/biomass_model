@@ -127,6 +127,19 @@ def main() -> int:
            "n_blocks": int(len(set(blocks))), "results": results,
            "caveat": ("amostra pequena; estrutura GEDI e auxiliar (ADR-0027); exploratorio, "
                       "nao validacao")}
+    if struct_features:
+        from sklearn.linear_model import Ridge
+        from sklearn.pipeline import make_pipeline
+        from sklearn.preprocessing import StandardScaler
+
+        final_struct = make_pipeline(StandardScaler(), Ridge(alpha=1.0)).fit(
+            sub[struct_features].to_numpy(float), y)
+        coefs = final_struct.named_steps["ridge"].coef_
+        ranking = sorted(zip(struct_features, coefs), key=lambda x: abs(x[1]), reverse=True)
+        out["structure_coefficients"] = [{"feature": f, "coef": float(c)} for f, c in ranking]
+        print("ranking estrutura (coef):")
+        for f, c in ranking:
+            print(f"  {f:28s} {c:+.4f}")
     Path(args.out_json).write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     table = pd.DataFrame([{"model": k, **{kk: v.get(kk) for kk in
                                           ("n", "bias", "rmse", "mae", "r2", "pearson", "spearman")}}

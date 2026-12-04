@@ -90,6 +90,10 @@ def main() -> int:
         block_size_m=args.block_size_m, buffer_m=args.buffer_m,
         max_folds=args.max_folds,
     )
+    importance = train.get("importance") or []
+    print("ranking de features (top 12):")
+    for feat, value in importance[:12]:
+        print(f"  {feat:32s} {value:.4f}")
     info = predict_map_30m(
         out / "local_model.joblib", args.annual, args.dem, None, args.mapbiomas_dir,
         args.year, out / "local_map.tif", ndfi_raster=args.ndfi_raster,
@@ -122,6 +126,8 @@ def main() -> int:
                                          "overall")},
         "map": {k: info.get(k) for k in ("n_valid", "agbd_mean", "ndfi_reference_intact",
                                          "n_degraded_estimated")},
+        "feature_importance": [{"feature": f, "importance": float(v)}
+                               for f, v in importance[:20]],
         "caveat": ("modelo local treinado nas parcelas do poligono; OOF espacial e a metrica "
                    "honesta; nao e validacao independente"),
     }

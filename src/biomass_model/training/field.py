@@ -48,6 +48,8 @@ def _metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
 def _feature_columns(df: pd.DataFrame) -> list[str]:
     cols = [c for c in df.columns if c.startswith(FEATURE_PREFIXES) and not c.endswith("_valid")]
     cols += [c for c in ("elev", "slope", "aspect") if c in df.columns]
+    if "mapbiomas_class" in df.columns:
+        cols.append("mapbiomas_class")
     cols += [c for c in df.columns if c.startswith("cat_")]
     return cols
 
@@ -176,7 +178,7 @@ def train_field_model(
     max_folds: int = 50,
     seed: int = 42,
     use_categoricals: bool = True,
-    domain_classes: tuple[int, ...] | None = (3, 4),
+    domain_classes: tuple[int, ...] | None = None,
     conformal_coverage: float = 0.90,
     algorithm: str = "rf",
 ) -> dict[str, Any]:

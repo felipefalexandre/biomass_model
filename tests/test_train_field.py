@@ -96,6 +96,7 @@ def test_predict_field_model_flags(tmp_path):
     train_field_model(
         csv, tmp_path / "model", block_size_m=100_000, buffer_m=20_000,
         n_estimators=30, min_samples_leaf=1, min_test=3, use_categoricals=False,
+        domain_classes=(3, 4),
     )
     pred_in = frame.copy()
     pred_in.loc[0, "ls_ndvi"] = np.nan

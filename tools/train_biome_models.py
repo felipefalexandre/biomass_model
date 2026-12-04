@@ -43,11 +43,14 @@ META = ["observation_id", "site", "source", "source_version", "observation_type"
 
 
 def _feature_columns(ifn: pd.DataFrame) -> list[str]:
-    return [
+    candidates = [
         c for c in ifn.columns
-        if (c.startswith(("s2_", "mb_")) and "_tex_" not in c)
-        or c in {"elev", "slope", "aspect"}
+        if (c.startswith(("s2_", "s1_", "ls_", "era5_", "mb_", "clim_", "als_", "veg_"))
+            and "_tex_" not in c)
+        or c in {"elev", "slope", "aspect", "mapbiomas_class"}
     ]
+    # mantem apenas features com cobertura suficiente (evita colunas de extracoes diferentes)
+    return [c for c in candidates if ifn[c].notna().mean() >= 0.9]
 
 
 def _select(frame: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
@@ -78,6 +81,8 @@ def main() -> int:
         maraca = maraca[~maraca["feature_na"].astype(bool)]
 
     features = _feature_columns(ifn)
+    ifn = ifn.dropna(subset=features).reset_index(drop=True)
+    maraca = maraca.dropna(subset=[c for c in features if c in maraca.columns]).reset_index(drop=True)
     missing = [c for c in features if c not in maraca.columns]
     if missing:
         raise SystemExit(f"Maraca sem features: {missing}")
@@ -128,6 +133,10 @@ def main() -> int:
             "cv_bias": result["overall"]["bias"],
             "cv_mode": result["cv_mode"],
         }
+        importance = result.get("importance") or []
+        print(f"\n[{name}] ranking de features (top 12):")
+        for feat, value in importance[:12]:
+            print(f"  {feat:32s} {value:.4f}")
 
     rows = []
     for name in ("amazon_baseline", "amazon_maraca"):

@@ -129,6 +129,7 @@ def estimate_degraded_agb(
     years_since_change: np.ndarray | None = None,
     forest_classes: tuple[int, ...] = (3,),
     params: dict[str, float] | None = None,
+    mask_outside: bool = True,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Retorna ``(agb_final, retention, state)``.
 
@@ -155,8 +156,9 @@ def estimate_degraded_agb(
 
     final = pot.copy()
     final[forest] = pot[forest] * ret[forest]
-    final[state == STATE_DEFORESTED_NEXT] = np.nan
-    final[state == STATE_OUTSIDE] = np.nan
+    if mask_outside:
+        final[state == STATE_DEFORESTED_NEXT] = np.nan
+        final[state == STATE_OUTSIDE] = np.nan
     # onde nao ha potencial valido, mantem NaN
     final[~np.isfinite(pot)] = np.nan
     return final, ret_final, state

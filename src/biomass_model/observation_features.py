@@ -250,6 +250,8 @@ def _mapbiomas_features(
 def _feature_columns(df: pd.DataFrame) -> list[str]:
     cols = [c for c in df.columns if c.startswith(FEATURE_PREFIXES) and not c.endswith("_valid")]
     cols += [c for c in ("elev", "slope", "aspect") if c in df.columns]
+    if "mapbiomas_class" in df.columns:
+        cols.append("mapbiomas_class")
     return cols
 
 

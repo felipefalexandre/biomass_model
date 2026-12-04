@@ -212,7 +212,7 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
 
     X, finite, report = check_features(cells, feats, context="predict_map")
     clip = contract.get("prediction_clip", [0.0, 600.0])
-    domain_classes = contract.get("domain_classes") or [3, 4]
+    domain_classes = contract.get("domain_classes")
     pred = np.full(len(X), np.nan, dtype="float64")
     if finite.any():
         pred[finite] = model.predict(X[finite])
@@ -220,7 +220,8 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
     s2_vf = (cells["s2_valid_fraction"].to_numpy() if "s2_valid_fraction" in cells
              else np.ones(len(cells)))
     cls = cells["mapbiomas_class"].to_numpy(dtype="float64")
-    outside_domain = ~cells["mapbiomas_class"].isin(list(domain_classes)).to_numpy()
+    outside_domain = (~cells["mapbiomas_class"].isin(list(domain_classes)).to_numpy()
+                      if domain_classes else np.zeros(len(cells), dtype=bool))
     nodata = (~finite) | (s2_vf <= 0.3)
     ndfi_layer = (cells["ndfi"].to_numpy(dtype="float64") if "ndfi" in cells
                   else np.full(len(cells), np.nan))
@@ -245,6 +246,7 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
     agb_estimate, retention, state = estimate_degraded_agb(
         agb_potential, ndfi_layer, prev_c, cls, next_c, ndfi_ref=anchor,
         years_since_change=ysc, forest_classes=(3,), params=degradation_params,
+        mask_outside=bool(domain_classes),
     )
     if mask_degraded:
         agb_final = np.where(base_valid & ~degraded, agb_estimate, np.nan)
@@ -392,7 +394,7 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
 
     X, finite, report = check_features(cells, feats, context="predict_map_30m")
     clip = contract.get("prediction_clip", [0.0, 600.0])
-    domain_classes = contract.get("domain_classes") or [3, 4]
+    domain_classes = contract.get("domain_classes")
     pred = np.full(len(X), np.nan, dtype="float32")
     if finite.any():
         for i in range(0, len(X), chunk):
@@ -404,7 +406,8 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
     s2_vf = (cells["s2_valid_fraction"].to_numpy() if "s2_valid_fraction" in cells
              else np.ones(len(cells)))
     cls = cells["mapbiomas_class"].to_numpy(dtype="float64")
-    outside_domain = ~cells["mapbiomas_class"].isin(list(domain_classes)).to_numpy()
+    outside_domain = (~cells["mapbiomas_class"].isin(list(domain_classes)).to_numpy()
+                      if domain_classes else np.zeros(len(cells), dtype=bool))
     nodata = (~finite) | (s2_vf <= 0.3)
     ndfi_layer = (cells["ndfi"].to_numpy(dtype="float64") if "ndfi" in cells
                   else np.full(len(cells), np.nan))
@@ -429,6 +432,7 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
     agb_estimate, retention, state = estimate_degraded_agb(
         agb_potential, ndfi_layer, prev_c, cls, next_c, ndfi_ref=anchor,
         years_since_change=ysc, forest_classes=(3,), params=degradation_params,
+        mask_outside=bool(domain_classes),
     )
     if mask_degraded:
         agb_final = np.where(base_valid & ~degraded, agb_estimate, np.nan)
