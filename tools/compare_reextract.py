@@ -46,9 +46,11 @@ def main() -> int:
                      "mean_abs_delta": float(delta.abs().mean()),
                      "median_rel_abs": float(rel) if np.isfinite(rel) else None})
     corr = {}
-    for col in ("s2_ndvi", "s2_evi", "s2_swir16", "s2_ndvi_p10", "s2_ndvi_amp", "elev"):
+    for col in ("s2_ndvi", "s2_evi", "s2_swir16", "s2_ndvi_p10", "s2_ndvi_p90",
+                "s2_ndvi_amp", "elev"):
         corr[col + "_old"] = _corr(merged, col + "_old", args.target + "_old")
-        corr[col + "_new"] = _corr(merged, col + "_new", args.target + "_new")
+        new_col = col + "_new" if col + "_new" in merged.columns else col
+        corr[col + "_new"] = _corr(merged, new_col, args.target + "_old")
     out = {
         "n_old": int(len(old)), "n_new": int(len(new)), "n_common_sites": int(len(merged)),
         "new_feature_columns": [c for c in new.columns if c.startswith(("s2_", "als_", "veg_", "clim_"))],

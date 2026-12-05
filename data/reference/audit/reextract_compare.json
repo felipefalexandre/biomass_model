@@ -1,0 +1,197 @@
+{
+  "n_old": 58,
+  "n_new": 58,
+  "n_common_sites": 58,
+  "new_feature_columns": [
+    "s2_blue",
+    "s2_green",
+    "s2_red",
+    "s2_nir",
+    "s2_swir16",
+    "s2_swir22",
+    "s2_ndvi",
+    "s2_ndmi",
+    "s2_nirv",
+    "s2_nbr",
+    "s2_ndii",
+    "s2_ndvi_p10",
+    "s2_ndvi_p90",
+    "s2_ndvi_amp",
+    "s2_nobs",
+    "s2_valid_fraction",
+    "s2_evi"
+  ],
+  "feature_deltas": [
+    {
+      "feature": "s2_blue",
+      "n": 57,
+      "mean_delta": 25.725249640128162,
+      "mean_abs_delta": 92.82349525416325,
+      "median_rel_abs": 0.17396324449148476
+    },
+    {
+      "feature": "s2_green",
+      "n": 57,
+      "mean_delta": 32.51378856906014,
+      "mean_abs_delta": 90.4829113760777,
+      "median_rel_abs": 0.1418550724637681
+    },
+    {
+      "feature": "s2_red",
+      "n": 57,
+      "mean_delta": 28.614092804798986,
+      "mean_abs_delta": 100.85970683988671,
+      "median_rel_abs": 0.20174943566591425
+    },
+    {
+      "feature": "s2_nir",
+      "n": 57,
+      "mean_delta": 45.15167745852231,
+      "mean_abs_delta": 144.41974763396087,
+      "median_rel_abs": 0.03946201596216379
+    },
+    {
+      "feature": "s2_swir16",
+      "n": 57,
+      "mean_delta": 72.82184034245007,
+      "mean_abs_delta": 176.59798069332726,
+      "median_rel_abs": 0.045158024969069975
+    },
+    {
+      "feature": "s2_swir22",
+      "n": 57,
+      "mean_delta": 55.45430795398456,
+      "mean_abs_delta": 130.17711497152843,
+      "median_rel_abs": 0.06264464128960175
+    },
+    {
+      "feature": "s2_ndvi",
+      "n": 57,
+      "mean_delta": -0.013550899507434537,
+      "mean_abs_delta": 0.049657951966335684,
+      "median_rel_abs": 0.0352631696096955
+    },
+    {
+      "feature": "s2_ndmi",
+      "n": 57,
+      "mean_delta": -0.01110464660685207,
+      "mean_abs_delta": 0.035993021243952775,
+      "median_rel_abs": 0.11502131214569915
+    },
+    {
+      "feature": "s2_nirv",
+      "n": 57,
+      "mean_delta": -56.692734281954024,
+      "mean_abs_delta": 155.84545627859606,
+      "median_rel_abs": 0.04878099909013526
+    },
+    {
+      "feature": "s2_valid_fraction",
+      "n": 57,
+      "mean_delta": 0.012310454599394281,
+      "mean_abs_delta": 0.012310454599394281,
+      "median_rel_abs": 0.0
+    },
+    {
+      "feature": "s2_ndii",
+      "n": 57,
+      "mean_delta": -0.01110464660685207,
+      "mean_abs_delta": 0.035993021243952775,
+      "median_rel_abs": 0.11502131214569915
+    },
+    {
+      "feature": "s2_nbr",
+      "n": 57,
+      "mean_delta": -0.015182678487390475,
+      "mean_abs_delta": 0.04117660832325382,
+      "median_rel_abs": 0.04859266993913339
+    },
+    {
+      "feature": "s2_evi",
+      "n": 57,
+      "mean_delta": 0.13744741468565844,
+      "mean_abs_delta": 0.3133088598326639,
+      "median_rel_abs": 0.09268515269585706
+    },
+    {
+      "feature": "elev",
+      "n": 57,
+      "mean_delta": -0.4345892029434389,
+      "mean_abs_delta": 1.9328614442433758,
+      "median_rel_abs": 0.00604019113612475
+    },
+    {
+      "feature": "slope",
+      "n": 57,
+      "mean_delta": -0.10331366295574503,
+      "mean_abs_delta": 1.8295056562349699,
+      "median_rel_abs": 0.29716661917940573
+    },
+    {
+      "feature": "aspect",
+      "n": 57,
+      "mean_delta": -9.736555352272314,
+      "mean_abs_delta": 67.84544342612718,
+      "median_rel_abs": 0.1628653689118787
+    },
+    {
+      "feature": "mb_domain_years",
+      "n": 57,
+      "mean_delta": 0.0,
+      "mean_abs_delta": 0.0,
+      "median_rel_abs": 0.0
+    },
+    {
+      "feature": "mb_forest_years",
+      "n": 57,
+      "mean_delta": 0.0,
+      "mean_abs_delta": 0.0,
+      "median_rel_abs": 0.0
+    },
+    {
+      "feature": "mb_savanna_years",
+      "n": 57,
+      "mean_delta": 0.0,
+      "mean_abs_delta": 0.0,
+      "median_rel_abs": 0.0
+    },
+    {
+      "feature": "mb_changes",
+      "n": 57,
+      "mean_delta": 0.0,
+      "mean_abs_delta": 0.0,
+      "median_rel_abs": 0.0
+    },
+    {
+      "feature": "mb_years_since_change",
+      "n": 57,
+      "mean_delta": 0.0,
+      "mean_abs_delta": 0.0,
+      "median_rel_abs": 0.0
+    },
+    {
+      "feature": "mb_history_years",
+      "n": 57,
+      "mean_delta": 0.0,
+      "mean_abs_delta": 0.0,
+      "median_rel_abs": 0.0
+    }
+  ],
+  "spearman_with_agb": {
+    "s2_ndvi_old": 0.7598818788643145,
+    "s2_ndvi_new": 0.8230490018148822,
+    "s2_evi_old": 0.7416715371127997,
+    "s2_evi_new": 0.826549131449313,
+    "s2_swir16_old": -0.7539143006552033,
+    "s2_swir16_new": -0.7960202229712213,
+    "s2_ndvi_p10_old": NaN,
+    "s2_ndvi_p10_new": 0.662885662431942,
+    "s2_ndvi_p90_old": NaN,
+    "s2_ndvi_p90_new": 0.7699637023593467,
+    "s2_ndvi_amp_old": NaN,
+    "s2_ndvi_amp_new": -0.27676950998185124,
+    "elev_old": -0.6554184994924483,
+    "elev_new": -0.6644412756028001
+  },
+  "note": "novo = composto anual (16 bandas/percentis); antigo = raster por sitio (10 bandas). Deltas refletem o suporte/estatistica diferente."
+}

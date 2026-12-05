@@ -1,0 +1,54 @@
+{
+  "models": {
+    "amazon_baseline": {
+      "n_train": 28,
+      "cv_r2": 0.17272292355170593,
+      "cv_rmsd": 52.00668792733245,
+      "cv_bias": 0.9008895684491794,
+      "cv_mode": "spatial_group_buffer"
+    },
+    "amazon_maraca": {
+      "n_train": 34,
+      "cv_r2": -0.14327591742733525,
+      "cv_rmsd": 74.25704070946541,
+      "cv_bias": 0.7253059611343882,
+      "cv_mode": "spatial_group_buffer"
+    },
+    "cerrado": {
+      "n_train": 29,
+      "cv_r2": 0.046314825519323866,
+      "cv_rmsd": 16.601391422308744,
+      "cv_bias": -0.16970198791465074,
+      "cv_mode": "spatial_block_buffer"
+    }
+  },
+  "holdout": [
+    {
+      "model": "amazon_baseline",
+      "n_train": 28,
+      "cv_r2": 0.17272292355170593,
+      "cv_rmsd": 52.00668792733245,
+      "val_bias": -61.65985397901119,
+      "val_rmsd": 78.96265093027564,
+      "val_r2": -0.9554161742075788
+    },
+    {
+      "model": "amazon_maraca",
+      "n_train": 34,
+      "cv_r2": -0.14327591742733525,
+      "cv_rmsd": 74.25704070946541,
+      "val_bias": -26.900445175627198,
+      "val_rmsd": 80.17089906293712,
+      "val_r2": -1.0157156653120936
+    },
+    {
+      "model": "cerrado",
+      "n_train": 29,
+      "cv_r2": 0.046314825519323866,
+      "cv_rmsd": 16.601391422308744,
+      "val_bias": NaN,
+      "val_rmsd": NaN,
+      "val_r2": NaN
+    }
+  ]
+}

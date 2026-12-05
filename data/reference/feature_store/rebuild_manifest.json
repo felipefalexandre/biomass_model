@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "static": {
+      "version": "batch",
+      "params": {
+        "half_m": 15.0,
+        "size": 64,
+        "max_cloud": 40
+      },
+      "rows": 66,
+      "updated": "2026-12-05T00:15:20.960584+00:00"
+    }
+  }
+}
