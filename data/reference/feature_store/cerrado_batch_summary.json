@@ -1,0 +1,69 @@
+{
+  "todo": 100,
+  "biomes": {
+    "Cerrado": 100
+  },
+  "ok": 93,
+  "failed": 7,
+  "errors": [
+    {
+      "observation_id": "ifn:MT_2294:AGB_Chave",
+      "year": 2018,
+      "error": "RasterioIOError: CURL error: Recv failure: Connection was reset"
+    },
+    {
+      "observation_id": "ifn:TO_99:AGB_Chave",
+      "year": 2017,
+      "error": "RasterioIOError: CURL error: Recv failure: Connection was reset"
+    },
+    {
+      "observation_id": "ifn:TO_235:AGB_Chave",
+      "year": 2017,
+      "error": "RasterioIOError: CURL error: Recv failure: Connection was reset"
+    },
+    {
+      "observation_id": "ifn:MA_834:AGB_Chave",
+      "year": 2018,
+      "error": "RasterioIOError: CURL error: Recv failure: Connection was reset"
+    },
+    {
+      "observation_id": "ifn:MS_301:AGB_Chave",
+      "year": 2018,
+      "error": "RasterioIOError: CURL error: Recv failure: Connection was reset"
+    },
+    {
+      "observation_id": "ifn:MS_393:AGB_Chave",
+      "year": 2018,
+      "error": "RuntimeError: nenhuma cena S2 em 2018+-3"
+    },
+    {
+      "observation_id": "ifn:MS_195:AGB_Chave",
+      "year": 2018,
+      "error": "RuntimeError: nenhuma cena S2 em 2018+-3"
+    }
+  ],
+  "status": {
+    "root": "data\\processed\\feature_store\\biome",
+    "n_observations": 7475,
+    "layers": {
+      "static": {
+        "rows": 164,
+        "missing": 7311
+      }
+    },
+    "manifest": {
+      "layers": {
+        "static": {
+          "version": "batch",
+          "params": {
+            "half_m": 15.0,
+            "size": 64,
+            "max_cloud": 40
+          },
+          "rows": 164,
+          "updated": "2026-12-08T05:16:58.934951+00:00"
+        }
+      }
+    }
+  }
+}

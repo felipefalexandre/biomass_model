@@ -26,7 +26,7 @@ META_COLUMNS = {
     "lon", "lat", "agb_mg_ha", "agbd", "agb_uncertainty_mg_ha", "site", "source",
     "source_version", "observation_type", "reference_date", "year", "biome",
     "fitofisionomia", "fitofisionomia_group", "model_status", "license", "citation",
-    "geometry_wkt", "crs", "support_area_ha", "evidence_tier", "fit_for_use",
+    "geometry_wkt", "crs", "support_area_ha", "evidence_tier", "fit_for_use", "feature_na",
 }
 
 
@@ -54,7 +54,7 @@ class FeatureStore:
         # a camada de observacoes guarda metadados/alvo; features vao para os layers
         drop = [c for c in frame.columns
                 if c.startswith(("s2_", "s1_", "ls_", "mb_", "era5_", "clim_", "als_", "veg_"))
-                or c in ("elev", "slope", "aspect", "mapbiomas_class")]
+                or c in ("elev", "slope", "aspect", "mapbiomas_class", "feature_na")]
         frame = frame.drop(columns=drop, errors="ignore")
         if self.observations_path.exists():
             merged = pd.concat([pd.read_csv(self.observations_path), frame], ignore_index=True)
@@ -100,11 +100,14 @@ class FeatureStore:
 
     def export(self, layers: list[str] | None = None) -> pd.DataFrame:
         out = self.observations()
+        out = out.drop(columns=[c for c in out.columns if c.startswith("feature_na")],
+                       errors="ignore")
         for name in layers or self.layer_names():
             layer = self.read_layer(name)
             if layer.empty:
                 continue
-            cols = [c for c in layer.columns if c != "observation_id"]
+            cols = [c for c in layer.columns if c != "observation_id"
+                    and not c.startswith("feature_na")]
             out = out.merge(layer[["observation_id", *cols]], on="observation_id", how="left")
         return out
 

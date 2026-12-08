@@ -60,3 +60,13 @@ def test_register_observations_drops_features(tmp_path):
     store.register_observations(frame)
     assert "s2_ndvi" not in store.observations().columns
     assert "agb_mg_ha" in store.observations().columns
+
+
+def test_export_drops_feature_na(tmp_path):
+    store = FeatureStore(tmp_path / "area")
+    store.register_observations(_obs())
+    store.upsert_layer("static", pd.DataFrame({"observation_id": ["a"], "s2_ndvi": [0.5],
+                                                "feature_na": [False]}), version="1")
+    out = store.export()
+    assert not any(c.startswith("feature_na") for c in out.columns)
+    assert out.set_index("observation_id").loc["a", "s2_ndvi"] == 0.5
