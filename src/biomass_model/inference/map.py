@@ -71,22 +71,16 @@ def _encode_categoricals(cells: pd.DataFrame, levels: dict) -> pd.DataFrame:
 
 
 def _add_evi(cells: pd.DataFrame) -> pd.DataFrame:
-    """Adiciona ``s2_evi`` a partir das bandas (mesma formula do caminho tabular).
+    """Deriva indices espectrais a partir das bandas (mesma formula do caminho tabular).
 
-    O raster anual nao traz EVI, mas o modelo campo-first usa ``s2_evi``; derivar de
-    nir/red/blue mantem a paridade treino<->mapa. Se as bandas nao existirem, nao faz nada.
+    O raster anual nao traz EVI/SAVI/GNDVI etc., mas o modelo campo-first pode usa-los;
+    derivar das bandas mantem a paridade treino<->mapa (docs/97, docs/113). Usa a mesma
+    funcao do export do feature store para nao haver duas formulas. Se as bandas nao
+    existirem, nao faz nada.
     """
-    needed = {"s2_nir", "s2_red", "s2_blue"}
-    if not needed <= set(cells.columns):
-        return cells
-    nir = pd.to_numeric(cells["s2_nir"], errors="coerce").to_numpy(dtype="float64")
-    red = pd.to_numeric(cells["s2_red"], errors="coerce").to_numpy(dtype="float64")
-    blue = pd.to_numeric(cells["s2_blue"], errors="coerce").to_numpy(dtype="float64")
-    denom = nir + 6 * red - 7.5 * blue + 1
-    with np.errstate(divide="ignore", invalid="ignore"):
-        evi = np.where(denom != 0, 2.5 * (nir - red) / denom, np.nan)
-    cells["s2_evi"] = evi.astype("float32")
-    return cells
+    from ..spectral_indices import add_spectral_indices
+
+    return add_spectral_indices(cells, prefix="s2")
 
 
 def _block_mean(arr: np.ndarray, nb: int, block: int) -> np.ndarray:

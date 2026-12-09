@@ -18,7 +18,7 @@ Indice S2,CIgreen,chlorophyll index green, S2,(B8/B3)-1,media,sim,permitida,2,
 Indice S2,CIre,chlorophyll index red-edge, S2,(B8/B5)-1,media,sim,permitida,2,
 Indice S2,NBR,normalized burn ratio, S2,(B8-B12)/(B8+B12),media,sim,permitida,2,perturbacao/fogo
 Indice S2,NDFI,normalized difference fraction index, S2,indices de mistura/sombra,media,sim,permitida,2,precisa SMA
-Indice S2,PSRI,plant senescence reflectance index, S2,(B4-B3)/B2,baixa,sim,permitida,3,
+Indice S2,PSRI,plant senescence reflectance index, S2,(B4-B3)/B8 (~(R680-R500)/R750),baixa,sim,permitida,3,aproximacao S2 de (R680-R500)/R750
 Indice S2,IRECI,inverted red-edge chlorophyll index, S2,(B7-B4)/(B5/B6),baixa,sim,permitida,3,
 Textura S2,GLCM media/variancia/entropia,textura de dossel, S2 indices,GLCM em janelas 3x3/5x5/9x9,alta,sim,permitida,2,multiplas escalas
 Fenologia S2,metricas temporais,amplitude/sazonalidade/harmonicos, serie S2,percentis e harmonicos anuais,alta,sim,permitida,2,S2 2015+
@@ -55,3 +55,12 @@ Estrutura (vedada),GEDI L2A/L4A,altura/AGB GEDI, GEDI,produto modelado,alta,sim,
 Estrutura (vedada),LiDAR aerotransportado,altura de dossel, LiDAR,metrica,alta,sim,vedada_como_feature,0,ADR-0027: referencia secundaria
 Estrutura (vedada),ICESat-2 ATL08,altura de copa, ICESat-2,metrica,media,sim,vedada_como_feature,0,observacao estrutural auxiliar
 Coordenadas,lon/lat,posicao, —,—,baixa,sim,vedada_como_feature,0,usar apenas em splits/blocos
+Indice S2,OSAVI,optimized SAVI, S2,(B8-B4)/(B8+B4+0.16),alta,sim,permitida,1,monotonico com NDVI (redundante para arvores)
+Indice S2,GNDVI,green normalized difference vegetation index, S2,(B8-B3)/(B8+B3),alta,sim,permitida,1,topo do Cerrado (rho 0.34)
+Indice S2,VARI,visible atmospherically resistant index, S2,(B3-B4)/(B3+B4-B2),alta,sim,permitida,1,entra no ranking do Cerrado
+Indice S2,VIG,vegetation index green, S2,(B3-B4)/(B3+B4),media,sim,permitida,2,
+Indice S2,PSSR,plant senescence stress ratio, S2,B4/B3,media,sim,permitida,2,entra no ranking do Cerrado
+Indice S2,NDPI,normalized difference phenology index, S2,(B8-(a*B4+(1-a)*B11))/(B8+(a*B4+(1-a)*B11)),alta,sim,permitida,1,a=0.74; mais forte na Amazonia (rho 0.52)
+Indice S2,kNDVI,kernel NDVI, S2,tanh(NDVI^2),media,sim,permitida,2,monotonico com NDVI
+Indice S2,AFRI1600,aerosol free vegetation index 1.6, S2,(B8-0.5*B11)/(B8+0.5*B11),alta,sim,permitida,1,
+Indice S2,AFRI2100,aerosol free vegetation index 2.1, S2,(B8-0.5*B12)/(B8+0.5*B12),alta,sim,permitida,1,top 2 na Amazonia (rho 0.50)

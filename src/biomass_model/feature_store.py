@@ -109,6 +109,11 @@ class FeatureStore:
             cols = [c for c in layer.columns if c != "observation_id"
                     and not c.startswith("feature_na")]
             out = out.merge(layer[["observation_id", *cols]], on="observation_id", how="left")
+        # Deriva indices espectrais (SAVI/MSAVI2/OSAVI/GNDVI/VARI/VIG/PSRI/PSSR/NDPI/
+        # kNDVI/AFRI) a partir das bandas S2 ja presentes, sem reextrair (docs/113).
+        from .spectral_indices import add_spectral_indices
+
+        out = add_spectral_indices(out, prefix="s2")
         return out
 
     def status(self) -> dict:

@@ -1,4 +1,5 @@
 import pandas as pd
+import pytest
 
 from biomass_model.feature_store import FeatureStore
 
@@ -28,6 +29,21 @@ def test_feature_store_upsert_missing_export(tmp_path):
     assert idx.loc["b", "s2_ndvi"] == 0.6
     # alvo preservado da camada de observacoes
     assert idx.loc["a", "agb_mg_ha"] == 10.0
+
+
+def test_export_derives_spectral_indices(tmp_path):
+    store = FeatureStore(tmp_path / "area")
+    store.register_observations(_obs())
+    static = pd.DataFrame({
+        "observation_id": ["a", "b"],
+        "s2_blue": [0.05, 0.04], "s2_green": [0.2, 0.18], "s2_red": [0.1, 0.09],
+        "s2_nir": [0.5, 0.45], "s2_swir16": [0.2, 0.19], "s2_swir22": [0.15, 0.14],
+    })
+    store.upsert_layer("static", static, version="1")
+    out = store.export()
+    assert "s2_savi" in out.columns and "s2_gndvi" in out.columns
+    row = out.loc[out["observation_id"] == "a", "s2_ndvi"].iloc[0]
+    assert row == pytest.approx((0.5 - 0.1) / (0.5 + 0.1))
 
 
 def test_feature_store_manifest(tmp_path):

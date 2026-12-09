@@ -25,6 +25,7 @@ from .features import (
     window_slope_mean,
 )
 from .inventory.schema import normalize_observations
+from .spectral_indices import compute_indices
 from .texture import texture_features
 
 FEATURE_PREFIXES = ("s2_", "s1_", "ls_", "era5_", "mb_", "clim_", "als_", "veg_")
@@ -143,6 +144,7 @@ def _optical_features(path: str | Path, lon: float, lat: float, *, prefix: str,
 
     nir = take("nir", "nir08", "band5")
     red = take("red", "band3")
+    green = take("green", "band2")
     blue = take("blue", "band2")
     swir16 = take("swir16", "band6")
     swir22 = take("swir22", "band7")
@@ -158,6 +160,19 @@ def _optical_features(path: str | Path, lon: float, lat: float, *, prefix: str,
             denom = nir + 6 * red - 7.5 * blue + 1
             if denom != 0:
                 out[f"{prefix}_evi"] = 2.5 * (nir - red) / denom
+    # Indices adicionais (SAVI/MSAVI2/OSAVI/GNDVI/VARI/VIG/PSRI/PSSR/NDPI/kNDVI/AFRI)
+    # via formula compartilhada com o export e a inferencia (docs/113, docs/97).
+    bands = {
+        "nir": nir, "red": red, "green": green, "blue": blue,
+        "swir16": swir16, "swir22": swir22,
+    }
+    band_arrays = {
+        key: np.array([value], dtype="float64")
+        for key, value in bands.items()
+        if value is not None and np.isfinite(value)
+    }
+    for name, values in compute_indices(band_arrays).items():
+        out[f"{prefix}_{name}"] = float(values[0])
     return out
 
 

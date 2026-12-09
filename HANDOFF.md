@@ -772,3 +772,32 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **L2A `rh98` (n=6):** RMSE 49,5 vs mapa 139,6 / NDFI 214,3.
 - Exploratório (n pequeno); o ganho depende de a footprint estar dentro da parcela. Detalhes:
   `docs/104`. Testes: **151 passed**.
+
+### 11.43 Consolidação 2026-12-09: feature store, base anual e literatura
+
+- **Feature store** por área + pipeline `features-prepare` incremental (docs/107-109); retry
+  direcionado `--ids`, fallback de ano ±5, acesso anônimo S2 (`AWS_NO_SIGN_REQUEST=YES`).
+- **Base anual:** 154 IFN (33 Amazônia + 121 Cerrado) + 9 Maracá, composto anual (`half_m=15`).
+- **Re-extração 58+9** (docs/111) e **lote Cerrado 100** com retreino (docs/112).
+- **Revisão de literatura** de features Amazônia/Cerrado × uso atual (docs/113).
+- Retreino base ampliada: `amazon_baseline` Maracá R² 0,77/RMSD 26,9; `amazon_maraca` R² 0,14;
+  `cerrado` n=121 CV R² −0,12 (honesto; heterogeneidade espacial). Testes: **162 passed**.
+
+### 11.44 Índices espectrais de baixo custo (2026-12-09)
+
+- `spectral_indices.py`: SAVI/OSAVI/MSAVI2/GNDVI/VARI/VIG/PSRI/PSSR/NDPI/kNDVI/AFRI, derivados das
+  bandas S2; integrado em extração, export e inferência (paridade treino↔mapa).
+- Sinal: `s2_ndpi` ρ=0,52 (Amazônia), `s2_afri2100` ρ=0,50, `s2_gndvi` ρ=0,34 (Cerrado).
+- Retreino (154+9): Cerrado CV R² −0,12 → **−0,07**; `afri2100`/`ndpi`/`vari`/`pssr`/`gndvi`
+  entram no ranking. **Ressalva:** SAVI/OSAVI/MSAVI2/kNDVI são monotônicos em NDVI (redundantes
+  para árvores). Detalhes: docs/114.
+
+### 11.45 Planos: solo/ecorregião e temperatura (2026-12-09)
+
+- docs/115: plano de solo (SoilGrids argila/areia/silte) + ecorregião/fitofisionomia (IBGE);
+  ligar `sample_fitofisionomia_vector` ao `features-prepare`, camadas `soil`/`stratum`, paridade
+  com o mapa, validação por estrato.
+- docs/116: **temperatura já existe no ERA5** (`era5_t2m_c`/`era5_t2m_clim`), mas **não** está no
+  treino anual; CPTEC/MERGE é só chuva. Plano inclui **corrigir a climatologia 2019-2024**
+  (vazamento temporal para IFN 2012-2018) antes de usar.
+- Pendente: lote de +200 Cerrado em andamento; reavaliar CV/ranking ao fechar.
