@@ -27,6 +27,7 @@ def main() -> int:
     ap.add_argument("--work-dir", default="data/processed/batch_features")
     ap.add_argument("--default-year", type=int, default=None)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--ids", default=None)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -36,6 +37,7 @@ def main() -> int:
         size=args.size, half_m=args.half_m, history_start=args.history_start,
         work_dir=args.work_dir, dry_run=args.dry_run, default_year=args.default_year,
         force=args.force,
+        ids=[s.strip() for s in args.ids.split(",") if s.strip()] if args.ids else None,
     )
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0

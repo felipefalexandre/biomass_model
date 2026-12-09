@@ -24,13 +24,16 @@ def _safe(name: str) -> str:
 
 
 def _todo(store: FeatureStore, layer: str, biome: str | None, limit: int | None,
-          default_year: int | None = None, force: bool = False) -> pd.DataFrame:
+          default_year: int | None = None, force: bool = False,
+          ids: list[str] | None = None) -> pd.DataFrame:
     obs = store.observations()
     if force:
         todo = obs.copy()
     else:
         missing = set(store.missing(layer))
         todo = obs[obs["observation_id"].isin(missing)].copy()
+    if ids:
+        todo = todo[todo["observation_id"].isin(set(ids))].copy()
     if biome:
         todo = todo[todo["biome"].astype(str).str.contains(biome, case=False, na=False)]
     if "reference_date" in todo.columns:
@@ -60,6 +63,7 @@ def prepare_static_features(
     dry_run: bool = False,
     default_year: int | None = None,
     force: bool = False,
+    ids: list[str] | None = None,
     max_cloud: int = 40,
     fetch_annual_fn: Callable | None = None,
     fetch_dem_fn: Callable | None = None,
@@ -87,7 +91,7 @@ def prepare_static_features(
     fetch_dem_fn = fetch_dem_fn or _dem
     extract_fn = extract_fn or _extract
 
-    todo = _todo(store, "static", biome, limit, default_year, force)
+    todo = _todo(store, "static", biome, limit, default_year, force, ids)
     summary: dict[str, Any] = {
         "todo": int(len(todo)),
         "biomes": todo["biome"].value_counts().to_dict() if "biome" in todo else {},
@@ -113,7 +117,7 @@ def prepare_static_features(
             used_year = year
             if not comp.exists():
                 used_year = None
-                for delta in (0, -1, 1, -2, 2, -3, 3):
+                for delta in (0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5):
                     candidate = year + delta
                     if candidate < 2015 or candidate > 2025:
                         continue

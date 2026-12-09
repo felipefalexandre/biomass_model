@@ -236,6 +236,7 @@ def _cmd_features_prepare(args: argparse.Namespace) -> int:
         size=args.size, half_m=args.half_m, history_start=args.history_start,
         work_dir=args.work_dir, dry_run=args.dry_run,
         default_year=args.default_year, force=args.force, max_cloud=args.max_cloud,
+        ids=[s.strip() for s in args.ids.split(",") if s.strip()] if args.ids else None,
     )
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
@@ -1052,6 +1053,8 @@ def build_parser() -> argparse.ArgumentParser:
     fprep.add_argument("--force", action="store_true",
                        help="reprocessa mesmo as observacoes ja presentes no store")
     fprep.add_argument("--max-cloud", type=int, default=40)
+    fprep.add_argument("--ids", default=None,
+                       help="lista de observation_id (virgula) para reprocessar")
     fprep.add_argument("--dry-run", action="store_true")
     fprep.set_defaults(func=_cmd_features_prepare)
 
