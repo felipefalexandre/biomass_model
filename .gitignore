@@ -45,3 +45,6 @@ earthdata_token
 Thumbs.db
 desktop.ini
 *.aux.xml
+
+# Estado local de ferramentas
+.opencode/
