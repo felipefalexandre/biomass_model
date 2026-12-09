@@ -25,6 +25,10 @@ outputs/
 *.parquet
 *.feather
 
+# Manifestos operacionais por execucao (reproduziveis; proveniencia fica no feature store)
+data/manifests/dem_*.json
+data/manifests/s2_annual_*.json
+
 # Configuracoes locais e segredos
 .env
 .env.*
