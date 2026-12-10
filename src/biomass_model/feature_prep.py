@@ -50,6 +50,127 @@ def _todo(store: FeatureStore, layer: str, biome: str | None, limit: int | None,
     return todo
 
 
+#: Deslocamentos de ano tentados quando nao ha cena S2 no ano de referencia.
+S2_YEAR_DELTAS = (0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5)
+
+
+def _process_observation(spec: dict) -> dict:
+    """Extrai as features de UMA observacao (executado em processo separado por ``--jobs``).
+
+    Nao toca no store: devolve os registros para o processo pai fazer o ``upsert`` em serie,
+    evitando escrita concorrente no CSV do layer. Deve ser funcao de modulo (picklable).
+    """
+    from .datasets.dem import fetch_dem
+    from .datasets.s2 import fetch_annual
+    from .observation_features import build_observation_features
+
+    oid = spec["oid"]
+    year = int(spec["year"])
+    comp = Path(spec["comp"])
+    dem = Path(spec["dem"])
+    feat = Path(spec["feat"])
+    try:
+        used_year = year
+        if not comp.exists():
+            used_year = None
+            for delta in S2_YEAR_DELTAS:
+                candidate = year + delta
+                if candidate < spec["min_year"] or candidate > spec["max_year"]:
+                    continue
+                try:
+                    fetch_annual(spec["lon"], spec["lat"], candidate, comp,
+                                 size=spec["size"], max_cloud=spec["max_cloud"])
+                    used_year = candidate
+                    break
+                except Exception:  # noqa: BLE001
+                    if comp.exists():
+                        comp.unlink()
+                    continue
+            if used_year is None:
+                raise RuntimeError(f"nenhuma cena S2 em {year}+-5")
+        if not dem.exists():
+            fetch_dem(spec["lon"], spec["lat"], dem, half=0.01)
+        build_observation_features(
+            pd.DataFrame([spec["row"]]), feat,
+            optical_path=comp, dem_path=dem,
+            mapbiomas_dir=spec["mapbiomas_dir"], half_m=spec["half_m"],
+            history=True, history_start=spec["history_start"],
+            history_end=used_year - 1,
+        )
+        features = pd.read_csv(feat)
+        features["feature_year"] = used_year
+        return {"observation_id": oid, "ok": True, "used_year": used_year,
+                "records": features.to_dict("records")}
+    except Exception as exc:  # noqa: BLE001
+        return {"observation_id": oid, "ok": False, "year": year,
+                "error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+
+
+def _run_parallel(
+    todo: pd.DataFrame,
+    work: Path,
+    store: FeatureStore,
+    *,
+    mapbiomas_dir: str | Path,
+    size: int,
+    half_m: float,
+    history_start: int,
+    max_cloud: int,
+    jobs: int,
+) -> tuple[int, int, list[dict[str, Any]]]:
+    """Processa as observacoes em ``jobs`` processos e faz o upsert em serie no pai."""
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+
+    specs: list[dict[str, Any]] = []
+    for _, row in todo.iterrows():
+        oid = row["observation_id"]
+        year = int(row["year"])
+        stem = f"{_safe(oid)}_{year}"
+        specs.append({
+            "oid": oid,
+            "year": year,
+            "lon": float(row["lon"]),
+            "lat": float(row["lat"]),
+            "row": row.to_dict(),
+            "comp": str(work / f"{stem}_s2.tif"),
+            "dem": str(work / f"{stem}_dem.tif"),
+            "feat": str(work / f"{stem}_features.csv"),
+            "mapbiomas_dir": str(mapbiomas_dir),
+            "size": size,
+            "half_m": half_m,
+            "history_start": history_start,
+            "max_cloud": max_cloud,
+            "min_year": 2015,
+            "max_year": 2025,
+        })
+
+    ok = failed = 0
+    errors: list[dict[str, Any]] = []
+    params = {"half_m": half_m, "size": size, "max_cloud": max_cloud}
+    workers = max(1, min(jobs, len(specs)))
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(_process_observation, spec): spec for spec in specs}
+        for future in as_completed(futures):
+            spec = futures[future]
+            try:
+                result = future.result()
+            except Exception as exc:  # noqa: BLE001
+                failed += 1
+                errors.append({"observation_id": spec["oid"], "year": spec["year"],
+                               "error": f"{type(exc).__name__}: {str(exc)[:200]}"})
+                continue
+            if result.get("ok"):
+                frame = pd.DataFrame(result["records"])
+                store.upsert_layer("static", frame, version="batch", params=params)
+                ok += 1
+            else:
+                failed += 1
+                errors.append({"observation_id": result["observation_id"],
+                               "year": result.get("year"),
+                               "error": result.get("error", "")})
+    return ok, failed, errors
+
+
 def prepare_static_features(
     store: FeatureStore,
     *,
@@ -65,6 +186,7 @@ def prepare_static_features(
     force: bool = False,
     ids: list[str] | None = None,
     max_cloud: int = 40,
+    jobs: int = 1,
     fetch_annual_fn: Callable | None = None,
     fetch_dem_fn: Callable | None = None,
     extract_fn: Callable | None = None,
@@ -87,6 +209,8 @@ def prepare_static_features(
     def _extract(frame, out, **kw):
         return _build(frame, out, **kw)
 
+    custom_fetchers = any(fn is not None for fn in
+                          (fetch_annual_fn, fetch_dem_fn, extract_fn))
     fetch_annual_fn = fetch_annual_fn or _s2
     fetch_dem_fn = fetch_dem_fn or _dem
     extract_fn = extract_fn or _extract
@@ -106,7 +230,14 @@ def prepare_static_features(
     work.mkdir(parents=True, exist_ok=True)
     ok = failed = 0
     errors: list[dict[str, Any]] = []
-    for _, row in todo.iterrows():
+    parallel = jobs > 1 and not custom_fetchers and len(todo) > 1
+    if parallel:
+        ok, failed, errors = _run_parallel(
+            todo, work, store, mapbiomas_dir=mapbiomas_dir, size=size, half_m=half_m,
+            history_start=history_start, max_cloud=max_cloud, jobs=jobs,
+        )
+    rows = todo.iterrows() if not parallel else iter(())
+    for _, row in rows:
         oid = row["observation_id"]
         year = int(row["year"])
         stem = f"{_safe(oid)}_{year}"

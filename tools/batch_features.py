@@ -28,6 +28,9 @@ def main() -> int:
     ap.add_argument("--default-year", type=int, default=None)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--ids", default=None)
+    ap.add_argument("--max-cloud", type=int, default=40)
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="processos paralelos por observacao (1 = sequencial)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -36,7 +39,7 @@ def main() -> int:
         store, mapbiomas_dir=args.mapbiomas_dir, biome=args.biome, limit=args.limit,
         size=args.size, half_m=args.half_m, history_start=args.history_start,
         work_dir=args.work_dir, dry_run=args.dry_run, default_year=args.default_year,
-        force=args.force,
+        force=args.force, max_cloud=args.max_cloud, jobs=args.jobs,
         ids=[s.strip() for s in args.ids.split(",") if s.strip()] if args.ids else None,
     )
     print(json.dumps(result, indent=2, ensure_ascii=False))

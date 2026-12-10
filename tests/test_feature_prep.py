@@ -57,3 +57,32 @@ def test_prepare_static_features_dry_run(tmp_path):
     assert res["todo"] == 2
     assert "preview" in res
     assert store.missing("static") == ["a", "b"]
+
+
+def test_prepare_static_features_jobs_falls_back_with_custom_fetchers(tmp_path):
+    """Com fetchers injetados (closures) nao da para usar ProcessPool; cai no sequencial."""
+    store = FeatureStore(tmp_path / "area")
+    store.register_observations(_obs())
+    calls = {"s2": 0, "dem": 0, "extract": 0}
+    s2, dem, ext = _fakes(calls)
+    res = prepare_static_features(store, mapbiomas_dir="x", work_dir=tmp_path / "work",
+                                  jobs=4, fetch_annual_fn=s2, fetch_dem_fn=dem,
+                                  extract_fn=ext)
+    assert res["ok"] == 2
+    assert calls["extract"] == 2
+
+
+def test_process_observation_without_scene_returns_error(tmp_path):
+    from biomass_model.feature_prep import _process_observation
+
+    spec = {
+        "oid": "x", "year": 2018, "lon": 0.0, "lat": 0.0,
+        "row": {"observation_id": "x"},
+        "comp": str(tmp_path / "c.tif"), "dem": str(tmp_path / "d.tif"),
+        "feat": str(tmp_path / "f.csv"), "mapbiomas_dir": "x",
+        "size": 64, "half_m": 15.0, "history_start": 2007, "max_cloud": 40,
+        "min_year": 2016, "max_year": 2015,  # nenhum ano valido -> evita rede
+    }
+    res = _process_observation(spec)
+    assert res["ok"] is False
+    assert "nenhuma cena" in res["error"]

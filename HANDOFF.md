@@ -801,3 +801,27 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   treino anual; CPTEC/MERGE é só chuva. Plano inclui **corrigir a climatologia 2019-2024**
   (vazamento temporal para IFN 2012-2018) antes de usar.
 - Pendente: lote de +200 Cerrado em andamento; reavaliar CV/ranking ao fechar.
+
+### 11.46 Retomada pós-restart: paralelismo `--jobs` (2026-12-10)
+
+- **Lote `batch_features_cerrado2` parado de propósito** (restart da máquina). Store `biome`
+  em **211** com `static` (40 `*_features.csv` no work-dir; 10 rasters parciais de um ponto
+  interrompido foram limpos). Nada perdido: o pipeline é idempotente.
+- **`features-prepare --jobs N`** implementado: pool de processos (`_process_observation`) e
+  `upsert` serial no processo pai (sem escrita concorrente no CSV do layer). Se houver fetchers
+  injetados (closures não picklables, ex.: testes), cai no sequencial. CLI e
+  `tools/batch_features.py` atualizados. **170 passed**.
+- **Retomar com** (após religar a máquina):
+  ```powershell
+  $env:AWS_NO_SIGN_REQUEST='YES'
+  .\.venv\Scripts\python.exe -m biomass_model.cli features-prepare `
+    --area biome `
+    --mapbiomas-dir "C:\Users\FerreiraF1\Documents\Mapbiomas\Mapbiomas_Uso_do_Solo" `
+    --biome Cerrado --limit 200 --jobs 4 `
+    --work-dir data\processed\batch_features_cerrado2
+  ```
+- **Depois do lote:** reprocessar falhas com `--ids`; exportar
+  (`python tools/feature_store.py --area biome export --out data\processed\feature_store\biome\ready.csv`);
+  separar IFN/Maracá; treinar (`tools/train_biome_models.py`) e **imprimir o ranking**.
+- **Pendências dos planos:** docs/115 (solo/ecorregião) e docs/116 (temperatura ERA5; corrigir a
+  climatologia causal 2019-2024 antes de usar).
