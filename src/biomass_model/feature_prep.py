@@ -329,25 +329,39 @@ def build_era5_layer(
     from .features import era5_features, load_era5
 
     obs = store.observations()
-    todo = obs if force else obs[obs["observation_id"].isin(store.missing(layer))]
-    if biome and "biome" in todo.columns:
-        todo = todo[todo["biome"].astype(str).str.contains(biome, case=False, na=False)]
-    if limit:
-        todo = todo.head(limit)
-
     static = store.read_layer("static")
     years: pd.Series | None = None
     if "feature_year" in static.columns and len(static):
         by_id = static.drop_duplicates("observation_id", keep="last").set_index("observation_id")
-        years = todo["observation_id"].map(by_id["feature_year"])
-    if "reference_date" in todo.columns:
-        ref = pd.to_datetime(todo["reference_date"], errors="coerce").dt.year
+        years = obs["observation_id"].map(by_id["feature_year"])
+    if "reference_date" in obs.columns:
+        ref = pd.to_datetime(obs["reference_date"], errors="coerce").dt.year
         years = ref if years is None else years.fillna(ref)
-    elif "year" in todo.columns:
-        ref = pd.to_numeric(todo["year"], errors="coerce")
+    elif "year" in obs.columns:
+        ref = pd.to_numeric(obs["year"], errors="coerce")
         years = ref if years is None else years.fillna(ref)
     if years is None:
         raise ValueError("observacoes sem feature_year/reference_date/year para alinhar o ERA5")
+    years = pd.to_numeric(years, errors="coerce")
+
+    if force:
+        todo = obs
+    else:
+        layer_df = store.read_layer(layer)
+        stale = pd.Series(False, index=obs.index)
+        if "year_used_era5" in layer_df.columns and len(layer_df):
+            prev = layer_df.drop_duplicates("observation_id", keep="last").set_index(
+                "observation_id")["year_used_era5"]
+            prev_years = pd.to_numeric(obs["observation_id"].map(prev), errors="coerce")
+            # Recalcula quando o feature_year do S2 mudou (ex.: lote chegou depois).
+            stale = prev_years.notna() & years.notna() & (prev_years != years)
+        missing = set(store.missing(layer))
+        todo = obs[obs["observation_id"].isin(missing) | stale]
+    if biome and "biome" in todo.columns:
+        todo = todo[todo["biome"].astype(str).str.contains(biome, case=False, na=False)]
+    if limit:
+        todo = todo.head(limit)
+    years = years.loc[todo.index]
 
     valid = years.notna()
     dropped = int((~valid).sum())

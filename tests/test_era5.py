@@ -113,3 +113,27 @@ def test_build_era5_layer_aligns_feature_year_and_is_idempotent(tmp_path, era5_n
     res2 = build_era5_layer(store, nc)
     assert res2["todo"] == 0
     assert res2["ok"] == 0
+
+
+def test_build_era5_layer_recomputes_when_static_year_changes(tmp_path):
+    store = FeatureStore(tmp_path / "area")
+    store.register_observations(pd.DataFrame({
+        "observation_id": ["a"], "lon": [-50.0], "lat": [0.0],
+        "reference_date": ["2020-01-01"], "biome": ["Cerrado"],
+    }))
+    store.upsert_layer("static", pd.DataFrame({
+        "observation_id": ["a"], "feature_year": [2015], "s2_ndvi": [0.5],
+    }), version="test")
+    nc = _make_era5(tmp_path / "era5.nc")
+    build_era5_layer(store, nc, climatology="causal", clim_years=5)
+
+    # o lote de S2 chegou depois e mudou o feature_year para 2020
+    store.upsert_layer("static", pd.DataFrame({
+        "observation_id": ["a"], "feature_year": [2020], "s2_ndvi": [0.4],
+    }), version="test")
+    res = build_era5_layer(store, nc, climatology="causal", clim_years=5)
+    assert res["todo"] == 1
+    layer = store.read_layer("era5").set_index("observation_id")
+    assert layer.loc["a", "year_used_era5"] == 2020
+    assert layer.loc["a", "era5_t2m_c"] == pytest.approx(20.0)
+    assert layer.loc["a", "era5_t2m_clim"] == pytest.approx(15.0)
