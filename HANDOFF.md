@@ -844,3 +844,22 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **Próximo:** ao fechar o lote, reprocessar falhas com `--ids`, exportar, treinar
   (`tools/train_biome_models.py`) e imprimir o ranking; depois avaliar o challenger de clima
   quando houver ERA5.
+
+### 11.48 Clima ERA5 executado (2026-12-10)
+
+- **CDS configurado** nesta máquina (`C:\Users\FerreiraF1\.cdsapirc`); download de teste ok.
+- **ERA5-Land mensal** 2004–2025 para a extensão Amazônia/Cerrado (oeste −73,3, leste −41,2,
+  sul −24,5, norte 4,35): 409 MB, 264 meses, 289×322 em 0,1°.
+  Arquivo e manifesto ficam fora do Git (`data/reference/era5/`).
+- **Layer `era5`:** 4.411 linhas (Amazônia 1.946 + Cerrado 2.460 + teste); **4.403 com clima**;
+  80 sem = 72 IFN sem ano + 8 células costeiras mascaradas. Cobertura 99,8% entre as com ano;
+  Maracá 9/9. Climatologia **causal** (10 anos anteriores).
+- **Challenger provisório (221 amostras prontas; mesmos folds):**
+  - `amazon_baseline`: CV R² 0,273→**0,283**; Maracá R² 0,531→**0,114**, RMSD 38,7→53,1.
+  - `amazon_maraca`: CV 0,084→**−0,040**; Maracá R² 0,047→**−0,085**.
+  - `cerrado`: CV R² −0,137→**−0,069**, RMSD 32,6→31,6; clima domina o ranking
+    (`ssrd`, `t2m`, `swvl2`).
+  - **Leitura:** clima ajuda o Cerrado e **piora** a transferência para Maracá; não promovido.
+- Testes: `python -m pytest` → **175 passed** (novo teste de realinhamento do `feature_year`).
+- **Ao fechar o lote de S2:** exportar, separar IFN/Maracá e repetir o challenger; o layer
+  `era5` se realinha sozinho quando o `feature_year` muda. Detalhes: `docs/116` §11.

@@ -8,6 +8,7 @@ interpolacao bilinear; classe usa vizinho mais proximo.
 from __future__ import annotations
 
 import json
+import warnings
 from pathlib import Path
 from typing import Iterable, Sequence
 
@@ -143,12 +144,16 @@ def _era5_climatology(era5: dict, years_mask: np.ndarray) -> dict[str, np.ndarra
     n = int(np.count_nonzero(years_mask))
     if n == 0:
         return None
-    return {
-        "t2m": np.nanmean(era5["t2m"][years_mask], axis=0) - 273.15,
-        "tp": np.nanmean(era5["tp"][years_mask], axis=0) * 365.25 * 1000.0,
-        "ssrd": np.nanmean(era5["ssrd"][years_mask], axis=0) / 1e6,
-        "swvl1": np.nanmean(era5["swvl1"][years_mask], axis=0),
-    }
+    # Celulas de oceano/mascaradas do ERA5-Land ficam todas NaN na janela;
+    # o aviso "Mean of empty slice" e esperado e nao deve poluir o log do lote.
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        return {
+            "t2m": np.nanmean(era5["t2m"][years_mask], axis=0) - 273.15,
+            "tp": np.nanmean(era5["tp"][years_mask], axis=0) * 365.25 * 1000.0,
+            "ssrd": np.nanmean(era5["ssrd"][years_mask], axis=0) / 1e6,
+            "swvl1": np.nanmean(era5["swvl1"][years_mask], axis=0),
+        }
 
 
 def _clim_values(

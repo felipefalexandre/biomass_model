@@ -1,9 +1,10 @@
 # 116 — Plano: temperatura (e clima ERA5) no modelo anual
 
-**Status:** infraestrutura implementada (2026-12-10): climatologia causal e layer `era5`
-(`features-era5`), com testes de fixture. **Ainda não entrou no treino**: falta o NetCDF ERA5
-nesta máquina (sem `~/.cdsapirc`) para rodar a extração real e o challenger. **Temperatura já
-existe** no código (`features.py`, via ERA5). O `climate` do CPTEC/MERGE é **só chuva**.
+**Status:** executado em 2026-12-10. Layer `era5` construído para **4.403** amostras de
+Amazônia/Cerrado (98,2% das 4.483; cobertura 99,8% entre as que têm ano), com climatologia
+**causal**. Challenger treinado em base provisória (221 amostras prontas): clima **melhora o
+Cerrado** (CV R² −0,137 → −0,069) mas **piora o holdout Maracá** da Amazônia. **Não promovido.**
+O `climate` do CPTEC/MERGE continua sendo **só chuva**; temperatura e radiação vêm do ERA5.
 
 ## 1. Diagnóstico (o que está e o que falta)
 
@@ -125,5 +126,54 @@ Registrar a escolha no manifesto do layer e nos metadados do modelo.
   janela do layer de treino (default causal). Quem treinar com `fixed` precisa passar
   `--era5-climatology fixed` no mapa.
 - Testes `tests/test_era5.py`: janela causal (sem ano futuro), janela fixa legada, mês ausente → NaN,
-  alinhamento com `feature_year` e idempotência. **Sem execução real** por falta do NetCDF/credencial
-  CDS nesta máquina; o challenger (passo 3) depende desse insumo.
+  alinhamento com `feature_year`, realinhamento quando o S2 chega depois e idempotência.
+
+## 11. Execução real (2026-12-10)
+
+### 11.1 Aquisição
+
+- Credencial CDS validada com um download de teste (Maracá 2019).
+- `era5-bbox` para a extensão dos pontos de Amazônia/Cerrado:
+  oeste −73,3, leste −41,2, sul −24,5, norte 4,35, **2004–2025**, 8 variáveis mensais.
+- Saída: `data/reference/era5/era5land_monthly_2004_2025_amz_cerrado.nc` (**409 MB**,
+  264 meses, grade 289×322 em 0,1°). Manifesto e NetCDF ficam fora do Git.
+
+### 11.2 Layer `era5`
+
+- `features-era5 --biome Amaz` + `--biome Cerrado`, `causal`, `clim_years=10`.
+- **4.411 linhas** no layer (1.946 Amazônia + 2.460 Cerrado + 5 do teste): **4.403** com
+  `era5_t2m_c`; **80 sem clima** = 72 sem ano (IFN Cerrado sem `reference_date` e sem
+  `feature_year`) + 8 em células costeiras mascaradas do ERA5-Land.
+- Cobertura entre as amostras com ano: **99,8%**. Maracá: **9/9**.
+- Topografia do ano: predomina 2017/2018 no Cerrado e 2018 na Amazônia; a climatologia causal
+  usa 10 anos anteriores (ex.: 2008–2017 para 2018).
+
+### 11.3 Challenger (base provisória, 221 amostras prontas)
+
+Comparação no **mesmo conjunto** (221 linhas; 180 Cerrado, 31 IFN Amazônia + 9 Maracá),
+mesmos folds espaciais, com e sem as 13 colunas `era5_*`:
+
+| Modelo | CV R² sem → com | CV RMSD sem → com | Maracá viés sem → com | Maracá RMSD sem → com | Maracá R² sem → com |
+|---|---:|---:|---:|---:|---:|
+| amazon_baseline | 0,273 → **0,283** | 82,3 → 81,8 | −1,9 → **−38,5** | 38,7 → **53,1** | 0,531 → **0,114** |
+| amazon_maraca | 0,084 → **−0,040** | 90,9 → 96,9 | +24,1 → +35,3 | 55,1 → 58,8 | 0,047 → **−0,085** |
+| cerrado | −0,137 → **−0,069** | 32,6 → **31,6** | — | — | — |
+
+Ranking: no `amazon_maraca`, `era5_precip_annual_mm` é a **1ª** feature (0,161); no Cerrado,
+`era5_ssrd_mj_m2_day` (0,074), `era5_t2m_c` (0,073), `era5_swvl2` (0,061) e
+`era5_ssrd_clim` (0,058) dominam o topo.
+
+**Leitura:** o clima melhora o Cerrado (CV menos negativa e RMSE menor), mas **piora a
+transferência para Maracá** na Amazônia — o sinal climático é regional e o holdout é um único
+sítio; o modelo passa a depender de clima específico do sítio. Não há evidência para promoção.
+
+### 11.4 Limitações e próximo passo
+
+- Base provisória: o lote de S2 do Cerrado ainda estava rodando; quando fechar, repetir
+  export/treino (o layer `era5` se realinha sozinho ao novo `feature_year`).
+- 8 pontos costeiros sem célula ERA5-Land válida; 72 IFN sem ano não entram até ter
+  `reference_date`/`feature_year`.
+- Para o mapa, usar `annual-map --era5 <nc> --era5-climatology causal`; sem isso o
+  `check_features` falha ou a paridade quebra.
+- Artefatos locais: `data/processed/features/clim_check/{with_clim,no_clim}/biome_models.json`
+  e os logs correspondentes.
