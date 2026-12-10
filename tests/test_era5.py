@@ -106,7 +106,7 @@ def test_build_era5_layer_aligns_feature_year_and_is_idempotent(tmp_path, era5_n
 
     layer = store.read_layer("era5").set_index("observation_id")
     assert set(layer.index) == {"a", "b"}
-    assert layer.loc["a", "era5_year"] == 2015
+    assert layer.loc["a", "year_used_era5"] == 2015
     assert layer.loc["a", "era5_t2m_c"] == pytest.approx(15.0)
     assert layer.loc["a", "era5_t2m_clim"] == pytest.approx(10.5)
 

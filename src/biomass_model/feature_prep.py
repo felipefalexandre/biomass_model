@@ -373,7 +373,8 @@ def build_era5_layer(
         clim_years=clim_years,
     )
     frame.insert(0, "observation_id", todo["observation_id"].to_numpy())
-    frame.insert(1, "era5_year", years.to_numpy())
+    # Nome fora dos prefixos de feature (s2_/era5_/...) para nao virar preditor.
+    frame.insert(1, "year_used_era5", years.to_numpy())
     rows = store.upsert_layer(
         layer, frame, version=f"era5-{climatology}",
         params={"climatology": climatology, "clim_years": clim_years,

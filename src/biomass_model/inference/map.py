@@ -135,7 +135,9 @@ def _mapbiomas_class_optional(raster_dir: str | Path, year: int,
 
 def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
                         era5_nc: str | Path, mapbiomas_dir: str | Path,
-                        year: int, block: int = 33) -> tuple[pd.DataFrame, dict[str, Any]]:
+                        year: int, block: int = 33, *,
+                        era5_climatology: str = "causal",
+                        era5_clim_years: int = 10) -> tuple[pd.DataFrame, dict[str, Any]]:
     with rasterio.open(annual_tif) as ds:
         nb = ds.width // block
         names = ds.descriptions or tuple(S2_BANDS[: ds.count])
@@ -155,8 +157,9 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
     cells = pd.concat([cells, terrain_features(dem_tif, lon, lat)], axis=1)
     if era5_nc is not None:
         era5 = load_era5(era5_nc)
-        cells = pd.concat([cells, era5_features(era5, lon, lat,
-                                                pd.Series([f"{year}-07-01"] * len(lon)))], axis=1)
+        cells = pd.concat([cells, era5_features(
+            era5, lon, lat, pd.Series([f"{year}-07-01"] * len(lon)),
+            climatology=era5_climatology, clim_years=era5_clim_years)], axis=1)
     for k, v in _mb_history(Path(mapbiomas_dir), lon, lat, start=2007,
                             end=year - 1).items():
         cells[k] = v
@@ -181,7 +184,9 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
                 ndfi_forest_classes: tuple[int, ...] = (3,),
                 ndfi_raster: str | Path | None = None,
                 mask_degraded: bool = False,
-                degradation_params: dict | None = None) -> dict[str, Any]:
+                degradation_params: dict | None = None,
+                era5_climatology: str = "causal",
+                era5_clim_years: int = 10) -> dict[str, Any]:
     import joblib
 
     bundle = joblib.load(model_path)
@@ -195,8 +200,9 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
         levels = {}
         contract = {}
         bundle_aoa = None
-    cells, meta = build_cell_features(annual_tif, dem_tif, era5_nc, mapbiomas_dir,
-                                      year, block=block)
+    cells, meta = build_cell_features(
+        annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, block=block,
+        era5_climatology=era5_climatology, era5_clim_years=era5_clim_years)
     if ndfi_raster is not None:
         grid = {"h": int(meta["nb"]), "w": int(meta["nb"]),
                 "transform": meta["transform"], "crs": meta["crs"]}
@@ -313,7 +319,8 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
     return info
 
 
-def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=30.0):
+def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=30.0, *,
+                       era5_climatology: str = "causal", era5_clim_years: int = 10):
     """Features por pixel de 30 m (S2 reamostrado por media; DEM/ERA5/historico por ponto)."""
     with rasterio.open(annual_tif) as ds:
         src_res = abs(ds.transform.a)
@@ -333,8 +340,9 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
     cells = pd.concat([cells, terrain_features(dem_tif, lon, lat)], axis=1)
     if era5_nc is not None:
         era5 = load_era5(era5_nc)
-        cells = pd.concat([cells, era5_features(era5, lon, lat,
-                                                pd.Series([f"{year}-07-01"] * len(lon)))], axis=1)
+        cells = pd.concat([cells, era5_features(
+            era5, lon, lat, pd.Series([f"{year}-07-01"] * len(lon)),
+            climatology=era5_climatology, clim_years=era5_clim_years)], axis=1)
     for k, v in _mb_history(Path(mapbiomas_dir), lon, lat, start=2007,
                             end=year - 1).items():
         cells[k] = v
@@ -357,7 +365,9 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
                     ndfi_raster: str | Path | None = None,
                     mask_degraded: bool = False,
                     degradation_params: dict | None = None,
-                    structure_rasters: dict | None = None):
+                    structure_rasters: dict | None = None,
+                    era5_climatology: str = "causal",
+                    era5_clim_years: int = 10):
     import joblib
     from scipy.spatial import cKDTree
 
@@ -372,8 +382,9 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
         levels = {}
         contract = {}
         bundle_aoa = None
-    cells, meta = build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir,
-                                     year, res_m=res_m)
+    cells, meta = build_features_30m(
+        annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=res_m,
+        era5_climatology=era5_climatology, era5_clim_years=era5_clim_years)
     if ndfi_raster is not None:
         cells["ndfi"] = _ndfi_on_grid(ndfi_raster, meta)
     if structure_rasters:

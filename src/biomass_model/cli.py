@@ -134,12 +134,16 @@ def _cmd_annual_map(args: argparse.Namespace) -> int:
                                args.mapbiomas_dir, args.year, args.out,
                                training_csv=args.training_csv, residual_csv=args.residuals,
                                ndfi_threshold=threshold, ndfi_raster=args.ndfi_raster,
-                               mask_degraded=args.mask_degraded, degradation_params=params)
+                               mask_degraded=args.mask_degraded, degradation_params=params,
+                               era5_climatology=args.era5_climatology,
+                               era5_clim_years=args.era5_clim_years)
     else:
         info = predict_map(args.model, args.s2, args.dem, args.era5, args.mapbiomas_dir,
                            args.year, args.out, block=args.block, ndfi_threshold=threshold,
                            ndfi_raster=args.ndfi_raster, mask_degraded=args.mask_degraded,
-                           degradation_params=params)
+                           degradation_params=params,
+                           era5_climatology=args.era5_climatology,
+                           era5_clim_years=args.era5_clim_years)
     print(json.dumps(info, indent=2))
     return 0
 
@@ -1397,6 +1401,10 @@ def build_parser() -> argparse.ArgumentParser:
     amap.add_argument("--s2", required=True)
     amap.add_argument("--dem", required=True)
     amap.add_argument("--era5", default=None, help="opcional; ignorado se o modelo nao usa")
+    amap.add_argument("--era5-climatology", choices=["causal", "fixed"], default="causal",
+                      help="janela da climatologia ERA5; use a mesma do treino (causal = "
+                           "N anos anteriores)")
+    amap.add_argument("--era5-clim-years", type=int, default=10)
     amap.add_argument("--mapbiomas-dir", required=True)
     amap.add_argument("--year", type=int, required=True)
     amap.add_argument("--out", required=True)

@@ -115,9 +115,13 @@ Registrar a escolha no manifesto do layer e nos metadados do modelo.
 - `feature_prep.build_era5_layer(store, nc)`:
   - layer `era5`, idempotente via `store.missing`;
   - alinha o ano ao `feature_year` do layer `static` (fallback de S2), depois
-    `reference_date`/`year`; registra `era5_year`;
+    `reference_date`/`year`; registra `year_used_era5` (nome fora dos prefixos de
+    feature para não virar preditor);
   - manifesto grava `climatology`, `clim_years` e `reference_month`.
 - CLI `features-era5 --area biome --era5 <nc> [--climatology causal|fixed] [--clim-years 10]`.
+- **Paridade treino↔mapa:** `annual-map --era5 <nc> --era5-climatology causal` usa a mesma
+  janela do layer de treino (default causal). Quem treinar com `fixed` precisa passar
+  `--era5-climatology fixed` no mapa.
 - Testes `tests/test_era5.py`: janela causal (sem ano futuro), janela fixa legada, mês ausente → NaN,
   alinhamento com `feature_year` e idempotência. **Sem execução real** por falta do NetCDF/credencial
   CDS nesta máquina; o challenger (passo 3) depende desse insumo.
