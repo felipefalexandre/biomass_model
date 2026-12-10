@@ -134,19 +134,93 @@ def load_era5(path: str | Path) -> dict:
     return data
 
 
-def era5_features(era5: dict, lon: np.ndarray, lat: np.ndarray, dates: pd.Series) -> pd.DataFrame:
-    """Valores mensais no mes do footprint + climatologia 2019-2024."""
+#: Janela fixa usada pelo protótipo (contém anos futuros para IFN 2004-2018).
+CLIM_FIXED_WINDOW = (2019, 2024)
+
+
+def _era5_climatology(era5: dict, years_mask: np.ndarray) -> dict[str, np.ndarray] | None:
+    """Medias climatologicas (grade inteira) de uma janela de anos."""
+    n = int(np.count_nonzero(years_mask))
+    if n == 0:
+        return None
+    return {
+        "t2m": np.nanmean(era5["t2m"][years_mask], axis=0) - 273.15,
+        "tp": np.nanmean(era5["tp"][years_mask], axis=0) * 365.25 * 1000.0,
+        "ssrd": np.nanmean(era5["ssrd"][years_mask], axis=0) / 1e6,
+        "swvl1": np.nanmean(era5["swvl1"][years_mask], axis=0),
+    }
+
+
+def _clim_values(
+    era5: dict,
+    years: np.ndarray,
+    ilat: np.ndarray,
+    ilon: np.ndarray,
+    *,
+    climatology: str,
+    clim_years: int,
+    clim_window: tuple[int, int],
+) -> dict[str, np.ndarray]:
+    """Climatologia por observacao, com janela fixa ou causal (anos anteriores).
+
+    ``causal`` usa os ``clim_years`` anos imediatamente anteriores ao ano da
+    observacao, sem incluir o proprio ano nem anos futuros (docs/116).
+    """
+    out = {k: np.full(len(years), np.nan) for k in ("t2m", "tp", "ssrd", "swvl1")}
+    if climatology == "fixed":
+        years_mask = ((era5["times"].year >= clim_window[0])
+                      & (era5["times"].year <= clim_window[1]))
+        clim = _era5_climatology(era5, years_mask)
+        if clim is not None:
+            for key in out:
+                out[key] = clim[key][ilat, ilon]
+        return out
+    if climatology != "causal":
+        raise ValueError(f"climatology invalida: {climatology!r} (use 'fixed' ou 'causal')")
+    for year in np.unique(years):
+        mask = ((era5["times"].year >= year - clim_years)
+                & (era5["times"].year <= year - 1))
+        clim = _era5_climatology(era5, mask)
+        if clim is None:
+            continue
+        sel = years == year
+        for key in out:
+            out[key][sel] = clim[key][ilat[sel], ilon[sel]]
+    return out
+
+
+def era5_features(
+    era5: dict,
+    lon: np.ndarray,
+    lat: np.ndarray,
+    dates: pd.Series,
+    *,
+    climatology: str = "fixed",
+    clim_years: int = 10,
+    clim_window: tuple[int, int] = CLIM_FIXED_WINDOW,
+) -> pd.DataFrame:
+    """Valores mensais no mes da observacao + climatologia.
+
+    ``climatology='fixed'`` reproduz o prototipo (janela ``clim_window``,
+    default 2019-2024). ``climatology='causal'`` usa os ``clim_years`` anos
+    anteriores ao ano da observacao, evitando vazamento temporal em IFN
+    antigas (docs/116). Mes/ano ausente no NetCDF vira NaN em vez de erro.
+    """
     ilat = np.abs(era5["lat"][None, :] - np.asarray(lat)[:, None]).argmin(axis=1)
     ilon = np.abs(era5["lon"][None, :] - np.asarray(lon)[:, None]).argmin(axis=1)
-    months = pd.to_datetime(dates).dt.month.to_numpy() - 1
-    years = pd.to_datetime(dates).dt.year.to_numpy()
-    time_index = np.array([
-        np.where((era5["times"].year == y) & (era5["times"].month == m + 1))[0][0]
-        for y, m in zip(years, months)
-    ])
+    dates = pd.to_datetime(dates)
+    months = dates.dt.month.to_numpy()
+    years = dates.dt.year.to_numpy()
+    times = era5["times"]
+    time_index = pd.MultiIndex.from_arrays([times.year, times.month])
+    pos = time_index.get_indexer(pd.MultiIndex.from_arrays([years, months]))
+    valid = pos >= 0
 
     def take(name):
-        return era5[name][time_index, ilat, ilon]
+        values = np.full(len(pos), np.nan)
+        if valid.any():
+            values[valid] = era5[name][pos[valid], ilat[valid], ilon[valid]]
+        return values
 
     out = pd.DataFrame({
         "era5_t2m_c": take("t2m") - 273.15,
@@ -158,16 +232,14 @@ def era5_features(era5: dict, lon: np.ndarray, lat: np.ndarray, dates: pd.Series
         "era5_swvl3": take("swvl3"),
         "era5_swvl4": take("swvl4"),
     })
-
-    span = (era5["times"].year >= 2019) & (era5["times"].year <= 2024)
-    clim_t2m = era5["t2m"][span].mean(axis=0) - 273.15
-    clim_tp = era5["tp"][span].mean(axis=0) * 365.25 * 1000.0
-    clim_ssrd = era5["ssrd"][span].mean(axis=0) / 1e6
-    clim_swvl = era5["swvl1"][span].mean(axis=0)
-    out["era5_t2m_clim"] = clim_t2m[ilat, ilon]
-    out["era5_precip_annual_mm"] = clim_tp[ilat, ilon]
-    out["era5_ssrd_clim"] = clim_ssrd[ilat, ilon]
-    out["era5_swvl1_clim"] = clim_swvl[ilat, ilon]
+    clim = _clim_values(
+        era5, years, ilat, ilon,
+        climatology=climatology, clim_years=clim_years, clim_window=clim_window,
+    )
+    out["era5_t2m_clim"] = clim["t2m"]
+    out["era5_precip_annual_mm"] = clim["tp"]
+    out["era5_ssrd_clim"] = clim["ssrd"]
+    out["era5_swvl1_clim"] = clim["swvl1"]
     return out
 
 

@@ -2,7 +2,7 @@
 
 **Atualizado:** 2026-11-24 - **Ultimo commit:** consulte git log -1 - **Branch:** main
 **Repo:** https://github.com/felipefalexandre/biomass_model · **Clone local:** ajuste ao seu caminho
-**Testes:** `python -m pytest` → 60 passed.
+**Testes:** `python -m pytest` → 174 passed (2026-12-10).
 
 Leia este arquivo antes de qualquer ação. Ele resume o que foi feito, onde estão os dados, o
 que está validado e qual é o próximo passo. Não reinicie o projeto nem sobrescreva resultados.
@@ -825,3 +825,22 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   separar IFN/Maracá; treinar (`tools/train_biome_models.py`) e **imprimir o ranking**.
 - **Pendências dos planos:** docs/115 (solo/ecorregião) e docs/116 (temperatura ERA5; corrigir a
   climatologia causal 2019-2024 antes de usar).
+
+### 11.47 Retomada 2026-12-10 (pós-restart) e clima causal
+
+- **Lote `batch_features_cerrado2` retomado** com `--jobs 4` (limite 200). O store `biome`
+  estava em **211** linhas em `static`; a execução anterior tinha parado em 37–40 pontos.
+  Nada é reprocessado: `prepare_static_features` usa `store.missing("static")`.
+- **Na retomada, o log fica em** `data/processed/batch_features_cerrado2_run.log`; o
+  `batch_summary.json` só é gravado no fim do lote.
+- **docs/116 implementado (fixtures):**
+  - `features.era5_features(..., climatology="causal", clim_years=10)` usa os N anos anteriores
+    (sem ano futuro); `fixed` mantém a janela legada 2019–2024;
+  - `feature_prep.build_era5_layer` + CLI **`features-era5`** criam o layer `era5`, alinhado ao
+    `feature_year` do `static` e idempotente;
+  - testes novos em `tests/test_era5.py`; **sem execução real** porque esta máquina não tem
+    NetCDF ERA5 nem `~/.cdsapirc`.
+- **Testes:** `python -m pytest` → **174 passed**.
+- **Próximo:** ao fechar o lote, reprocessar falhas com `--ids`, exportar, treinar
+  (`tools/train_biome_models.py`) e imprimir o ranking; depois avaliar o challenger de clima
+  quando houver ERA5.

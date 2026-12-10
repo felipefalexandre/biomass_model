@@ -304,6 +304,92 @@ def build_veg_layer(store: FeatureStore, composites: dict[int, str | Path],
                               params={"n_years": len(composites)})
 
 
+def build_era5_layer(
+    store: FeatureStore,
+    era5_path: str | Path,
+    *,
+    climatology: str = "causal",
+    clim_years: int = 10,
+    reference_month: int = 7,
+    force: bool = False,
+    biome: str | None = None,
+    limit: int | None = None,
+    layer: str = "era5",
+) -> dict[str, Any]:
+    """Constroi o layer ``era5`` (temperatura/chuva/radiacao/umidade) por observacao.
+
+    O ano usado e o ``feature_year`` da camada ``static`` (que registra o fallback
+    temporal do S2), com fallback para ``reference_date``/``year``. A climatologia
+    default e **causal** (``clim_years`` anos anteriores), evitando usar anos
+    futuros nas IFN antigas (docs/116).
+
+    Idempotente via ``store.missing(layer)``. Nao baixa nada: recebe o NetCDF ERA5
+    ja adquirido (``fetch_era5``/``fetch_era5_bbox``).
+    """
+    from .features import era5_features, load_era5
+
+    obs = store.observations()
+    todo = obs if force else obs[obs["observation_id"].isin(store.missing(layer))]
+    if biome and "biome" in todo.columns:
+        todo = todo[todo["biome"].astype(str).str.contains(biome, case=False, na=False)]
+    if limit:
+        todo = todo.head(limit)
+
+    static = store.read_layer("static")
+    years: pd.Series | None = None
+    if "feature_year" in static.columns and len(static):
+        by_id = static.drop_duplicates("observation_id", keep="last").set_index("observation_id")
+        years = todo["observation_id"].map(by_id["feature_year"])
+    if "reference_date" in todo.columns:
+        ref = pd.to_datetime(todo["reference_date"], errors="coerce").dt.year
+        years = ref if years is None else years.fillna(ref)
+    elif "year" in todo.columns:
+        ref = pd.to_numeric(todo["year"], errors="coerce")
+        years = ref if years is None else years.fillna(ref)
+    if years is None:
+        raise ValueError("observacoes sem feature_year/reference_date/year para alinhar o ERA5")
+
+    valid = years.notna()
+    dropped = int((~valid).sum())
+    todo = todo[valid].copy()
+    years = years[valid].astype(int)
+    summary: dict[str, Any] = {
+        "todo": int(len(todo)), "dropped_without_year": dropped,
+        "climatology": climatology, "clim_years": clim_years,
+        "reference_month": reference_month,
+    }
+    if not len(todo):
+        summary.update({"ok": 0, "status": store.status()})
+        return summary
+
+    dates = pd.to_datetime(years.astype(str) + f"-{reference_month:02d}-01")
+    era5 = load_era5(era5_path)
+    frame = era5_features(
+        era5,
+        todo["lon"].to_numpy(float),
+        todo["lat"].to_numpy(float),
+        dates,
+        climatology=climatology,
+        clim_years=clim_years,
+    )
+    frame.insert(0, "observation_id", todo["observation_id"].to_numpy())
+    frame.insert(1, "era5_year", years.to_numpy())
+    rows = store.upsert_layer(
+        layer, frame, version=f"era5-{climatology}",
+        params={"climatology": climatology, "clim_years": clim_years,
+                "reference_month": reference_month},
+    )
+    summary.update({
+        "ok": int(len(frame)),
+        "missing_monthly_t2m": int(frame["era5_t2m_c"].isna().sum()),
+        "missing_climatology_t2m": int(frame["era5_t2m_clim"].isna().sum()),
+        "layer_rows": int(rows),
+        "years": years.value_counts().sort_index().to_dict(),
+        "status": store.status(),
+    })
+    return summary
+
+
 def build_climate_layer(store: FeatureStore, nc_path: str | Path, cache_path: str | Path,
                         *, start_year: int = 2000, end_year: int = 2025,
                         force: bool = False) -> int:

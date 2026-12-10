@@ -1,8 +1,9 @@
 # 116 — Plano: temperatura (e clima ERA5) no modelo anual
 
-**Status:** plano (não implementado no treino atual). **Temperatura já existe** no código
-(`features.py`, via ERA5), mas **não está no conjunto de features usado no treino anual**. O
-`climate` do CPTEC/MERGE é **só chuva**.
+**Status:** infraestrutura implementada (2026-12-10): climatologia causal e layer `era5`
+(`features-era5`), com testes de fixture. **Ainda não entrou no treino**: falta o NetCDF ERA5
+nesta máquina (sem `~/.cdsapirc`) para rodar a extração real e o challenger. **Temperatura já
+existe** no código (`features.py`, via ERA5). O `climate` do CPTEC/MERGE é **só chuva**.
 
 ## 1. Diagnóstico (o que está e o que falta)
 
@@ -104,3 +105,19 @@ Registrar a escolha no manifesto do layer e nos metadados do modelo.
 2. Implementar `build_era5_layer` + CLI + testes com NetCDF fixture pequeno.
 3. Exportar, treinar challenger, imprimir ranking e comparar com o benchmark.
 4. Se houver ganho, avaliar promoção; senão, manter como experimental e documentar.
+
+## 10. Implementação (2026-12-10)
+
+- `features.era5_features(..., climatology="causal", clim_years=10)`:
+  - `causal` usa os N anos **anteriores** ao ano da observação (`ano-N .. ano-1`);
+  - `fixed` preserva a janela do protótipo (`CLIM_FIXED_WINDOW = (2019, 2024)`);
+  - mês/ano ausente no NetCDF vira `NaN` (não derruba o lote).
+- `feature_prep.build_era5_layer(store, nc)`:
+  - layer `era5`, idempotente via `store.missing`;
+  - alinha o ano ao `feature_year` do layer `static` (fallback de S2), depois
+    `reference_date`/`year`; registra `era5_year`;
+  - manifesto grava `climatology`, `clim_years` e `reference_month`.
+- CLI `features-era5 --area biome --era5 <nc> [--climatology causal|fixed] [--clim-years 10]`.
+- Testes `tests/test_era5.py`: janela causal (sem ano futuro), janela fixa legada, mês ausente → NaN,
+  alinhamento com `feature_year` e idempotência. **Sem execução real** por falta do NetCDF/credencial
+  CDS nesta máquina; o challenger (passo 3) depende desse insumo.

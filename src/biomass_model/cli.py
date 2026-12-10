@@ -243,6 +243,22 @@ def _cmd_features_prepare(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_features_era5(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from .feature_prep import build_era5_layer
+    from .feature_store import FeatureStore
+
+    store = FeatureStore(Path(args.root) / args.area)
+    result = build_era5_layer(
+        store, args.era5, climatology=args.climatology, clim_years=args.clim_years,
+        reference_month=args.reference_month, force=args.force, biome=args.biome,
+        limit=args.limit,
+    )
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_ifn_enrich(args: argparse.Namespace) -> int:
     from .enrich_ifn import build_ifn_enrichment
 
@@ -1060,6 +1076,20 @@ def build_parser() -> argparse.ArgumentParser:
                        help="lista de observation_id (virgula) para reprocessar")
     fprep.add_argument("--dry-run", action="store_true")
     fprep.set_defaults(func=_cmd_features_prepare)
+
+    fera = sub.add_parser(
+        "features-era5", help="constroi o layer era5 (clima mensal + climatologia causal)")
+    fera.add_argument("--area", required=True)
+    fera.add_argument("--root", default="data/processed/feature_store")
+    fera.add_argument("--era5", required=True, help="NetCDF mensal ERA5-Land")
+    fera.add_argument("--biome", default=None)
+    fera.add_argument("--limit", type=int, default=None)
+    fera.add_argument("--climatology", choices=["causal", "fixed"], default="causal",
+                      help="causal = N anos anteriores; fixed = janela 2019-2024")
+    fera.add_argument("--clim-years", type=int, default=10)
+    fera.add_argument("--reference-month", type=int, default=7)
+    fera.add_argument("--force", action="store_true")
+    fera.set_defaults(func=_cmd_features_era5)
 
     ien = sub.add_parser(
         "ifn-enrich",
