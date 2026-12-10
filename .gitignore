@@ -28,6 +28,10 @@ outputs/
 # Manifestos operacionais por execucao (reproduziveis; proveniencia fica no feature store)
 data/manifests/dem_*.json
 data/manifests/s2_annual_*.json
+data/manifests/era5_*.json
+
+# ERA5 bruto (NetCDF grande) e logs de download
+data/reference/era5/
 
 # Configuracoes locais e segredos
 .env
