@@ -900,3 +900,21 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Testes: `python -m pytest` → **179 passed**. Artefatos:
   `data/processed/features/merge_check/ablation.csv`; backup do ERA5 antigo em
   `data/processed/feature_store/biome/era5_with_precip_backup.csv` (local).
+
+### 11.50 Maracá: consistência e compatibilidade (2026-12-11)
+
+- **Parcela a parcela:** consistente (129 parcelas, censo 4/2019, Chave 2014 + Goodman 2013,
+  6 casas decimais, AGB média 283,8 Mg/ha).
+- **Agregação em 9 células:** `maraca_cells.csv` tem **52 parcelas** (2,6 ha), não 129
+  (6,45 ha); 77 parcelas ficaram fora. A grade/regra não está no repo; a AGB das células não é
+  reproduzida por arredondamento 0,01° ou UTM/1 km. Metadados (source, suporte, precisão,
+  equação) estão **NaN no store**.
+- **Incompatibilidade com as IFN:** sítio único; chuva da estação seca 822 vs 273 mm (+2,7 DP);
+  AGB 259 vs 158 (+0,84 DP); coordenadas 0,056 m vs 11 km; suporte 0,25–0,35 ha em 5–7
+  parcelas separadas; validação de 3 células a 1,0–2,2 km do treino (intercalada, sem buffer).
+- **Features "confundem":** as climáticas têm só **2 valores únicos** dentro de Maracá
+  (`clim_precip_annual_mm` DP 2,4 vs 318,0 nas IFN; `era5_t2m_c` DP 0,07 vs 1,25). Elas
+  funcionam como **identificador de sítio**, não como ordenador de AGB intra-sítio. AOA 9/9 não
+  detecta (concept shift).
+- **Decisão:** Maracá é **stress test**, não holdout principal; seleção de clima deve usar
+  leave-one-site-out entre sítios IFN com buffer. Detalhes: `docs/118`.

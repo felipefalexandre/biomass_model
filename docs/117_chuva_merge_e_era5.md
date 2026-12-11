@@ -64,6 +64,9 @@ Mesmos folds espaciais; subconjuntos de clima:
 - **Radiação** (`ssrd`) é a variável que mais destabiliza o Maracá (R² negativo), apesar de
   melhorar o Cerrado.
 - **`t2m` isolado** continua o melhor compromisso para a Amazônia (Maracá R² 0,609).
+- **Ressalva Maracá (docs/118):** é um único sítio ecotonal, com clima quase constante dentro
+  dele (2 valores únicos nas features climáticas) e holdout de 3 células intercaladas. Ele é
+  **stress test**, não um holdout independente; não deve decidir sozinho a escolha de clima.
 - Como os modelos já são **por bioma**, o próximo passo natural é permitir **conjuntos de clima
   por bioma**: Cerrado com MERGE (+ radiação) e Amazônia com `t2m` (ou sem clima), sob o mesmo
   protocolo de validação. Ainda não é promoção.
