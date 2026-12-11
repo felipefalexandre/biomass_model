@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from biomass_model.feature_prep import prepare_static_features
+from biomass_model.feature_prep import _used_year_from_meta, prepare_static_features
 from biomass_model.feature_store import FeatureStore
 
 
@@ -70,6 +70,16 @@ def test_prepare_static_features_jobs_falls_back_with_custom_fetchers(tmp_path):
                                   extract_fn=ext)
     assert res["ok"] == 2
     assert calls["extract"] == 2
+
+
+def test_used_year_prefers_s2_metadata(tmp_path):
+    comp = tmp_path / "x_s2.tif"
+    comp.write_text("x")
+    assert _used_year_from_meta(comp, 2018) == 2018
+    (tmp_path / "x_s2.json").write_text('{"year": 2017}', encoding="utf-8")
+    assert _used_year_from_meta(comp, 2018) == 2017
+    (tmp_path / "x_s2.json").write_text("{invalido", encoding="utf-8")
+    assert _used_year_from_meta(comp, 2018) == 2018
 
 
 def test_process_observation_without_scene_returns_error(tmp_path):

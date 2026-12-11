@@ -972,3 +972,28 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   principal) não muda.
 - Artefatos: `data/processed/features/train_611/` (`models/`, `diag_no_pasture/`,
   `diag_domain_346/`). Detalhes: `docs/119`. Testes: **181 passed**.
+
+### 11.53 Objetivo: todas as classes de vegetação + alinhamento temporal (2026-12-11)
+
+- **Escopo atualizado:** o alvo passa a ser **todas as classes de vegetação**, não só 3/4. A
+  decisão “filtrar 3/4/6” de §11.52 fica **substituída**: as parcelas classe 15 (pastagem) são
+  vegetação legítima para o novo alvo. O que falta decidir é a **máscara de vegetação** e a
+  **definição do alvo** (AGB lenhosa × AGB total), não o filtro 3/4.
+- **Auditoria temporal:** o `mapbiomas_class` já é o do **ano da parcela** (232/233 de paridade).
+  Mas **72 parcelas amazônicas** usavam S2 de **+1 a +3 anos** (51 em +2, 17 em +3, 4 em +1) e o
+  histórico ia até `used_year-1`, incluindo anos futuros. No Cerrado, só 1 parcela em +2.
+- **Transições:** 96/104 parcelas classe 15 já eram pastagem em 2024 e **84/104 têm 0 anos de
+  floresta** no histórico; só **4** parcelas classe 3 viraram pastagem até 2024 (AGB 1,5–11,3).
+  A hipótese “floresta na medição → pastagem depois” explica pouco.
+- **Erro de classe:** 5 parcelas amazônicas têm MapBiomas 33 (água) com AGB 37–351 e
+  fitofisionomia florestal; provável erro de coordenada (IFN declara 11 km) ou de amostragem
+  de pixel. Sinalizar/amostrar buffer.
+- **Correções de código:** fallback S2 passa a preferir o passado
+  `(0,-1,-2,-3,-4,-5,1,2,3,4,5)`; `history_end = ano da parcela - 1`; `_used_year_from_meta`
+  lê o ano real do `*_s2.json`; nova coluna de QC `feature_year_offset`. Teste novo em
+  `tests/test_feature_prep.py`.
+- **Re-extração em andamento** das 73 parcelas afetadas (`data/processed/temporal_fix_run.log`);
+  backup em `data/processed/features/train_611/ready_before_temporal.csv`.
+- **Próximo:** ao fechar, reexportar, retreinar e avaliar **por classe**; definir máscara de
+  vegetação/alvo em ADR; adicionar trajetória de classe e séries espectrais até o ano da
+  parcela (sem t+1). Detalhes: `docs/120`.

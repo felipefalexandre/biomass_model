@@ -69,7 +69,22 @@ def _todo(store: FeatureStore, layer: str, biome: str | None, limit: int | None,
 
 
 #: Deslocamentos de ano tentados quando nao ha cena S2 no ano de referencia.
-S2_YEAR_DELTAS = (0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5)
+#: Prefere o passado: usar S2 futuro para prever AGB de um ano anterior e vazamento.
+S2_YEAR_DELTAS = (0, -1, -2, -3, -4, -5, 1, 2, 3, 4, 5)
+
+
+def _used_year_from_meta(comp: Path, default: int) -> int:
+    """Ano efetivamente usado no composto, lido do ``*_s2.json`` quando existir."""
+    import json
+
+    meta = comp.with_name(comp.name.replace("_s2.tif", "_s2.json"))
+    if not meta.exists():
+        return default
+    try:
+        value = json.loads(meta.read_text(encoding="utf-8")).get("year")
+        return int(value) if value is not None else default
+    except Exception:  # noqa: BLE001
+        return default
 
 
 def _process_observation(spec: dict) -> dict:
@@ -106,6 +121,7 @@ def _process_observation(spec: dict) -> dict:
                     continue
             if used_year is None:
                 raise RuntimeError(f"nenhuma cena S2 em {year}+-5")
+        used_year = _used_year_from_meta(comp, used_year)
         if not dem.exists():
             fetch_dem(spec["lon"], spec["lat"], dem, half=0.01)
         build_observation_features(
@@ -113,10 +129,12 @@ def _process_observation(spec: dict) -> dict:
             optical_path=comp, dem_path=dem,
             mapbiomas_dir=spec["mapbiomas_dir"], half_m=spec["half_m"],
             history=True, history_start=spec["history_start"],
-            history_end=used_year - 1,
+            # historico termina no ano da PARCELA, nunca no ano do S2 (evita futuro).
+            history_end=year - 1,
         )
         features = pd.read_csv(feat)
         features["feature_year"] = used_year
+        features["feature_year_offset"] = used_year - year
         return {"observation_id": oid, "ok": True, "used_year": used_year,
                 "records": features.to_dict("records")}
     except Exception as exc:  # noqa: BLE001
@@ -266,7 +284,7 @@ def prepare_static_features(
             used_year = year
             if not comp.exists():
                 used_year = None
-                for delta in (0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5):
+                for delta in S2_YEAR_DELTAS:
                     candidate = year + delta
                     if candidate < 2015 or candidate > 2025:
                         continue
@@ -279,14 +297,16 @@ def prepare_static_features(
                             comp.unlink()
                         continue
                 if used_year is None:
-                    raise RuntimeError(f"nenhuma cena S2 em {year}+-3")
+                    raise RuntimeError(f"nenhuma cena S2 em {year}+-5")
+            used_year = _used_year_from_meta(comp, used_year)
             if not dem.exists():
                 fetch_dem_fn(row["lon"], row["lat"], dem)
             extract_fn(pd.DataFrame([row]), feat, optical_path=comp, dem_path=dem,
                        mapbiomas_dir=str(mapbiomas_dir), half_m=half_m,
-                       history=True, history_start=history_start, history_end=used_year - 1)
+                       history=True, history_start=history_start, history_end=year - 1)
             features = pd.read_csv(feat)
             features["feature_year"] = used_year
+            features["feature_year_offset"] = used_year - year
             store.upsert_layer("static", features, version="batch",
                                params={"half_m": half_m, "size": size,
                                        "max_cloud": max_cloud})
