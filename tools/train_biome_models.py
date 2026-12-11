@@ -38,7 +38,9 @@ from biomass_model.validation.ceos import ceos_metrics  # noqa: E402
 META = ["observation_id", "site", "source", "source_version", "observation_type",
         "reference_date", "geometry_wkt", "crs", "lon", "lat", "biome",
         "fitofisionomia", "fitofisionomia_group", "mapbiomas_class",
-        "agb_mg_ha", "license", "citation", "model_status", "evidence_tier",
+        "agb_mg_ha", "agb_total_mg_ha", "agb_woody_mg_ha",
+        "agb_total_uncertainty_mg_ha", "agb_total_quality",
+        "license", "citation", "model_status", "evidence_tier",
         "fit_for_use", "support_type", "spatial_use", "notes"]
 
 
@@ -70,6 +72,8 @@ def main() -> int:
     ap.add_argument("--buffer-m", type=float, default=25000.0)
     ap.add_argument("--trees", type=int, default=400)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--target", default="agb_mg_ha",
+                    help="coluna-alvo (ex.: agb_total_mg_ha)")
     args = ap.parse_args()
 
     ifn = pd.read_csv(args.ifn)
@@ -112,8 +116,11 @@ def main() -> int:
     cerrado_train.to_csv(out_dir / "cerrado.csv", index=False, encoding="utf-8")
     valid.to_csv(out_dir / "maraca_validation.csv", index=False, encoding="utf-8")
 
+    for label, frame in (("IFN", ifn), ("Maraca", maraca)):
+        if args.target not in frame.columns:
+            raise SystemExit(f"{label} sem a coluna-alvo {args.target!r}")
     config = dict(
-        target="agb_mg_ha", block_size_m=args.block_size_m,
+        target=args.target, block_size_m=args.block_size_m,
         buffer_m=args.buffer_m, n_estimators=args.trees,
         seed=args.seed, min_test=3, max_folds=20,
     )
@@ -132,11 +139,19 @@ def main() -> int:
             "cv_rmsd": result["overall"]["rmse"],
             "cv_bias": result["overall"]["bias"],
             "cv_mode": result["cv_mode"],
+            "by_class": result.get("by_class", []),
         }
         importance = result.get("importance") or []
         print(f"\n[{name}] ranking de features (top 12):")
         for feat, value in importance[:12]:
             print(f"  {feat:32s} {value:.4f}")
+        print(f"[{name}] metricas OOF por classe:")
+        for metrics in result.get("by_class", []):
+            print(f"  classe {metrics.get('mapbiomas_class')}  "
+                  f"n={metrics.get('n', 0):3d}  "
+                  f"R2={metrics.get('r2', float('nan')):+.3f}  "
+                  f"RMSE={metrics.get('rmse', float('nan')):.1f}  "
+                  f"bias={metrics.get('bias', float('nan')):+.1f}")
 
     rows = []
     for name in ("amazon_baseline", "amazon_maraca"):

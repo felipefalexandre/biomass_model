@@ -997,3 +997,24 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **Próximo:** ao fechar, reexportar, retreinar e avaliar **por classe**; definir máscara de
   vegetação/alvo em ADR; adicionar trajetória de classe e séries espectrais até o ano da
   parcela (sem t+1). Detalhes: `docs/120`.
+
+### 11.54 AGB total, máscara de vegetação, por classe e trajetória (2026-12-11)
+
+- **Decisão de escopo:** todas as classes de vegetação; excluir água, urbano, mineração, solo
+  exposto e não vegetado. Implementado em `vegetation_mask.py` (natural, pastagem, agricultura,
+  mosaico; códigos MapBiomas Col. 11).
+- **AGB total:** `agb_total.py` faz `AGB lenhosa + componente não lenhosa` por grupo, com faixa
+  low/central/high, método, qualidade e fonte; a AGB lenhosa é preservada. É uma harmonização
+  de **primeira ordem** (defaults de literatura), não calibração local. Ferramenta:
+  `tools/harmonize_agb_total.py`; alvo `agb_total_mg_ha`.
+- **Por classe:** `training/field.py` grava `by_class` e `tools/train_biome_models.py` imprime
+  R²/RMSE/viés por classe. O `--target` permite treinar com AGB total.
+- **Trajetória:** `vegetation.trajectory_features` separa passado (causal) e futuro
+  (diagnóstico/retrospectivo); `include_future=False` para o mapa operacional.
+- **Resultado preliminar (dados pré-correção temporal, AGB total, máscara de vegetação):**
+  amazon_baseline CV R² 0,211/Maracá R² −1,63; amazon_maraca 0,211/Maracá R² 0,23; cerrado
+  0,168. Amazon por classe (amazon_maraca): 3 R² 0,169; 6 0,436; 11 −0,558; 12 −3,789;
+  15 −0,082. Cerrado: 3 0,069; 4 −0,137; 15 0,266; 39 −0,159. Ainda fraco; não promover.
+- **Re-extração temporal** das 73 parcelas em andamento; ao fechar, repetir
+  harmonização/treino com os dados corrigidos. Detalhes: `docs/121`; testes: **190 passed**
+  (novos: máscara, AGB total, trajetória e por classe).

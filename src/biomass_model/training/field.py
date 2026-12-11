@@ -284,6 +284,16 @@ def train_field_model(
                 row[col] = value
                 by_group.append(row)
 
+    by_class = []
+    if "mapbiomas_class" in df.columns:
+        classes = pd.to_numeric(df["mapbiomas_class"], errors="coerce")
+        for value in sorted(classes.dropna().unique()):
+            sub = mask & (classes == value).to_numpy()
+            if sub.sum() >= 3:
+                row = _metrics(y[sub], oof[sub])
+                row["mapbiomas_class"] = int(value)
+                by_class.append(row)
+
     final_model = _make_model(
         algorithm, n_estimators=n_estimators,
         min_samples_leaf=min_samples_leaf, seed=seed,
@@ -375,6 +385,7 @@ def train_field_model(
         "uncertainty": uncertainty,
         "by_fold": fold_rows,
         "by_group": by_group,
+        "by_class": by_class,
         "algorithm": algorithm,
         "aoa": {
             "threshold": aoa["threshold"],
