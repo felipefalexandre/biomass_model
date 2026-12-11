@@ -1,10 +1,19 @@
 # 118 — Maracá: consistência interna e compatibilidade com as amostras IFN
 
-**Status:** diagnóstico (2026-12-11). Os dados de **parcela** de Maracá são internamente
-consistentes (censo 4/2019, equação documentada, coordenadas precisas). Mas a **agregação em
-9 células** não é reprodutível a partir do repositório e a base **não é compatível** com as IFN
-como holdout principal: é um único sítio ecotonal, com clima distinto e features climáticas
-quase constantes dentro do sítio. Isso explica por que as features "se confundem" com Maracá.
+**Status:** diagnóstico (2026-12-11; §3 corrigida no mesmo dia). Os dados de **parcela** de
+Maracá são internamente consistentes (censo 4/2019, equação documentada, coordenadas precisas).
+A **agregação em 9 células é reproduzível** — a regra está em `validation_base._maraca` e foi
+extraída para `maraca_cell_table` + `tools/build_maraca_cells.py` (§3.1). A base **não é
+compatível** com as IFN como holdout principal: é um único sítio ecotonal, com clima distinto e
+features climáticas quase constantes dentro do sítio. Isso explica por que as features "se
+confundem" com Maracá.
+
+> **Correção (2026-12-11):** a primeira versão deste doc afirmava que a agregação em 9 células
+> "não era reprodutível" porque não havia script no repo. O script existia: a regra estava em
+> `src/biomass_model/validation_base.py::_maraca` (grade de 0,01° por `floor`, filtro de
+> plausibilidade ≤500 Mg/ha e mínimo de 5 parcelas/célula). A reprodução exata — 9 células, 52
+> parcelas e o mesmo split por trilha — foi confirmada com
+> `tools/build_maraca_cells.py --check` (§3.1).
 
 ## 1. Arquivos e o que cada um contém
 
@@ -28,40 +37,48 @@ quase constantes dentro do sítio. Isso explica por que as features "se confunde
 - As 9 células têm AGB 133,9–374,4 Mg/ha (média 259,3), compatível com floresta ecotonal de
   alta biomassa.
 
-## 3. O que não está consistente/reprodutível
+## 3. O que não está consistente
 
-### 3.1 129 parcelas × 52 parcelas
+### 3.1 129 parcelas × 52 parcelas — a regra é reproduzível
 
 `docs/71_validacao_independente_maraca.md` §1 afirma "129 parcelas ... agregadas em 9 células".
-Mas `maraca_cells.csv` tem **n = 52 no total** (5+6+7+6+5+7+6+5+5) e
-`support_area_ha` de 0,25–0,35 ha → **2,6 ha**, não 6,45 ha (129 × 0,05 ha).
+`maraca_cells.csv` tem **n = 52 no total** (5+6+7+6+5+7+6+5+5) e `support_area_ha` de
+0,25–0,35 ha → **2,6 ha**, não 6,45 ha (129 × 0,05 ha). Isso é **por desenho**, não por perda de
+informação: a regra de `_maraca` é
 
-- As 9 células usam **52 parcelas**; **77 parcelas ficaram fora**.
-- O critério de seleção não está no repositório (não há script gerador de `maraca_cells.csv`).
-- Não é possível reproduzir a seleção a partir dos arquivos versionados; a documentação
-  superestima a base usada.
+1. AGBD da parcela = `biomass_total_Mg/500m² × 20` (Mg/ha);
+2. descarte de parcelas fora de `0 ≤ AGBD ≤ 500` Mg/ha (plausibilidade);
+3. célula = **floor** da coordenada / 0,01° (não arredondamento), rótulo `lon_lat`;
+4. a célula entra só com **≥5 parcelas** (≥0,25 ha, mínimo CEOS);
+5. AGBD da célula = média das parcelas; split por trilha (L5/L6 = validação).
 
-### 3.2 A GB das células não bate com agregação simples
+Reprodução verificada nos dados brutos: **129 → 122** parcelas após o filtro de plausibilidade
+(7 acima de 500 Mg/ha, máximo 767,5); **28** células de 0,01°; **9** células com ≥5 parcelas,
+usando **52** parcelas. As outras **70** parcelas caem em **19** células com 1–4 parcelas
+(total 77 = 7 descartadas + 70 em células pequenas).
 
-Agrupando as 129 parcelas por arredondamento de 0,01° ou por UTM/1 km, os grupos **não**
-reproduzem as 9 células. Exemplo:
+O CSV era gerado por um script que não ficou no repo, mas a regra estava em
+`validation_base._maraca`; ela foi promovida a `maraca_cell_table` e a
+`tools/build_maraca_cells.py`. O `--check` reproduz as 9 células, a AGB, as trilhas e o split
+exatamente (diferença < 1e-9).
 
-- célula `-61.45_3.37`: 6 parcelas no arredondamento, AGB média **260,2**; no
-  `maraca_cells.csv`, n=5 e AGB **133,9**;
-- célula `-61.46_3.36`: 5 parcelas no arredondamento, média **308,2**; no CSV, n=7 e AGB
-  **222,9**.
+### 3.2 Por que "arredondamento 0,01°" não reproduz
 
-Uma busca em grades UTM com origem deslocada (0–950 m) só reproduziu 3 das 9 células. Ou seja,
-a grade/origem/regra de agrupamento é **customizada e não documentada**; os valores podem estar
-certos, mas não são reproduzíveis com o que está no repo.
+A tentativa anterior usou **arredondamento** e **não** aplicou o filtro de 500 Mg/ha. Isso
+mistura células vizinhas e inclui parcelas de alta biomassa. Exemplo: o rótulo `-61.45_3.37` no
+arredondamento junta 6 parcelas (média 260,2), mas a célula `floor` `-61.45_3.37` tem 5 parcelas
+e média 133,9. Com `floor` + filtro, os valores batem. Não há grade UTM customizada.
 
-### 3.3 Metadados perdidos no store de treino
+### 3.3 Metadados perdidos no store de treino — corrigido
 
-Em `observations.csv`, as 9 linhas `maraca:*` têm **NaN** em `source`, `support_area_ha`,
+Em `observations.csv`, as 9 linhas `maraca:*` tinham **NaN** em `source`, `support_area_ha`,
 `location_accuracy_m`, `method`, `allometric_equation`, `agb_uncertainty_mg_ha`,
 `quality_flags`, `license` e `citation` — apesar de todos esses campos existirem no
-`maraca_canonical.csv`. O treino usa só AGB/features, mas auditoria CEOS/suporte a partir do
-store fica impossibilitada.
+`maraca_canonical.csv`. A causa era o registro das features sem o canônico
+(`tools/reextract_old.py`). O preenchimento foi feito por
+`tools/repair_maraca_metadata.py` (0 NaN nos 22 campos restaurados) e o `reextract_old` passou a
+aplicar `attach_maraca_metadata`, evitando a perda em reconstruções futuras. AGB, coordenadas e
+features **não** foram alteradas.
 
 ## 4. Compatibilidade com as IFN da Amazônia
 
@@ -127,8 +144,9 @@ sozinho para escolher features.
 ## 7. Conclusão
 
 - **Parcela a parcela**, Maracá é consistente e bem documentado.
-- **Agregado em 9 células**, não é reprodutível/documentado (52 de 129 parcelas; grade
-  customizada; metadados perdidos no store).
+- **Agregado em 9 células**, é **reproduzível** (`maraca_cell_table` /
+  `tools/build_maraca_cells.py`), mas usa 52 de 129 parcelas: 7 descartadas por plausibilidade
+  e 70 em células com <5 parcelas. Os metadados continuam perdidos no store de treino (§3.3).
 - **Como holdout**, não é compatível com as IFN: sítio único, clima distinto, coordenadas
   precisas vs 11 km, suporte/cluster diferente, validação intercalada e n=3 células.
 - A hipótese do usuário procede: as features climáticas **funcionam como assinatura do sítio
@@ -141,9 +159,12 @@ sozinho para escolher features.
    validação externa/stress test separada.
 2. **Seleção de modelo:** leave-one-site-out entre os sítios IFN da Amazônia, com blocos
    espaciais e buffer; Maracá entra como um sítio externo, não como o único holdout.
-3. **Reconstruir Maracá de forma reproduzível:** documentar a regra das 52 parcelas ou usar as
-   129 com um critério explícito (ex.: ≥5 parcelas/célula), salvar o script e restaurar
-   `support_area_ha`, `location_accuracy_m`, `method`, `allometric_equation` e incerteza no store.
+3. **Reconstrução reproduzível (feito):** `maraca_cell_table` +
+   `tools/build_maraca_cells.py --check` reproduzem as 9 células/52 parcelas/split a partir do
+   bruto. Resta **restaurar os metadados no store** (`support_area_ha`,
+   `location_accuracy_m`, `method`, `allometric_equation`, fonte, licença e incerteza), que
+   foram perdidos quando as features foram registradas sem o `maraca_canonical.csv`.
+   Alternativa a avaliar: usar as 129 parcelas com células maiores em vez de descartar 70.
 4. **Tratar clima como covariável regional:** avaliar dentro de blocos IFN e em múltiplos sítios
    externos; não usar features constantes dentro do sítio para estimar AGB intra-sítio.
 5. **Reportar o descompasso de coordenadas** (IFN 11 km vs Maracá 0,06 m) e o suporte

@@ -61,6 +61,103 @@ def _ceda(path: str | Path) -> pd.DataFrame:
     return frame
 
 
+def _maraca_plots(
+    location_path: str | Path,
+    biomass_path: str | Path,
+    *,
+    max_agbd: float = 500.0,
+) -> pd.DataFrame:
+    """Parcelas de Maraca (censo 4, 2019) com celula de 0,01 grau e trilha."""
+    location = pd.read_excel(location_path)
+    biomass = pd.read_excel(biomass_path)
+    total_col = [c for c in biomass.columns if c.startswith("biomass_total")][0]
+    biomass = biomass[["plotID", total_col]].rename(
+        columns={total_col: "agb_total_mg_plot"}
+    )
+    frame = location.merge(biomass, on="plotID", how="inner")
+    frame["agb_mg_ha"] = pd.to_numeric(
+        frame["agb_total_mg_plot"], errors="coerce"
+    ) * 20.0
+    frame = frame[frame["agb_mg_ha"].between(0, max_agbd)].copy()
+    # Grade de 0,01 grau com origem no inteiro (floor), nao arredondamento.
+    frame["cell_lon"] = np.floor(frame["long_W_wgs84"] / 0.01) * 0.01
+    frame["cell_lat"] = np.floor(frame["lat_N_wgs84"] / 0.01) * 0.01
+    frame["cell"] = (
+        frame["cell_lon"].round(2).astype(str) + "_"
+        + frame["cell_lat"].round(2).astype(str)
+    )
+    frame["trail"] = frame["plotID"].astype(str).str.split("-").str[0]
+    return frame
+
+
+def maraca_cell_table(
+    location_path: str | Path,
+    biomass_path: str | Path,
+    *,
+    min_plots: int = 5,
+    max_agbd: float = 500.0,
+    validation_trails: tuple[str, ...] = ("L5", "L6"),
+) -> pd.DataFrame:
+    """Reconstroi `maraca_cells.csv` a partir dos dados brutos de Maraca.
+
+    Regra (a mesma de `_maraca`): parcela -> celula de 0,01 grau por `floor`;
+    AGBD por parcela = Mg/500 m2 x 20; parcelas acima de `max_agbd` sao
+    descartadas (plausibilidade); celula entra com >=`min_plots` parcelas
+    (>=0,25 ha, minimo do CEOS). `split` e definido pelas trilhas de validacao.
+    """
+    frame = _maraca_plots(location_path, biomass_path, max_agbd=max_agbd)
+    rows = []
+    for index, (cell, group) in enumerate(frame.groupby("cell"), start=1):
+        if len(group) < min_plots:
+            continue
+        agb = group["agb_mg_ha"].astype(float)
+        trails = sorted(group["trail"].unique())
+        rows.append({
+            "cell_id": cell,
+            "n": int(len(group)),
+            "agb": float(agb.mean()),
+            "trails": "+".join(trails),
+            "lon": float(group["long_W_wgs84"].mean()),
+            "lat": float(group["lat_N_wgs84"].mean()),
+            "site": f"maraca_c{index:02d}",
+            "split": "validation" if any(
+                t in validation_trails for t in trails) else "train",
+            "agb_se": float(agb.std(ddof=1) / np.sqrt(len(agb))),
+        })
+    return pd.DataFrame(rows)
+
+
+#: Metadados que o CSV de features nao carrega e que voltam do `maraca_canonical`.
+MARACA_METADATA = (
+    "source", "source_version", "observation_type", "geometry_wkt", "crs",
+    "location_accuracy_m", "support_area_ha", "agb_uncertainty_mg_ha",
+    "uncertainty_type", "method", "allometric_equation", "quality_flags",
+    "license", "citation",
+    "model_status", "notes", "biomass_definition", "independent",
+    "evidence_tier", "fit_for_use", "support_type", "spatial_use",
+)
+
+
+def attach_maraca_metadata(
+    frame: pd.DataFrame, canonical_path: str | Path,
+) -> pd.DataFrame:
+    """Restaura metadados de Maraca (perdidos no CSV de features) por `site`."""
+    path = Path(canonical_path)
+    if not path.exists():
+        return frame
+    canonical = pd.read_csv(path).set_index("observation_id")
+    out = frame.copy()
+    for column in MARACA_METADATA:
+        if column not in canonical.columns:
+            continue
+        values = out["site"].map(canonical[column])
+        if column in out.columns:
+            out[column] = out[column].where(out[column].notna(), values)
+        else:
+            out[column] = values
+    return out
+
+
 def _maraca(
     location_path: str | Path,
     biomass_path: str | Path,
@@ -73,51 +170,30 @@ def _maraca(
     Cada parcela tem 500 m2; a celula entra apenas com >=5 parcelas (>=0,25 ha),
     o minimo do CEOS para tropics. A AGBD e a media das parcelas (areas iguais).
     """
-    location = pd.read_excel(location_path)
-    biomass = pd.read_excel(biomass_path)
-    total_col = [c for c in biomass.columns if c.startswith("biomass_total")][0]
-    biomass = biomass[["plotID", total_col]].rename(
-        columns={total_col: "agb_total_mg_plot"}
-    )
-    frame = location.merge(biomass, on="plotID", how="inner")
-    frame["agb_mg_ha"] = pd.to_numeric(
-        frame["agb_total_mg_plot"], errors="coerce"
-    ) * 20.0
-    frame = frame[frame["agb_mg_ha"].between(0, max_agbd)].copy()
-    frame["cell_lon"] = np.floor(frame["long_W_wgs84"] / 0.01) * 0.01
-    frame["cell_lat"] = np.floor(frame["lat_N_wgs84"] / 0.01) * 0.01
-    frame["cell"] = (
-        frame["cell_lon"].round(2).astype(str) + "_"
-        + frame["cell_lat"].round(2).astype(str)
-    )
+    cells = maraca_cell_table(
+        location_path, biomass_path, min_plots=min_plots, max_agbd=max_agbd)
     rows = []
-    for cell, group in frame.groupby("cell"):
-        if len(group) < min_plots:
-            continue
-        area_ha = len(group) * 0.05
-        agb = group["agb_mg_ha"].astype(float)
+    for row in cells.itertuples(index=False):
+        area_ha = row.n * 0.05
         rows.append({
-            "observation_id": f"maraca:{cell}",
-            "site": f"maraca:{cell}",
+            "observation_id": f"maraca:{row.cell_id}",
+            "site": f"maraca:{row.cell_id}",
             "source": "MARACA_PPBIO",
             "source_version": "census4_2019",
             "observation_type": "field",
             "reference_date": "2019-01-01",
-            "geometry_wkt": Point(
-                float(group["long_W_wgs84"].mean()),
-                float(group["lat_N_wgs84"].mean()),
-            ).wkt,
+            "geometry_wkt": Point(row.lon, row.lat).wkt,
             "crs": "EPSG:4326",
-            "lon": float(group["long_W_wgs84"].mean()),
-            "lat": float(group["lat_N_wgs84"].mean()),
+            "lon": row.lon,
+            "lat": row.lat,
             "location_accuracy_m": location_accuracy_from_decimals(6),
             "support_area_ha": area_ha,
             "biome": "Amazônia",
             "fitofisionomia": "Floresta ecotonal",
             "fitofisionomia_group": "forest",
             "mapbiomas_class": 3.0,
-            "agb_mg_ha": float(agb.mean()),
-            "agb_uncertainty_mg_ha": float(agb.std(ddof=1) / np.sqrt(len(agb))),
+            "agb_mg_ha": row.agb,
+            "agb_uncertainty_mg_ha": row.agb_se,
             "uncertainty_type": "se_plots",
             "biomass_definition": "aboveground woody (tree+palm)",
             "method": "field_census_C4_1km_cell",
@@ -137,7 +213,10 @@ def _maraca(
             "fit_for_use": "validation",
             "support_type": "raster_cell",
             "spatial_use": "point",
-            "notes": f"n_plots={len(group)}; area_ha={area_ha:.2f}; cell={cell}",
+            "notes": (
+                f"n_plots={row.n}; area_ha={area_ha:.2f}; "
+                f"cell={row.cell_id}"
+            ),
         })
     result = normalize_observations(pd.DataFrame(rows))
     result["coord_decimals"] = 6

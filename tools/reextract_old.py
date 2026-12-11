@@ -18,12 +18,16 @@ import pandas as pd
 
 from biomass_model.feature_prep import prepare_static_features
 from biomass_model.feature_store import FeatureStore
+from biomass_model.validation_base import attach_maraca_metadata
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--ifn", default="data/processed/features/features_ready_30m.csv")
     ap.add_argument("--maraca", default="data/processed/validation_base/maraca_features_30m.csv")
+    ap.add_argument("--maraca-canonical",
+                    default="data/processed/validation_base/maraca_canonical.csv",
+                    help="metadados CEOS/suporte/equacao das celulas de Maraca")
     ap.add_argument("--out-dir", default="data/processed/feature_store/rebuild")
     ap.add_argument("--mapbiomas-dir", required=True)
     ap.add_argument("--work-dir", default="data/processed/batch_features_rebuild")
@@ -37,6 +41,7 @@ def main() -> int:
     ifn = pd.read_csv(args.ifn)
     mar = pd.read_csv(args.maraca).copy()
     mar["observation_id"] = "maraca:" + mar["site"].astype(str)
+    mar = attach_maraca_metadata(mar, args.maraca_canonical)
     both = pd.concat([ifn, mar], ignore_index=True)
     store.register_observations(both)
 

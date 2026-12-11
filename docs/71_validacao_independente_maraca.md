@@ -11,6 +11,9 @@ Isso é exatamente o que a validação independente deve revelar.
 - Equação: Chave 2014 + Goodman 2013 (palmeiras), documentada na fonte.
 - Agregação: células de 1 km com **≥5 parcelas** (≥0,25 ha), conforme CEOS.
 - Resultado: **9 células CEOS-full**, AGBD de 134 a 374 Mg/ha (média 259).
+- **Nota (docs/118 §3.1):** as 9 células usam **52 das 129 parcelas** — 7 são descartadas por
+  plausibilidade (>500 Mg/ha) e 70 caem em células com <5 parcelas. A regra é reproduzível em
+  `maraca_cell_table` / `tools/build_maraca_cells.py --check`.
 - Coordenada de 6 casas; data 2019; independente do IFN.
 
 Arquivos:

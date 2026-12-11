@@ -905,10 +905,15 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 
 - **Parcela a parcela:** consistente (129 parcelas, censo 4/2019, Chave 2014 + Goodman 2013,
   6 casas decimais, AGB média 283,8 Mg/ha).
-- **Agregação em 9 células:** `maraca_cells.csv` tem **52 parcelas** (2,6 ha), não 129
-  (6,45 ha); 77 parcelas ficaram fora. A grade/regra não está no repo; a AGB das células não é
-  reproduzida por arredondamento 0,01° ou UTM/1 km. Metadados (source, suporte, precisão,
-  equação) estão **NaN no store**.
+- **Agregação em 9 células (reproduzível — correção de 2026-12-11):** `maraca_cells.csv` usa
+  **52 parcelas** (2,6 ha), não 129 (6,45 ha): 7 são descartadas por plausibilidade (>500 Mg/ha)
+  e 70 caem em células com <5 parcelas. A regra estava em `validation_base._maraca` (grade 0,01°
+  por **floor**, filtro de 500, mínimo de 5/célula, split L5/L6) e foi promovida a
+  `maraca_cell_table` + `tools/build_maraca_cells.py` (`--check` reproduz AGB/trilhas/split).
+  A primeira versão de `docs/118` dizia "não reproduzível" por engano.
+- **Metadados do store restaurados:** `tools/repair_maraca_metadata.py` preencheu os 22 campos
+  (source, suporte, precisão, equação, licença, incerteza) a partir de `maraca_canonical.csv`;
+  `tools/reextract_old.py` agora aplica `attach_maraca_metadata`.
 - **Incompatibilidade com as IFN:** sítio único; chuva da estação seca 822 vs 273 mm (+2,7 DP);
   AGB 259 vs 158 (+0,84 DP); coordenadas 0,056 m vs 11 km; suporte 0,25–0,35 ha em 5–7
   parcelas separadas; validação de 3 células a 1,0–2,2 km do treino (intercalada, sem buffer).
@@ -918,3 +923,18 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   detecta (concept shift).
 - **Decisão:** Maracá é **stress test**, não holdout principal; seleção de clima deve usar
   leave-one-site-out entre sítios IFN com buffer. Detalhes: `docs/118`.
+
+### 11.51 Retomada 2026-12-11 (pós-crash) — Maracá e lote Amazônia
+
+- **Crash da máquina** interrompeu o lote **+200 Amazônia** (`batch_features_amazon`) em
+  **55 concluídas** (08:59–10:58), com `static` em 466. As 3 cenas em voo foram validadas
+  (rasterio abre sem erro); nada corrompido. O lote foi retomado com `--limit 145` para
+  completar as 200 planejadas (idempotente: `store.missing("static")`).
+- **Maracá (§11.50) corrigido:** a agregação em 9 células **é reproduzível** — a regra estava
+  em `_maraca` e virou `maraca_cell_table`; `tools/build_maraca_cells.py --check` reproduz as
+  9 células/52 parcelas/split. `docs/118` §3.1–3.2 e `docs/71` §1 corrigidos.
+- **Metadados de Maracá restaurados no store** (22 campos; AGB/coordenadas intactas) com
+  `tools/repair_maraca_metadata.py`; `tools/reextract_old.py` passou a preservá-los.
+- **Testes:** `python -m pytest` → **181 passed** (2 novos: tabela de células e metadados).
+- **Ao fechar o lote:** exportar, treinar (`tools/train_biome_models.py`) e imprimir o ranking;
+  só então repetir a ablação de clima e a comparação de compatibilidade com as IFN ampliadas.
