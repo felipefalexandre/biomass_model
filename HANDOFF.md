@@ -872,4 +872,7 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **Próximo:** lote **+200 Amazônia** rodando (iniciado 2026-12-11, `batch_features_amazon`);
   ao fechar, repetir ablação/treino. **72 IFN do Cerrado sem ano** continuam bloqueadas: não há
   `data` de coleta para essas UAs em `data/raw/inventarios/sfb/ua_por_uf` (457 IFN no total sem
-  ano). O layer `era5` já cobre todas as amostras com ano e se realinha sozinho.
+  ano: BA 253, PI 161, DF 43). Consulta ao CKAN em 2026-12-11 confirma que o dataset
+  `unidades-amostrais-por-uf-ifn` continua **disp-mai2024** (recursos de 2024-05-20); não há
+  fonte nova para esses anos. Não preencher por suposição. O layer `era5` já cobre todas as
+  amostras com ano e se realinha sozinho.
