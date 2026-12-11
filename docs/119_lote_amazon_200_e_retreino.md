@@ -75,6 +75,11 @@ Artefatos: `data/processed/features/train_611/models/`,
   **não resolve** a transferência para Maracá: o baseline continua com R² negativo; o
   `amazon_maraca` melhora por incluir 6 células de Maracá no treino, e o holdout é interno e
   intercalado (docs/118).
+- **No mesmo conjunto 3/4/6 (n=95), a diferença é pequena e inconclusiva:** modelo com todas
+  as IFN R² 0,206/RMSE 96,8 vs modelo só 3/4/6 R² 0,265/RMSE 93,1. Bootstrap pareado (5.000
+  reamostragens): ΔR² = +0,060 (IC95 −0,029 a +0,139); ΔRMSE = −3,6 (IC95 −8,8 a +1,6). O IC
+  cruza zero; o ganho não está estabelecido com n=95. A decisão é mais de **coerência de
+  escopo** do que de ganho comprovado.
 - O modelo ainda regride à média e subestima/superestima conforme o domínio. O gargalo segue
   sendo **representatividade e alta biomassa**, não a escolha de uma feature isolada.
 - **Decisão pendente:** usar todas as IFN (inclui pastagem) ou restringir o treino ao domínio

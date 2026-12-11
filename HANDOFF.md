@@ -964,7 +964,9 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   vegetação aberta. Filtrar domínio melhora a CV, mas não resolve a transferência para Maracá.
   O holdout de Maracá continua interno/intercalado (docs/118). Nada promovido.
 - **Decisão pendente:** treinar com todas as IFN ou restringir ao domínio mapeado (3/4, talvez
-  6). Não mudar o filtro sem ADR e sem revalidar Cerrado/curva de aprendizado.
+  6). No mesmo conjunto 3/4/6 (n=95), a diferença é 0,206 → 0,265 de R², mas o bootstrap
+  pareado cruza zero (ΔR² IC95 −0,03 a +0,14). Decisão de escopo, não de ganho comprovado;
+  não mudar o filtro sem ADR e sem revalidar Cerrado/curva de aprendizado.
 - **Maracá (docs/118 §4) atualizado para as 233 IFN:** mesmo contra o subconjunto 3/4/6, Maracá
   é +1,4 DP em AGB e +3,0 DP em chuva da estação seca. A conclusão (stress test, não holdout
   principal) não muda.
