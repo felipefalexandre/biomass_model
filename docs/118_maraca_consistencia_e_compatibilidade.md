@@ -82,22 +82,26 @@ features **não** foram alteradas.
 
 ## 4. Compatibilidade com as IFN da Amazônia
 
-Comparação com as 48 IFN amazônicas prontas (`ready_merge.csv`, S2 disponível):
+Comparação com as **233 IFN amazônicas com features** (base ampliada de 2026-12-11). Como **104
+são MapBiomas classe 15 (pastagem)**, a comparação também é feita com o subconjunto do domínio
+3/4/6 (96 sítios), que é o alvo do mapa:
 
-| Dimensão | Maracá (9 células) | IFN Amazônia (48) | Leitura |
-|---|---:|---:|---|
-| AGB média (Mg/ha) | **259,3** | 157,9 | Maracá ~0,84 DP acima; faixa mais estreita |
-| AGB DP | 73,8 | 120,6 | menos heterogeneidade interna |
-| Chuva estação seca (mm) | **821,8** | 273,3 | **+2,7 DP**; regime distinto |
-| Anomalia seca 3 anos (mm) | **+314,4** | −2,5 | +2,3 DP |
-| `era5_t2m_c` (°C) | 24,9 | 26,5 | −1,3 DP |
-| `era5_swvl1` | 0,42 | 0,29 | +1,2 DP (mais úmido) |
-| `mapbiomas_class` | 3,0 (todas) | 6,0 (média) | IFN mistura classes; Maracá só floresta |
-| Precisão da coordenada | **0,056 m** | **11.000 m** (declarada) | descompasso grave |
-| Suporte | 0,25–0,35 ha em 5–7 parcelas de 0,05 ha | UA 0,01–0,4 ha (conglomerado) | suporte/cluster diferente |
-| Sítios | **1** | 48 | Maracá não representa a população |
+| Dimensão | Maracá (9 células) | IFN todas (233) | IFN 3/4/6 (96) | Leitura |
+|---|---:|---:|---:|---|
+| AGB média (Mg/ha) | **259,3** | 76,5 | 110,6 | **+1,9 DP** / **+1,4 DP**; Maracá é alta até contra floresta |
+| AGB DP | 73,8 | 94,9 | 108,8 | menos heterogeneidade interna |
+| Chuva estação seca (mm) | **821,8** | 253,7 | 269,0 | **+2,7 DP / +3,0 DP**; regime distinto |
+| Anomalia seca 3 anos (mm) | **+464,1** | +40,2 | +113,1 | +1,0 DP / +0,7 DP |
+| `era5_t2m_c` (°C) | 24,9 | 26,4 | 26,3 | −1,3 / −1,2 DP |
+| `era5_swvl1` | 0,42 | 0,29 | 0,30 | +1,3 DP (mais úmido) |
+| `mapbiomas_class` | 3,0 (todas) | 10,6 (média) | 3,5 (média) | todas mistura classes; 3/4/6 é comparável |
+| Precisão da coordenada | **0,056 m** | **11.000 m** (declarada) | 11.000 m | descompasso grave |
+| Suporte | 0,25–0,35 ha em 5–7 parcelas de 0,05 ha | 0,17 ha (média) | 0,26 ha (média) | área comparável no domínio; cluster diferente |
+| Sítios | **1** | 233 | 96 | Maracá não representa a população |
 
-A precisão de 11 km das IFN vem de `inventory/adapters.py` (`location_accuracy_m: 11000.0`);
+Mesmo contra o subconjunto 3/4/6, Maracá é **+1,4 DP em AGB** e **+3,0 DP em chuva da estação
+seca**; a conclusão de sítio distinto não depende de incluir pastagem. A precisão de 11 km das
+IFN vem de `inventory/adapters.py` (`location_accuracy_m: 11000.0`);
 é uma limitação conhecida, mas mostra que o par feature–AGB das IFN é muito mais ruidoso que o
 de Maracá.
 
@@ -106,14 +110,14 @@ de Maracá.
 As features climáticas são **quase constantes dentro de Maracá** porque as 9 células caem em
 1–2 células de 0,1° do MERGE/ERA5:
 
-| Feature | Valores únicos em Maracá | DP Maracá | DP IFN |
+| Feature | Valores únicos em Maracá | DP Maracá | DP IFN (233) |
 |---|---:|---:|---:|
-| `clim_precip_annual_mm` | **2** | 2,4 | 318,0 |
-| `clim_precip_dry_mm` | **2** | 12,8 | 203,8 |
-| `clim_anom_3y_mm` | **2** | 9,0 | 456,9 |
-| `era5_t2m_c` | **2** | 0,07 | 1,25 |
-| `era5_ssrd_mj_m2_day` | **2** | 0,03 | 2,78 |
-| `era5_swvl1` | **2** | 0,001 | 0,106 |
+| `clim_precip_annual_mm` | **2** | 2,4 | 357,5 |
+| `clim_precip_dry_mm` | **2** | 12,8 | 211,5 |
+| `clim_anom_3y_mm` | **2** | 9,0 | 443,1 |
+| `era5_t2m_c` | **2** | 0,07 | 1,17 |
+| `era5_ssrd_mj_m2_day` | **2** | 0,03 | 3,15 |
+| `era5_swvl1` | **2** | 0,001 | 0,100 |
 
 Ou seja: para o modelo, uma feature climática é praticamente um **identificador de sítio**.
 Ela separa Maracá das IFN, mas não ordena a biomassa **dentro** de Maracá. Isso é exatamente o
@@ -146,9 +150,10 @@ sozinho para escolher features.
 - **Parcela a parcela**, Maracá é consistente e bem documentado.
 - **Agregado em 9 células**, é **reproduzível** (`maraca_cell_table` /
   `tools/build_maraca_cells.py`), mas usa 52 de 129 parcelas: 7 descartadas por plausibilidade
-  e 70 em células com <5 parcelas. Os metadados continuam perdidos no store de treino (§3.3).
-- **Como holdout**, não é compatível com as IFN: sítio único, clima distinto, coordenadas
-  precisas vs 11 km, suporte/cluster diferente, validação intercalada e n=3 células.
+  e 70 em células com <5 parcelas. Os metadados foram restaurados no store (§3.3).
+- **Como holdout principal**, não é compatível com as IFN: sítio único, clima distinto,
+  coordenadas precisas vs 11 km, suporte/cluster diferente, validação intercalada e n=3
+  células. O contraste persiste mesmo contra o subconjunto 3/4/6 (§4).
 - A hipótese do usuário procede: as features climáticas **funcionam como assinatura do sítio
   Maracá**, e por isso o modelo "se confunde" com ele. Maracá deve ser **stress test**, não o
   árbitro principal de features/promoção.

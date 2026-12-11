@@ -914,9 +914,10 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **Metadados do store restaurados:** `tools/repair_maraca_metadata.py` preencheu os 22 campos
   (source, suporte, precisão, equação, licença, incerteza) a partir de `maraca_canonical.csv`;
   `tools/reextract_old.py` agora aplica `attach_maraca_metadata`.
-- **Incompatibilidade com as IFN:** sítio único; chuva da estação seca 822 vs 273 mm (+2,7 DP);
-  AGB 259 vs 158 (+0,84 DP); coordenadas 0,056 m vs 11 km; suporte 0,25–0,35 ha em 5–7
-  parcelas separadas; validação de 3 células a 1,0–2,2 km do treino (intercalada, sem buffer).
+- **Incompatibilidade com as IFN:** sítio único; chuva da estação seca 822 vs 254 mm (todas as
+  233 IFN; +2,7 DP) ou 269 mm (3/4/6; +3,0 DP); AGB 259 vs 76,5 (todas; +1,9 DP) ou 110,6
+  (3/4/6; +1,4 DP); coordenadas 0,056 m vs 11 km; suporte 0,25–0,35 ha em 5–7 parcelas
+  separadas; validação de 3 células a 1,0–2,2 km do treino (intercalada, sem buffer).
 - **Features "confundem":** as climáticas têm só **2 valores únicos** dentro de Maracá
   (`clim_precip_annual_mm` DP 2,4 vs 318,0 nas IFN; `era5_t2m_c` DP 0,07 vs 1,25). Elas
   funcionam como **identificador de sítio**, não como ordenador de AGB intra-sítio. AOA 9/9 não
@@ -964,5 +965,8 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   O holdout de Maracá continua interno/intercalado (docs/118). Nada promovido.
 - **Decisão pendente:** treinar com todas as IFN ou restringir ao domínio mapeado (3/4, talvez
   6). Não mudar o filtro sem ADR e sem revalidar Cerrado/curva de aprendizado.
+- **Maracá (docs/118 §4) atualizado para as 233 IFN:** mesmo contra o subconjunto 3/4/6, Maracá
+  é +1,4 DP em AGB e +3,0 DP em chuva da estação seca. A conclusão (stress test, não holdout
+  principal) não muda.
 - Artefatos: `data/processed/features/train_611/` (`models/`, `diag_no_pasture/`,
   `diag_domain_346/`). Detalhes: `docs/119`. Testes: **181 passed**.
