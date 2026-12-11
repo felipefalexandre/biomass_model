@@ -1,10 +1,11 @@
 # 116 — Plano: temperatura (e clima ERA5) no modelo anual
 
-**Status:** executado em 2026-12-10. Layer `era5` construído para **4.403** amostras de
+**Status:** executado em 2026-12-11. Layer `era5` construído para **4.403** amostras de
 Amazônia/Cerrado (98,2% das 4.483; cobertura 99,8% entre as que têm ano), com climatologia
-**causal**. Challenger treinado em base provisória (221 amostras prontas): clima **melhora o
-Cerrado** (CV R² −0,137 → −0,069) mas **piora o holdout Maracá** da Amazônia. **Não promovido.**
-O `climate` do CPTEC/MERGE continua sendo **só chuva**; temperatura e radiação vêm do ERA5.
+**causal**. Challenger final com **408 amostras prontas** (367 Cerrado + 41 Amazônia/Maracá):
+clima melhora o Cerrado (CV R² **0,122 → 0,142**) mas **piora o holdout Maracá** da Amazônia.
+**Não promovido.** O `climate` do CPTEC/MERGE continua sendo **só chuva**; temperatura e
+radiação vêm do ERA5.
 
 ## 1. Diagnóstico (o que está e o que falta)
 
@@ -148,32 +149,40 @@ Registrar a escolha no manifesto do layer e nos metadados do modelo.
 - Topografia do ano: predomina 2017/2018 no Cerrado e 2018 na Amazônia; a climatologia causal
   usa 10 anos anteriores (ex.: 2008–2017 para 2018).
 
-### 11.3 Challenger (base provisória, 221 amostras prontas)
+### 11.3 Primeira rodada (provisória, 221 amostras)
 
-Comparação no **mesmo conjunto** (221 linhas; 180 Cerrado, 31 IFN Amazônia + 9 Maracá),
-mesmos folds espaciais, com e sem as 13 colunas `era5_*`:
+Antes de o lote de S2 fechar: Cerrado 180 linhas, Amazônia 41. O clima levou a CV do Cerrado de
+−0,137 para −0,069 e piorou o holdout Maracá (R² 0,531 → 0,114 no `amazon_baseline`). Já
+indicava o padrão final: ganho no Cerrado, perda na transferência amazônica.
 
-| Modelo | CV R² sem → com | CV RMSD sem → com | Maracá viés sem → com | Maracá RMSD sem → com | Maracá R² sem → com |
-|---|---:|---:|---:|---:|---:|
-| amazon_baseline | 0,273 → **0,283** | 82,3 → 81,8 | −1,9 → **−38,5** | 38,7 → **53,1** | 0,531 → **0,114** |
-| amazon_maraca | 0,084 → **−0,040** | 90,9 → 96,9 | +24,1 → +35,3 | 55,1 → 58,8 | 0,047 → **−0,085** |
-| cerrado | −0,137 → **−0,069** | 32,6 → **31,6** | — | — | — |
+### 11.4 Challenger final (408 amostras prontas)
+
+Após o lote: **190 ok + 10 retentativas ok** (erros de conexão), `static` com **411** linhas e
+**408 amostras prontas** (367 Cerrado; 31 IFN Amazônia + 9 Maracá). Comparação no **mesmo
+conjunto**, mesmos folds espaciais, com e sem as 13 colunas `era5_*`:
+
+| Modelo | n | CV R² sem → com | CV RMSD sem → com | Maracá viés sem → com | Maracá RMSD sem → com | Maracá R² sem → com |
+|---|---:|---:|---:|---:|---:|---:|
+| amazon_baseline | 31 | 0,273 → **0,283** | 82,3 → 81,8 | −1,9 → **−38,5** | 38,7 → **53,1** | 0,531 → **0,114** |
+| amazon_maraca | 37 | 0,084 → **−0,040** | 90,9 → 96,9 | +24,1 → +35,3 | 55,1 → 58,8 | 0,047 → **−0,085** |
+| cerrado | 367 | 0,122 → **0,142** | 42,1 → **41,6** | — | — | — |
 
 Ranking: no `amazon_maraca`, `era5_precip_annual_mm` é a **1ª** feature (0,161); no Cerrado,
-`era5_ssrd_mj_m2_day` (0,074), `era5_t2m_c` (0,073), `era5_swvl2` (0,061) e
-`era5_ssrd_clim` (0,058) dominam o topo.
+`era5_ssrd_mj_m2_day` (0,054), `era5_ssrd_clim` (0,045), `era5_precip_annual_mm` (0,033) e
+`era5_swvl1_clim` (0,030) entram no topo, atrás de `cat_fitofisionomia_group_forest` (0,194).
 
-**Leitura:** o clima melhora o Cerrado (CV menos negativa e RMSE menor), mas **piora a
-transferência para Maracá** na Amazônia — o sinal climático é regional e o holdout é um único
-sítio; o modelo passa a depender de clima específico do sítio. Não há evidência para promoção.
+**Leitura:** o ganho no Cerrado é **pequeno e consistente** (+0,020 R², −0,5 Mg/ha RMSE) e o
+clima entra no ranking; mas **piora a transferência para Maracá** na Amazônia — o sinal
+climático é regional e o holdout é um único sítio. Não há evidência para promoção (ADR-0033);
+fica como challenger.
 
-### 11.4 Limitações e próximo passo
+### 11.5 Limitações e próximo passo
 
-- Base provisória: o lote de S2 do Cerrado ainda estava rodando; quando fechar, repetir
-  export/treino (o layer `era5` se realinha sozinho ao novo `feature_year`).
 - 8 pontos costeiros sem célula ERA5-Land válida; 72 IFN sem ano não entram até ter
   `reference_date`/`feature_year`.
+- A base de treino ainda é pequena (408), sobretudo na Amazônia (41); o resultado do Cerrado
+  deve ser reavaliado com mais sítios e validação independente.
 - Para o mapa, usar `annual-map --era5 <nc> --era5-climatology causal`; sem isso o
   `check_features` falha ou a paridade quebra.
-- Artefatos locais: `data/processed/features/clim_check/{with_clim,no_clim}/biome_models.json`
-  e os logs correspondentes.
+- Artefatos locais: `data/processed/features/clim_check2/{with_clim,no_clim}/biome_models.json`
+  e os logs correspondentes (a rodada provisória está em `clim_check/`).

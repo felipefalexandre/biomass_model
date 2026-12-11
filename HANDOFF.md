@@ -838,8 +838,7 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
     (sem ano futuro); `fixed` mantém a janela legada 2019–2024;
   - `feature_prep.build_era5_layer` + CLI **`features-era5`** criam o layer `era5`, alinhado ao
     `feature_year` do `static` e idempotente;
-  - testes novos em `tests/test_era5.py`; **sem execução real** porque esta máquina não tem
-    NetCDF ERA5 nem `~/.cdsapirc`.
+  - testes novos em `tests/test_era5.py`; a execução real com ERA5 está em 11.48.
 - **Testes:** `python -m pytest` → **174 passed**.
 - **Próximo:** ao fechar o lote, reprocessar falhas com `--ids`, exportar, treinar
   (`tools/train_biome_models.py`) e imprimir o ranking; depois avaliar o challenger de clima
@@ -854,12 +853,17 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **Layer `era5`:** 4.411 linhas (Amazônia 1.946 + Cerrado 2.460 + teste); **4.403 com clima**;
   80 sem = 72 IFN sem ano + 8 células costeiras mascaradas. Cobertura 99,8% entre as com ano;
   Maracá 9/9. Climatologia **causal** (10 anos anteriores).
-- **Challenger provisório (221 amostras prontas; mesmos folds):**
+- **Lote `batch_features_cerrado2` fechado:** 200 pontos, **190 ok + 10 falhas de conexão**;
+  as 10 foram reprocessadas com `--ids` e ficaram **10/10 ok**. `static` passou a **411** linhas.
+- **Challenger final (408 amostras prontas; 367 Cerrado, 31 IFN Amazônia + 9 Maracá; mesmos folds):**
   - `amazon_baseline`: CV R² 0,273→**0,283**; Maracá R² 0,531→**0,114**, RMSD 38,7→53,1.
   - `amazon_maraca`: CV 0,084→**−0,040**; Maracá R² 0,047→**−0,085**.
-  - `cerrado`: CV R² −0,137→**−0,069**, RMSD 32,6→31,6; clima domina o ranking
-    (`ssrd`, `t2m`, `swvl2`).
-  - **Leitura:** clima ajuda o Cerrado e **piora** a transferência para Maracá; não promovido.
-- Testes: `python -m pytest` → **175 passed** (novo teste de realinhamento do `feature_year`).
-- **Ao fechar o lote de S2:** exportar, separar IFN/Maracá e repetir o challenger; o layer
-  `era5` se realinha sozinho quando o `feature_year` muda. Detalhes: `docs/116` §11.
+  - `cerrado` (n=367): CV R² 0,122→**0,142**, RMSD 42,1→41,6; clima no topo
+    (`ssrd`, `ssrd_clim`, `precip_annual`, `swvl1_clim`).
+  - **Leitura:** ganho pequeno e consistente no Cerrado, mas **piora** a transferência para
+    Maracá; não promovido (challenger). Primeira rodada (221) em `clim_check/`.
+- Testes: `python -m pytest` → **175 passed**.
+- Detalhes: `docs/116` §11; artefatos locais em
+  `data/processed/features/clim_check2/{with_clim,no_clim}/biome_models.json`.
+- **Próximo:** ampliar a base de S2 (mais Cerrado e Amazônia) e reavaliar com validação
+  independente; o layer `era5` já cobre todas as amostras com ano e se realinha sozinho.
