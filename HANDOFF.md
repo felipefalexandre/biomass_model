@@ -894,6 +894,9 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   **Leitura:** MERGE ajuda o Cerrado, mas ainda não a Amazônia/Maracá; radiação derruba o Maracá.
   Próximo: **conjunto de clima por bioma** (Cerrado MERGE[+rad]; Amazônia t2m/sem clima) e mais
   dados amazônicos. Nada promovido.
-- Testes: `python -m pytest` → **178 passed**. Artefatos:
+- **Mapa:** `annual-map --merge-nc <MERGE.nc> --merge-causal-years 10` calcula `clim_*` por
+  célula de 0,1° e mapeia para os pixels (paridade com o treino). `--era5-include-precip` fica
+  só para modelos legados.
+- Testes: `python -m pytest` → **179 passed**. Artefatos:
   `data/processed/features/merge_check/ablation.csv`; backup do ERA5 antigo em
   `data/processed/feature_store/biome/era5_with_precip_backup.csv` (local).

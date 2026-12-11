@@ -137,7 +137,9 @@ def _cmd_annual_map(args: argparse.Namespace) -> int:
                                mask_degraded=args.mask_degraded, degradation_params=params,
                                era5_climatology=args.era5_climatology,
                                era5_clim_years=args.era5_clim_years,
-                               era5_include_precip=args.era5_include_precip)
+                               era5_include_precip=args.era5_include_precip,
+                               merge_nc=args.merge_nc,
+                               merge_causal_years=args.merge_causal_years)
     else:
         info = predict_map(args.model, args.s2, args.dem, args.era5, args.mapbiomas_dir,
                            args.year, args.out, block=args.block, ndfi_threshold=threshold,
@@ -145,7 +147,9 @@ def _cmd_annual_map(args: argparse.Namespace) -> int:
                            degradation_params=params,
                            era5_climatology=args.era5_climatology,
                            era5_clim_years=args.era5_clim_years,
-                           era5_include_precip=args.era5_include_precip)
+                           era5_include_precip=args.era5_include_precip,
+                           merge_nc=args.merge_nc,
+                           merge_causal_years=args.merge_causal_years)
     print(json.dumps(info, indent=2))
     return 0
 
@@ -1442,6 +1446,9 @@ def build_parser() -> argparse.ArgumentParser:
     amap.add_argument("--era5-clim-years", type=int, default=10)
     amap.add_argument("--era5-include-precip", action="store_true",
                       help="inclui chuva ERA5 (nao recomendado; use MERGE/CPTEC)")
+    amap.add_argument("--merge-nc", default=None,
+                      help="NetCDF diario MERGE/CPTEC para features clim_*")
+    amap.add_argument("--merge-causal-years", type=int, default=10)
     amap.add_argument("--mapbiomas-dir", required=True)
     amap.add_argument("--year", type=int, required=True)
     amap.add_argument("--out", required=True)

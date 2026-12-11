@@ -5,6 +5,7 @@ import pytest
 
 from biomass_model.feature_prep import build_climate_layer
 from biomass_model.feature_store import FeatureStore
+from biomass_model.inference.map import merge_features_for_points
 
 
 def _make_merge(path: Path) -> Path:
@@ -56,3 +57,13 @@ def test_build_climate_layer_aligns_feature_year_and_realigns(tmp_path):
     layer2 = store.read_layer("climate").set_index("observation_id")
     assert layer2.loc["a", "year_used_climate"] == 2016
     assert layer2.loc["a", "clim_precip_annual_mm"] == pytest.approx(5.0 * 366)
+
+
+def test_merge_features_for_points_matches_training_columns(tmp_path):
+    nc = _make_merge(tmp_path / "merge.nc")
+    out = merge_features_for_points(
+        nc, [ -50.0, -50.04, -49.96], [0.0, 0.0, 0.0], 2015, causal_years=5)
+    assert len(out) == 3
+    assert "clim_precip_annual_mm" in out.columns
+    assert "clim_anom_3y_mm" in out.columns
+    assert out["clim_precip_annual_mm"].tolist() == pytest.approx([1825.0] * 3)

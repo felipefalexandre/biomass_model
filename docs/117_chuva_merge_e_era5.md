@@ -68,7 +68,24 @@ Mesmos folds espaciais; subconjuntos de clima:
   por bioma**: Cerrado com MERGE (+ radiação) e Amazônia com `t2m` (ou sem clima), sob o mesmo
   protocolo de validação. Ainda não é promoção.
 
-## 5. Artefatos
+## 5. Paridade treino ↔ mapa
+
+- `inference/map.py` ganhou `merge_features_for_points`: agrupa os pixels por célula de 0,1°,
+  calcula `clim_*` no MERGE e mapeia de volta para cada pixel.
+- `annual-map` aceita `--merge-nc` e `--merge-causal-years` (default 10). Para um modelo com
+  `clim_*`, usar:
+
+```powershell
+annual-map ... --era5 <ERA5.nc> --era5-climatology causal `
+  --merge-nc <MERGE_CPTEC_20000101_20251231.nc> --merge-causal-years 10
+```
+
+- O mapa e o treino usam o mesmo `build_precip_features`/`add_multi_year_features`; o
+  `check_features` falha se `clim_*` estiver ausente.
+- Custo: o MERGE é lido por células únicas de 0,1°; para janelas grandes, o número de células
+  cresce e a extração pode ficar lenta (documentar/limitar por tile).
+
+## 6. Artefatos
 
 - `src/biomass_model/features.py` (`include_precip`), `feature_prep.py`
   (`build_era5_layer`, `build_climate_layer`), `datasets/merge.py` (baseline causal),
@@ -77,7 +94,7 @@ Mesmos folds espaciais; subconjuntos de clima:
 - `data/processed/features/merge_check/ablation.csv` e `{cenário}/biome_models.json`.
 - `data/reference/climate/merge_features_biome_causal.csv` (cache local).
 
-## 6. Limitações
+## 7. Limitações
 
 - Base de treino pequena, sobretudo Amazônia (46 IFN); lote +200 Amazônia em andamento.
 - MERGE 0,1° vs alvo 30 m: covariável regional, não detalhe local.

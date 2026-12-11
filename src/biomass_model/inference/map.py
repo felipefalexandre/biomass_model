@@ -21,6 +21,51 @@ def _band_dict(arrays: np.ndarray, names: list[str]) -> dict[str, np.ndarray]:
     return {str(name).lower(): arrays[i] for i, name in enumerate(names)}
 
 
+def merge_features_for_points(
+    merge_nc: str | Path,
+    lon: np.ndarray,
+    lat: np.ndarray,
+    year: int,
+    *,
+    causal_years: int = 10,
+    start_year: int = 2000,
+    end_year: int = 2025,
+    windows: tuple[int, ...] = (3, 5),
+) -> pd.DataFrame:
+    """Features de chuva do MERGE/CPTEC para cada ponto (paridade treino↔mapa).
+
+    Agrupa os pontos por celula de 0,1° para nao ler a serie diaria por pixel; o
+    resultado e mapeado de volta para cada ponto. Requer o NetCDF diario do MERGE.
+    """
+    from ..datasets.merge import add_multi_year_features, build_precip_features
+
+    lon = np.asarray(lon, dtype="float64")
+    lat = np.asarray(lat, dtype="float64")
+    keys = list(zip(np.round(lon, 1), np.round(lat, 1)))
+    uniq = sorted(set(keys))
+    key_to_i = {k: i for i, k in enumerate(uniq)}
+    pts = pd.DataFrame({
+        "observation_id": [f"cell_{i}" for i in range(len(uniq))],
+        "lon": [k[0] for k in uniq],
+        "lat": [k[1] for k in uniq],
+    })
+    annual = build_precip_features(
+        merge_nc, pts, causal_years=causal_years,
+        start_year=start_year, end_year=end_year,
+    )
+    multi = add_multi_year_features(annual, windows=windows)
+    sel = multi[multi["year"] == int(year)].copy()
+    sel = sel.set_index("observation_id")
+    clim_cols = [c for c in sel.columns if c.startswith("clim_")]
+    order = np.array([key_to_i[k] for k in keys], dtype="int64")
+    ids = [f"cell_{i}" for i in range(len(uniq))]
+    values = sel.reindex(ids)
+    return pd.DataFrame(
+        {c: values[c].to_numpy()[order] for c in clim_cols},
+        index=range(len(lon)),
+    )
+
+
 def _ndfi_on_grid(ndfi_raster: str | Path, meta: dict) -> np.ndarray:
     """NDFI de um raster de data unica reamostrado para a grade do mapa.
 
@@ -138,7 +183,9 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
                         year: int, block: int = 33, *,
                         era5_climatology: str = "causal",
                         era5_clim_years: int = 10,
-                        era5_include_precip: bool = False) -> tuple[pd.DataFrame, dict[str, Any]]:
+                        era5_include_precip: bool = False,
+                        merge_nc: str | Path | None = None,
+                        merge_causal_years: int = 10) -> tuple[pd.DataFrame, dict[str, Any]]:
     with rasterio.open(annual_tif) as ds:
         nb = ds.width // block
         names = ds.descriptions or tuple(S2_BANDS[: ds.count])
@@ -162,6 +209,9 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
             era5, lon, lat, pd.Series([f"{year}-07-01"] * len(lon)),
             climatology=era5_climatology, clim_years=era5_clim_years,
             include_precip=era5_include_precip)], axis=1)
+    if merge_nc is not None:
+        cells = pd.concat([cells, merge_features_for_points(
+            merge_nc, lon, lat, year, causal_years=merge_causal_years)], axis=1)
     for k, v in _mb_history(Path(mapbiomas_dir), lon, lat, start=2007,
                             end=year - 1).items():
         cells[k] = v
@@ -189,7 +239,9 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
                 degradation_params: dict | None = None,
                 era5_climatology: str = "causal",
                 era5_clim_years: int = 10,
-                era5_include_precip: bool = False) -> dict[str, Any]:
+                era5_include_precip: bool = False,
+                merge_nc: str | Path | None = None,
+                merge_causal_years: int = 10) -> dict[str, Any]:
     import joblib
 
     bundle = joblib.load(model_path)
@@ -206,7 +258,8 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
     cells, meta = build_cell_features(
         annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, block=block,
         era5_climatology=era5_climatology, era5_clim_years=era5_clim_years,
-        era5_include_precip=era5_include_precip)
+        era5_include_precip=era5_include_precip, merge_nc=merge_nc,
+        merge_causal_years=merge_causal_years)
     if ndfi_raster is not None:
         grid = {"h": int(meta["nb"]), "w": int(meta["nb"]),
                 "transform": meta["transform"], "crs": meta["crs"]}
@@ -325,7 +378,9 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
 
 def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=30.0, *,
                        era5_climatology: str = "causal", era5_clim_years: int = 10,
-                       era5_include_precip: bool = False):
+                       era5_include_precip: bool = False,
+                       merge_nc: str | Path | None = None,
+                       merge_causal_years: int = 10):
     """Features por pixel de 30 m (S2 reamostrado por media; DEM/ERA5/historico por ponto)."""
     with rasterio.open(annual_tif) as ds:
         src_res = abs(ds.transform.a)
@@ -349,6 +404,9 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
             era5, lon, lat, pd.Series([f"{year}-07-01"] * len(lon)),
             climatology=era5_climatology, clim_years=era5_clim_years,
             include_precip=era5_include_precip)], axis=1)
+    if merge_nc is not None:
+        cells = pd.concat([cells, merge_features_for_points(
+            merge_nc, lon, lat, year, causal_years=merge_causal_years)], axis=1)
     for k, v in _mb_history(Path(mapbiomas_dir), lon, lat, start=2007,
                             end=year - 1).items():
         cells[k] = v
@@ -374,7 +432,9 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
                     structure_rasters: dict | None = None,
                     era5_climatology: str = "causal",
                     era5_clim_years: int = 10,
-                    era5_include_precip: bool = False):
+                    era5_include_precip: bool = False,
+                    merge_nc: str | Path | None = None,
+                    merge_causal_years: int = 10):
     import joblib
     from scipy.spatial import cKDTree
 
@@ -392,7 +452,8 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
     cells, meta = build_features_30m(
         annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=res_m,
         era5_climatology=era5_climatology, era5_clim_years=era5_clim_years,
-        era5_include_precip=era5_include_precip)
+        era5_include_precip=era5_include_precip, merge_nc=merge_nc,
+        merge_causal_years=merge_causal_years)
     if ndfi_raster is not None:
         cells["ndfi"] = _ndfi_on_grid(ndfi_raster, meta)
     if structure_rasters:
