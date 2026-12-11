@@ -938,3 +938,31 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **Testes:** `python -m pytest` → **181 passed** (2 novos: tabela de células e metadados).
 - **Ao fechar o lote:** exportar, treinar (`tools/train_biome_models.py`) e imprimir o ranking;
   só então repetir a ablação de clima e a comparação de compatibilidade com as IFN ampliadas.
+
+### 11.52 Lote Amazônia fechado (611 amostras) e retreino (2026-12-11)
+
+- **Lote +200 fechado:** 145/145 após retry das 9 falhas de conexão; `static` = **611**
+  (233 IFN Amazônia + 369 IFN Cerrado + 9 Maracá). Export `ready.csv`: 7.475 linhas, 102
+  colunas; **611 com `feature_year`**.
+- **Achado:** as 233 IFN Amazônia são muito mais heterogêneas que as 46 anteriores. AGB média
+  **76,5** / mediana **37,2**; **104/233 são MapBiomas classe 15 (pastagem)**, com AGB baixa.
+  Por UF: MA 21,4; PA 57,9; RO 72,9; AM 157,2 (médias).
+- **Retreino (400 árvores, folds espaciais com buffer, split Maracá L5/L6):**
+
+  | cenário | n Amaz. | CV R² | CV RMSD | Maracá viés | Maracá R² |
+  |---|---:|---:|---:|---:|---:|
+  | amazon_baseline (233) | 228 | 0,181 | 86,4 | −92,0 | −1,94 |
+  | amazon_maraca (233+6) | 234 | 0,186 | 89,7 | +13,3 | 0,16 |
+  | baseline sem classe 15 | 124 | 0,247 | 92,5 | −84,9 | −1,49 |
+  | amazon_maraca sem classe 15 | 130 | 0,249 | 96,1 | +9,2 | 0,18 |
+  | baseline só 3/4/6 | 95 | 0,265 | 93,1 | −95,1 | −1,98 |
+  | amazon_maraca só 3/4/6 | 101 | 0,242 | 98,2 | +15,6 | **0,27** |
+  | cerrado | 367 | 0,157 | 41,3 | — | — |
+
+- **Leitura:** a CV de ~0,47 com 46 sítios não é comparável; a base nova inclui pastagem e
+  vegetação aberta. Filtrar domínio melhora a CV, mas não resolve a transferência para Maracá.
+  O holdout de Maracá continua interno/intercalado (docs/118). Nada promovido.
+- **Decisão pendente:** treinar com todas as IFN ou restringir ao domínio mapeado (3/4, talvez
+  6). Não mudar o filtro sem ADR e sem revalidar Cerrado/curva de aprendizado.
+- Artefatos: `data/processed/features/train_611/` (`models/`, `diag_no_pasture/`,
+  `diag_domain_346/`). Detalhes: `docs/119`. Testes: **181 passed**.
