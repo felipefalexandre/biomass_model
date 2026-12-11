@@ -865,5 +865,11 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - Testes: `python -m pytest` → **175 passed**.
 - Detalhes: `docs/116` §11; artefatos locais em
   `data/processed/features/clim_check2/{with_clim,no_clim}/biome_models.json`.
-- **Próximo:** ampliar a base de S2 (mais Cerrado e Amazônia) e reavaliar com validação
-  independente; o layer `era5` já cobre todas as amostras com ano e se realinha sozinho.
+- **Ablação (408 amostras):** sem ERA5 / completo / só `t2m` / só radiação / só água / sem
+  precip / só mensais. **`t2m` isolado** é o melhor compromisso: Cerrado CV 0,124 (vs 0,122 sem
+  clima) e Maracá R² **0,559** (vs 0,531 sem; 0,114 com tudo). Radiação dá o melhor Cerrado
+  (0,166) mas derruba o Maracá (0,047). Artefatos: `clim_check2/ablation/ablation.csv`.
+- **Próximo:** lote **+200 Amazônia** rodando (iniciado 2026-12-11, `batch_features_amazon`);
+  ao fechar, repetir ablação/treino. **72 IFN do Cerrado sem ano** continuam bloqueadas: não há
+  `data` de coleta para essas UAs em `data/raw/inventarios/sfb/ua_por_uf` (457 IFN no total sem
+  ano). O layer `era5` já cobre todas as amostras com ano e se realinha sozinho.

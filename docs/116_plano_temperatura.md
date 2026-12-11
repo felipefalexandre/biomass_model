@@ -3,8 +3,9 @@
 **Status:** executado em 2026-12-11. Layer `era5` construído para **4.403** amostras de
 Amazônia/Cerrado (98,2% das 4.483; cobertura 99,8% entre as que têm ano), com climatologia
 **causal**. Challenger final com **408 amostras prontas** (367 Cerrado + 41 Amazônia/Maracá):
-clima melhora o Cerrado (CV R² **0,122 → 0,142**) mas **piora o holdout Maracá** da Amazônia.
-**Não promovido.** O `climate` do CPTEC/MERGE continua sendo **só chuva**; temperatura e
+o conjunto completo melhora o Cerrado (CV R² **0,122 → 0,142**) mas **piora o holdout Maracá**.
+A ablação mostra que **`t2m` isolado** é o melhor compromisso (Cerrado 0,124; Maracá R² 0,559).
+**Nada promovido.** O `climate` do CPTEC/MERGE continua sendo **só chuva**; temperatura e
 radiação vêm do ERA5.
 
 ## 1. Diagnóstico (o que está e o que falta)
@@ -186,3 +187,28 @@ fica como challenger.
   `check_features` falha ou a paridade quebra.
 - Artefatos locais: `data/processed/features/clim_check2/{with_clim,no_clim}/biome_models.json`
   e os logs correspondentes (a rodada provisória está em `clim_check/`).
+
+### 11.6 Ablação do clima (408 amostras)
+
+Para separar o efeito das famílias de variáveis, rodamos subconjuntos com os mesmos folds:
+
+| Cenário | Cerrado CV R² | Amazônia CV R² | Maracá viés | Maracá RMSD | Maracá R² |
+|---|---:|---:|---:|---:|---:|
+| sem ERA5 | 0,122 | 0,273 | −1,9 | 38,7 | **0,531** |
+| ERA5 completo | **0,142** | 0,283 | −38,5 | 53,1 | 0,114 |
+| só `t2m` | 0,124 | 0,266 | **−0,7** | **37,5** | **0,559** |
+| só radiação (`ssrd`) | **0,166** | 0,312 | −42,7 | 55,1 | 0,047 |
+| só água (`tp`/`precip`/`swvl`) | 0,106 | 0,264 | −15,1 | 41,6 | 0,457 |
+| sem precipitação | 0,147 | 0,282 | −38,2 | 52,1 | 0,150 |
+| só mensais (sem clim/`precip_annual`) | 0,111 | 0,223 | +3,3 | 39,5 | 0,511 |
+
+**Leitura:**
+
+- O **ERA5 completo** melhora o Cerrado mas o dano ao holdout Maracá vem principalmente da
+  **precipitação anual/climatologias** (regionais e específicas do sítio).
+- **`t2m` isolado** é o melhor compromisso: mantém/levanta o holdout Maracá (R² 0,559) e não
+  piora o Cerrado (0,124 vs 0,122 sem clima).
+- **Radiação** é a melhor para o Cerrado (0,166), mas o pior no Maracá; só faz sentido se o
+  produto for explicitamente por bioma e houver validação independente.
+- Recomendação operacional: testar **`t2m` (`era5_t2m_c` + `era5_t2m_clim`)** como challenger
+  principal; manter radiação/água como experimentos. Nada promovido.
