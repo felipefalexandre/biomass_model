@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from biomass_model.datasets.merge import add_multi_year_features, annual_climate_features
 
@@ -18,6 +19,26 @@ def test_annual_climate_features_basic():
     # baseline 2000-2001 = (3660+3650)/2 = 3655 -> anomalia -5
     assert abs(row["clim_precip_anom_mm"] + 5) < 1
     assert row["clim_dry_months"] == 0
+
+
+def test_annual_climate_features_causal_baseline_ignores_future():
+    idx = pd.date_range("2000-01-01", "2005-12-31", freq="D")
+    base = pd.Series(1.0, index=idx)
+    for year, value in zip(range(2000, 2006), [1, 2, 3, 4, 5, 6]):
+        base[base.index.year == year] = value
+    future = base.copy()
+    future[future.index.year >= 2004] = 100.0
+
+    def anomaly(series, **kwargs):
+        out = annual_climate_features(series, start_year=2003, end_year=2003, **kwargs)
+        return out.iloc[0]["clim_precip_anom_mm"]
+
+    # causal: baseline 2000-2002; mudar 2004-2005 nao altera 2003
+    assert anomaly(base, causal_years=3) == pytest.approx(
+        anomaly(future, causal_years=3))
+    # janela fixa: 2004-2005 futuros entram na baseline e alteram a anomalia
+    assert anomaly(base, baseline=(2000, 2005)) != pytest.approx(
+        anomaly(future, baseline=(2000, 2005)))
 
 
 def test_add_multi_year_features_trailing_window():

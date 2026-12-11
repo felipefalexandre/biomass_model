@@ -50,3 +50,4 @@ canônico. Qualquer mudança de decisão deve:
 | [0034](0034-evolucao-incremental.md) | Evolução incremental do repositório (sem big-bang) | aceito |
 | [0035](0035-dominio-vegetacao-estavel.md) | Domínio: vegetação nativa estável; degradação mascarada por NDFI | substituído parcialmente por ADR-0036 |
 | [0036](0036-estimativa-degradacao-temporal.md) | AGB degradada experimental (NDFI + trajetória temporal) | aceito (experimental) |
+| [0037](0037-chuva-merge-era5-demais-variaveis.md) | Chuva do MERGE/CPTEC; ERA5 para as demais variáveis | aceito |

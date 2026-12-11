@@ -33,6 +33,10 @@ data/manifests/era5_*.json
 # ERA5 bruto (NetCDF grande) e logs de download
 data/reference/era5/
 
+# Cache/logs de clima derivados (reproduziveis a partir do MERGE/ERA5)
+data/reference/climate/merge_features_biome_causal.csv
+data/reference/climate/features_climate_*.log
+
 # Configuracoes locais e segredos
 .env
 .env.*

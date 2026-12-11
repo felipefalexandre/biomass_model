@@ -136,14 +136,16 @@ def _cmd_annual_map(args: argparse.Namespace) -> int:
                                ndfi_threshold=threshold, ndfi_raster=args.ndfi_raster,
                                mask_degraded=args.mask_degraded, degradation_params=params,
                                era5_climatology=args.era5_climatology,
-                               era5_clim_years=args.era5_clim_years)
+                               era5_clim_years=args.era5_clim_years,
+                               era5_include_precip=args.era5_include_precip)
     else:
         info = predict_map(args.model, args.s2, args.dem, args.era5, args.mapbiomas_dir,
                            args.year, args.out, block=args.block, ndfi_threshold=threshold,
                            ndfi_raster=args.ndfi_raster, mask_degraded=args.mask_degraded,
                            degradation_params=params,
                            era5_climatology=args.era5_climatology,
-                           era5_clim_years=args.era5_clim_years)
+                           era5_clim_years=args.era5_clim_years,
+                           era5_include_precip=args.era5_include_precip)
     print(json.dumps(info, indent=2))
     return 0
 
@@ -256,8 +258,24 @@ def _cmd_features_era5(args: argparse.Namespace) -> int:
     store = FeatureStore(Path(args.root) / args.area)
     result = build_era5_layer(
         store, args.era5, climatology=args.climatology, clim_years=args.clim_years,
-        reference_month=args.reference_month, force=args.force, biome=args.biome,
-        limit=args.limit,
+        reference_month=args.reference_month, include_precip=args.include_precip,
+        force=args.force, biome=args.biome, limit=args.limit,
+    )
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_features_climate(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from .feature_prep import build_climate_layer
+    from .feature_store import FeatureStore
+
+    store = FeatureStore(Path(args.root) / args.area)
+    result = build_climate_layer(
+        store, args.nc, args.cache, start_year=args.start_year,
+        end_year=args.end_year, causal_years=args.causal_years,
+        force=args.force, biome=args.biome, limit=args.limit,
     )
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
@@ -1092,8 +1110,25 @@ def build_parser() -> argparse.ArgumentParser:
                       help="causal = N anos anteriores; fixed = janela 2019-2024")
     fera.add_argument("--clim-years", type=int, default=10)
     fera.add_argument("--reference-month", type=int, default=7)
+    fera.add_argument("--include-precip", action="store_true",
+                      help="inclui chuva do ERA5 (nao recomendado: use MERGE/CPTEC)")
     fera.add_argument("--force", action="store_true")
     fera.set_defaults(func=_cmd_features_era5)
+
+    fcli = sub.add_parser(
+        "features-climate", help="constroi o layer climate (chuva MERGE/CPTEC)")
+    fcli.add_argument("--area", required=True)
+    fcli.add_argument("--root", default="data/processed/feature_store")
+    fcli.add_argument("--nc", required=True, help="NetCDF diario MERGE/CPTEC")
+    fcli.add_argument("--cache", required=True, help="CSV de cache por observacao/ano")
+    fcli.add_argument("--biome", default=None)
+    fcli.add_argument("--limit", type=int, default=None)
+    fcli.add_argument("--start-year", type=int, default=2000)
+    fcli.add_argument("--end-year", type=int, default=2025)
+    fcli.add_argument("--causal-years", type=int, default=10,
+                      help="baseline de anomalia: N anos anteriores (0 = janela fixa)")
+    fcli.add_argument("--force", action="store_true")
+    fcli.set_defaults(func=_cmd_features_climate)
 
     ien = sub.add_parser(
         "ifn-enrich",
@@ -1405,6 +1440,8 @@ def build_parser() -> argparse.ArgumentParser:
                       help="janela da climatologia ERA5; use a mesma do treino (causal = "
                            "N anos anteriores)")
     amap.add_argument("--era5-clim-years", type=int, default=10)
+    amap.add_argument("--era5-include-precip", action="store_true",
+                      help="inclui chuva ERA5 (nao recomendado; use MERGE/CPTEC)")
     amap.add_argument("--mapbiomas-dir", required=True)
     amap.add_argument("--year", type=int, required=True)
     amap.add_argument("--out", required=True)

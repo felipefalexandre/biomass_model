@@ -35,10 +35,12 @@ Terreno,aspecto,orientacao, DEM,derivada,media,sim,permitida,2,
 Terreno,TPI,position index, DEM,derivada,media,sim,permitida,2,
 Terreno,curvatura,curvature, DEM,derivada,baixa,sim,permitida,3,
 Terreno,HAND,height above nearest drainage, DEM/hidrografia,derivada,media,sim,permitida,2,gradiente hidrico
-Clima,precipitacao anual,ERA5-Land, ERA5-Land,soma anual,alta,sim,permitida,1,
-Clima,sazonalidade de chuva,ERA5-Land, ERA5-Land,CV mensal,alta,sim,permitida,1,
+Clima,precipitacao anual,MERGE/CPTEC, MERGE/CPTEC,soma anual,alta,sim,permitida,1,chuva operacional (ERA5 nao usada para chuva)
+Clima,sazonalidade de chuva,MERGE/CPTEC, MERGE/CPTEC,CV mensal,alta,sim,permitida,1,meses secos e anomalias
 Clima,temperatura media,ERA5-Land, ERA5-Land,media anual,media,sim,permitida,2,
 Clima,deficit hidrico climatico,VPD/DEF, ERA5-Land,derivada,alta,sim,permitida,1,
+Clima,radiacao solar,ERA5-Land, ERA5-Land,media anual,media,sim,permitida,2,
+Clima,umidade do solo,ERA5-Land, ERA5-Land,media anual,media,sim,permitida,2,
 Solo,argila,textura, SoilGrids/Pronasolos,teor %,alta,sim,permitida,1,proxy de fertilidade/agua
 Solo,areia,textura, SoilGrids/Pronasolos,teor %,alta,sim,permitida,1,
 Solo,CTC,capacidade de troca cationica, SoilGrids,cmol/kg,media,sim,permitida,2,

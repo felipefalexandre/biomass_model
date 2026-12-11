@@ -265,3 +265,8 @@ registro. Resumo dos temas:
 ## ADR-0036 (2026-12-02)
 
 - ADR-0036: ver ADR/0036-estimativa-degradacao-temporal.md (AGB degradada experimental = potencial intacto × retenção por NDFI + trajetória MapBiomas t-1/t/t+1; sem validação de campo; bandas `agbd_intact_mg_ha`, `retention`, `degradation_state`).
+
+## ADR-0037 (2026-12-11)
+
+- ADR-0037: ver ADR/0037-chuva-merge-era5-demais-variaveis.md (chuva operacional = MERGE/CPTEC;
+  ERA5 só temperatura/radiação/PET/umidade do solo; sem chuva ERA5 por default).

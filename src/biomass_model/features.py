@@ -203,6 +203,7 @@ def era5_features(
     climatology: str = "fixed",
     clim_years: int = 10,
     clim_window: tuple[int, int] = CLIM_FIXED_WINDOW,
+    include_precip: bool = False,
 ) -> pd.DataFrame:
     """Valores mensais no mes da observacao + climatologia.
 
@@ -210,6 +211,9 @@ def era5_features(
     default 2019-2024). ``climatology='causal'`` usa os ``clim_years`` anos
     anteriores ao ano da observacao, evitando vazamento temporal em IFN
     antigas (docs/116). Mes/ano ausente no NetCDF vira NaN em vez de erro.
+
+    ``include_precip=False`` (default) omite ``era5_tp_mm_day`` e
+    ``era5_precip_annual_mm``: a chuva operacional vem do MERGE/CPTEC.
     """
     ilat = np.abs(era5["lat"][None, :] - np.asarray(lat)[:, None]).argmin(axis=1)
     ilon = np.abs(era5["lon"][None, :] - np.asarray(lon)[:, None]).argmin(axis=1)
@@ -229,7 +233,6 @@ def era5_features(
 
     out = pd.DataFrame({
         "era5_t2m_c": take("t2m") - 273.15,
-        "era5_tp_mm_day": take("tp") * 1000.0,
         "era5_pev_mm_day": take("pev") * 1000.0,
         "era5_ssrd_mj_m2_day": take("ssrd") / 1e6,
         "era5_swvl1": take("swvl1"),
@@ -237,14 +240,17 @@ def era5_features(
         "era5_swvl3": take("swvl3"),
         "era5_swvl4": take("swvl4"),
     })
+    if include_precip:
+        out["era5_tp_mm_day"] = take("tp") * 1000.0
     clim = _clim_values(
         era5, years, ilat, ilon,
         climatology=climatology, clim_years=clim_years, clim_window=clim_window,
     )
     out["era5_t2m_clim"] = clim["t2m"]
-    out["era5_precip_annual_mm"] = clim["tp"]
     out["era5_ssrd_clim"] = clim["ssrd"]
     out["era5_swvl1_clim"] = clim["swvl1"]
+    if include_precip:
+        out["era5_precip_annual_mm"] = clim["tp"]
     return out
 
 

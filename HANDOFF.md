@@ -876,3 +876,24 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   `unidades-amostrais-por-uf-ifn` continua **disp-mai2024** (recursos de 2024-05-20); não há
   fonte nova para esses anos. Não preencher por suposição. O layer `era5` já cobre todas as
   amostras com ano e se realinha sozinho.
+
+### 11.49 Chuva: MERGE/CPTEC; ERA5 sem chuva (ADR-0037, 2026-12-11)
+
+- **Decisão:** chuva operacional **somente MERGE/CPTEC** (`clim_*`); ERA5 para temperatura,
+  radiação, PET e umidade do solo. `era5_tp_mm_day` e `era5_precip_annual_mm` foram removidos
+  (`include_precip=False`). ADR-0037 e `docs/117`.
+- **MERGE:** `MERGE_CPTEC_20000101_20251231.nc` (4,6 GB, diário 0,1°) lido por chunks;
+  cache `data/reference/climate/merge_features_biome_causal.csv`. Layer `climate` com
+  **4.411** linhas (Cerrado 2.465 + Amazônia 1.946), **0** sem precipitação anual; 72 IFN sem
+  ano. Baseline de anomalia **causal** (10 anos anteriores), ano alinhado ao `feature_year`.
+- **ERA5 reconstruído sem chuva:** 4.411 linhas; colunas `t2m`, `pev`, `ssrd`, `swvl1..4` e
+  climatologias; 8 pontos costeiros sem `t2m`.
+- **Challenger (423 prontas; 367 Cerrado, 46 IFN Amazônia + 9 Maracá):** sem clima Cerrado
+  0,122 / Amazônia 0,469 / Maracá R² 0,589; só MERGE 0,150 / 0,375 / 0,528; MERGE+t2m 0,149 /
+  0,372 / 0,528; MERGE+t2m+radiação 0,174 / 0,480 / **−1,652**; só t2m 0,124 / 0,460 / **0,609**.
+  **Leitura:** MERGE ajuda o Cerrado, mas ainda não a Amazônia/Maracá; radiação derruba o Maracá.
+  Próximo: **conjunto de clima por bioma** (Cerrado MERGE[+rad]; Amazônia t2m/sem clima) e mais
+  dados amazônicos. Nada promovido.
+- Testes: `python -m pytest` → **178 passed**. Artefatos:
+  `data/processed/features/merge_check/ablation.csv`; backup do ERA5 antigo em
+  `data/processed/feature_store/biome/era5_with_precip_backup.csv` (local).

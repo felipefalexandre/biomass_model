@@ -26,11 +26,17 @@ def annual_climate_features(
     *,
     dry_months=DEFAULT_DRY_MONTHS,
     baseline=DEFAULT_BASELINE,
+    causal_years: int | None = None,
     start_year: int = 2000,
     end_year: int = 2025,
     dry_month_mm: float = DRY_MONTH_MM,
 ) -> pd.DataFrame:
-    """Agrega uma serie diaria (DatetimeIndex, mm/dia) em features anuais de chuva."""
+    """Agrega uma serie diaria (DatetimeIndex, mm/dia) em features anuais de chuva.
+
+    ``causal_years`` (ex.: 10) usa, para cada ano, apenas os N anos anteriores como
+    baseline de anomalia; evita que a climatologia 2000-2020 inclua anos futuros
+    nas observacoes antigas. ``None`` mantem a janela fixa ``baseline``.
+    """
     s = series.dropna().sort_index()
     if s.empty:
         return pd.DataFrame()
@@ -41,15 +47,24 @@ def annual_climate_features(
     dry = df[df["month"].isin(dry_months)].groupby("year")["prec"].agg(["sum", "count"])
     mon = df.groupby(["year", "month"])["prec"].sum()
 
-    base_years = [y for y in range(baseline[0], baseline[1] + 1) if y in ann.index]
-    ann_base = float(ann.loc[base_years, "sum"].mean()) if base_years else np.nan
-    dry_base_years = [y for y in base_years if y in dry.index]
-    dry_base = float(dry.loc[dry_base_years, "sum"].mean()) if dry_base_years else np.nan
+    def _bases(y: int) -> tuple[float, float]:
+        if causal_years:
+            first = max(int(ann.index.min()), int(y) - int(causal_years))
+            base_years = [yy for yy in range(first, int(y)) if yy in ann.index]
+        else:
+            base_years = [yy for yy in range(baseline[0], baseline[1] + 1)
+                          if yy in ann.index]
+        ann_base = float(ann.loc[base_years, "sum"].mean()) if base_years else np.nan
+        dry_base_years = [yy for yy in base_years if yy in dry.index]
+        dry_base = (float(dry.loc[dry_base_years, "sum"].mean())
+                    if dry_base_years else np.nan)
+        return ann_base, dry_base
 
     rows = []
     for y in range(start_year, end_year + 1):
         if y not in ann.index:
             continue
+        ann_base, dry_base = _bases(y)
         a_sum = float(ann.loc[y, "sum"])
         a_cnt = int(ann.loc[y, "count"])
         d_sum = float(dry.loc[y, "sum"]) if y in dry.index else np.nan
@@ -135,6 +150,7 @@ def build_precip_features(
     *,
     dry_months=DEFAULT_DRY_MONTHS,
     baseline=DEFAULT_BASELINE,
+    causal_years: int | None = None,
     start_year: int = 2000,
     end_year: int = 2025,
     time_chunk: int = 200,
@@ -189,7 +205,7 @@ def build_precip_features(
     for k, r in pts.iterrows():
         feats = annual_climate_features(
             pd.Series(series[k], index=times),
-            dry_months=dry_months, baseline=baseline,
+            dry_months=dry_months, baseline=baseline, causal_years=causal_years,
             start_year=start_year, end_year=end_year,
         )
         if feats.empty:

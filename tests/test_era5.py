@@ -64,6 +64,17 @@ def test_causal_climatology_excludes_current_and_future_years(era5_nc):
     assert out.loc[1, "era5_t2m_c"] == pytest.approx(15.0)
 
 
+def test_include_precip_flag_default_false(era5_nc):
+    dates = pd.Series(pd.to_datetime(["2020-07-01"]))
+    no_rain = era5_features(era5_nc, np.array([-50.0]), np.array([0.0]), dates)
+    assert "era5_tp_mm_day" not in no_rain.columns
+    assert "era5_precip_annual_mm" not in no_rain.columns
+    with_rain = era5_features(
+        era5_nc, np.array([-50.0]), np.array([0.0]), dates, include_precip=True)
+    assert "era5_tp_mm_day" in with_rain.columns
+    assert "era5_precip_annual_mm" in with_rain.columns
+
+
 def test_fixed_climatology_keeps_legacy_window(era5_nc):
     dates = pd.Series(pd.to_datetime(["2015-07-01"]))
     out = era5_features(era5_nc, np.array([-50.0]), np.array([0.0]), dates,

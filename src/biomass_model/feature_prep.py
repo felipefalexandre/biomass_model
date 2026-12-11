@@ -23,6 +23,24 @@ def _safe(name: str) -> str:
     return str(name).replace(":", "_").replace("/", "_").replace("\\", "_")
 
 
+def _observation_years(obs: pd.DataFrame, static: pd.DataFrame) -> pd.Series:
+    """Ano efetivo por observacao: feature_year do S2, senao reference_date/year."""
+    years: pd.Series | None = None
+    if "feature_year" in static.columns and len(static):
+        by_id = static.drop_duplicates("observation_id", keep="last").set_index(
+            "observation_id")
+        years = obs["observation_id"].map(by_id["feature_year"])
+    if "reference_date" in obs.columns:
+        ref = pd.to_datetime(obs["reference_date"], errors="coerce").dt.year
+        years = ref if years is None else years.fillna(ref)
+    elif "year" in obs.columns:
+        ref = pd.to_numeric(obs["year"], errors="coerce")
+        years = ref if years is None else years.fillna(ref)
+    if years is None:
+        raise ValueError("observacoes sem feature_year/reference_date/year")
+    return pd.to_numeric(years, errors="coerce")
+
+
 def _todo(store: FeatureStore, layer: str, biome: str | None, limit: int | None,
           default_year: int | None = None, force: bool = False,
           ids: list[str] | None = None) -> pd.DataFrame:
@@ -311,6 +329,7 @@ def build_era5_layer(
     climatology: str = "causal",
     clim_years: int = 10,
     reference_month: int = 7,
+    include_precip: bool = False,
     force: bool = False,
     biome: str | None = None,
     limit: int | None = None,
@@ -321,7 +340,8 @@ def build_era5_layer(
     O ano usado e o ``feature_year`` da camada ``static`` (que registra o fallback
     temporal do S2), com fallback para ``reference_date``/``year``. A climatologia
     default e **causal** (``clim_years`` anos anteriores), evitando usar anos
-    futuros nas IFN antigas (docs/116).
+    futuros nas IFN antigas (docs/116). ``include_precip=False`` (default) nao
+    grava chuva do ERA5: a chuva operacional vem do MERGE/CPTEC (docs/117).
 
     Idempotente via ``store.missing(layer)``. Nao baixa nada: recebe o NetCDF ERA5
     ja adquirido (``fetch_era5``/``fetch_era5_bbox``).
@@ -330,19 +350,7 @@ def build_era5_layer(
 
     obs = store.observations()
     static = store.read_layer("static")
-    years: pd.Series | None = None
-    if "feature_year" in static.columns and len(static):
-        by_id = static.drop_duplicates("observation_id", keep="last").set_index("observation_id")
-        years = obs["observation_id"].map(by_id["feature_year"])
-    if "reference_date" in obs.columns:
-        ref = pd.to_datetime(obs["reference_date"], errors="coerce").dt.year
-        years = ref if years is None else years.fillna(ref)
-    elif "year" in obs.columns:
-        ref = pd.to_numeric(obs["year"], errors="coerce")
-        years = ref if years is None else years.fillna(ref)
-    if years is None:
-        raise ValueError("observacoes sem feature_year/reference_date/year para alinhar o ERA5")
-    years = pd.to_numeric(years, errors="coerce")
+    years = _observation_years(obs, static)
 
     if force:
         todo = obs
@@ -405,29 +413,87 @@ def build_era5_layer(
     return summary
 
 
-def build_climate_layer(store: FeatureStore, nc_path: str | Path, cache_path: str | Path,
-                        *, start_year: int = 2000, end_year: int = 2025,
-                        force: bool = False) -> int:
-    """Constroi o layer ``climate`` (MERGE/CPTEC) para as observacoes faltantes."""
+def build_climate_layer(
+    store: FeatureStore,
+    nc_path: str | Path,
+    cache_path: str | Path,
+    *,
+    start_year: int = 2000,
+    end_year: int = 2025,
+    causal_years: int = 10,
+    windows: tuple[int, ...] = (3, 5),
+    force: bool = False,
+    biome: str | None = None,
+    limit: int | None = None,
+    layer: str = "climate",
+) -> dict[str, Any]:
+    """Constroi o layer ``climate`` (chuva MERGE/CPTEC) por observacao.
+
+    A chuva operacional vem **somente** do MERGE/CPTEC. O ano e alinhado ao
+    ``feature_year`` do S2 (fallback ``reference_date``/``year``). A anomalia usa
+    baseline causal de ``causal_years`` anos anteriores, sem anos futuros.
+    Idempotente e com realinhamento quando o ``feature_year`` muda.
+    """
     from .datasets.merge import add_multi_year_features, build_precip_cache
 
     obs = store.observations()
-    todo = obs if force else obs[obs["observation_id"].isin(store.missing("climate"))]
-    if not len(todo):
-        return 0
-    pts = todo[["observation_id", "lon", "lat"]].copy()
-    cache = build_precip_cache(nc_path, pts, cache_path,
-                               start_year=start_year, end_year=end_year)
-    annual = add_multi_year_features(cache, windows=(3, 5))
-    annual = annual[annual["observation_id"].isin(todo["observation_id"])]
-    if "reference_date" in todo.columns:
-        years = pd.to_datetime(todo["reference_date"], errors="coerce").dt.year
-    elif "year" in todo.columns:
-        years = todo["year"]
+    static = store.read_layer("static")
+    years = _observation_years(obs, static)
+
+    if force:
+        todo = obs
     else:
-        years = pd.Series([None] * len(todo))
+        layer_df = store.read_layer(layer)
+        stale = pd.Series(False, index=obs.index)
+        if "year_used_climate" in layer_df.columns and len(layer_df):
+            prev = layer_df.drop_duplicates("observation_id", keep="last").set_index(
+                "observation_id")["year_used_climate"]
+            prev_years = pd.to_numeric(obs["observation_id"].map(prev), errors="coerce")
+            stale = prev_years.notna() & years.notna() & (prev_years != years)
+        missing = set(store.missing(layer))
+        todo = obs[obs["observation_id"].isin(missing) | stale]
+    if biome and "biome" in todo.columns:
+        todo = todo[todo["biome"].astype(str).str.contains(biome, case=False, na=False)]
+    if limit:
+        todo = todo.head(limit)
+    years = years.loc[todo.index]
+
+    valid = years.notna()
+    dropped = int((~valid).sum())
+    todo = todo[valid].copy()
+    years = years[valid].astype(int)
+    summary: dict[str, Any] = {
+        "todo": int(len(todo)), "dropped_without_year": dropped,
+        "causal_years": causal_years, "windows": list(windows),
+    }
+    if not len(todo):
+        summary.update({"ok": 0, "status": store.status()})
+        return summary
+
+    pts = todo[["observation_id", "lon", "lat"]].copy()
+    cache = build_precip_cache(
+        nc_path, pts, cache_path,
+        start_year=start_year, end_year=end_year, causal_years=causal_years,
+    )
+    annual = add_multi_year_features(cache, windows=windows)
+    annual = annual[annual["observation_id"].isin(todo["observation_id"])]
     year_map = pd.Series(years.to_numpy(), index=todo["observation_id"].to_numpy())
     annual["_obs_year"] = annual["observation_id"].map(year_map)
-    sel = annual[annual["year"] == annual["_obs_year"]].drop(columns=["_obs_year"])
-    return store.upsert_layer("climate", sel, version=f"{start_year}-{end_year}",
-                              params={"windows": [3, 5]})
+    sel = annual[annual["year"] == annual["_obs_year"]].copy()
+    sel["year_used_climate"] = sel["year"].astype(int)
+    sel = sel.drop(columns=["year", "_obs_year"]).drop_duplicates(
+        "observation_id", keep="last")
+    rows = store.upsert_layer(
+        layer, sel, version=f"merge-causal-{start_year}-{end_year}",
+        params={"source": "MERGE/CPTEC", "causal_years": causal_years,
+                "windows": list(windows), "start_year": start_year,
+                "end_year": end_year},
+    )
+    summary.update({
+        "ok": int(len(sel)),
+        "missing_precip_annual": int(sel["clim_precip_annual_mm"].isna().sum()),
+        "layer_rows": int(rows),
+        "years": years.value_counts().sort_index().to_dict(),
+        "status": store.status(),
+    })
+    return summary

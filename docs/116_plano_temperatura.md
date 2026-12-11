@@ -5,8 +5,9 @@ Amazônia/Cerrado (98,2% das 4.483; cobertura 99,8% entre as que têm ano), com 
 **causal**. Challenger final com **408 amostras prontas** (367 Cerrado + 41 Amazônia/Maracá):
 o conjunto completo melhora o Cerrado (CV R² **0,122 → 0,142**) mas **piora o holdout Maracá**.
 A ablação mostra que **`t2m` isolado** é o melhor compromisso (Cerrado 0,124; Maracá R² 0,559).
-**Nada promovido.** O `climate` do CPTEC/MERGE continua sendo **só chuva**; temperatura e
-radiação vêm do ERA5.
+**Nada promovido.** **Decisão seguinte (ADR-0037, docs/117):** chuva operacional passa a ser
+**somente MERGE/CPTEC**; o ERA5 fica para temperatura, radiação, PET e umidade do solo, e
+`era5_tp_mm_day`/`era5_precip_annual_mm` foram removidos do layer/modelo.
 
 ## 1. Diagnóstico (o que está e o que falta)
 
@@ -188,7 +189,10 @@ fica como challenger.
 - Artefatos locais: `data/processed/features/clim_check2/{with_clim,no_clim}/biome_models.json`
   e os logs correspondentes (a rodada provisória está em `clim_check/`).
 
-### 11.6 Ablação do clima (408 amostras)
+### 11.6 Ablação do clima (408 amostras) — histórica
+
+> **Superada em parte pelo docs/117:** a chuva do ERA5 foi descartada; a chuva operacional é do
+> MERGE/CPTEC. A tabela abaixo serve para mostrar por que a chuva do ERA5 saiu.
 
 Para separar o efeito das famílias de variáveis, rodamos subconjuntos com os mesmos folds:
 

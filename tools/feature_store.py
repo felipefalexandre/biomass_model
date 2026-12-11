@@ -62,6 +62,9 @@ def main() -> int:
     p.add_argument("--cache", required=True)
     p.add_argument("--start-year", type=int, default=2000)
     p.add_argument("--end-year", type=int, default=2025)
+    p.add_argument("--causal-years", type=int, default=10)
+    p.add_argument("--biome", default=None)
+    p.add_argument("--limit", type=int, default=None)
     p.add_argument("--force", action="store_true")
     sub.add_parser("status")
     args = ap.parse_args()
@@ -103,31 +106,14 @@ def main() -> int:
         expected = dict(item.split("=", 1) for item in args.expected.split(",") if item)
         print(json.dumps(store.stale_versions(expected), indent=2, ensure_ascii=False))
     elif args.cmd == "build-climate":
-        from biomass_model.datasets.merge import add_multi_year_features, build_precip_cache
+        from biomass_model.feature_prep import build_climate_layer
 
-        obs = store.observations()
-        todo = obs if args.force else obs[obs["observation_id"].isin(store.missing("climate"))]
-        if len(todo):
-            pts = todo[["observation_id", "lon", "lat"]].copy()
-            cache = build_precip_cache(args.nc, pts, args.cache,
-                                       start_year=args.start_year, end_year=args.end_year)
-            annual = add_multi_year_features(cache, windows=(3, 5))
-            annual = annual[annual["observation_id"].isin(todo["observation_id"])]
-            if "reference_date" in todo.columns:
-                years = pd.to_datetime(todo["reference_date"], errors="coerce").dt.year
-            elif "year" in todo.columns:
-                years = todo["year"]
-            else:
-                years = pd.Series([None] * len(todo))
-            year_map = pd.Series(years.to_numpy(), index=todo["observation_id"].to_numpy())
-            annual["_obs_year"] = annual["observation_id"].map(year_map)
-            sel = annual[annual["year"] == annual["_obs_year"]].drop(columns=["_obs_year"])
-            n = store.upsert_layer("climate", sel,
-                                   version=f"{args.start_year}-{args.end_year}",
-                                   params={"windows": [3, 5]})
-            print(f"climate: {n} rows")
-        else:
-            print("climate: nada a fazer")
+        result = build_climate_layer(
+            store, args.nc, args.cache, start_year=args.start_year,
+            end_year=args.end_year, causal_years=args.causal_years,
+            biome=args.biome, limit=args.limit, force=args.force,
+        )
+        print(json.dumps(result, indent=2, ensure_ascii=False))
     elif args.cmd == "status":
         print(json.dumps(store.status(), indent=2, ensure_ascii=False))
     return 0
