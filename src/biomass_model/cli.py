@@ -285,6 +285,21 @@ def _cmd_features_climate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_features_mbtraj(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from .feature_prep import build_mb_traj_layer
+    from .feature_store import FeatureStore
+
+    store = FeatureStore(Path(args.root) / args.area)
+    result = build_mb_traj_layer(
+        store, args.mapbiomas_dir, start_year=args.start_year,
+        force=args.force, biome=args.biome, limit=args.limit,
+    )
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_ifn_enrich(args: argparse.Namespace) -> int:
     from .enrich_ifn import build_ifn_enrichment
 
@@ -1133,6 +1148,18 @@ def build_parser() -> argparse.ArgumentParser:
                       help="baseline de anomalia: N anos anteriores (0 = janela fixa)")
     fcli.add_argument("--force", action="store_true")
     fcli.set_defaults(func=_cmd_features_climate)
+
+    fmt = sub.add_parser(
+        "features-mbtraj",
+        help="constroi o layer mb_traj (trajetoria causal de classes MapBiomas)")
+    fmt.add_argument("--area", required=True)
+    fmt.add_argument("--root", default="data/processed/feature_store")
+    fmt.add_argument("--mapbiomas-dir", required=True)
+    fmt.add_argument("--start-year", type=int, default=2007)
+    fmt.add_argument("--biome", default=None)
+    fmt.add_argument("--limit", type=int, default=None)
+    fmt.add_argument("--force", action="store_true")
+    fmt.set_defaults(func=_cmd_features_mbtraj)
 
     ien = sub.add_parser(
         "ifn-enrich",

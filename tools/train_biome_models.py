@@ -38,8 +38,10 @@ from biomass_model.validation.ceos import ceos_metrics  # noqa: E402
 META = ["observation_id", "site", "source", "source_version", "observation_type",
         "reference_date", "geometry_wkt", "crs", "lon", "lat", "biome",
         "fitofisionomia", "fitofisionomia_group", "mapbiomas_class",
-        "agb_mg_ha", "agb_total_mg_ha", "agb_woody_mg_ha",
-        "agb_total_uncertainty_mg_ha", "agb_total_quality",
+        "agb_mg_ha", "agb_total_mg_ha", "agb_total_mg_ha_low",
+        "agb_total_mg_ha_high", "agb_woody_mg_ha", "agb_nonwoody_mg_ha",
+        "agb_total_uncertainty_mg_ha", "agb_total_quality", "agb_total_method",
+        "agb_total_source",
         "license", "citation", "model_status", "evidence_tier",
         "fit_for_use", "support_type", "spatial_use", "notes"]
 

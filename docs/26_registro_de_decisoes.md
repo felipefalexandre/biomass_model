@@ -270,3 +270,11 @@ registro. Resumo dos temas:
 
 - ADR-0037: ver ADR/0037-chuva-merge-era5-demais-variaveis.md (chuva operacional = MERGE/CPTEC;
   ERA5 só temperatura/radiação/PET/umidade do solo; sem chuva ERA5 por default).
+
+## ADR-0038 (2026-12-14)
+
+- ADR-0038: ver ADR/0038-regra-temporal-vegetacao-agb-total.md (alvo AGB total = lenhosa +
+  não lenhosa de primeira ordem; máscara = todas as classes de vegetação de
+  `vegetation_mask.py`; regra temporal causal: treino canônico sem S2 futuro, histórico
+  MapBiomas até t−1, trajetória futura só diagnóstico; substitui parcialmente ADR-0010 e
+  ADR-0035).

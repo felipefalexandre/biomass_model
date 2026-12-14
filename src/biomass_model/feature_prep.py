@@ -517,3 +517,76 @@ def build_climate_layer(
         "status": store.status(),
     })
     return summary
+
+
+def build_mb_traj_layer(
+    store: FeatureStore,
+    mapbiomas_dir: str | Path,
+    *,
+    start_year: int = 2007,
+    force: bool = False,
+    biome: str | None = None,
+    limit: int | None = None,
+    layer: str = "mb_traj",
+) -> dict[str, Any]:
+    """Constroi o layer ``mb_traj`` (trajetória causal MapBiomas) por observação.
+
+    Usa o **ano da parcela** (``reference_date``/``year``), nunca o
+    ``feature_year`` do S2: a janela é ``start_year..ano-1``, sem futuro.
+    Idempotente via ``store.missing(layer)``; camadas antigas podem ser
+    recalculadas com ``force`` (docs/123, ADR-0038).
+    """
+    from .land_context import mapbiomas_history_trajectory
+
+    obs = store.observations()
+    if force:
+        todo = obs.copy()
+    else:
+        missing = set(store.missing(layer))
+        todo = obs[obs["observation_id"].isin(missing)].copy()
+    if biome and "biome" in todo.columns:
+        todo = todo[todo["biome"].astype(str).str.contains(biome, case=False, na=False)]
+    year = None
+    if "reference_date" in todo.columns:
+        year = pd.to_datetime(todo["reference_date"], errors="coerce").dt.year
+    if "year" in todo.columns:
+        numeric_year = pd.to_numeric(todo["year"], errors="coerce")
+        year = numeric_year if year is None else year.fillna(numeric_year)
+    if year is None:
+        raise ValueError("observacoes sem reference_date/year")
+    todo = todo.assign(year=year).dropna(subset=["year", "lon", "lat"])
+    if limit:
+        todo = todo.head(limit)
+
+    summary: dict[str, Any] = {
+        "todo": int(len(todo)), "start_year": int(start_year), "ok": 0,
+    }
+    if not len(todo):
+        summary.update({"status": store.status()})
+        return summary
+
+    frames: list[pd.DataFrame] = []
+    for obs_year, group in todo.groupby("year"):
+        values = mapbiomas_history_trajectory(
+            mapbiomas_dir,
+            group["lon"].to_numpy(float),
+            group["lat"].to_numpy(float),
+            int(obs_year),
+            start_year=start_year,
+        )
+        frame = pd.DataFrame(values)
+        frame.insert(0, "observation_id", group["observation_id"].to_numpy())
+        frames.append(frame)
+    out = pd.concat(frames, ignore_index=True)
+    rows = store.upsert_layer(
+        layer, out, version=f"mapbiomas-col11-history-{start_year}",
+        params={"source": "MapBiomas Coleção 11", "start_year": int(start_year),
+                "history_end": "parcel_year-1", "causal": True},
+    )
+    summary.update({
+        "ok": int(len(out)),
+        "layer_rows": int(rows),
+        "years": todo["year"].astype(int).value_counts().sort_index().to_dict(),
+        "status": store.status(),
+    })
+    return summary

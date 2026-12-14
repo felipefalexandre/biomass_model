@@ -2,7 +2,7 @@
 
 **Atualizado:** 2026-12-14 - **Ultimo commit:** consulte git log -1 - **Branch:** main
 **Repo:** https://github.com/felipefalexandre/biomass_model · **Clone local:** ajuste ao seu caminho
-**Testes:** `python -m pytest` → 191 passed (2026-12-14).
+**Testes:** `python -m pytest` → 197 passed (2026-12-14).
 
 Leia este arquivo antes de qualquer ação. Ele resume o que foi feito, onde estão os dados, o
 que está validado e qual é o próximo passo. Não reinicie o projeto nem sobrescreva resultados.
@@ -1047,3 +1047,29 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **Próximo:** decidir em ADR a regra temporal e o alvo AGB total/máscara de vegetação;
   calibrar componente não lenhoso; avaliar trajetória causal e buffer de classe;
   validação externa independente. Detalhes: `docs/122`.
+
+### 11.56 ADR-0038, trajetória MapBiomas, buffer e sensibilidade não lenhosa
+
+- **ADR-0038** criado (`ADR/0038-regra-temporal-vegetacao-agb-total.md`; índice em
+  `ADR/README.md` e `docs/26`): AGB total de primeira ordem; máscara = todas as classes de
+  vegetação explícitas; regra temporal causal (treino canônico sem S2 futuro; histórico
+  MapBiomas até t−1; futuro só diagnóstico). Substitui parcialmente ADR-0010 e ADR-0035.
+- **Trajetória causal (`mb_traj`):** `src/biomass_model/land_context.py` +
+  `feature_prep.build_mb_traj_layer` + CLI **`features-mbtraj`**; 10 novas features
+  (`mb_forest_frac`, `mb_savanna_frac`, `mb_pasture_frac`, `mb_natural_frac`,
+  `mb_vegetation_frac`, `mb_domain_frac`, `mb_class_tm1/2/3/5`), janela 2007..ano-1,
+  paridade em `inference/map.py::_mb_history`. Layer com **7.018** observações; cobertura
+  total nas 611 com features; `ready.csv` = 7.475 × 113.
+- **Challenger `mb_traj` (strict, mesmas 517 IFN + 9 Maracá):** sem ganho agregado —
+  amazon_baseline CV 0,251→0,250 (Maracá R² −1,79→−1,84); amazon_maraca 0,272→0,273
+  (Maracá R² 0,42→0,38); cerrado 0,160→0,157 (`mb_class_tm5` #3 no ranking e melhora em
+  classes 4/11/12/21, piora 3/39). Não promovido.
+- **Buffer ponto × ~1 km** (`tools/audit_class_buffer.py`; 611 parcelas): maioria igual ao
+  ponto em 450/611 (**73,6%**); divergência **161 (26,4%)** (Cerrado 117, Amazônia 44);
+  baixa confiança **203 (33,2%)**; 5 das 7 classes 33 (água) têm maioria florestal/savânica.
+  **Achado:** classe **20** (cana) aparece em buffer e falta no crosswalk/`vegetation_mask`
+  — precisa decisão. Artifatos em `data/processed/class_buffer_audit/`.
+- **Sensibilidade não lenhosa (low/central/high, strict):** CV R² varia ≤0,02; Maracá R²
+  0,42–0,43; estável. `tools/train_biome_models.py` agora preserva colunas de faixa/metadados
+  no `_select`. Componente segue não calibrado.
+- Testes: **197 passed** (6 novos em `tests/test_land_context.py`). Detalhes: `docs/123`.

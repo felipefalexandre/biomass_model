@@ -140,7 +140,8 @@ def _block_mean(arr: np.ndarray, nb: int, block: int) -> np.ndarray:
 
 
 def _mb_history(mapbiomas_dir: Path, lon: np.ndarray, lat: np.ndarray,
-                start: int = 2007, end: int = 2018) -> dict[str, np.ndarray]:
+                start: int = 2007, end: int = 2018, *,
+                current_year: int | None = None) -> dict[str, np.ndarray]:
     if end < start:
         end = start
     years = list(range(start, end + 1))
@@ -160,6 +161,15 @@ def _mb_history(mapbiomas_dir: Path, lon: np.ndarray, lat: np.ndarray,
         "mb_years_since_change": since.astype("float32"),
         "mb_history_years": np.full(series.shape[1], float(len(years)), dtype="float32"),
     }
+    # Paridade treino<->mapa para a trajetoria causal MapBiomas (layer mb_traj).
+    from ..land_context import history_trajectory_features
+
+    traj = history_trajectory_features(
+        series.astype("float64"), years,
+        int(current_year) if current_year is not None else end + 1,
+    )
+    for key, value in traj.items():
+        out[key] = value.astype("float32")
     return out
 
 
@@ -213,7 +223,7 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
         cells = pd.concat([cells, merge_features_for_points(
             merge_nc, lon, lat, year, causal_years=merge_causal_years)], axis=1)
     for k, v in _mb_history(Path(mapbiomas_dir), lon, lat, start=2007,
-                            end=year - 1).items():
+                            end=year - 1, current_year=year).items():
         cells[k] = v
     cells["mapbiomas_class"] = mapbiomas_class(mapbiomas_dir, year, lon, lat)
     cells["mb_class_prev"] = _mapbiomas_class_optional(mapbiomas_dir, year - 1, lon, lat)
@@ -408,7 +418,7 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
         cells = pd.concat([cells, merge_features_for_points(
             merge_nc, lon, lat, year, causal_years=merge_causal_years)], axis=1)
     for k, v in _mb_history(Path(mapbiomas_dir), lon, lat, start=2007,
-                            end=year - 1).items():
+                            end=year - 1, current_year=year).items():
         cells[k] = v
     cells["mapbiomas_class"] = mapbiomas_class(mapbiomas_dir, year, lon, lat)
     cells["mb_class_prev"] = _mapbiomas_class_optional(mapbiomas_dir, year - 1, lon, lat)

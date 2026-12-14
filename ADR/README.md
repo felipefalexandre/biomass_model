@@ -23,7 +23,7 @@ canônico. Qualquer mudança de decisão deve:
 | [0007](0007-carbono-modulo.md) | Carbono e CO₂e em módulo separado | aceito |
 | [0008](0008-janelas-cog.md) | Janelas e COG | aceito |
 | [0009](0009-mascara-dominio.md) | Máscara de elegibilidade como domínio | substituído por ADR-0010 |
-| [0010](0010-dominio-classes-3-4.md) | Domínio = classes brutas 3 e 4 do MapBiomas | aceito |
+| [0010](0010-dominio-classes-3-4.md) | Domínio = classes brutas 3 e 4 do MapBiomas | substituído parcialmente por ADR-0038 |
 | [0011](0011-bgb-modelo-independente.md) | BGB como modelo separado, não derivado da AGB | aceito |
 | [0012](0012-filtro-qualidade-gedi.md) | Filtro de qualidade do GEDI L4A | aceito |
 | [0013](0013-grade-e-amostragem.md) | Grade de modelagem e amostragem | aceito |
@@ -48,6 +48,7 @@ canônico. Qualquer mudança de decisão deve:
 | [0032](0032-ingestao-canonica-inventarios.md) | Ingestão canônica de inventários | aceito |
 | [0033](0033-champion-challenger.md) | Registro de modelos e champion/challenger | aceito |
 | [0034](0034-evolucao-incremental.md) | Evolução incremental do repositório (sem big-bang) | aceito |
-| [0035](0035-dominio-vegetacao-estavel.md) | Domínio: vegetação nativa estável; degradação mascarada por NDFI | substituído parcialmente por ADR-0036 |
+| [0035](0035-dominio-vegetacao-estavel.md) | Domínio: vegetação nativa estável; degradação mascarada por NDFI | substituído parcialmente por ADR-0036 e ADR-0038 |
 | [0036](0036-estimativa-degradacao-temporal.md) | AGB degradada experimental (NDFI + trajetória temporal) | aceito (experimental) |
 | [0037](0037-chuva-merge-era5-demais-variaveis.md) | Chuva do MERGE/CPTEC; ERA5 para as demais variáveis | aceito |
+| [0038](0038-regra-temporal-vegetacao-agb-total.md) | Regra temporal causal, máscara de vegetação e alvo AGB total | aceito |

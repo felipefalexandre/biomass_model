@@ -1,6 +1,6 @@
 # ADR-0010 — Domínio = classes brutas 3 e 4 do MapBiomas (Coleção 11)
 
-**Status:** aceito
+**Status:** aceito; **substituído parcialmente por ADR-0038** (máscara de vegetação)
 **Data:** 2026-11-17
 **Substitui:** ADR-0009
 
