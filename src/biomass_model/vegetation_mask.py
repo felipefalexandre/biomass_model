@@ -1,11 +1,13 @@
 """Classes MapBiomas e máscara de vegetação do produto.
 
-Escopo decidido em 2026-12-11: o produto cobre **todas as classes de vegetação**
-(naturais, pastagem e agricultura em geral) e exclui água, área urbanizada,
-mineração, solo exposto e demais classes não vegetadas.
+Escopo decidido em 2026-12-11 (ADR-0038, docs/120–123): o produto cobre **todas
+as classes de vegetação** (naturais, pastagem e agricultura em geral) e exclui
+água, área urbanizada, mineração, solo exposto e demais classes não vegetadas.
 
-Os códigos seguem a Coleção 11 do MapBiomas. A lista é explícita para permitir
-auditoria; códigos desconhecidos não entram na máscara e podem ser reportados.
+Os códigos seguem a **Coleção 11** do MapBiomas (legenda oficial em
+`data/reference/mapbiomas/legend_code_mapbiomas_brazil_collection_11.csv`). A
+lista é explícita para permitir auditoria; códigos desconhecidos não entram na
+máscara e podem ser reportados (`group_table`).
 """
 
 from __future__ import annotations
@@ -14,16 +16,16 @@ from typing import Iterable
 
 import numpy as np
 
-#: Vegetação natural.
-NATURAL_CLASSES = frozenset({3, 4, 5, 6, 11, 12, 32, 49, 50})
+#: Vegetação natural (inclui as classes novas da Coleção 11: 7, 77 e 84).
+NATURAL_CLASSES = frozenset({3, 4, 5, 6, 7, 11, 12, 32, 49, 50, 77, 84})
 #: Pastagem (natural ou plantada, conforme MapBiomas).
 PASTURE_CLASSES = frozenset({15})
-#: Agricultura em geral (silvicultura, lavouras temporárias e perenes).
-AGRICULTURE_CLASSES = frozenset({9, 39, 40, 41, 46, 47, 48})
+#: Agricultura em geral (silvicultura, lavouras temporárias e perenes, cana, algodão, dendê).
+AGRICULTURE_CLASSES = frozenset({9, 20, 35, 39, 40, 41, 46, 47, 48, 62})
 #: Mosaico de usos (agropecuária não discriminada).
 MOSAIC_CLASSES = frozenset({21})
 #: Classes explicitamente fora do produto.
-EXCLUDED_CLASSES = frozenset({24, 25, 29, 30, 33, 34})
+EXCLUDED_CLASSES = frozenset({23, 24, 25, 29, 30, 31, 33, 34, 75, 91})
 
 #: União usada na máscara de vegetação.
 VEGETATION_CLASSES = frozenset(
@@ -34,21 +36,27 @@ VEGETATION_CLASSES = frozenset(
 CLASS_GROUP = {
     3: "forest",
     6: "forest",
+    49: "forest",
     5: "mangrove",
     4: "savanna",
+    7: "savanna",
     12: "grassland",
     32: "grassland",
-    11: "wetland",
-    49: "forest",
     50: "grassland",
+    77: "grassland",
+    11: "wetland",
+    84: "wetland",
     15: "pasture",
     9: "agriculture",
+    20: "agriculture",
+    35: "agriculture",
     39: "agriculture",
     40: "agriculture",
     41: "agriculture",
     46: "agriculture",
     47: "agriculture",
     48: "agriculture",
+    62: "agriculture",
     21: "mosaic",
 }
 
@@ -57,18 +65,23 @@ CLASS_NAME = {
     4: "Formação Savânica",
     5: "Mangue",
     6: "Floresta Alagável",
+    7: "Savana Alagada (beta)",
     9: "Silvicultura",
     11: "Campo Alagado e Área Pantanosa",
     12: "Formação Campestre",
     15: "Pastagem",
-    21: "Mosaico de Usos",
+    20: "Cana",
+    21: "Mosaico de usos",
+    23: "Praia, Duna e Areal",
     24: "Área Urbanizada",
-    25: "Outra Área Não Vegetada",
+    25: "Outras Áreas não Vegetadas",
     29: "Afloramento Rochoso",
     30: "Mineração",
+    31: "Aquicultura",
     32: "Apicum",
     33: "Rio, Lago e Oceano",
     34: "Glaciar",
+    35: "Dendê",
     39: "Soja",
     40: "Arroz",
     41: "Outras Lavouras Temporárias",
@@ -76,7 +89,12 @@ CLASS_NAME = {
     47: "Citrus",
     48: "Outras Lavouras Perenes",
     49: "Restinga Arbórea",
-    50: "Restinga Herbácea",
+    50: "Restinga Herbácea ou Arbustiva",
+    62: "Algodão (beta)",
+    75: "Usina Fotovoltaica",
+    77: "Formação Herbáceo Arbustiva",
+    84: "Marismas (beta)",
+    91: "Parque eólico (beta)",
 }
 
 

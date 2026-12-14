@@ -300,6 +300,22 @@ def _cmd_features_mbtraj(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_features_classqc(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from .feature_prep import build_class_qc_layer
+    from .feature_store import FeatureStore
+
+    store = FeatureStore(Path(args.root) / args.area)
+    result = build_class_qc_layer(
+        store, args.mapbiomas_dir, half_m=args.half_m, force=args.force,
+        biome=args.biome, limit=args.limit,
+        only_with_layer=args.only_with_layer,
+    )
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_ifn_enrich(args: argparse.Namespace) -> int:
     from .enrich_ifn import build_ifn_enrichment
 
@@ -1160,6 +1176,20 @@ def build_parser() -> argparse.ArgumentParser:
     fmt.add_argument("--limit", type=int, default=None)
     fmt.add_argument("--force", action="store_true")
     fmt.set_defaults(func=_cmd_features_mbtraj)
+
+    fqc = sub.add_parser(
+        "features-classqc",
+        help="constroi o layer class_qc (classe no ponto x buffer MapBiomas)")
+    fqc.add_argument("--area", required=True)
+    fqc.add_argument("--root", default="data/processed/feature_store")
+    fqc.add_argument("--mapbiomas-dir", required=True)
+    fqc.add_argument("--half-m", type=float, default=500.0)
+    fqc.add_argument("--biome", default=None)
+    fqc.add_argument("--limit", type=int, default=None)
+    fqc.add_argument("--only-with-layer", default=None,
+                     help="restringe a observacoes presentes em outra camada (ex.: static)")
+    fqc.add_argument("--force", action="store_true")
+    fqc.set_defaults(func=_cmd_features_classqc)
 
     ien = sub.add_parser(
         "ifn-enrich",

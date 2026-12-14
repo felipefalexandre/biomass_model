@@ -83,6 +83,8 @@ vegetada, 1 outra):
   não está em `CLASS_NAME`/`VEGETATION_CLASSES` (`vegetation_mask.py`); hoje fica fora da
   máscara como "desconhecida". Precisa de decisão explícita (provavelmente agricultura) e
   atualização do crosswalk/`vegetation_mask` — não alterada aqui.
+  **Atualização (2026-12-14, `docs/124`):** revisada contra a legenda oficial da Coleção 11;
+  classe 20 e demais classes novas (7, 35, 62, 77, 84; excluídas 23, 31, 75, 91) incorporadas.
 - Recomendação: usar `low_confidence` como flag QC (ex.: relatório por estrato, eventual
   exclusão/estratificação em sensibilidade), sem substituir automaticamente a classe do ponto
   por maioria de buffer (exigiria paridade treino↔mapa e validação espacial).

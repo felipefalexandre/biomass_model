@@ -3,7 +3,7 @@ import pandas as pd
 import rasterio
 from rasterio.transform import from_origin
 
-from biomass_model.feature_prep import build_mb_traj_layer
+from biomass_model.feature_prep import build_class_qc_layer, build_mb_traj_layer
 from biomass_model.feature_store import FeatureStore
 from biomass_model.inference.map import _mb_history
 from biomass_model.land_context import (
@@ -120,6 +120,31 @@ def test_build_mb_traj_layer_uses_parcel_year_and_is_idempotent(tmp_path):
     assert layer.loc["a", "mb_pasture_frac"] == 1 / 6
 
     res2 = build_mb_traj_layer(store, mb, start_year=2007)
+    assert res2["todo"] == 0
+
+
+def test_build_class_qc_layer_flags_and_is_idempotent(tmp_path):
+    grid = np.full((5, 5), 15, dtype="uint8")
+    grid[2, 2] = 3
+    mb = _mapbiomas_dir(tmp_path, {2013: grid})
+    store = FeatureStore(tmp_path / "area")
+    store.register_observations(pd.DataFrame({
+        "observation_id": ["a"], "lon": [-49.975], "lat": [-9.925],
+        "reference_date": ["2013-05-01"], "year": [2013],
+    }))
+    store.upsert_layer("static", pd.DataFrame({
+        "observation_id": ["a"], "s2_ndvi": [0.5],
+    }), version="test")
+
+    res = build_class_qc_layer(store, mb, half_m=500, only_with_layer="static")
+    assert res["ok"] == 1
+    layer = store.read_layer("class_qc").set_index("observation_id")
+    assert layer.loc["a", "qc_point_class"] == 3
+    assert layer.loc["a", "qc_majority_class"] == 15
+    assert bool(layer.loc["a", "qc_low_confidence"]) is True
+    assert layer.loc["a", "qc_pasture_frac"] == 8 / 9
+
+    res2 = build_class_qc_layer(store, mb, half_m=500, only_with_layer="static")
     assert res2["todo"] == 0
 
 

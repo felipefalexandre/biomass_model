@@ -2,7 +2,7 @@
 
 **Atualizado:** 2026-12-14 - **Ultimo commit:** consulte git log -1 - **Branch:** main
 **Repo:** https://github.com/felipefalexandre/biomass_model · **Clone local:** ajuste ao seu caminho
-**Testes:** `python -m pytest` → 197 passed (2026-12-14).
+**Testes:** `python -m pytest` → 199 passed (2026-12-14).
 
 Leia este arquivo antes de qualquer ação. Ele resume o que foi feito, onde estão os dados, o
 que está validado e qual é o próximo passo. Não reinicie o projeto nem sobrescreva resultados.
@@ -1073,3 +1073,26 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   0,42–0,43; estável. `tools/train_biome_models.py` agora preserva colunas de faixa/metadados
   no `_select`. Componente segue não calibrado.
 - Testes: **197 passed** (6 novos em `tests/test_land_context.py`). Detalhes: `docs/123`.
+
+### 11.57 Crosswalk Col. 11, QC de classe persistente e classes recentes categóricas
+
+- **Crosswalk oficial:** legenda Col. 11 salva em
+  `data/reference/mapbiomas/legend_code_mapbiomas_brazil_collection_11.csv`;
+  `vegetation_mask.py` atualizado: naturais +7/77/84; agricultura +20/35/62; excluídas
+  +23/31/75/91; nomes oficiais. 611 pontos de treino inalterados.
+- **Layer `class_qc`** (`features-classqc`; `build_class_qc_layer`): 611 linhas com
+  `qc_low_confidence` (203/611 = 33,2%) e frações de buffer; prefixo `qc_` não entra no
+  modelo. Em `strict`, baixa confiança em 33/154 Amazônia e 148/363 Cerrado; Maracá 0/9.
+  Erro OOF é pior no estrato de baixa confiança (R² 0,09 Amazon baseline vs 0,24 nos
+  confiantes; viés +14 vs +4). **Excluir** low-confidence piora o retreino (`strict_clean`
+  336 IFN: CV Amazon 0,209, Maracá R² 0,24; Cerrado CV 0,119) → usar como flag/report,
+  não descartar. `ready.csv` = 7.475 × 129.
+- **Classes recentes one-hot:** substituir `mb_class_tm1/2/3/5` por 28 indicadores de grupo
+  não traz ganho consistente (Amazon CV 0,277 mas Maracá R² 0,386 vs 0,42 na base; Cerrado
+  0,160). Não promovido.
+- **Calibração não lenhosa (lacuna):** nenhuma fonte atual mede herbáceo/rasteiro; manter
+  defaults + faixa low/central/high e buscar novos dados de clipagem/serrapilheira.
+- **G2 externo:** PLOS/CEDA/FN são pré-2017 (sem S2 no Earth Search); PAR é degradado;
+  Maracá é holdout interno; ORNL moderno/RAINFOR têm lacunas. Nenhuma validação G2 nova
+  executada; caminhos em `docs/124` §5.
+- Testes: **199 passed**. Detalhes: `docs/124`.

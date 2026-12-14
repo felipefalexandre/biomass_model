@@ -79,3 +79,11 @@ usadas nos treinos e no pipeline operacional.
 `tests/test_vegetation_mask.py`; `src/biomass_model/vegetation_mask.py`,
 `src/biomass_model/agb_total.py`, `src/biomass_model/land_context.py`,
 `src/biomass_model/feature_prep.py`, `src/biomass_model/inference/map.py`.
+
+## Adendo (2026-12-14, docs/124)
+
+Lista de classes revisada contra a legenda oficial da Coleção 11
+(`data/reference/mapbiomas/legend_code_mapbiomas_brazil_collection_11.csv`): naturais
+acrescentadas 7, 77 e 84; agricultura acrescentada 20 (Cana), 35 (Dendê) e 62 (Algodão
+beta); excluídas explícitas acrescentadas 23, 31, 75 e 91. Flag de baixa confiança da
+classe persistida na camada `class_qc` (prefixo `qc_`, fora do modelo).

@@ -14,6 +14,19 @@ def test_vegetation_mask_includes_natural_pasture_agriculture():
     assert mask.tolist() == [True] * 9 + [False] * 4
 
 
+def test_vegetation_mask_collection_11_crosswalk():
+    # classes novas/atualizadas da Coleção 11 (legenda oficial)
+    for code in (7, 20, 31, 35, 62, 77, 84, 23, 75, 91):
+        assert is_vegetation(code) == (code in {7, 20, 35, 62, 77, 84})
+    assert class_name(20) == "Cana"
+    assert class_group(20) == "agriculture"
+    assert class_group(62) == "agriculture"
+    assert class_group(77) == "grassland"
+    assert class_group(84) == "wetland"
+    assert class_group(7) == "savanna"
+    assert class_name(77) == "Formação Herbáceo Arbustiva"
+
+
 def test_class_groups_and_names():
     assert class_group(3) == "forest"
     assert class_group(4) == "savanna"

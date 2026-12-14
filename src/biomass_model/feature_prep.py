@@ -590,3 +590,99 @@ def build_mb_traj_layer(
         "status": store.status(),
     })
     return summary
+
+
+def build_class_qc_layer(
+    store: FeatureStore,
+    mapbiomas_dir: str | Path,
+    *,
+    half_m: float = 500.0,
+    force: bool = False,
+    biome: str | None = None,
+    limit: int | None = None,
+    only_with_layer: str | None = None,
+    layer: str = "class_qc",
+) -> dict[str, Any]:
+    """Constroi o layer ``class_qc`` (classe no ponto x buffer MapBiomas).
+
+    Persiste o flag ``qc_low_confidence`` (divergência da maioria do buffer,
+    maioria < 50% ou válidos < 50%) e as frações por grupo. As colunas usam o
+    prefixo ``qc_`` (fora dos prefixos de feature: não entram no modelo).
+    Idempotente via ``store.missing(layer)`` (docs/123/124).
+    """
+    from .features import mapbiomas_class
+    from .land_context import mapbiomas_buffer_composition
+    from .vegetation_mask import is_vegetation
+
+    obs = store.observations()
+    if force:
+        todo = obs.copy()
+    else:
+        missing = set(store.missing(layer))
+        todo = obs[obs["observation_id"].isin(missing)].copy()
+    if only_with_layer:
+        present = set(store.read_layer(only_with_layer)["observation_id"])
+        todo = todo[todo["observation_id"].isin(present)].copy()
+    if biome and "biome" in todo.columns:
+        todo = todo[todo["biome"].astype(str).str.contains(biome, case=False, na=False)]
+    year = None
+    if "reference_date" in todo.columns:
+        year = pd.to_datetime(todo["reference_date"], errors="coerce").dt.year
+    if "year" in todo.columns:
+        numeric_year = pd.to_numeric(todo["year"], errors="coerce")
+        year = numeric_year if year is None else year.fillna(numeric_year)
+    if year is None:
+        raise ValueError("observacoes sem reference_date/year")
+    todo = todo.assign(year=year).dropna(subset=["year", "lon", "lat"])
+    if limit:
+        todo = todo.head(limit)
+
+    summary: dict[str, Any] = {
+        "todo": int(len(todo)), "half_m": float(half_m), "ok": 0,
+    }
+    if not len(todo):
+        summary.update({"status": store.status()})
+        return summary
+
+    frames: list[pd.DataFrame] = []
+    for obs_year, group in todo.groupby("year"):
+        lon = group["lon"].to_numpy(float)
+        lat = group["lat"].to_numpy(float)
+        comp = mapbiomas_buffer_composition(
+            mapbiomas_dir, int(obs_year), lon, lat, half_m=half_m)
+        point_class = pd.to_numeric(
+            mapbiomas_class(mapbiomas_dir, int(obs_year), lon, lat), errors="coerce")
+        frame = pd.DataFrame({"observation_id": group["observation_id"].to_numpy()})
+        frame["qc_year"] = int(obs_year)
+        frame["qc_point_class"] = point_class
+        frame["qc_majority_class"] = comp["buf_majority_class"].to_numpy()
+        frame["qc_majority_frac"] = comp["buf_majority_frac"].to_numpy()
+        frame["qc_valid_frac"] = comp["buf_valid_frac"].to_numpy()
+        for name in ("forest", "savanna", "pasture", "agriculture",
+                     "mosaic", "natural", "vegetation"):
+            frame[f"qc_{name}_frac"] = comp[f"buf_{name}_frac"].to_numpy()
+        frame["qc_point_is_vegetation"] = frame["qc_point_class"].map(is_vegetation)
+        frame["qc_majority_is_vegetation"] = frame["qc_majority_class"].map(is_vegetation)
+        frame["qc_majority_matches_point"] = (
+            frame["qc_majority_class"] == frame["qc_point_class"])
+        frame["qc_low_confidence"] = (
+            (~frame["qc_majority_matches_point"])
+            | (frame["qc_majority_frac"] < 0.5)
+            | (frame["qc_valid_frac"] < 0.5)
+        )
+        frames.append(frame)
+    out = pd.concat(frames, ignore_index=True)
+    rows = store.upsert_layer(
+        layer, out, version=f"mapbiomas-buffer-{int(round(half_m))}m-v1",
+        params={"source": "MapBiomas Coleção 11", "half_m": float(half_m),
+                "year_source": "reference_date/year (parcela)"},
+    )
+    summary.update({
+        "ok": int(len(out)),
+        "layer_rows": int(rows),
+        "low_confidence": int(out["qc_low_confidence"].sum()),
+        "low_confidence_frac": float(out["qc_low_confidence"].mean()),
+        "years": todo["year"].astype(int).value_counts().sort_index().to_dict(),
+        "status": store.status(),
+    })
+    return summary
