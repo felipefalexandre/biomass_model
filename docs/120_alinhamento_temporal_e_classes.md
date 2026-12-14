@@ -48,6 +48,11 @@ Com `history_end = used_year - 1`, as 73 parcelas acima tiveram 1–3 anos de hi
 **posteriores à medição**, contaminando `mb_changes`, `mb_years_since_change`,
 `mb_forest_years` e `mb_savanna_years`.
 
+> **Correção (2026-12-14, ver `docs/122` §1):** `_mapbiomas_features` já aplicava
+> `end = min(history_end, year - 1)` desde o commit inicial, então o histórico **não**
+> incluía anos futuros. A contaminação temporal real era apenas o S2 de ano futuro. A
+> comparação antes/depois da re-extração confirma features `mb_*` idênticas.
+
 ### 2.4 Transições reais: classe no ano da parcela × classe em 2024
 
 | Classe no ano | Permanece | Vira 15 (pastagem) | Outras |

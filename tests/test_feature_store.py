@@ -78,6 +78,22 @@ def test_register_observations_drops_features(tmp_path):
     assert "agb_mg_ha" in store.observations().columns
 
 
+def test_export_derives_feature_year_offset(tmp_path):
+    store = FeatureStore(tmp_path / "area")
+    frame = _obs()
+    frame["year"] = [2015, 2018]
+    store.register_observations(frame)
+    static = pd.DataFrame({
+        "observation_id": ["a", "b"],
+        "s2_ndvi": [0.5, 0.6],
+        "feature_year": [2017.0, 2018.0],
+    })
+    store.upsert_layer("static", static, version="1")
+    out = store.export().set_index("observation_id")
+    assert out.loc["a", "feature_year_offset"] == 2.0
+    assert out.loc["b", "feature_year_offset"] == 0.0
+
+
 def test_export_drops_feature_na(tmp_path):
     store = FeatureStore(tmp_path / "area")
     store.register_observations(_obs())

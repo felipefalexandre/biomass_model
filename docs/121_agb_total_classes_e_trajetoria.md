@@ -6,6 +6,9 @@ A harmonização para AGB total é uma **primeira ordem**, explícita e configur
 calibração local. A re-extração temporal das 73 parcelas afetadas ainda estava em andamento
 quando este documento foi escrito.
 
+> **Atualização (2026-12-14):** a re-extração temporal foi fechada e o treino repetido com
+> dados corrigidos, incluindo o cenário `strict` sem S2 futuro; ver `docs/122`.
+
 ## 1. Máscara de vegetação
 
 `src/biomass_model/vegetation_mask.py` centraliza os códigos da Coleção 11:

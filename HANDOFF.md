@@ -1,8 +1,8 @@
 # HANDOFF — estado do projeto e como retomar
 
-**Atualizado:** 2026-11-24 - **Ultimo commit:** consulte git log -1 - **Branch:** main
+**Atualizado:** 2026-12-14 - **Ultimo commit:** consulte git log -1 - **Branch:** main
 **Repo:** https://github.com/felipefalexandre/biomass_model · **Clone local:** ajuste ao seu caminho
-**Testes:** `python -m pytest` → 174 passed (2026-12-10).
+**Testes:** `python -m pytest` → 191 passed (2026-12-14).
 
 Leia este arquivo antes de qualquer ação. Ele resume o que foi feito, onde estão os dados, o
 que está validado e qual é o próximo passo. Não reinicie o projeto nem sobrescreva resultados.
@@ -1018,3 +1018,32 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **Re-extração temporal** das 73 parcelas em andamento; ao fechar, repetir
   harmonização/treino com os dados corrigidos. Detalhes: `docs/121`; testes: **190 passed**
   (novos: máscara, AGB total, trajetória e por classe).
+
+### 11.55 Retomada 2026-12-14: fechamento temporal e AGB total (strict)
+
+- **Re-extração fechada:** 66/73 parcelas reprocessadas tinham `feature_year_offset`; as 7
+  restantes (interrompidas por timeout) já tinham features idênticas ao recálculo (mesmo S2
+  2017, mesmo histórico), e o offset foi derivado de `feature_year - year` e gravado no
+  layer `static`. `FeatureStore.export` agora deriva o offset quando ausente (teste novo;
+  **191 passed**). `ready.csv` reexportado: 7.475 linhas, 103 colunas, 611 com
+  `feature_year`; offsets: −1:2, 0:536, +1:4, +2:52, +3:17.
+- **Correção de `docs/120`:** `_mapbiomas_features` já fazia `min(history_end, year - 1)`
+  desde o commit inicial; o histórico nunca incluiu anos futuros. A única contaminação era
+  o S2 futuro (73 parcelas: 72 Amazônia + 1 Cerrado).
+- **Limite da fonte S2:** o STAC `earth-search` v1 (`sentinel-2-l2a` e outras coleções) não
+  retorna cenas antes de 2017 nos tiles amazônicos testados (primeira cena 2017-01-03).
+  O fallback passado-primeiro não consegue S2 anterior para 2014–2016; é preciso outra
+  fonte (Landsat/outro acervo) ou excluir as parcelas.
+- **Retreino AGB total** (`tools/harmonize_agb_total.py` → 590 IFN + 9 Maracá; cenário
+  `strict` com `feature_year_offset <= 0` → 517 IFN):
+  - `all`: amazon_baseline CV 0,211/RMSD 81,9; amazon_maraca CV 0,211/RMSD 85,7, Maracá
+    viés +15,5/RMSD 49,6/R² 0,23; cerrado CV 0,168 (reproduz `total_smoke`).
+  - `strict`: amazon_baseline n=151 CV 0,251/RMSD 84,1, Maracá R² −1,79; amazon_maraca
+    n=157 CV 0,272/RMSD 87,7, Maracá viés +15,6/RMSD 43,0/R² 0,42; cerrado n=361 CV 0,160.
+  - O ganho do `strict` coincide com a remoção de 72 parcelas amazônicas (55 classe 15,
+    13 classe 3), então não isola o vazamento; `strict` é o desenho temporalmente
+    defensável. Por classe segue fraco; nada promovido.
+- Artefatos locais: `data/processed/features/train_611_temporal/{total,total_strict,models_all,models_strict}/`.
+- **Próximo:** decidir em ADR a regra temporal e o alvo AGB total/máscara de vegetação;
+  calibrar componente não lenhoso; avaliar trajetória causal e buffer de classe;
+  validação externa independente. Detalhes: `docs/122`.

@@ -114,6 +114,22 @@ class FeatureStore:
         from .spectral_indices import add_spectral_indices
 
         out = add_spectral_indices(out, prefix="s2")
+        # QC temporal: offset do ano do S2 em relacao ao ano da parcela. Camadas antigas
+        # nao gravaram a coluna; ela e derivavel quando feature_year existe (docs/122).
+        if "feature_year" in out.columns:
+            year = None
+            if "year" in out.columns:
+                year = pd.to_numeric(out["year"], errors="coerce")
+            if "reference_date" in out.columns:
+                ref = pd.to_datetime(out["reference_date"], errors="coerce").dt.year
+                year = ref if year is None else year.fillna(ref)
+            if year is not None:
+                derived = pd.to_numeric(out["feature_year"], errors="coerce") - year
+                if "feature_year_offset" in out.columns:
+                    current = pd.to_numeric(out["feature_year_offset"], errors="coerce")
+                    out["feature_year_offset"] = current.fillna(derived)
+                else:
+                    out["feature_year_offset"] = derived
         return out
 
     def status(self) -> dict:
