@@ -2,7 +2,7 @@
 
 **Atualizado:** 2026-12-14 - **Ultimo commit:** consulte git log -1 - **Branch:** main
 **Repo:** https://github.com/felipefalexandre/biomass_model · **Clone local:** ajuste ao seu caminho
-**Testes:** `python -m pytest` → 199 passed (2026-12-14).
+**Testes:** `python -m pytest` → 202 passed (2026-12-14).
 
 Leia este arquivo antes de qualquer ação. Ele resume o que foi feito, onde estão os dados, o
 que está validado e qual é o próximo passo. Não reinicie o projeto nem sobrescreva resultados.
@@ -1096,3 +1096,46 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   Maracá é holdout interno; ORNL moderno/RAINFOR têm lacunas. Nenhuma validação G2 nova
   executada; caminhos em `docs/124` §5.
 - Testes: **199 passed**. Detalhes: `docs/124`.
+
+### 11.58 Auditoria RAINFOR/ORNL, linha congelada pré-2017 e proximidade ao treino
+
+- **RAINFOR:** auditoria já existente (`docs/61`, `field-validation`) confirmada e
+  reproduzida em `tools/audit_rainfor.py` →
+  `data/reference/validation/rainfor_audit.json`/`rainfor_plots_audit.csv`: 8.729 árvores,
+  29 parcelas, 6 colunas (`Plot_number, Tree_ID, Tag_No, DBH, Latitude, Longitude`);
+  **sem área, altura, WSD, espécie, condição ou data**; 770 DBH≤0; 7.959 válidas;
+  coordenadas 2 casas (~556 m); OGL. Sem AGB/ha (T3; 9.461,7 Mg totais por DAP). Bloqueio
+  de decisão (§6 docs/125).
+- **ORNL 2009–2018 unificado** (`tools/audit_ornl_inventories.py`; artefatos em
+  `data/reference/validation/ornl_inventory_audit.*`): 31 arquivos, **47 arquivos-ano**,
+  26 sítios, anos 2009–2016 e 2018 (sem 2017). **8 site-anos 2018**; só `AND_A01_2018`
+  tem altura ≥50% (75,5%; 20 parcelas 50×50; recrutas em subparcela 20×50; 621 espécies);
+  demais 2018 com 0% (PAR 14%). Nenhum 2018 tem área explícita no CSV (só JAM 2011 tem
+  `area_sampled`), AGB ou WSD; 8 arquivos pré-2017 têm `AGB`, 13 têm `WSD`. 31 KMZ, 30
+  zips de shapefile; `CAU_A01` falta em `ornl_sites_coords.csv`; `DUC_A01_2016` tem
+  lon/lat dentro das colunas UTM. ORNL segue referência complementar, não validação
+  temporal recente sozinho sem decisão sobre `AND_A01_2018`.
+- **Proximidade ao treino** (`tools/audit_validation_proximity.py`; treino = 517 IFN
+  strict + 6 células Maracá train = 523 pontos; `validation_proximity_summary.json`):
+  **Maracá 6/9 células de `validation_base_all` são de treino (distância 0)**; PLOS
+  30/77 ≤25 km (6 ≤10 km; 1 ≤5 km; mínimo 3,57 km); CEDA min 26,96 km; ORNL moderno
+  min 92,7 km; ORNL histórico min 178 km. No conjunto congelado (104): PLOS 23/50 ≤25 km
+  (4 ≤10 km; 1 ≤5 km), CEDA/FN todos >25 km. Limiar de exclusão ainda é decisão (§6).
+- **Linha congelada Landsat pré-2017** (`src/biomass_model/frozen_validation.py`,
+  `tools/extract_frozen_pre2017.py`): protocolo único mediana ±45 dias, `qa_pixel`,
+  grade 30 m; **104/104 parcelas** extraídas (PLOS 50 [2007–2014], CEDA 23 [2014,
+  polígono], FN 31 [2015, ponto]); 32 features `ls_*` sem NA; features também com terreno,
+  MapBiomas/histórico causal e `mb_traj`. Suporte: CEDA `polygon_mask` (mediana 4 px =
+  0,36 ha; parcela 0,60 ha), PLOS/FN `point_window_3x3` (~0,81 ha). Datas: PLOS data do
+  sítio; FN datas reais 11–20/08/2015 do CSV bruto; CEDA ano 2014 com referência de
+  extração 15/08/2014 (estação seca, premissa declarada). Cópia versionada:
+  `data/reference/validation/frozen_pre2017_*.{csv,json}` (features 104×90; metadados,
+  AGB/regra/incerteza/geometria; 148 KB).
+- **Decisões pedidas (não bloqueiam o código):** (1) limiar de proximidade (sugestão 25 km
+  como principal, sensibilidade 5/10); (2) RAINFOR: buscar metadados de área/altura/WD ou
+  usar premissas alométricas derivadas explícitas; (3) ORNL `AND_A01_2018`: imputar altura
+  faltante (24,5%)/tratar subparcela de recrutas ou excluir; (4) linha Landsat: extrair
+  Landsat do treino e treinar modelo de referência Landsat ou manter congelada para uso
+  futuro.
+- Testes: **202 passed** (novos: `tests/test_frozen_validation.py` e distância em
+  `test_validation_spatial.py`). Detalhes: `docs/125`.

@@ -1,0 +1,64 @@
+{
+  "source": "RAINFOR / NERC EIDC",
+  "doi": "10.5285/63d4b774-4e03-4db2-95ad-dcca18f0d681",
+  "license": "OGL-UK-3.0",
+  "temporal_coverage": "2017-2019",
+  "n_rows": 8729,
+  "columns": [
+    "Plot_number",
+    "Tree_ID",
+    "Tag_No",
+    "DBH",
+    "Latitude",
+    "Longitude"
+  ],
+  "missing_columns": [
+    "area_ha",
+    "condition",
+    "date",
+    "height_m",
+    "species",
+    "wood_density"
+  ],
+  "field_presence": {
+    "plot_id": [
+      "Plot_number"
+    ],
+    "tree_id": [
+      "Tree_ID",
+      "Tag_No"
+    ],
+    "dbh": [
+      "DBH"
+    ],
+    "coordinate": [
+      "Latitude",
+      "Longitude"
+    ],
+    "height": [],
+    "plot_area": [],
+    "wood_density": [],
+    "species": [],
+    "condition_dead": [],
+    "date": []
+  },
+  "n_plots": 29,
+  "n_dbh_valid": 7959,
+  "n_dbh_zero_or_negative": 770,
+  "dbh_unit_documented": "mm (metadata)",
+  "coord_decimal_places": [
+    2,
+    2
+  ],
+  "coord_accuracy_m_approx": 556.6,
+  "area_available": false,
+  "height_available": false,
+  "wood_density_available": false,
+  "species_available": false,
+  "condition_available": false,
+  "date_per_plot_available": false,
+  "agb_mg_ha_computable": false,
+  "agb_total_mg_existing_equation": 9461.695075096555,
+  "agb_total_note": "AGB_Chave_2005_moist (DAP apenas) por arvore, sem Mg/ha; ver data/processed/field_validation/rainfor_report.json",
+  "plots_out": "data\\processed\\validation_base\\rainfor_plots_audit.csv"
+}

@@ -1,0 +1,26 @@
+{
+  "files": 31,
+  "site_years": 47,
+  "years": [
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2018
+  ],
+  "recent_2017plus_site_years": 8,
+  "recent_2017plus_with_height_ge50pct": 1,
+  "recent_2017plus_with_explicit_area": 0,
+  "files_with_explicit_area_sampled": 2,
+  "files_with_agb_column": 8,
+  "files_with_wsd_column": 13,
+  "files_with_kmz": 31,
+  "files_with_coords_anomaly": [
+    "DUC_A01_2016_Inventory.csv"
+  ],
+  "out": "data\\processed\\validation_base\\ornl_inventory_audit.csv"
+}

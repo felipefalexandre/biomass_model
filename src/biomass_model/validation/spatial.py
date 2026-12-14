@@ -102,6 +102,44 @@ def spatial_cv_folds(
     return folds, mode
 
 
+def nearest_training_distance_km(
+    lon, lat, train_lon, train_lat,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Distância haversine (km) de cada ponto à amostra de treino mais próxima.
+
+    Retorna ``(distancias_km, indices)``; ``indices`` aponta para o array de
+    treino. Útil para sinalizar/excluir parcelas de validação próximas ao treino
+    (ADR-0024, docs/125).
+    """
+    x = np.asarray(lon, dtype="float64")
+    y = np.asarray(lat, dtype="float64")
+    tx = np.asarray(train_lon, dtype="float64")
+    ty = np.asarray(train_lat, dtype="float64")
+    valid = np.isfinite(x) & np.isfinite(y)
+    dist = np.full(len(x), np.nan, dtype="float64")
+    idx = np.full(len(x), -1, dtype="int64")
+    if not len(tx) or not valid.any():
+        return dist, idx
+    ok = np.isfinite(tx) & np.isfinite(ty)
+    tx, ty = tx[ok], ty[ok]
+    t_index = np.flatnonzero(ok)
+    if not len(tx):
+        return dist, idx
+    r_km = 6371.0088
+    lat1 = np.deg2rad(y[valid])[:, None]
+    lon1 = np.deg2rad(x[valid])[:, None]
+    lat2 = np.deg2rad(ty)[None, :]
+    lon2 = np.deg2rad(tx)[None, :]
+    dlat = lat2 - lat1
+    dlon = lon2 - lon1
+    a = np.sin(dlat / 2) ** 2 + np.cos(lat1) * np.cos(lat2) * np.sin(dlon / 2) ** 2
+    d = 2 * r_km * np.arcsin(np.sqrt(np.clip(a, 0.0, 1.0)))
+    j = np.argmin(d, axis=1)
+    dist[valid] = d[np.arange(len(j)), j]
+    idx[valid] = t_index[j]
+    return dist, idx
+
+
 def spatial_block_folds(
     df: pd.DataFrame,
     *,

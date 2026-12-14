@@ -1,7 +1,9 @@
 import numpy as np
 import pandas as pd
 
-from biomass_model.validation.spatial import (assign_spatial_blocks, spatial_block_folds,
+from biomass_model.validation.spatial import (assign_spatial_blocks,
+                                              nearest_training_distance_km,
+                                              spatial_block_folds,
                                               spatial_cv_folds)
 
 
@@ -40,6 +42,17 @@ def test_spatial_cv_folds_full_coverage():
     assert mode == "spatial_block_buffer"
     for fold in folds:
         assert not set(fold["train_idx"]) & set(fold["test_idx"])
+
+
+def test_nearest_training_distance_km():
+    dist, idx = nearest_training_distance_km(
+        [-50.0, -49.0], [-15.0, -15.0],
+        [-50.0, -45.0], [-15.0, -15.0],
+    )
+    assert dist[0] == 0.0
+    assert idx[0] == 0
+    assert 106 < dist[1] < 109
+    assert idx[1] == 0
 
 
 def test_spatial_cv_folds_groups_when_too_many_blocks():

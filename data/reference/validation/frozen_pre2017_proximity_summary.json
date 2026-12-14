@@ -1,0 +1,63 @@
+{
+  "n_validation": 104,
+  "n_training_points": 523,
+  "buffers_km": [
+    1.0,
+    5.0,
+    10.0,
+    25.0
+  ],
+  "distance_km": {
+    "min": 3.56805660855922,
+    "p25": 27.514680053035402,
+    "median": 57.8451285090646,
+    "p75": 156.6616208598063,
+    "max": 225.72565691054268
+  },
+  "by_source": {
+    "CEDA_MANAUS": {
+      "n": 23,
+      "within_1.0km": 0,
+      "within_5.0km": 0,
+      "within_10.0km": 0,
+      "within_25.0km": 0,
+      "min_km": 26.959786269696725,
+      "median_km": 61.30170652004777
+    },
+    "ORNL_MODERN_FN2015": {
+      "n": 31,
+      "within_1.0km": 0,
+      "within_5.0km": 0,
+      "within_10.0km": 0,
+      "within_25.0km": 0,
+      "min_km": 155.55492043763985,
+      "median_km": 209.31871770150968
+    },
+    "PLOS2018": {
+      "n": 50,
+      "within_1.0km": 0,
+      "within_5.0km": 1,
+      "within_10.0km": 4,
+      "within_25.0km": 23,
+      "min_km": 3.56805660855922,
+      "median_km": 27.301628007650883
+    }
+  },
+  "out": "data\\processed\\frozen_pre2017\\frozen_pre2017_proximity.csv",
+  "by_biome": {
+    "Amazônia": 54,
+    "Cerrado": 50
+  },
+  "by_region": {
+    "Feliz Natal-MT": 31,
+    "Manaus-AM": 23,
+    "TO": 20,
+    "GO": 15,
+    "MT": 5,
+    "BA": 3,
+    "DF": 2,
+    "MG": 2,
+    "MA": 2,
+    "PI": 1
+  }
+}

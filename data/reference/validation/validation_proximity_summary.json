@@ -1,0 +1,70 @@
+{
+  "n_validation": 185,
+  "n_training_points": 523,
+  "buffers_km": [
+    1.0,
+    5.0,
+    10.0,
+    25.0
+  ],
+  "distance_km": {
+    "min": 0.0,
+    "p25": 30.859309738935135,
+    "median": 64.69958971878259,
+    "p75": 93.7720682421911,
+    "max": 372.11580363559176
+  },
+  "by_source": {
+    "CEDA_MANAUS": {
+      "n": 23,
+      "within_1.0km": 0,
+      "within_5.0km": 0,
+      "within_10.0km": 0,
+      "within_25.0km": 0,
+      "min_km": 26.959786269696725,
+      "median_km": 61.30170652004777
+    },
+    "MARACA_PPBIO": {
+      "n": 9,
+      "within_1.0km": 6,
+      "within_5.0km": 9,
+      "within_10.0km": 9,
+      "within_25.0km": 9,
+      "min_km": 0.0,
+      "median_km": 1.412177218113846e-12
+    },
+    "ORNL_MODERN": {
+      "n": 71,
+      "within_1.0km": 0,
+      "within_5.0km": 0,
+      "within_10.0km": 0,
+      "within_25.0km": 0,
+      "min_km": 92.67965569992704,
+      "median_km": 93.81431929272551
+    },
+    "ORNL_SLB": {
+      "n": 5,
+      "within_1.0km": 0,
+      "within_5.0km": 0,
+      "within_10.0km": 0,
+      "within_25.0km": 0,
+      "min_km": 178.29683863207757,
+      "median_km": 372.11580363559176
+    },
+    "PLOS2018": {
+      "n": 77,
+      "within_1.0km": 0,
+      "within_5.0km": 1,
+      "within_10.0km": 6,
+      "within_25.0km": 30,
+      "min_km": 3.56805660855922,
+      "median_km": 31.716415048610553
+    }
+  },
+  "out": "data\\processed\\validation_base\\validation_proximity.csv",
+  "by_biome": {
+    "Cerrado": 77,
+    "unknown": 76,
+    "Amazônia": 32
+  }
+}
