@@ -1,0 +1,2437 @@
+{
+  "reissue_version": "reissue_v2",
+  "support_policy": {
+    "version": "support_min_n_v1",
+    "min_support_n": 3,
+    "threshold_basis": "linhas por classe no CSV de treino congelado do modelo (classes fora do domínio canônico não contam)",
+    "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo"
+  },
+  "generated_at": "2026-12-15T17:42:12+00:00",
+  "dry_run": false,
+  "source_registry": {
+    "path": "data\\reference\\model_registry\\registry.json",
+    "sha256": "99d8ce3c4315a78dc4f9efd26c302b98846209c0d71b6349287637c8e1b7231d",
+    "n_models": 11,
+    "statuses": [
+      "challenger"
+    ]
+  },
+  "domain": {
+    "source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+    "domain_classes": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      12,
+      15,
+      20,
+      21,
+      32,
+      35,
+      39,
+      40,
+      41,
+      46,
+      47,
+      48,
+      49,
+      50,
+      62,
+      77,
+      84
+    ],
+    "domain_kind": "canonical",
+    "n_classes": 24
+  },
+  "conventions": {
+    "supported_classes": "classes observadas no CSV de treino congelado; origem unica para R-05/R-11 (D3)",
+    "supported_classes_rule": {
+      "origin": "coluna mapbiomas_class do CSV congelado do modelo (metadata.csv / metrics.csv), hash source_csv_sha256",
+      "filter": "apenas classes dentro do dominio canonico; classes fora do dominio sao contadas em dropped_outside_domain e nao entram em supported_classes",
+      "threshold": "min_n=3 linhas por classe no CSV (support_min_n_v1); classes abaixo do limiar ou ausentes ficam sem suporte (sem_calculo no Produto C)",
+      "absence": "contrato legado sem supported_classes => None; Produto C e mrv-check tratam suporte como desconhecido e nao assumem suporte (sem calculo por classe so com lista declarada)"
+    },
+    "contract_precedence": "contrato embutido no bundle e o padrao; sidecar explicito ou adjacente (<modelo>.contract.json) so prevalece se identico ao embutido; divergencia levanta ValueError (fail-closed)",
+    "dropped_outside_domain": "linhas do CSV com mapbiomas_class fora do dominio canonico; 0 aqui reflete o filtro de vegetacao previo, nao compatibilidade treino<->mapa",
+    "status": "challenger preservado; nenhum retreino/promocao; registry nao alterado",
+    "legacy_feature_semantics": {
+      "mb_domain_years": "legado: contagem de anos com MapBiomas em {3,4} (nao usa o dominio canonico); mantida sem redefinicao por D1",
+      "mb_domain_frac": "legado: fracao de anos com MapBiomas em {3,4}; diverge de mb_vegetation_frac e nao e mascara de produto (D1)"
+    }
+  },
+  "upstream_vegetation_filter": {
+    "path": "data\\processed\\features\\train_611_temporal\\total\\summary.json",
+    "sha256": "7d6d65e6b594baee7ff7b9888d160889e98e383ce6fa7a9c9707dc3af9d5b4a4",
+    "vegetation_filter": true,
+    "ifn_rows": 590,
+    "ifn_excluded_non_vegetation": 12,
+    "ifn_excluded_by_class": {
+      "33": {
+        "name": "Rio, Lago e Oceano",
+        "n": 7
+      },
+      "29": {
+        "name": "Afloramento Rochoso",
+        "n": 3
+      },
+      "25": {
+        "name": "Outra Área Não Vegetada",
+        "n": 1
+      }
+    },
+    "maraca_rows": 9,
+    "maraca_excluded_non_vegetation": 0
+  },
+  "models": [
+    {
+      "model_id": "s2_strict_amazon_baseline",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "support_policy": {
+        "version": "support_min_n_v1",
+        "min_support_n": 3,
+        "threshold_basis": "linhas por classe no CSV de treino congelado do modelo (classes fora do domínio canônico não contam)",
+        "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo",
+        "class_support_detail": {
+          "policy_version": "support_min_n_v1",
+          "min_support_n": 3,
+          "counts": {
+            "3": 64,
+            "6": 15,
+            "11": 15,
+            "12": 5,
+            "15": 49,
+            "21": 1,
+            "32": 1,
+            "41": 1
+          },
+          "supported": [
+            3,
+            6,
+            11,
+            12,
+            15
+          ],
+          "below_threshold": [
+            21,
+            32,
+            41
+          ],
+          "absent": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            35,
+            39,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ],
+          "unsupported": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            32,
+            35,
+            39,
+            40,
+            41,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ]
+        }
+      },
+      "class_support_detail": {
+        "policy_version": "support_min_n_v1",
+        "min_support_n": 3,
+        "counts": {
+          "3": 64,
+          "6": 15,
+          "11": 15,
+          "12": 5,
+          "15": 49,
+          "21": 1,
+          "32": 1,
+          "41": 1
+        },
+        "supported": [
+          3,
+          6,
+          11,
+          12,
+          15
+        ],
+        "below_threshold": [
+          21,
+          32,
+          41
+        ],
+        "absent": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          35,
+          39,
+          40,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ],
+        "unsupported": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          32,
+          35,
+          39,
+          40,
+          41,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ]
+      },
+      "class_counts": {
+        "3": 64,
+        "6": 15,
+        "11": 15,
+        "12": 5,
+        "15": 49,
+        "21": 1,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 151,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_baseline.joblib",
+        "sha256": "b62b3e3928127cc9377a03473a5968d0367defb95b038c92eca6c8a45625498b"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_strict_amazon_baseline.joblib",
+        "sha256": "6e1d974d2c0f164b58e8eee7c66b5188cb0e7dd3c9f049055d961f52b76f44cc"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_strict_amazon_baseline.contract.json",
+        "sha256": "be9b17d23b5cf3e41a20cc57c715ed2f709940161f3eccd515b05ca2f6eef75e"
+      },
+      "contract_sha256": "ee92704d4f61c4b4082035d2ef13488023bf0e42e848c63ff54609dcb1c37ad0",
+      "original_contract_sha256": "10e9e84af505509215161b02cdc921b521f1b0cb05d8ba57ce6ee29e5f079370",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_baseline.csv",
+        "sha256": "fb3600cdf14ef0ec0e3a97967e0335f089461e5ae0d08ab972c66d6ff37e6e8e"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_strict_amazon_maraca",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "support_policy": {
+        "version": "support_min_n_v1",
+        "min_support_n": 3,
+        "threshold_basis": "linhas por classe no CSV de treino congelado do modelo (classes fora do domínio canônico não contam)",
+        "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo",
+        "class_support_detail": {
+          "policy_version": "support_min_n_v1",
+          "min_support_n": 3,
+          "counts": {
+            "3": 70,
+            "6": 15,
+            "11": 15,
+            "12": 5,
+            "15": 49,
+            "21": 1,
+            "32": 1,
+            "41": 1
+          },
+          "supported": [
+            3,
+            6,
+            11,
+            12,
+            15
+          ],
+          "below_threshold": [
+            21,
+            32,
+            41
+          ],
+          "absent": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            35,
+            39,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ],
+          "unsupported": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            32,
+            35,
+            39,
+            40,
+            41,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ]
+        }
+      },
+      "class_support_detail": {
+        "policy_version": "support_min_n_v1",
+        "min_support_n": 3,
+        "counts": {
+          "3": 70,
+          "6": 15,
+          "11": 15,
+          "12": 5,
+          "15": 49,
+          "21": 1,
+          "32": 1,
+          "41": 1
+        },
+        "supported": [
+          3,
+          6,
+          11,
+          12,
+          15
+        ],
+        "below_threshold": [
+          21,
+          32,
+          41
+        ],
+        "absent": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          35,
+          39,
+          40,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ],
+        "unsupported": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          32,
+          35,
+          39,
+          40,
+          41,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ]
+      },
+      "class_counts": {
+        "3": 70,
+        "6": 15,
+        "11": 15,
+        "12": 5,
+        "15": 49,
+        "21": 1,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 157,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_maraca.joblib",
+        "sha256": "033c89319a7738c5d07daa15c61d81af1a5d6894b53789dbaf085b8c9147d0c0"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_strict_amazon_maraca.joblib",
+        "sha256": "cf2ee3409df57f25827e0bfb5d64588f660b1cffb09a0121bbe2048409a96e2f"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_strict_amazon_maraca.contract.json",
+        "sha256": "62814504690cf3533dffe18e44a175b5c228e9bb06f0875380088050d7be0665"
+      },
+      "contract_sha256": "d8de5d52e7f32263ac233fb5b98ea2a2cb723962bb3bf9b6326cb67210627ef5",
+      "original_contract_sha256": "aa32769b0f420014ad0ec96fba999bd25a40253e6420b2ea96d641ade1536230",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_maraca.csv",
+        "sha256": "a20e9c6866b77e3480c13cc9747fb87791c59e5241d397d3418d825af53a582c"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_strict_cerrado",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        4,
+        11,
+        12,
+        15,
+        21,
+        39
+      ],
+      "support_policy": {
+        "version": "support_min_n_v1",
+        "min_support_n": 3,
+        "threshold_basis": "linhas por classe no CSV de treino congelado do modelo (classes fora do domínio canônico não contam)",
+        "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo",
+        "class_support_detail": {
+          "policy_version": "support_min_n_v1",
+          "min_support_n": 3,
+          "counts": {
+            "3": 110,
+            "4": 115,
+            "9": 2,
+            "11": 18,
+            "12": 14,
+            "15": 83,
+            "21": 10,
+            "39": 8,
+            "41": 1
+          },
+          "supported": [
+            3,
+            4,
+            11,
+            12,
+            15,
+            21,
+            39
+          ],
+          "below_threshold": [
+            9,
+            41
+          ],
+          "absent": [
+            5,
+            6,
+            7,
+            20,
+            32,
+            35,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ],
+          "unsupported": [
+            5,
+            6,
+            7,
+            9,
+            20,
+            32,
+            35,
+            40,
+            41,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ]
+        }
+      },
+      "class_support_detail": {
+        "policy_version": "support_min_n_v1",
+        "min_support_n": 3,
+        "counts": {
+          "3": 110,
+          "4": 115,
+          "9": 2,
+          "11": 18,
+          "12": 14,
+          "15": 83,
+          "21": 10,
+          "39": 8,
+          "41": 1
+        },
+        "supported": [
+          3,
+          4,
+          11,
+          12,
+          15,
+          21,
+          39
+        ],
+        "below_threshold": [
+          9,
+          41
+        ],
+        "absent": [
+          5,
+          6,
+          7,
+          20,
+          32,
+          35,
+          40,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ],
+        "unsupported": [
+          5,
+          6,
+          7,
+          9,
+          20,
+          32,
+          35,
+          40,
+          41,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ]
+      },
+      "class_counts": {
+        "3": 110,
+        "4": 115,
+        "9": 2,
+        "11": 18,
+        "12": 14,
+        "15": 83,
+        "21": 10,
+        "39": 8,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 361,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict\\cerrado.joblib",
+        "sha256": "b8f7d00d768c97f9b51f279d654e0e0274eebd05befe572d70aacdd909dae9d5"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_strict_cerrado.joblib",
+        "sha256": "056d5a33bc24bc3c46ed3977c9faaf0919db980a1a68c6ead73fe159ab708294"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_strict_cerrado.contract.json",
+        "sha256": "0c47bbdecf83384a94d317b8735736644d65e7cd34ca3b0b87904d7a669183ee"
+      },
+      "contract_sha256": "2366729123c0d137b9df5569549b0e436987d65c226c2026bc24ef85e7f37b14",
+      "original_contract_sha256": "ba649e019f061f2f467e590e48939206576c3d7609a99b41e645ac8e2bda9e16",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict\\cerrado.csv",
+        "sha256": "57b058809aaedbd176b914016a00ddbd75dc0d6e12ae71740638370003f2287b"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_strict_matched_amazon_baseline",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "support_policy": {
+        "version": "support_min_n_v1",
+        "min_support_n": 3,
+        "threshold_basis": "linhas por classe no CSV de treino congelado do modelo (classes fora do domínio canônico não contam)",
+        "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo",
+        "class_support_detail": {
+          "policy_version": "support_min_n_v1",
+          "min_support_n": 3,
+          "counts": {
+            "3": 62,
+            "6": 15,
+            "11": 15,
+            "12": 5,
+            "15": 49,
+            "32": 1,
+            "41": 1
+          },
+          "supported": [
+            3,
+            6,
+            11,
+            12,
+            15
+          ],
+          "below_threshold": [
+            32,
+            41
+          ],
+          "absent": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            35,
+            39,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ],
+          "unsupported": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            32,
+            35,
+            39,
+            40,
+            41,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ]
+        }
+      },
+      "class_support_detail": {
+        "policy_version": "support_min_n_v1",
+        "min_support_n": 3,
+        "counts": {
+          "3": 62,
+          "6": 15,
+          "11": 15,
+          "12": 5,
+          "15": 49,
+          "32": 1,
+          "41": 1
+        },
+        "supported": [
+          3,
+          6,
+          11,
+          12,
+          15
+        ],
+        "below_threshold": [
+          32,
+          41
+        ],
+        "absent": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          35,
+          39,
+          40,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ],
+        "unsupported": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          32,
+          35,
+          39,
+          40,
+          41,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ]
+      },
+      "class_counts": {
+        "3": 62,
+        "6": 15,
+        "11": 15,
+        "12": 5,
+        "15": 49,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 148,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_baseline.joblib",
+        "sha256": "fc3fb47a9b1507cf489af1b6017425ec2e00721cbe22f1fdca29e62ad0024615"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_strict_matched_amazon_baseline.joblib",
+        "sha256": "0b3bdb15f837d910a455ab76096e83f0823a1556dbcd53a065d79635af9e5761"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_strict_matched_amazon_baseline.contract.json",
+        "sha256": "ffa1c6b5ba7a9b064ac6b86897e29d3743862eeae4855a35496eb279563d3109"
+      },
+      "contract_sha256": "388671a1c7841ed95c548200b8ca7cc32d4c0af5b33a8a030579b58eca2cdb37",
+      "original_contract_sha256": "c047ebc3a4e51924ab88c05df44ba6328887357c521efe123996fc2a9b378dcf",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_baseline.csv",
+        "sha256": "c4d0ab0ff35b74652a1ece7b6830acde418872585c04e3b6864f9ee2b038671b"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_strict_matched_amazon_maraca",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "support_policy": {
+        "version": "support_min_n_v1",
+        "min_support_n": 3,
+        "threshold_basis": "linhas por classe no CSV de treino congelado do modelo (classes fora do domínio canônico não contam)",
+        "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo",
+        "class_support_detail": {
+          "policy_version": "support_min_n_v1",
+          "min_support_n": 3,
+          "counts": {
+            "3": 68,
+            "6": 15,
+            "11": 15,
+            "12": 5,
+            "15": 49,
+            "32": 1,
+            "41": 1
+          },
+          "supported": [
+            3,
+            6,
+            11,
+            12,
+            15
+          ],
+          "below_threshold": [
+            32,
+            41
+          ],
+          "absent": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            35,
+            39,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ],
+          "unsupported": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            32,
+            35,
+            39,
+            40,
+            41,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ]
+        }
+      },
+      "class_support_detail": {
+        "policy_version": "support_min_n_v1",
+        "min_support_n": 3,
+        "counts": {
+          "3": 68,
+          "6": 15,
+          "11": 15,
+          "12": 5,
+          "15": 49,
+          "32": 1,
+          "41": 1
+        },
+        "supported": [
+          3,
+          6,
+          11,
+          12,
+          15
+        ],
+        "below_threshold": [
+          32,
+          41
+        ],
+        "absent": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          35,
+          39,
+          40,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ],
+        "unsupported": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          32,
+          35,
+          39,
+          40,
+          41,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ]
+      },
+      "class_counts": {
+        "3": 68,
+        "6": 15,
+        "11": 15,
+        "12": 5,
+        "15": 49,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 154,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_maraca.joblib",
+        "sha256": "5d2c622edde74955922847d47272fe9397fa5efb80a24980a696f72c621e5088"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_strict_matched_amazon_maraca.joblib",
+        "sha256": "9e90ad8f32ae1da5151f59954d4c1bcbfc8d8b66845d3b4bbc3bcd3f37c9342c"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_strict_matched_amazon_maraca.contract.json",
+        "sha256": "89d8a89f62699337882ca01f4e42fdd3c32b8b90631b0f5aec0ce3a5b77d5809"
+      },
+      "contract_sha256": "614fa7f2fda41b96824e62455344d4dec4324ddcce11c40d10e67a9c548537fe",
+      "original_contract_sha256": "ed23ad50bad9800c13884e2a0bb401960a4c5d6aaf5ac61f3430d6d40847caa8",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_maraca.csv",
+        "sha256": "97a74715df5af769c5cb0e7ddb3bca4f76125ab5e13f07cd4313dc22a877543d"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_landsat_amazon_baseline",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "support_policy": {
+        "version": "support_min_n_v1",
+        "min_support_n": 3,
+        "threshold_basis": "linhas por classe no CSV de treino congelado do modelo (classes fora do domínio canônico não contam)",
+        "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo",
+        "class_support_detail": {
+          "policy_version": "support_min_n_v1",
+          "min_support_n": 3,
+          "counts": {
+            "3": 62,
+            "6": 15,
+            "11": 15,
+            "12": 5,
+            "15": 49,
+            "32": 1,
+            "41": 1
+          },
+          "supported": [
+            3,
+            6,
+            11,
+            12,
+            15
+          ],
+          "below_threshold": [
+            32,
+            41
+          ],
+          "absent": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            35,
+            39,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ],
+          "unsupported": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            32,
+            35,
+            39,
+            40,
+            41,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ]
+        }
+      },
+      "class_support_detail": {
+        "policy_version": "support_min_n_v1",
+        "min_support_n": 3,
+        "counts": {
+          "3": 62,
+          "6": 15,
+          "11": 15,
+          "12": 5,
+          "15": 49,
+          "32": 1,
+          "41": 1
+        },
+        "supported": [
+          3,
+          6,
+          11,
+          12,
+          15
+        ],
+        "below_threshold": [
+          32,
+          41
+        ],
+        "absent": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          35,
+          39,
+          40,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ],
+        "unsupported": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          32,
+          35,
+          39,
+          40,
+          41,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ]
+      },
+      "class_counts": {
+        "3": 62,
+        "6": 15,
+        "11": 15,
+        "12": 5,
+        "15": 49,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 148,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_baseline.joblib",
+        "sha256": "bf55a5f849775e252462231379385668b2b7289056f4b879bcc0ddad251f1bf3"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_landsat_amazon_baseline.joblib",
+        "sha256": "1666c3aaea6dfd59d5d6fc1a2efbcf1445d718e184460cff5fbcbbd27772dc83"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_landsat_amazon_baseline.contract.json",
+        "sha256": "b5e03ade6b31a36de95c2d1eea37db5565e8f7daa531ae98a85f3e75adfd7d39"
+      },
+      "contract_sha256": "d0606f451a5156e50163901afe4f5e84f5846f0d2efef1ab38a9cab565f97db5",
+      "original_contract_sha256": "11e779145764f2344b2c900c4bcb35044aa622caeb4dd451bbc918259899f330",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_baseline.csv",
+        "sha256": "ad14268f31b5f5af0ef654d945e68f751b05e0f80000f49cbc2ca31cc3b658df"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_landsat_amazon_maraca",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "support_policy": {
+        "version": "support_min_n_v1",
+        "min_support_n": 3,
+        "threshold_basis": "linhas por classe no CSV de treino congelado do modelo (classes fora do domínio canônico não contam)",
+        "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo",
+        "class_support_detail": {
+          "policy_version": "support_min_n_v1",
+          "min_support_n": 3,
+          "counts": {
+            "3": 68,
+            "6": 15,
+            "11": 15,
+            "12": 5,
+            "15": 49,
+            "32": 1,
+            "41": 1
+          },
+          "supported": [
+            3,
+            6,
+            11,
+            12,
+            15
+          ],
+          "below_threshold": [
+            32,
+            41
+          ],
+          "absent": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            35,
+            39,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ],
+          "unsupported": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            32,
+            35,
+            39,
+            40,
+            41,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ]
+        }
+      },
+      "class_support_detail": {
+        "policy_version": "support_min_n_v1",
+        "min_support_n": 3,
+        "counts": {
+          "3": 68,
+          "6": 15,
+          "11": 15,
+          "12": 5,
+          "15": 49,
+          "32": 1,
+          "41": 1
+        },
+        "supported": [
+          3,
+          6,
+          11,
+          12,
+          15
+        ],
+        "below_threshold": [
+          32,
+          41
+        ],
+        "absent": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          35,
+          39,
+          40,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ],
+        "unsupported": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          32,
+          35,
+          39,
+          40,
+          41,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ]
+      },
+      "class_counts": {
+        "3": 68,
+        "6": 15,
+        "11": 15,
+        "12": 5,
+        "15": 49,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 154,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_maraca.joblib",
+        "sha256": "fb735cf941b211a64d00aa9c3f4c77596d7364f77bdaa54b4f963ad1889df721"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_landsat_amazon_maraca.joblib",
+        "sha256": "e7e193466a5864316be8c02f5028f24c01620ab70ce9bbdb087d92ac9dc608fc"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_landsat_amazon_maraca.contract.json",
+        "sha256": "f5fe7f5e7a24e0b50950263985a8bbe68faff2eaf4e7453ba664eb0e69a58235"
+      },
+      "contract_sha256": "4a153cb7ca5bb3ef2002007a9b26f222100c95859223105dc5e4f44229795328",
+      "original_contract_sha256": "8c05eb55bff62e4c63c22828e593035fdb06f4d154a12e2ba0c9d0cb8a182e76",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_maraca.csv",
+        "sha256": "1334b6874eb29c93458c79ee7e00e2c8c5cc229cdc63de32a38a252bc7a3edcc"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_landsat_cerrado",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        4,
+        11,
+        12,
+        15,
+        21,
+        39
+      ],
+      "support_policy": {
+        "version": "support_min_n_v1",
+        "min_support_n": 3,
+        "threshold_basis": "linhas por classe no CSV de treino congelado do modelo (classes fora do domínio canônico não contam)",
+        "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo",
+        "class_support_detail": {
+          "policy_version": "support_min_n_v1",
+          "min_support_n": 3,
+          "counts": {
+            "3": 110,
+            "4": 115,
+            "9": 2,
+            "11": 18,
+            "12": 14,
+            "15": 83,
+            "21": 10,
+            "39": 8,
+            "41": 1
+          },
+          "supported": [
+            3,
+            4,
+            11,
+            12,
+            15,
+            21,
+            39
+          ],
+          "below_threshold": [
+            9,
+            41
+          ],
+          "absent": [
+            5,
+            6,
+            7,
+            20,
+            32,
+            35,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ],
+          "unsupported": [
+            5,
+            6,
+            7,
+            9,
+            20,
+            32,
+            35,
+            40,
+            41,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ]
+        }
+      },
+      "class_support_detail": {
+        "policy_version": "support_min_n_v1",
+        "min_support_n": 3,
+        "counts": {
+          "3": 110,
+          "4": 115,
+          "9": 2,
+          "11": 18,
+          "12": 14,
+          "15": 83,
+          "21": 10,
+          "39": 8,
+          "41": 1
+        },
+        "supported": [
+          3,
+          4,
+          11,
+          12,
+          15,
+          21,
+          39
+        ],
+        "below_threshold": [
+          9,
+          41
+        ],
+        "absent": [
+          5,
+          6,
+          7,
+          20,
+          32,
+          35,
+          40,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ],
+        "unsupported": [
+          5,
+          6,
+          7,
+          9,
+          20,
+          32,
+          35,
+          40,
+          41,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ]
+      },
+      "class_counts": {
+        "3": 110,
+        "4": 115,
+        "9": 2,
+        "11": 18,
+        "12": 14,
+        "15": 83,
+        "21": 10,
+        "39": 8,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 361,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\cerrado.joblib",
+        "sha256": "b251abdcafac182f6af39efc39e7c55f62cc28612541821358a43631a275a1cc"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_landsat_cerrado.joblib",
+        "sha256": "4e881a31fee32b7a8c1189ee255f9ac4cd68685f5ede8a55c5055925d3cdd601"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\s2_landsat_cerrado.contract.json",
+        "sha256": "6b18df003f54b10f13f68a53216b06d89f04a5978017a3e3c96f3b3024eafc00"
+      },
+      "contract_sha256": "5af0fad6f73d94f101f06384d432565786d875d8a7dadbbd62a9b5289be13f33",
+      "original_contract_sha256": "a4e3925ff8505a9c91c6245cd4561bad8b3b21b0c58d83930ded493ebe20f853",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\cerrado.csv",
+        "sha256": "b70d96198e394d88a643b21fa455ec8000726c956f6a68b64df46be05256a9e4"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "landsat_ref_amazon_baseline",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "support_policy": {
+        "version": "support_min_n_v1",
+        "min_support_n": 3,
+        "threshold_basis": "linhas por classe no CSV de treino congelado do modelo (classes fora do domínio canônico não contam)",
+        "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo",
+        "class_support_detail": {
+          "policy_version": "support_min_n_v1",
+          "min_support_n": 3,
+          "counts": {
+            "3": 63,
+            "6": 15,
+            "11": 16,
+            "12": 6,
+            "15": 49,
+            "32": 1,
+            "41": 1
+          },
+          "supported": [
+            3,
+            6,
+            11,
+            12,
+            15
+          ],
+          "below_threshold": [
+            32,
+            41
+          ],
+          "absent": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            35,
+            39,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ],
+          "unsupported": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            32,
+            35,
+            39,
+            40,
+            41,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ]
+        }
+      },
+      "class_support_detail": {
+        "policy_version": "support_min_n_v1",
+        "min_support_n": 3,
+        "counts": {
+          "3": 63,
+          "6": 15,
+          "11": 16,
+          "12": 6,
+          "15": 49,
+          "32": 1,
+          "41": 1
+        },
+        "supported": [
+          3,
+          6,
+          11,
+          12,
+          15
+        ],
+        "below_threshold": [
+          32,
+          41
+        ],
+        "absent": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          35,
+          39,
+          40,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ],
+        "unsupported": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          32,
+          35,
+          39,
+          40,
+          41,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ]
+      },
+      "class_counts": {
+        "3": 63,
+        "6": 15,
+        "11": 16,
+        "12": 6,
+        "15": 49,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 151,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_baseline.joblib",
+        "sha256": "a6227c36dba0e1b682ea4dc3a88e3321d1c9fe291c74db6a95644b1d6095d0b9"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\landsat_ref_amazon_baseline.joblib",
+        "sha256": "6fa9d4fe65b38d988f14e408949e10fb434004e229182ec14618d7e54a67cf8c"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\landsat_ref_amazon_baseline.contract.json",
+        "sha256": "ee32356158900c0ed40c88bc54ba556ab638f2bc384fcb3f9e87a37f8ee1cc9b"
+      },
+      "contract_sha256": "aa7839ee60977e84a1e209d14e62f4b352293c6ae1d5c8df1353b0a484092b8d",
+      "original_contract_sha256": "610109240b198560242a92b7803f7eef9df129269acf67e84437b5266842cddc",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_baseline.csv",
+        "sha256": "fbc5d39f46daef343c28ccf56369e11077e71628e259093c47bde7f03aa72582"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "landsat_ref_amazon_maraca",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "support_policy": {
+        "version": "support_min_n_v1",
+        "min_support_n": 3,
+        "threshold_basis": "linhas por classe no CSV de treino congelado do modelo (classes fora do domínio canônico não contam)",
+        "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo",
+        "class_support_detail": {
+          "policy_version": "support_min_n_v1",
+          "min_support_n": 3,
+          "counts": {
+            "3": 69,
+            "6": 15,
+            "11": 16,
+            "12": 6,
+            "15": 49,
+            "32": 1,
+            "41": 1
+          },
+          "supported": [
+            3,
+            6,
+            11,
+            12,
+            15
+          ],
+          "below_threshold": [
+            32,
+            41
+          ],
+          "absent": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            35,
+            39,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ],
+          "unsupported": [
+            4,
+            5,
+            7,
+            9,
+            20,
+            21,
+            32,
+            35,
+            39,
+            40,
+            41,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ]
+        }
+      },
+      "class_support_detail": {
+        "policy_version": "support_min_n_v1",
+        "min_support_n": 3,
+        "counts": {
+          "3": 69,
+          "6": 15,
+          "11": 16,
+          "12": 6,
+          "15": 49,
+          "32": 1,
+          "41": 1
+        },
+        "supported": [
+          3,
+          6,
+          11,
+          12,
+          15
+        ],
+        "below_threshold": [
+          32,
+          41
+        ],
+        "absent": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          35,
+          39,
+          40,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ],
+        "unsupported": [
+          4,
+          5,
+          7,
+          9,
+          20,
+          21,
+          32,
+          35,
+          39,
+          40,
+          41,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ]
+      },
+      "class_counts": {
+        "3": 69,
+        "6": 15,
+        "11": 16,
+        "12": 6,
+        "15": 49,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 157,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_maraca.joblib",
+        "sha256": "508d8ef3325b84c68be6077f4fca4dd6ffe0a4436bd8cae99dae7772f48961fd"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\landsat_ref_amazon_maraca.joblib",
+        "sha256": "d9be76454d8d38443387e624582319e45b339912081756d8776a3b948d141c2a"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\landsat_ref_amazon_maraca.contract.json",
+        "sha256": "355895a7df6346eba5c399cad87a707b9e7f5737b8eef4ac28a2ae006199a906"
+      },
+      "contract_sha256": "fdc9128e9563d09063ce385a2c140a585fd232ee7b89ca94fc963fb3b0dfcb1e",
+      "original_contract_sha256": "44bb356163651c12d84d6b5a3cca4b85393683b50c20f08c1650d3e980b65d06",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_maraca.csv",
+        "sha256": "36cfa824b7ca58c851da1ff49ce4d71013de0b0233e57fccc60955c9009e162b"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "landsat_ref_cerrado",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        4,
+        11,
+        12,
+        15,
+        21,
+        39
+      ],
+      "support_policy": {
+        "version": "support_min_n_v1",
+        "min_support_n": 3,
+        "threshold_basis": "linhas por classe no CSV de treino congelado do modelo (classes fora do domínio canônico não contam)",
+        "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo",
+        "class_support_detail": {
+          "policy_version": "support_min_n_v1",
+          "min_support_n": 3,
+          "counts": {
+            "3": 111,
+            "4": 116,
+            "9": 2,
+            "11": 18,
+            "12": 14,
+            "15": 83,
+            "21": 10,
+            "39": 8,
+            "41": 1
+          },
+          "supported": [
+            3,
+            4,
+            11,
+            12,
+            15,
+            21,
+            39
+          ],
+          "below_threshold": [
+            9,
+            41
+          ],
+          "absent": [
+            5,
+            6,
+            7,
+            20,
+            32,
+            35,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ],
+          "unsupported": [
+            5,
+            6,
+            7,
+            9,
+            20,
+            32,
+            35,
+            40,
+            41,
+            46,
+            47,
+            48,
+            49,
+            50,
+            62,
+            77,
+            84
+          ]
+        }
+      },
+      "class_support_detail": {
+        "policy_version": "support_min_n_v1",
+        "min_support_n": 3,
+        "counts": {
+          "3": 111,
+          "4": 116,
+          "9": 2,
+          "11": 18,
+          "12": 14,
+          "15": 83,
+          "21": 10,
+          "39": 8,
+          "41": 1
+        },
+        "supported": [
+          3,
+          4,
+          11,
+          12,
+          15,
+          21,
+          39
+        ],
+        "below_threshold": [
+          9,
+          41
+        ],
+        "absent": [
+          5,
+          6,
+          7,
+          20,
+          32,
+          35,
+          40,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ],
+        "unsupported": [
+          5,
+          6,
+          7,
+          9,
+          20,
+          32,
+          35,
+          40,
+          41,
+          46,
+          47,
+          48,
+          49,
+          50,
+          62,
+          77,
+          84
+        ]
+      },
+      "class_counts": {
+        "3": 111,
+        "4": 116,
+        "9": 2,
+        "11": 18,
+        "12": 14,
+        "15": 83,
+        "21": 10,
+        "39": 8,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 363,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\cerrado.joblib",
+        "sha256": "e8541a99ebc19375662ae3e373d0a7f6abe6859f92e65fcd7c5677429dd4b6fd"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\landsat_ref_cerrado.joblib",
+        "sha256": "be73116bef11ce295506c41e347149c7381e8e9db124473b14e1c6a27a8f745f"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v2\\landsat_ref_cerrado.contract.json",
+        "sha256": "1fd1a8f7338ab1437198fa022230c3b311127b9677550959e2bd6d4fdce98caa"
+      },
+      "contract_sha256": "aaa505822d4001dffea5e296d1a92a4d5d76e543efc6cba423b94a6defd98197",
+      "original_contract_sha256": "8e6f948c552a0c8232a69abd8bcf5b2b1dec4f7d8f8cc86f473aaa8ac3722910",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\cerrado.csv",
+        "sha256": "449715bb8bb6445ff261f1775c35a3c77f27d69ce6a2eb5d701975eb5797d76c"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    }
+  ],
+  "totals": {
+    "models": 11,
+    "retrained": 0,
+    "promoted": 0,
+    "champions": 0,
+    "dropped_outside_domain": 0
+  }
+}
