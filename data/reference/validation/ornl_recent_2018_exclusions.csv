@@ -1,0 +1,9 @@
+site,file,year,n_plots,h_coverage_ge10,decision,reason
+ANA_A01,ANA_A01_2015_2018_Inventory.csv,2018,32,0.0,excluded,altura medida insuficiente/ausente; excluir até obter alturas medidas (decisão 2026-12-15)
+AND_A01,AND_A01_2013_2018_Inventory.csv,2018,20,0.7546218487394958,excluded,altura medida insuficiente/ausente; excluir até obter alturas medidas (decisão 2026-12-15)
+CAU_A01,CAU_A01_2014_2018_Inventory.csv,2018,88,0.0,excluded,altura medida insuficiente/ausente; excluir até obter alturas medidas (decisão 2026-12-15)
+PAR_A01,PAR_A01_2013_2018_Inventory.csv,2018,10,0.0,excluded,altura medida insuficiente/ausente; excluir até obter alturas medidas (decisão 2026-12-15)
+PAR_A01,PAR_A01_2018_Inventory.csv,2018,40,0.14203084832904883,excluded,altura medida insuficiente/ausente; excluir até obter alturas medidas (decisão 2026-12-15)
+SAN_A01b,SAN_A01b_2016_2018_Inventory.csv,2018,7,0.0,excluded,altura medida insuficiente/ausente; excluir até obter alturas medidas (decisão 2026-12-15)
+TAP_A01,TAP_A01_2015_2018_inventory.csv,2018,9,0.0,excluded,altura medida insuficiente/ausente; excluir até obter alturas medidas (decisão 2026-12-15)
+TAP_A03,TAP_A03_2015_2018_inventory.csv,2018,10,0.0,excluded,altura medida insuficiente/ausente; excluir até obter alturas medidas (decisão 2026-12-15)

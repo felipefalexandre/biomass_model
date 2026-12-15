@@ -25,10 +25,13 @@ def main() -> int:
                     help="CSV(s) de treino com lon/lat (pode repetir)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--summary", required=True)
-    ap.add_argument("--buffers-km", default="1,5,10,25")
+    ap.add_argument("--buffers-km", default="5,10,25")
+    ap.add_argument("--primary-buffer-km", type=float, default=25.0,
+                    help="buffer principal de exclusão (default 25 km, decisão 2026-12-15)")
     ap.add_argument("--source-label", default=None)
     args = ap.parse_args()
-    buffers = [float(x) for x in args.buffers_km.split(",") if x.strip()]
+    buffers = sorted({float(x) for x in args.buffers_km.split(",") if x.strip()}
+                     | {float(args.primary_buffer_km)})
 
     train_frames = []
     for path in args.training:
@@ -67,6 +70,9 @@ def main() -> int:
     for b in buffers:
         tag = str(int(b)) if float(b).is_integer() else str(b).replace(".", "_")
         val[f"near_within_{tag}km"] = (val["nearest_train_km"] <= b).fillna(False)
+    val["near_training_primary"] = (
+        val["nearest_train_km"] <= float(args.primary_buffer_km)).fillna(False)
+    val["validation_primary_kept"] = ~val["near_training_primary"]
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -75,6 +81,9 @@ def main() -> int:
     summary = {
         "n_validation": int(len(val)),
         "n_training_points": int(len(train)),
+        "primary_buffer_km": float(args.primary_buffer_km),
+        "primary_excluded": int(val["near_training_primary"].sum()),
+        "primary_kept": int((~val["near_training_primary"]).sum()),
         "buffers_km": buffers,
         "distance_km": {
             "min": float(val["nearest_train_km"].min()) if len(val) else None,
@@ -90,6 +99,8 @@ def main() -> int:
         rec = {"n": int(len(group))}
         rec.update({f"within_{b}km": int((group["nearest_train_km"] <= b).sum())
                     for b in buffers})
+        rec["excluded_primary"] = int(group["near_training_primary"].sum())
+        rec["kept_primary"] = int((~group["near_training_primary"]).sum())
         rec["min_km"] = float(group["nearest_train_km"].min())
         rec["median_km"] = float(group["nearest_train_km"].median())
         summary["by_source"][str(source)] = rec

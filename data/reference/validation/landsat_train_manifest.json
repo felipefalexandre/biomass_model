@@ -1,0 +1,15 @@
+{
+  "protocol": "landsat_c2_l2_train_strict_v1",
+  "composition": "median ±45 days, QA qa_pixel, max_items=6",
+  "dates": "IFN fallback Aug 15 (year only); Maracá census4 2019-01-15",
+  "fetch_window_half_m": 500.0,
+  "point_window_half_m": 15.0,
+  "rows_requested": 526,
+  "rows_ok": 526,
+  "by_source": {
+    "IFN": 517,
+    "MARACA": 9
+  },
+  "errors": [],
+  "out": "data\\processed\\landsat_training\\landsat_train_features.csv"
+}

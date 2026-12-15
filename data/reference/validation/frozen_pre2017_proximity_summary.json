@@ -1,8 +1,10 @@
 {
   "n_validation": 104,
   "n_training_points": 523,
+  "primary_buffer_km": 25.0,
+  "primary_excluded": 23,
+  "primary_kept": 81,
   "buffers_km": [
-    1.0,
     5.0,
     10.0,
     25.0
@@ -17,28 +19,31 @@
   "by_source": {
     "CEDA_MANAUS": {
       "n": 23,
-      "within_1.0km": 0,
       "within_5.0km": 0,
       "within_10.0km": 0,
       "within_25.0km": 0,
+      "excluded_primary": 0,
+      "kept_primary": 23,
       "min_km": 26.959786269696725,
       "median_km": 61.30170652004777
     },
     "ORNL_MODERN_FN2015": {
       "n": 31,
-      "within_1.0km": 0,
       "within_5.0km": 0,
       "within_10.0km": 0,
       "within_25.0km": 0,
+      "excluded_primary": 0,
+      "kept_primary": 31,
       "min_km": 155.55492043763985,
       "median_km": 209.31871770150968
     },
     "PLOS2018": {
       "n": 50,
-      "within_1.0km": 0,
       "within_5.0km": 1,
       "within_10.0km": 4,
       "within_25.0km": 23,
+      "excluded_primary": 23,
+      "kept_primary": 27,
       "min_km": 3.56805660855922,
       "median_km": 27.301628007650883
     }

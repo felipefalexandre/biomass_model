@@ -138,21 +138,26 @@ futuro deve excluir/flagrar por limiar explícito e reportar por fonte e região
 - RAINFOR e ORNL 2018 têm lacunas de área/altura que impedem AGBD medida/derivada sem
   decisão explícita (ver §6).
 
-## 6. Decisões explícitas necessárias para continuar
+## 6. Decisões registradas em 2026-12-15
 
-1. **Limiar de proximidade ao treino:** excluir validação dentro de qual buffer? Os
-   resultados acima mostram 1/5/10/25 km; sugestão: usar 25 km (mesmo buffer dos folds
-   CV) como critério principal e reportar sensibilidade em 5 e 10 km — confirmar.
-2. **RAINFOR:** como obter/tratar área (0,25/1 ha), altura e densidade da madeira? Opções:
-   (a) pedir metadados ao ForestPlots.net/autores; (b) usar premissas explícitas e
-   alometria derivada, rotulada como estimativa (não medida), com sensibilidade; (c)
-   manter só AGB total por parcela (sem Mg/ha) até obter metadados. Qual seguir?
-3. **ORNL `AND_A01_2018`:** usar como sensibilidade recente? Precisa decidir se imputa
-   alturas ausentes (24,5%; ex.: H–D de 2013) e como tratar o desenho aninhado dos
-   recrutas 2018 (subparcela 20×50 m) e a ausência de área explícita no CSV.
-4. **Linha Landsat histórica:** extrair Landsat para as 517 IFN do treino `strict` e
-   treinar um **modelo de referência Landsat** para avaliar PLOS/CEDA/FN (mesmo protocolo
-   temporal), ou manter a tabela congelada apenas como insumo para uma análise futura?
+1. **Limiar de proximidade ao treino:** confirmado **25 km** como critério principal
+   (mesmo buffer dos folds CV), com sensibilidade em **5 e 10 km**. Implementado como
+   default em `tools/audit_validation_proximity.py` (`--primary-buffer-km 25`,
+   `--buffers-km 5,10,25`), com colunas `near_training_primary`/`validation_primary_kept`;
+   sumários rerodados em `data/reference/validation/validation_proximity_summary.json`
+   e `frozen_pre2017_proximity_summary.json`.
+2. **RAINFOR:** opção **(c)** — manter somente **AGB total por parcela, sem Mg/ha**, sem
+   imputação, até obter área/altura/WD dos metadados; tabela versionada
+   `data/reference/validation/rainfor_plots_agb_total.csv` (29 parcelas; 9.461,7 Mg;
+   `agb_mg_ha` vazio/NaN).
+3. **ORNL 2018:** **excluir** `AND_A01_2018` (e os demais site-anos 2018) até obter
+   alturas medidas; `data/reference/validation/ornl_recent_2018_exclusions.csv` lista os
+   8 site-anos excluídos (maior cobertura de altura 75,5%). Não há validação recente
+   ORNL em 2026-12-15.
+4. **Landsat:** avaliada a possibilidade de ganho; como existe chance de ganho/cobertura
+   histórica, foi iniciada a extração Landsat do treino `strict` (517 IFN + 9 Maracá) com
+   o mesmo protocolo para testar ganho incremental e linha de referência — resultado em
+   `docs/126`.
 
 ## 7. Arquivos
 

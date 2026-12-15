@@ -1,6 +1,6 @@
 # HANDOFF — estado do projeto e como retomar
 
-**Atualizado:** 2026-12-14 - **Ultimo commit:** consulte git log -1 - **Branch:** main
+**Atualizado:** 2026-12-15 - **Ultimo commit:** consulte git log -1 - **Branch:** main
 **Repo:** https://github.com/felipefalexandre/biomass_model · **Clone local:** ajuste ao seu caminho
 **Testes:** `python -m pytest` → 202 passed (2026-12-14).
 
@@ -1139,3 +1139,28 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   futuro.
 - Testes: **202 passed** (novos: `tests/test_frozen_validation.py` e distância em
   `test_validation_spatial.py`). Detalhes: `docs/125`.
+
+### 11.59 Decisões 2026-12-15: proximidade, RAINFOR, ORNL 2018 e Landsat
+
+- **Proximidade:** confirmado **25 km** principal + sensibilidade 5/10 km
+  (`audit_validation_proximity.py` default `--primary-buffer-km 25 --buffers-km 5,10,25`;
+  `near_training_primary`). Sumários: 39/185 excluídos a ≤25 km (validation_base_all +
+  ornl_modern); 23/104 excluídos no frozen pré-2017 (PLOS 23/50; CEDA/FN 0).
+- **RAINFOR:** opção (c) — manter somente AGB total por parcela, sem Mg/ha, sem
+  imputação (`data/reference/validation/rainfor_plots_agb_total.csv`, 29 parcelas,
+  `agb_mg_ha` NaN; card atualizado em `inventarios_esquema.csv`).
+- **ORNL 2018:** excluir todos os site-anos 2018 (inclui `AND_A01_2018`, altura 75,5%)
+  até obter alturas medidas (`ornl_recent_2018_exclusions.csv`); sem validação recente
+  ORNL neste ciclo.
+- **Landsat treino:** extração strict 526/526 (32 `ls_*`; 3 IFN sem pixels válidos
+  excluídas do teste pareado). `strict_ls` vs baseline matched: Amazon_baseline CV
+  0,267→0,287 (RMSD 83,0→81,8); amazon_maraca CV 0,300→**0,330**, Maracá R²
+  0,214→**0,416** (viés +14,8→+2,7); Cerrado CV 0,160→0,168. Ganho modesto/challenger,
+  sem promoção. Modelo Landsat de referência (só `ls_*`+terreno+MapBiomas): CV Amazon
+  0,207/0,214; Cerrado −0,014; na linha pré-2017 (≤25 km): PLOS R² −2,97/RMSE 16,3,
+  CEDA R² −3,44/viés +50,2, FN R² 0,33/RMSE 62,2 — não é produto/validação pronta.
+  Artefatos versionados em `data/reference/validation/landsat_*`; modelos/caches locais em
+  `data/processed/`.
+- **Próximo:** validação independente real (G2), calibrar não lenhoso, testar Landsat em
+  folds externos/por fonte e registros challenger; STILL nenhum champion.
+- Testes: **202 passed**. Detalhes: `docs/126`; `docs/125` §6 atualizado.
