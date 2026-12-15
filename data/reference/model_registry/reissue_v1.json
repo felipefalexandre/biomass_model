@@ -1,0 +1,977 @@
+{
+  "reissue_version": "reissue_v1",
+  "generated_at": "2026-12-15T17:42:12+00:00",
+  "dry_run": false,
+  "source_registry": {
+    "path": "data\\reference\\model_registry\\registry.json",
+    "sha256": "99d8ce3c4315a78dc4f9efd26c302b98846209c0d71b6349287637c8e1b7231d",
+    "n_models": 11,
+    "statuses": [
+      "challenger"
+    ]
+  },
+  "domain": {
+    "source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+    "domain_classes": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      12,
+      15,
+      20,
+      21,
+      32,
+      35,
+      39,
+      40,
+      41,
+      46,
+      47,
+      48,
+      49,
+      50,
+      62,
+      77,
+      84
+    ],
+    "domain_kind": "canonical",
+    "n_classes": 24
+  },
+  "conventions": {
+    "supported_classes": "classes observadas no CSV de treino congelado; origem unica para R-05/R-11 (D3)",
+    "supported_classes_rule": {
+      "origin": "coluna mapbiomas_class do CSV congelado do modelo (metadata.csv / metrics.csv), hash source_csv_sha256",
+      "filter": "apenas classes dentro do dominio canonico; classes fora do dominio sao contadas em dropped_outside_domain e nao entram em supported_classes",
+      "threshold": "sem limiar minimo: toda classe com >=1 linha no CSV entra em supported_classes; n por classe em class_counts (metrica por classe com n<3 e assunto de R-22/R-11)",
+      "absence": "contrato legado sem supported_classes => None; Produto C e mrv-check tratam suporte como desconhecido e nao assumem suporte (sem calculo por classe so com lista declarada)"
+    },
+    "contract_precedence": "contrato embutido no bundle e o padrao; sidecar explicito ou adjacente (<modelo>.contract.json) so prevalece se identico ao embutido; divergencia levanta ValueError (fail-closed)",
+    "dropped_outside_domain": "linhas do CSV com mapbiomas_class fora do dominio canonico; 0 aqui reflete o filtro de vegetacao previo, nao compatibilidade treino<->mapa",
+    "status": "challenger preservado; nenhum retreino/promocao; registry nao alterado",
+    "legacy_feature_semantics": {
+      "mb_domain_years": "legado: contagem de anos com MapBiomas em {3,4} (nao usa o dominio canonico); mantida sem redefinicao por D1",
+      "mb_domain_frac": "legado: fracao de anos com MapBiomas em {3,4}; diverge de mb_vegetation_frac e nao e mascara de produto (D1)"
+    }
+  },
+  "upstream_vegetation_filter": {
+    "path": "data\\processed\\features\\train_611_temporal\\total\\summary.json",
+    "sha256": "7d6d65e6b594baee7ff7b9888d160889e98e383ce6fa7a9c9707dc3af9d5b4a4",
+    "vegetation_filter": true,
+    "ifn_rows": 590,
+    "ifn_excluded_non_vegetation": 12,
+    "ifn_excluded_by_class": {
+      "33": {
+        "name": "Rio, Lago e Oceano",
+        "n": 7
+      },
+      "29": {
+        "name": "Afloramento Rochoso",
+        "n": 3
+      },
+      "25": {
+        "name": "Outra Área Não Vegetada",
+        "n": 1
+      }
+    },
+    "maraca_rows": 9,
+    "maraca_excluded_non_vegetation": 0
+  },
+  "models": [
+    {
+      "model_id": "s2_strict_amazon_baseline",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15,
+        21,
+        32,
+        41
+      ],
+      "class_counts": {
+        "3": 64,
+        "6": 15,
+        "11": 15,
+        "12": 5,
+        "15": 49,
+        "21": 1,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 151,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_baseline.joblib",
+        "sha256": "b62b3e3928127cc9377a03473a5968d0367defb95b038c92eca6c8a45625498b"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_strict_amazon_baseline.joblib",
+        "sha256": "66f96387bd2df05dea273c1b7850743cc8b21bea403a5c132c0cd6f6ec168939"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_strict_amazon_baseline.contract.json",
+        "sha256": "29d8c05c49ded7579da7fabb853bcdf0a275068c785a10ddb650a4a05c8bddbe"
+      },
+      "contract_sha256": "3260f6f4e696f84603d0874a8584c44afce6cca83690f06b6f8641c5b07dd4f0",
+      "original_contract_sha256": "10e9e84af505509215161b02cdc921b521f1b0cb05d8ba57ce6ee29e5f079370",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_baseline.csv",
+        "sha256": "fb3600cdf14ef0ec0e3a97967e0335f089461e5ae0d08ab972c66d6ff37e6e8e"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_strict_amazon_maraca",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15,
+        21,
+        32,
+        41
+      ],
+      "class_counts": {
+        "3": 70,
+        "6": 15,
+        "11": 15,
+        "12": 5,
+        "15": 49,
+        "21": 1,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 157,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_maraca.joblib",
+        "sha256": "033c89319a7738c5d07daa15c61d81af1a5d6894b53789dbaf085b8c9147d0c0"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_strict_amazon_maraca.joblib",
+        "sha256": "9497d91a46148e1374bb49f125c3fd255f0418c1cf9fdb8df6062832bd7386cc"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_strict_amazon_maraca.contract.json",
+        "sha256": "94fca715613fca15a1210dc1858143cbb5d31932460f74af861d60b4c3f7c04a"
+      },
+      "contract_sha256": "3c7eeaddbf1321f89e719a40b9ff89a94d4812d9083571c8fb3fd350d12fdb77",
+      "original_contract_sha256": "aa32769b0f420014ad0ec96fba999bd25a40253e6420b2ea96d641ade1536230",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_maraca.csv",
+        "sha256": "a20e9c6866b77e3480c13cc9747fb87791c59e5241d397d3418d825af53a582c"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_strict_cerrado",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        4,
+        9,
+        11,
+        12,
+        15,
+        21,
+        39,
+        41
+      ],
+      "class_counts": {
+        "3": 110,
+        "4": 115,
+        "9": 2,
+        "11": 18,
+        "12": 14,
+        "15": 83,
+        "21": 10,
+        "39": 8,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 361,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict\\cerrado.joblib",
+        "sha256": "b8f7d00d768c97f9b51f279d654e0e0274eebd05befe572d70aacdd909dae9d5"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_strict_cerrado.joblib",
+        "sha256": "0d19fc657642cdff7b9d939f9bdd03251d3605335abea33e48067201761402f5"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_strict_cerrado.contract.json",
+        "sha256": "f0b75cb1930d67a9010e2821722ec89844087492750667e275325cd5f5433e8a"
+      },
+      "contract_sha256": "42edc679aad8e0e2dd350a4fede00358bfd9b0bc99f22e35be9b3176297f393d",
+      "original_contract_sha256": "ba649e019f061f2f467e590e48939206576c3d7609a99b41e645ac8e2bda9e16",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict\\cerrado.csv",
+        "sha256": "57b058809aaedbd176b914016a00ddbd75dc0d6e12ae71740638370003f2287b"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_strict_matched_amazon_baseline",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15,
+        32,
+        41
+      ],
+      "class_counts": {
+        "3": 62,
+        "6": 15,
+        "11": 15,
+        "12": 5,
+        "15": 49,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 148,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_baseline.joblib",
+        "sha256": "fc3fb47a9b1507cf489af1b6017425ec2e00721cbe22f1fdca29e62ad0024615"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_strict_matched_amazon_baseline.joblib",
+        "sha256": "2bb3635e0def6aa64e7445756da2c4de6d9ac337e59b57faeaf54808b2db72bf"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_strict_matched_amazon_baseline.contract.json",
+        "sha256": "31b67bca7fcac829f2a1f3aa93721db612b00aa8c320a13f4d8f9aa2576e9d55"
+      },
+      "contract_sha256": "cec916b32d1b89d828ec75a65b934edd9aa60182f019f18f8b505f7601dcb6e4",
+      "original_contract_sha256": "c047ebc3a4e51924ab88c05df44ba6328887357c521efe123996fc2a9b378dcf",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_baseline.csv",
+        "sha256": "c4d0ab0ff35b74652a1ece7b6830acde418872585c04e3b6864f9ee2b038671b"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_strict_matched_amazon_maraca",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15,
+        32,
+        41
+      ],
+      "class_counts": {
+        "3": 68,
+        "6": 15,
+        "11": 15,
+        "12": 5,
+        "15": 49,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 154,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_maraca.joblib",
+        "sha256": "5d2c622edde74955922847d47272fe9397fa5efb80a24980a696f72c621e5088"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_strict_matched_amazon_maraca.joblib",
+        "sha256": "fd347458abbc006b105ca1679cf57eef9c46403812baa22155e9bd2d4a6ea24c"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_strict_matched_amazon_maraca.contract.json",
+        "sha256": "fbc4198868fa57c9a119466eed9e92fe62d20a220f075dc9eef49c56c33d1768"
+      },
+      "contract_sha256": "4f2d0ce42a100a8726b60f971996629dc4e20cbd343c5f2b04bdc31285806bdf",
+      "original_contract_sha256": "ed23ad50bad9800c13884e2a0bb401960a4c5d6aaf5ac61f3430d6d40847caa8",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_maraca.csv",
+        "sha256": "97a74715df5af769c5cb0e7ddb3bca4f76125ab5e13f07cd4313dc22a877543d"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_landsat_amazon_baseline",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15,
+        32,
+        41
+      ],
+      "class_counts": {
+        "3": 62,
+        "6": 15,
+        "11": 15,
+        "12": 5,
+        "15": 49,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 148,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_baseline.joblib",
+        "sha256": "bf55a5f849775e252462231379385668b2b7289056f4b879bcc0ddad251f1bf3"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_landsat_amazon_baseline.joblib",
+        "sha256": "37e9227fb152d2a4d9cc616d6f7f46b794bf9a03ae225b5da17f37cbffd6bb9e"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_landsat_amazon_baseline.contract.json",
+        "sha256": "a083f3a532e4c9011da8ea7770f604fed17e3841d8fbd2d4c56b482a307d4adb"
+      },
+      "contract_sha256": "d934c2abb811c2a422f2b0017701dc240bf04840d80abdf7146737fd96d4d4f0",
+      "original_contract_sha256": "11e779145764f2344b2c900c4bcb35044aa622caeb4dd451bbc918259899f330",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_baseline.csv",
+        "sha256": "ad14268f31b5f5af0ef654d945e68f751b05e0f80000f49cbc2ca31cc3b658df"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_landsat_amazon_maraca",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15,
+        32,
+        41
+      ],
+      "class_counts": {
+        "3": 68,
+        "6": 15,
+        "11": 15,
+        "12": 5,
+        "15": 49,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 154,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_maraca.joblib",
+        "sha256": "fb735cf941b211a64d00aa9c3f4c77596d7364f77bdaa54b4f963ad1889df721"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_landsat_amazon_maraca.joblib",
+        "sha256": "f03b40dd24c8a263079df3d16d7f95f2170f9dc68a466c29da9e40afb94407f7"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_landsat_amazon_maraca.contract.json",
+        "sha256": "22b279752ae76a23b0f15911ac26de012b8ec7af4378917619e190c2a6a11fee"
+      },
+      "contract_sha256": "ab3c930c6b40a06d6234b1679396c57836f4d6fb435a0dce1c8f6f865d1fdf32",
+      "original_contract_sha256": "8c05eb55bff62e4c63c22828e593035fdb06f4d154a12e2ba0c9d0cb8a182e76",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_maraca.csv",
+        "sha256": "1334b6874eb29c93458c79ee7e00e2c8c5cc229cdc63de32a38a252bc7a3edcc"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "s2_landsat_cerrado",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        4,
+        9,
+        11,
+        12,
+        15,
+        21,
+        39,
+        41
+      ],
+      "class_counts": {
+        "3": 110,
+        "4": 115,
+        "9": 2,
+        "11": 18,
+        "12": 14,
+        "15": 83,
+        "21": 10,
+        "39": 8,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 361,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\cerrado.joblib",
+        "sha256": "b251abdcafac182f6af39efc39e7c55f62cc28612541821358a43631a275a1cc"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_landsat_cerrado.joblib",
+        "sha256": "50adfc4d2ccb06cddece189ace1630c77aea084b508ec28cb255d38736e38d29"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\s2_landsat_cerrado.contract.json",
+        "sha256": "2af35c4e5a343f68a953d06fe27d6844d557843d67376323719b14de0b53441b"
+      },
+      "contract_sha256": "5ea8203fa57aae6d37597f25982a0d11c8bb56c4fbbcc2f2d6d61d80141b7e7b",
+      "original_contract_sha256": "a4e3925ff8505a9c91c6245cd4561bad8b3b21b0c58d83930ded493ebe20f853",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\cerrado.csv",
+        "sha256": "b70d96198e394d88a643b21fa455ec8000726c956f6a68b64df46be05256a9e4"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "landsat_ref_amazon_baseline",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15,
+        32,
+        41
+      ],
+      "class_counts": {
+        "3": 63,
+        "6": 15,
+        "11": 16,
+        "12": 6,
+        "15": 49,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 151,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_baseline.joblib",
+        "sha256": "a6227c36dba0e1b682ea4dc3a88e3321d1c9fe291c74db6a95644b1d6095d0b9"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\landsat_ref_amazon_baseline.joblib",
+        "sha256": "ed24c60f06578c43650e93c9d4537ff00c7508562719c1d1216aee7fef30c6ab"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\landsat_ref_amazon_baseline.contract.json",
+        "sha256": "561b7c5e7aeda3021fcf62477fe5d41e2e0d68aa06522a548856c02780325691"
+      },
+      "contract_sha256": "5f165679e579c2f288d1c5ae5cf0e41384e8336e04778d6cd26cc496a9906e86",
+      "original_contract_sha256": "610109240b198560242a92b7803f7eef9df129269acf67e84437b5266842cddc",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_baseline.csv",
+        "sha256": "fbc5d39f46daef343c28ccf56369e11077e71628e259093c47bde7f03aa72582"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "landsat_ref_amazon_maraca",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15,
+        32,
+        41
+      ],
+      "class_counts": {
+        "3": 69,
+        "6": 15,
+        "11": 16,
+        "12": 6,
+        "15": 49,
+        "32": 1,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 157,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_maraca.joblib",
+        "sha256": "508d8ef3325b84c68be6077f4fca4dd6ffe0a4436bd8cae99dae7772f48961fd"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\landsat_ref_amazon_maraca.joblib",
+        "sha256": "29f5fa70f32041376f6e886d81daf7768d1315a5f3e145330b4a545b1a2a5365"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\landsat_ref_amazon_maraca.contract.json",
+        "sha256": "e9b3d9990a50dba813606d54c3f0992b6d69850591f9e75a39c2449aab3c6812"
+      },
+      "contract_sha256": "cf2f6e1407d5a0c56030fc7c4791873badbe18e8e54721b200cf79e7a7af94c4",
+      "original_contract_sha256": "44bb356163651c12d84d6b5a3cca4b85393683b50c20f08c1650d3e980b65d06",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_maraca.csv",
+        "sha256": "36cfa824b7ca58c851da1ff49ce4d71013de0b0233e57fccc60955c9009e162b"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    },
+    {
+      "model_id": "landsat_ref_cerrado",
+      "status": "challenger",
+      "retrained": false,
+      "promoted": false,
+      "dry_run": false,
+      "domain_classes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        15,
+        20,
+        21,
+        32,
+        35,
+        39,
+        40,
+        41,
+        46,
+        47,
+        48,
+        49,
+        50,
+        62,
+        77,
+        84
+      ],
+      "domain_kind": "canonical",
+      "domain_source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+      "supported_classes": [
+        3,
+        4,
+        9,
+        11,
+        12,
+        15,
+        21,
+        39,
+        41
+      ],
+      "class_counts": {
+        "3": 111,
+        "4": 116,
+        "9": 2,
+        "11": 18,
+        "12": 14,
+        "15": 83,
+        "21": 10,
+        "39": 8,
+        "41": 1
+      },
+      "rows_without_class": 0,
+      "csv_rows": 363,
+      "dropped_outside_domain": 0,
+      "dropped_outside_domain_classes": [],
+      "original_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\cerrado.joblib",
+        "sha256": "e8541a99ebc19375662ae3e373d0a7f6abe6859f92e65fcd7c5677429dd4b6fd"
+      },
+      "reissued_bundle": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\landsat_ref_cerrado.joblib",
+        "sha256": "1c2067f71d10ccd657188c31ce24dc14ad35014392126e37e19ef7a033973c69"
+      },
+      "contract_file": {
+        "path": "data\\processed\\features\\train_611_temporal\\reissue_v1\\landsat_ref_cerrado.contract.json",
+        "sha256": "3f8b13cdcff4e9fb6d14b6fcf7cc91f8c7adc0ccc9c81f3c54fe882fc0fa457d"
+      },
+      "contract_sha256": "72d0d62a017625d496f1c5ee84907886e2c80ebacb4e43a81885c1214039090b",
+      "original_contract_sha256": "8e6f948c552a0c8232a69abd8bcf5b2b1dec4f7d8f8cc86f473aaa8ac3722910",
+      "source_csv": {
+        "path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\cerrado.csv",
+        "sha256": "449715bb8bb6445ff261f1775c35a3c77f27d69ce6a2eb5d701975eb5797d76c"
+      },
+      "limitations": [
+        "sem retreino: o modelo e os hiperparametros sao os originais",
+        "dropped_outside_domain=0 reflete o filtro de vegetacao aplicado antes do treino, nao prova de compatibilidade treino<->mapa"
+      ]
+    }
+  ],
+  "totals": {
+    "models": 11,
+    "retrained": 0,
+    "promoted": 0,
+    "champions": 0,
+    "dropped_outside_domain": 0
+  }
+}
