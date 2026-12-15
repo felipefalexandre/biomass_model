@@ -137,6 +137,8 @@ def load_era5(path: str | Path) -> dict:
 
 #: Janela fixa usada pelo protótipo (contém anos futuros para IFN 2004-2018).
 CLIM_FIXED_WINDOW = (2019, 2024)
+#: Início canonico da janela causal MapBiomas (R-21, alinhado ao mapa).
+HISTORY_START_DEFAULT = 2007
 
 
 def _era5_climatology(era5: dict, years_mask: np.ndarray) -> dict[str, np.ndarray] | None:
@@ -462,7 +464,7 @@ def build_training_table(
     domain_classes: Iterable[int] = (3, 4),
     s1_path: str | Path | None = None,
     history: bool = False,
-    history_start: int = 2004,
+    history_start: int = HISTORY_START_DEFAULT,
     history_end: int = 2018,
 ) -> dict:
     gedi = pd.read_csv(gedi_csv)
@@ -544,6 +546,10 @@ def build_training_table(
         "rows_na_features": int(table["feature_na"].sum()),
         "classes": {int(k): int(v) for k, v in table["mapbiomas_class"].value_counts().items()},
         "agbd_median": float(table["agbd"].median()),
+        "history_window": {
+            "start": int(history_start) if history else None,
+            "end": int(history_end) if history else None,
+        },
         "path": str(out_path),
     }
     out_path.with_suffix(".summary.json").write_text(

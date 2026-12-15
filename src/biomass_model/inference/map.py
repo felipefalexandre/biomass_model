@@ -12,9 +12,41 @@ import rasterio
 from pyproj import Transformer
 from rasterio.enums import Resampling
 
-from ..features import (S2_BANDS, era5_features, load_era5, mapbiomas_class,
-                        terrain_features)
+from ..contract import (
+    check_features,
+    contract_domain,
+    contract_result_status,
+    contract_supported_classes,
+    resolve_contract,
+)
+from ..features import (HISTORY_START_DEFAULT, S2_BANDS, era5_features,
+                        load_era5, mapbiomas_class, terrain_features)
+from ..frozen_validation import landsat_feature_dicts_for_points
+from ..feature_catalog import validate_feature_columns
 from ..ndfi import degradation_mask, ndfi_from_band_stack
+
+
+def _domain_masks(
+    cls: np.ndarray,
+    domain_classes: tuple[int, ...],
+    supported_classes: tuple[int, ...] | None,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Máscaras mutuamente distintas: fora do domínio, sem suporte e classe ausente."""
+    cls = np.asarray(cls, dtype="float64")
+    cls_finite = np.isfinite(cls)
+    if domain_classes:
+        in_domain = cls_finite & np.isin(cls, list(domain_classes))
+        outside_domain = cls_finite & ~in_domain
+        missing_class = ~cls_finite
+    else:
+        in_domain = np.zeros(cls.shape, dtype=bool)
+        outside_domain = np.zeros(cls.shape, dtype=bool)
+        missing_class = np.zeros(cls.shape, dtype=bool)
+    if domain_classes and supported_classes is not None:
+        unsupported_class = in_domain & ~np.isin(cls, list(supported_classes))
+    else:
+        unsupported_class = np.zeros(cls.shape, dtype=bool)
+    return outside_domain, unsupported_class, missing_class
 
 
 def _band_dict(arrays: np.ndarray, names: list[str]) -> dict[str, np.ndarray]:
@@ -140,7 +172,7 @@ def _block_mean(arr: np.ndarray, nb: int, block: int) -> np.ndarray:
 
 
 def _mb_history(mapbiomas_dir: Path, lon: np.ndarray, lat: np.ndarray,
-                start: int = 2007, end: int = 2018, *,
+                start: int = HISTORY_START_DEFAULT, end: int = 2018, *,
                 current_year: int | None = None) -> dict[str, np.ndarray]:
     if end < start:
         end = start
@@ -195,7 +227,8 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
                         era5_clim_years: int = 10,
                         era5_include_precip: bool = False,
                         merge_nc: str | Path | None = None,
-                        merge_causal_years: int = 10) -> tuple[pd.DataFrame, dict[str, Any]]:
+                        merge_causal_years: int = 10,
+                        landsat_tif: str | Path | None = None) -> tuple[pd.DataFrame, dict[str, Any]]:
     with rasterio.open(annual_tif) as ds:
         nb = ds.width // block
         names = ds.descriptions or tuple(S2_BANDS[: ds.count])
@@ -212,6 +245,10 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
         data[f"s2_{name}"] = _block_mean(arrays[i].astype("float32"), nb, block).ravel()
 
     cells = pd.DataFrame({"lon": lon, "lat": lat})
+    if landsat_tif is not None:
+        ls_features = landsat_feature_dicts_for_points(landsat_tif, lon, lat)
+        for column in ls_features.columns:
+            cells[column] = ls_features[column].to_numpy()
     cells = pd.concat([cells, terrain_features(dem_tif, lon, lat)], axis=1)
     if era5_nc is not None:
         era5 = load_era5(era5_nc)
@@ -222,7 +259,7 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
     if merge_nc is not None:
         cells = pd.concat([cells, merge_features_for_points(
             merge_nc, lon, lat, year, causal_years=merge_causal_years)], axis=1)
-    for k, v in _mb_history(Path(mapbiomas_dir), lon, lat, start=2007,
+    for k, v in _mb_history(Path(mapbiomas_dir), lon, lat, start=HISTORY_START_DEFAULT,
                             end=year - 1, current_year=year).items():
         cells[k] = v
     cells["mapbiomas_class"] = mapbiomas_class(mapbiomas_dir, year, lon, lat)
@@ -236,7 +273,11 @@ def build_cell_features(annual_tif: str | Path, dem_tif: str | Path,
         cells["ndfi"] = _block_mean(ndfi_img.astype("float32"), nb, block).ravel()
     cells["_nb"] = nb
     return cells, {"nb": nb, "crs": str(crs), "transform": transform,
-                   "cell_size_m": abs(transform.a) * block}
+                   "cell_size_m": abs(transform.a) * block,
+                   "history_window": {"start": HISTORY_START_DEFAULT,
+                                      "end": int(year) - 1},
+                   "landsat_source": (str(landsat_tif)
+                                      if landsat_tif is not None else None)}
 
 
 def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | Path,
@@ -251,45 +292,66 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
                 era5_clim_years: int = 10,
                 era5_include_precip: bool = False,
                 merge_nc: str | Path | None = None,
-                merge_causal_years: int = 10) -> dict[str, Any]:
+                merge_causal_years: int = 10,
+                allow_legacy_contract: bool = False,
+                landsat_tif: str | Path | None = None) -> dict[str, Any]:
     import joblib
 
     bundle = joblib.load(model_path)
+    contract_info = {"source": "external_model", "sha256": None}
+    bundle_meta = {}
     if isinstance(bundle, dict):
         model, feats = bundle["model"], bundle["features"]
         levels = bundle.get("categorical_levels", {}) or {}
-        contract = bundle.get("contract", {}) or {}
+        contract, contract_info = resolve_contract(bundle, model_path=model_path)
+        bundle_meta = bundle.get("metadata") or {}
         bundle_aoa = bundle.get("aoa")
     else:
         model, feats = bundle, list(bundle.feature_names_in_)
         levels = {}
         contract = {}
         bundle_aoa = None
+    domain_info = contract_domain(contract, allow_legacy=allow_legacy_contract)
+    status = contract_result_status(domain_info)
+    if status["diagnostic_only"]:
+        status["warning"] = (
+            "RESULTADO DIAGNÓSTICO (contrato legado/domínio vazio): "
+            "não é produto oficial validado."
+        )
+    domain_classes = domain_info["domain_classes"]
+    supported_classes = contract_supported_classes(contract, domain_classes)
+    feature_validation = validate_feature_columns(feats, context="predict_map")
     cells, meta = build_cell_features(
         annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, block=block,
         era5_climatology=era5_climatology, era5_clim_years=era5_clim_years,
         era5_include_precip=era5_include_precip, merge_nc=merge_nc,
-        merge_causal_years=merge_causal_years)
+        merge_causal_years=merge_causal_years, landsat_tif=landsat_tif)
     if ndfi_raster is not None:
         grid = {"h": int(meta["nb"]), "w": int(meta["nb"]),
                 "transform": meta["transform"], "crs": meta["crs"]}
         cells["ndfi"] = _ndfi_on_grid(ndfi_raster, grid)
     cells = _encode_categoricals(cells, levels)
-    from ..contract import check_features
 
     X, finite, report = check_features(cells, feats, context="predict_map")
     clip = contract.get("prediction_clip", [0.0, 600.0])
-    domain_classes = contract.get("domain_classes")
+    if domain_classes and "mapbiomas_class" not in cells.columns:
+        raise ValueError(
+            "predict_map: domínio do contrato exige coluna 'mapbiomas_class' "
+            "(fail-closed)"
+        )
     pred = np.full(len(X), np.nan, dtype="float64")
     if finite.any():
         pred[finite] = model.predict(X[finite])
     pred = np.clip(pred, clip[0], clip[1])
     s2_vf = (cells["s2_valid_fraction"].to_numpy() if "s2_valid_fraction" in cells
              else np.ones(len(cells)))
-    cls = cells["mapbiomas_class"].to_numpy(dtype="float64")
-    outside_domain = (~cells["mapbiomas_class"].isin(list(domain_classes)).to_numpy()
-                      if domain_classes else np.zeros(len(cells), dtype=bool))
-    nodata = (~finite) | (s2_vf <= 0.3)
+    cls = (cells["mapbiomas_class"].to_numpy(dtype="float64")
+           if "mapbiomas_class" in cells.columns
+           else np.full(len(cells), np.nan))
+    outside_domain, unsupported_class, missing_class = _domain_masks(
+        cls, domain_classes, supported_classes,
+    )
+    nodata = (~finite) | (s2_vf <= 0.3) | missing_class
     ndfi_layer = (cells["ndfi"].to_numpy(dtype="float64") if "ndfi" in cells
                   else np.full(len(cells), np.nan))
     degraded = np.zeros(len(cells), dtype=bool)
@@ -299,7 +361,8 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
     base_valid = ~nodata & ~outside_domain
     agb_potential = np.where(base_valid, pred, np.nan).astype("float64")
 
-    from ..degradation import (describe as _describe_degradation,
+    from ..degradation import (STATE_DEFORESTED_NEXT,
+                               describe as _describe_degradation,
                                estimate_degraded_agb, ndfi_reference,
                                summarize_states)
     ref_intact = ndfi_reference(ndfi_layer, cls, float(ndfi_threshold or 0.55))
@@ -310,11 +373,17 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
               if "mb_class_next" in cells else np.full(len(cells), np.nan))
     ysc = (cells["mb_years_since_change"].to_numpy(dtype="float64")
            if "mb_years_since_change" in cells else None)
+    # O estimador de degradação usa 3/4 como classes florestais/savânicas; o
+    # domínio do produto é aplicado por base_valid (fora do domínio/NoData).
     agb_estimate, retention, state = estimate_degraded_agb(
         agb_potential, ndfi_layer, prev_c, cls, next_c, ndfi_ref=anchor,
         years_since_change=ysc, forest_classes=(3,), params=degradation_params,
-        mask_outside=bool(domain_classes),
+        mask_outside=False,
     )
+    if domain_classes:
+        agb_estimate = np.where(
+            state == STATE_DEFORESTED_NEXT, np.nan, agb_estimate,
+        )
     if mask_degraded:
         agb_final = np.where(base_valid & ~degraded, agb_estimate, np.nan)
     else:
@@ -325,15 +394,36 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
     layers = [agb_final, valid.astype("float32"), s2_vf, ndfi_layer,
               degraded.astype("float32"), cls.astype("float32"),
               nodata.astype("float32"),
+              outside_domain.astype("float32"),
+              unsupported_class.astype("float32"),
               agb_potential.astype("float32"),
               np.where(valid, retention, np.nan).astype("float32"),
               state.astype("float32")]
     names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi",
              "degraded_mask", "mapbiomas_class", "nodata_mask",
+             "outside_domain_mask", "unsupported_class_mask",
              "agbd_intact_mg_ha", "retention", "degradation_state"]
     extra = {"feature_report": report, "prediction_clip": list(clip),
+             **status,
+             "history_window": meta.get("history_window"),
+             "landsat_source": meta.get("landsat_source"),
+             "feature_validation": feature_validation,
              "n_nodata": int(nodata.sum()),
              "n_outside_domain": int(outside_domain.sum()),
+             "n_unsupported_class": (int(unsupported_class.sum())
+                                     if supported_classes is not None else None),
+             "dropped_outside_domain": (
+                 bundle_meta.get("dropped_outside_domain")
+                 if bundle_meta.get("dropped_outside_domain") is not None
+                 else (bundle_meta.get("reissue") or {}).get("dropped_outside_domain")
+             ),
+             "contract_source": contract_info.get("source"),
+             "contract_sha256": contract_info.get("sha256"),
+             "domain_classes": list(domain_classes) if domain_classes else None,
+             "domain_kind": domain_info["domain_kind"],
+             "legacy_contract": bool(domain_info["legacy_contract"]),
+             "supported_classes": (None if supported_classes is None
+                                   else list(supported_classes)),
              "ndfi_anchor": anchor,
              "ndfi_reference_intact": ref_intact,
              "mask_degraded": bool(mask_degraded),
@@ -361,13 +451,32 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
         "dtype": "float32", "crs": meta["crs"], "transform": meta["transform"],
         "compress": "deflate", "predictor": 3, "nodata": np.nan,
     }
+    status_tags = {
+        "BIOMASS_PRODUCT_STATUS": status["product_status"],
+        "BIOMASS_DIAGNOSTIC_ONLY": "true" if status["diagnostic_only"] else "false",
+        "BIOMASS_DOMAIN_KIND": str(domain_info["domain_kind"]),
+        "BIOMASS_LEGACY_CONTRACT": ("true" if domain_info["legacy_contract"]
+                                    else "false"),
+    }
     out_path = Path(out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with rasterio.open(out_path, "w", **profile) as dst:
+        dst.update_tags(**status_tags)
         for i, (layer, name) in enumerate(zip(layers, names), start=1):
             dst.write(layer.reshape(nb, nb).astype("float32"), i)
             dst.set_band_description(i, name)
 
+    from ..qa import qa_raster_map
+
+    if Path(out_path).exists():
+        try:
+            qa_info = qa_raster_map(out_path, year=year, value_band=1, class_band=6)
+        except Exception as exc:  # ambiente de teste/fake pode nao ter raster legivel
+            qa_info = {"schema_version": "qa_raster_v1", "status": "not_available",
+                       "reason": f"{type(exc).__name__}: {exc}"}
+    else:
+        qa_info = {"schema_version": "qa_raster_v1", "status": "not_available",
+                   "reason": "raster nao escrito no disco (fake/monkeypatch)"}
     info = {
         "year": year, "resolution_m": meta["cell_size_m"], "n_cells": int(nb * nb),
         "n_valid": int(np.isfinite(agb_final).sum()),
@@ -377,7 +486,7 @@ def predict_map(model_path: str | Path, annual_tif: str | Path, dem_tif: str | P
         "model": str(model_path), "features": len(feats),
         "ndfi_threshold": ndfi_threshold,
         "ndfi_forest_classes": list(ndfi_forest_classes),
-        "n_degraded": int(degraded.sum()), **extra,
+        "n_degraded": int(degraded.sum()), **extra, "qa": qa_info,
         "note": ("protótipo: AGB degradada experimental (NDFI+temporal; sem campo); "
                  "treinar e validar antes de uso MRV"),
     }
@@ -390,7 +499,8 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
                        era5_climatology: str = "causal", era5_clim_years: int = 10,
                        era5_include_precip: bool = False,
                        merge_nc: str | Path | None = None,
-                       merge_causal_years: int = 10):
+                       merge_causal_years: int = 10,
+                       landsat_tif: str | Path | None = None):
     """Features por pixel de 30 m (S2 reamostrado por media; DEM/ERA5/historico por ponto)."""
     with rasterio.open(annual_tif) as ds:
         src_res = abs(ds.transform.a)
@@ -407,6 +517,10 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
     lon, lat = to_wgs.transform(xs.ravel(), ys.ravel())
 
     cells = pd.DataFrame({"lon": lon, "lat": lat})
+    if landsat_tif is not None:
+        ls_features = landsat_feature_dicts_for_points(landsat_tif, lon, lat)
+        for column in ls_features.columns:
+            cells[column] = ls_features[column].to_numpy()
     cells = pd.concat([cells, terrain_features(dem_tif, lon, lat)], axis=1)
     if era5_nc is not None:
         era5 = load_era5(era5_nc)
@@ -417,7 +531,7 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
     if merge_nc is not None:
         cells = pd.concat([cells, merge_features_for_points(
             merge_nc, lon, lat, year, causal_years=merge_causal_years)], axis=1)
-    for k, v in _mb_history(Path(mapbiomas_dir), lon, lat, start=2007,
+    for k, v in _mb_history(Path(mapbiomas_dir), lon, lat, start=HISTORY_START_DEFAULT,
                             end=year - 1, current_year=year).items():
         cells[k] = v
     cells["mapbiomas_class"] = mapbiomas_class(mapbiomas_dir, year, lon, lat)
@@ -429,7 +543,11 @@ def build_features_30m(annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=
     ndfi_img = ndfi_from_band_stack(_band_dict(arr, names))
     if ndfi_img is not None:
         cells["ndfi"] = ndfi_img.ravel()
-    return cells, {"w": w, "h": h, "crs": str(crs), "transform": transform}
+    return cells, {"w": w, "h": h, "crs": str(crs), "transform": transform,
+                   "history_window": {"start": HISTORY_START_DEFAULT,
+                                      "end": int(year) - 1},
+                   "landsat_source": (str(landsat_tif)
+                                      if landsat_tif is not None else None)}
 
 
 def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, year,
@@ -444,26 +562,41 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
                     era5_clim_years: int = 10,
                     era5_include_precip: bool = False,
                     merge_nc: str | Path | None = None,
-                    merge_causal_years: int = 10):
+                    merge_causal_years: int = 10,
+                    allow_legacy_contract: bool = False,
+                    landsat_tif: str | Path | None = None):
     import joblib
     from scipy.spatial import cKDTree
 
     bundle = joblib.load(model_path)
+    contract_info = {"source": "external_model", "sha256": None}
+    bundle_meta = {}
     if isinstance(bundle, dict):
         model, feats = bundle["model"], bundle["features"]
         levels = bundle.get("categorical_levels", {}) or {}
-        contract = bundle.get("contract", {}) or {}
+        contract, contract_info = resolve_contract(bundle, model_path=model_path)
+        bundle_meta = bundle.get("metadata") or {}
         bundle_aoa = bundle.get("aoa")
     else:
         model, feats = bundle, list(bundle.feature_names_in_)
         levels = {}
         contract = {}
         bundle_aoa = None
+    domain_info = contract_domain(contract, allow_legacy=allow_legacy_contract)
+    status = contract_result_status(domain_info)
+    if status["diagnostic_only"]:
+        status["warning"] = (
+            "RESULTADO DIAGNÓSTICO (contrato legado/domínio vazio): "
+            "não é produto oficial validado."
+        )
+    domain_classes = domain_info["domain_classes"]
+    supported_classes = contract_supported_classes(contract, domain_classes)
+    feature_validation = validate_feature_columns(feats, context="predict_map_30m")
     cells, meta = build_features_30m(
         annual_tif, dem_tif, era5_nc, mapbiomas_dir, year, res_m=res_m,
         era5_climatology=era5_climatology, era5_clim_years=era5_clim_years,
         era5_include_precip=era5_include_precip, merge_nc=merge_nc,
-        merge_causal_years=merge_causal_years)
+        merge_causal_years=merge_causal_years, landsat_tif=landsat_tif)
     if ndfi_raster is not None:
         cells["ndfi"] = _ndfi_on_grid(ndfi_raster, meta)
     if structure_rasters:
@@ -474,11 +607,14 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
                 path, cells["lon"].to_numpy(float), cells["lat"].to_numpy(float),
                 indexes=[1], resampling=Resampling.nearest)[:, 0]
     cells = _encode_categoricals(cells, levels)
-    from ..contract import check_features
 
     X, finite, report = check_features(cells, feats, context="predict_map_30m")
     clip = contract.get("prediction_clip", [0.0, 600.0])
-    domain_classes = contract.get("domain_classes")
+    if domain_classes and "mapbiomas_class" not in cells.columns:
+        raise ValueError(
+            "predict_map_30m: domínio do contrato exige coluna 'mapbiomas_class' "
+            "(fail-closed)"
+        )
     pred = np.full(len(X), np.nan, dtype="float32")
     if finite.any():
         for i in range(0, len(X), chunk):
@@ -489,10 +625,13 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
     pred = np.clip(pred, clip[0], clip[1]).astype("float32")
     s2_vf = (cells["s2_valid_fraction"].to_numpy() if "s2_valid_fraction" in cells
              else np.ones(len(cells)))
-    cls = cells["mapbiomas_class"].to_numpy(dtype="float64")
-    outside_domain = (~cells["mapbiomas_class"].isin(list(domain_classes)).to_numpy()
-                      if domain_classes else np.zeros(len(cells), dtype=bool))
-    nodata = (~finite) | (s2_vf <= 0.3)
+    cls = (cells["mapbiomas_class"].to_numpy(dtype="float64")
+           if "mapbiomas_class" in cells.columns
+           else np.full(len(cells), np.nan))
+    outside_domain, unsupported_class, missing_class = _domain_masks(
+        cls, domain_classes, supported_classes,
+    )
+    nodata = (~finite) | (s2_vf <= 0.3) | missing_class
     ndfi_layer = (cells["ndfi"].to_numpy(dtype="float64") if "ndfi" in cells
                   else np.full(len(cells), np.nan))
     degraded = np.zeros(len(cells), dtype=bool)
@@ -502,7 +641,8 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
     base_valid = ~nodata & ~outside_domain
     agb_potential = np.where(base_valid, pred, np.nan).astype("float64")
 
-    from ..degradation import (describe as _describe_degradation,
+    from ..degradation import (STATE_DEFORESTED_NEXT,
+                               describe as _describe_degradation,
                                estimate_degraded_agb, ndfi_reference,
                                summarize_states)
     ref_intact = ndfi_reference(ndfi_layer, cls, float(ndfi_threshold or 0.55))
@@ -513,11 +653,17 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
               if "mb_class_next" in cells else np.full(len(cells), np.nan))
     ysc = (cells["mb_years_since_change"].to_numpy(dtype="float64")
            if "mb_years_since_change" in cells else None)
+    # O estimador de degradação usa 3/4 como classes florestais/savânicas; o
+    # domínio do produto é aplicado por base_valid (fora do domínio/NoData).
     agb_estimate, retention, state = estimate_degraded_agb(
         agb_potential, ndfi_layer, prev_c, cls, next_c, ndfi_ref=anchor,
         years_since_change=ysc, forest_classes=(3,), params=degradation_params,
-        mask_outside=bool(domain_classes),
+        mask_outside=False,
     )
+    if domain_classes:
+        agb_estimate = np.where(
+            state == STATE_DEFORESTED_NEXT, np.nan, agb_estimate,
+        )
     if mask_degraded:
         agb_final = np.where(base_valid & ~degraded, agb_estimate, np.nan)
     else:
@@ -527,15 +673,36 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
     layers = [agb_final, valid.astype("float32"), s2_vf, ndfi_layer,
               degraded.astype("float32"), cls.astype("float32"),
               nodata.astype("float32"),
+              outside_domain.astype("float32"),
+              unsupported_class.astype("float32"),
               agb_potential.astype("float32"),
               np.where(valid, retention, np.nan).astype("float32"),
               state.astype("float32")]
     names = ["agbd_mg_ha", "domain_mask", "s2_valid_fraction", "ndfi",
              "degraded_mask", "mapbiomas_class", "nodata_mask",
+             "outside_domain_mask", "unsupported_class_mask",
              "agbd_intact_mg_ha", "retention", "degradation_state"]
     extra = {"feature_report": report, "prediction_clip": list(clip),
+             **status,
+             "history_window": meta.get("history_window"),
+             "landsat_source": meta.get("landsat_source"),
+             "feature_validation": feature_validation,
              "n_nodata": int(nodata.sum()),
              "n_outside_domain": int(outside_domain.sum()),
+             "n_unsupported_class": (int(unsupported_class.sum())
+                                     if supported_classes is not None else None),
+             "dropped_outside_domain": (
+                 bundle_meta.get("dropped_outside_domain")
+                 if bundle_meta.get("dropped_outside_domain") is not None
+                 else (bundle_meta.get("reissue") or {}).get("dropped_outside_domain")
+             ),
+             "contract_source": contract_info.get("source"),
+             "contract_sha256": contract_info.get("sha256"),
+             "domain_classes": list(domain_classes) if domain_classes else None,
+             "domain_kind": domain_info["domain_kind"],
+             "legacy_contract": bool(domain_info["legacy_contract"]),
+             "supported_classes": (None if supported_classes is None
+                                   else list(supported_classes)),
              "ndfi_anchor": anchor,
              "ndfi_reference_intact": ref_intact,
              "mask_degraded": bool(mask_degraded),
@@ -589,12 +756,31 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
                "dtype": "float32", "crs": meta["crs"], "transform": meta["transform"],
                "compress": "deflate", "predictor": 3, "nodata": np.nan,
                "tiled": True, "blockxsize": 256, "blockysize": 256}
+    status_tags = {
+        "BIOMASS_PRODUCT_STATUS": status["product_status"],
+        "BIOMASS_DIAGNOSTIC_ONLY": "true" if status["diagnostic_only"] else "false",
+        "BIOMASS_DOMAIN_KIND": str(domain_info["domain_kind"]),
+        "BIOMASS_LEGACY_CONTRACT": ("true" if domain_info["legacy_contract"]
+                                    else "false"),
+    }
     out_path = Path(out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with rasterio.open(out_path, "w", **profile) as dst:
+        dst.update_tags(**status_tags)
         for i, (layer, name) in enumerate(zip(layers, names), start=1):
             dst.write(layer.reshape(h, w).astype("float32"), i)
             dst.set_band_description(i, name)
+    from ..qa import qa_raster_map
+
+    if Path(out_path).exists():
+        try:
+            qa_info = qa_raster_map(out_path, year=year, value_band=1, class_band=6)
+        except Exception as exc:  # ambiente de teste/fake pode nao ter raster legivel
+            qa_info = {"schema_version": "qa_raster_v1", "status": "not_available",
+                       "reason": f"{type(exc).__name__}: {exc}"}
+    else:
+        qa_info = {"schema_version": "qa_raster_v1", "status": "not_available",
+                   "reason": "raster nao escrito no disco (fake/monkeypatch)"}
     info = {"year": year, "resolution_m": res_m, "n_pixels": int(w * h),
             "n_valid": int(np.isfinite(agb_final).sum()),
             "agbd_mean": float(np.nanmean(agb_final)),
@@ -603,7 +789,7 @@ def predict_map_30m(model_path, annual_tif, dem_tif, era5_nc, mapbiomas_dir, yea
             "model": str(model_path), "features": len(feats),
             "bands": names, "ndfi_threshold": ndfi_threshold,
             "ndfi_forest_classes": list(ndfi_forest_classes),
-            "n_degraded": int(degraded.sum()), **extra,
+            "n_degraded": int(degraded.sum()), **extra, "qa": qa_info,
             "note": ("prototipo 30 m; AGB degradada experimental (NDFI+temporal; sem campo); "
                      "AOA/IC OOF")}
     out_path.with_suffix(".json").write_text(json.dumps(info, indent=2, ensure_ascii=False),

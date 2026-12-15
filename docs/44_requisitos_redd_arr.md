@@ -115,10 +115,22 @@ python -m biomass_model.cli mrv-check --csv <predicoes.csv> avalia G6 (faixas, d
 Um ano/região só é publicado como base MRV se G0–G7 estiverem completos. Sem campo independente,
 o produto pode existir como **experimental**, explicitamente marcado, mas não como base MRV.
 
-### 7.5 Alinhamento CEOS (Duncanson et al., 2021)
+### 7.5 Alinhamento CEOS (Duncanson et al., 2021) × critérios do projeto
 
-G2 e G3 seguem o protocolo CEOS (`docs/69`). O produto está em **estágio 0/1**: a validação
-atual é na mesma fonte do target e as coordenadas do IFN têm 2–3 casas, abaixo do critério
-4–6 casas. Para G2, são exigidas ≥30 parcelas independentes triadas (`ceos-check`); para
-G3, a incerteza deve ser decomposta em mapa, parcela, posição, amostragem no pixel e
-harmonização. Sem isso, o produto permanece experimental, mesmo com métricas de CV.
+G2 e G3 usam o protocolo CEOS (`docs/69`) como referência, mas os critérios locais não
+são atribuídos ao CEOS (ver `docs/134` para a tabela completa):
+- **CEOS (triagem de parcelas em `ceos-check`/`validation/ceos.py`)**: área de suporte
+  ≥0,25 ha (ou upscaled declarado), coordenadas com precisão ≤30 m ou ≥4 casas,
+  consistência temporal (default ±2 anos; ±10 anos apenas com crescimento-mortalidade
+  declarado), metadata de equação/definição/data e definição AGB. Define `ceos_level`.
+- **Projeto (não é triagem CEOS)**: independência da parcela (`independent=true`),
+  buffer de 25 km do treino, ≥30 parcelas independentes para G2 (`docs/44`), cobertura de
+  altura ≥50% quando aplicável (`docs/125`). Define `project_n_fail`/`g2_project_hint`.
+- “80–90% de cobertura de altura” **não existe** no CEOS nem em critério do projeto
+  registrado; consta como critério inexistente na tabela de `criteria_table()`.
+
+O produto está em **estágio 0/1**: a validação atual é na mesma fonte do target e as
+coordenadas do IFN têm 2–3 casas, abaixo do critério 4–6 casas. Para G2, são exigidas ≥30
+parcelas independentes triadas (critério do projeto, `ceos-check`); para G3, a incerteza
+deve ser decomposta em mapa, parcela, posição, amostragem no pixel e harmonização. Sem
+isso, o produto permanece experimental, mesmo com métricas de CV.

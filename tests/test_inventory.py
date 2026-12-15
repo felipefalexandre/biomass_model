@@ -105,6 +105,7 @@ def test_ifn_adapter_chooses_equation_and_converts_units(tmp_path):
     assert np.isclose(row["agb_mg_ha"], 25.95056064)
     assert np.isclose(row["agb_uncertainty_mg_ha"], np.sqrt(100 / 2) / 1000)
     assert np.isclose(row["location_accuracy_m"], 11000)
+    assert row["tree_reproducible"] == "false"
 
 
 def test_ornl_adapter_tree_measurements(tmp_path):

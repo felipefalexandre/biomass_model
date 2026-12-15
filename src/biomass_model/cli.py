@@ -4,9 +4,59 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from . import catalog, credentials
+
+
+def _warn_if_diagnostic(info: dict) -> None:
+    """Emite aviso em stderr quando o resultado é diagnóstico/legado."""
+    if isinstance(info, dict) and info.get("diagnostic_only"):
+        print(
+            "AVISO: resultado diagnóstico (contrato legado/domínio vazio); "
+            "não é produto oficial validado.",
+            file=sys.stderr,
+        )
+
+
+def _parse_domain_classes(text: str | None, *, context: str) -> tuple[int, ...]:
+    """Converte ``--domain-classes`` em domínio validado; None usa o canônico."""
+    from .vegetation_mask import canonical_domain_classes, validate_domain_classes
+
+    if text is None:
+        return canonical_domain_classes()
+    parts = [part.strip() for part in str(text).split(",") if part.strip()]
+    codes: list[int] = []
+    for part in parts:
+        try:
+            codes.append(int(part))
+        except ValueError as exc:
+            raise ValueError(f"{context}: código de domínio inválido: {part!r}") from exc
+    return validate_domain_classes(codes, context=context)
+
+
+def _parse_supported_classes(
+    text: str | None, *, context: str,
+) -> tuple[int, ...] | None:
+    if text is None:
+        return None
+    from .vegetation_mask import validate_domain_classes
+
+    parts = [part.strip() for part in str(text).split(",") if part.strip()]
+    codes: list[int] = []
+    for part in parts:
+        try:
+            codes.append(int(part))
+        except ValueError as exc:
+            raise ValueError(f"{context}: código de suporte inválido: {part!r}") from exc
+    return validate_domain_classes(codes, context=context, allow_empty=True)
+
+
+def _load_contract_optional(path: str | None) -> dict | None:
+    if not path:
+        return None
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def _cmd_list(_: argparse.Namespace) -> int:
@@ -139,7 +189,9 @@ def _cmd_annual_map(args: argparse.Namespace) -> int:
                                era5_clim_years=args.era5_clim_years,
                                era5_include_precip=args.era5_include_precip,
                                merge_nc=args.merge_nc,
-                               merge_causal_years=args.merge_causal_years)
+                               merge_causal_years=args.merge_causal_years,
+                               allow_legacy_contract=args.allow_legacy_contract,
+                               landsat_tif=getattr(args, "landsat_tif", None))
     else:
         info = predict_map(args.model, args.s2, args.dem, args.era5, args.mapbiomas_dir,
                            args.year, args.out, block=args.block, ndfi_threshold=threshold,
@@ -149,7 +201,10 @@ def _cmd_annual_map(args: argparse.Namespace) -> int:
                            era5_clim_years=args.era5_clim_years,
                            era5_include_precip=args.era5_include_precip,
                            merge_nc=args.merge_nc,
-                           merge_causal_years=args.merge_causal_years)
+                           merge_causal_years=args.merge_causal_years,
+                           allow_legacy_contract=args.allow_legacy_contract,
+                           landsat_tif=getattr(args, "landsat_tif", None))
+    _warn_if_diagnostic(info)
     print(json.dumps(info, indent=2))
     return 0
 
@@ -164,8 +219,22 @@ def _cmd_map_intervals(args: argparse.Namespace) -> int:
 def _cmd_mrv_check(args: argparse.Namespace) -> int:
     from .mrv import check_predictions
 
-    result = check_predictions(args.csv, args.out, value_col=args.value_col,
-                               class_col=args.class_col, aoa_col=args.aoa_col)
+    domain = (_parse_domain_classes(args.domain_classes, context="mrv-check")
+              if getattr(args, "domain_classes", None) is not None else None)
+    contract = _load_contract_optional(getattr(args, "contract", None))
+    result = check_predictions(
+        args.csv, args.out, value_col=args.value_col,
+        class_col=args.class_col, aoa_col=args.aoa_col,
+        lo_col=args.lo_col, hi_col=args.hi_col, obs_col=args.obs_col,
+        domain_classes=domain, contract=contract,
+        allow_legacy_contract=getattr(args, "allow_legacy_contract", False),
+    )
+    if getattr(args, "map_raster", None):
+        from .qa import qa_raster_map
+
+        result["raster_qa"] = qa_raster_map(
+            args.map_raster, class_raster=getattr(args, "map_class_raster", None),
+        )
     print(json.dumps(result, indent=2))
     return 0
 
@@ -475,7 +544,7 @@ def _cmd_validation_base(args: argparse.Namespace) -> int:
 def _cmd_ceos_check(args: argparse.Namespace) -> int:
     import pandas as pd
 
-    from .validation.ceos import ceos_metrics, screen_reference_plots
+    from .validation.ceos import ceos_metrics, criteria_table, screen_reference_plots
 
     reference = pd.read_csv(args.reference)
     screened = screen_reference_plots(
@@ -485,11 +554,13 @@ def _cmd_ceos_check(args: argparse.Namespace) -> int:
         max_location_accuracy_m=args.max_accuracy,
         min_coord_decimals=args.min_decimals,
         require_independent=not args.allow_dependent,
+        min_distance_to_training_km=args.min_distance_km,
     )
     report = {
         "reference": args.reference,
         "map_year": args.map_year,
         "n": int(len(screened)),
+        "criteria_origins": criteria_table(),
         "levels": {
             str(k): int(v) for k, v in screened["ceos_level"].value_counts().items()
         },
@@ -497,10 +568,24 @@ def _cmd_ceos_check(args: argparse.Namespace) -> int:
             column: int(screened[column].sum())
             for column in screened.columns if column.startswith("criterion_")
         },
+        "project_criteria_pass": {
+            column: int(screened[column].sum())
+            for column in screened.columns
+            if column.startswith("project_criterion_")
+        },
         "n_fail_distribution": {
             str(int(k)): int(v)
             for k, v in screened["n_fail"].value_counts().sort_index().items()
         },
+        "project_n_fail_distribution": {
+            str(int(k)): int(v)
+            for k, v in screened["project_n_fail"].value_counts().sort_index().items()
+        },
+        "scope_note": (
+            "criterion_* = triagem CEOS; project_criterion_* = critério do "
+            "projeto. >=30 parcelas independentes para G2 é critério do projeto, "
+            "não requisito numérico do CEOS."
+        ),
     }
     if args.predictions:
         pred = pd.read_csv(args.predictions)
@@ -515,11 +600,22 @@ def _cmd_ceos_check(args: argparse.Namespace) -> int:
         )
         report["n_matched"] = int(len(merged))
 
-    candidates = int((screened["ceos_level"] == "full").sum())
-    report["ceos_stage_hint"] = (
-        "candidato a stage 2 (>30 plots full e independentes)"
-        if candidates >= 30 else
-        "stage 1 (amostra <30 plots full ou dependente)"
+    ceos_candidates = int((screened["ceos_level"] == "full").sum())
+    project_ready = int(
+        ((screened["ceos_level"] == "full")
+         & (screened["project_n_fail"] == 0)).sum()
+    )
+    report["g2_project_hint"] = (
+        "candidato a G2: >=30 parcelas full no CEOS e independentes/buffer "
+        "(critério do projeto)"
+        if project_ready >= 30 else
+        f"G2 não atendido: {project_ready} parcelas full+projeto "
+        f"(de {ceos_candidates} full no CEOS); exige >=30 (critério do projeto)"
+    )
+    # Alias de retrocompatibilidade: mantido para consumidores antigos, com o
+    # texto corrigido (nao atribui >=30 parcelas ao CEOS).
+    report["ceos_stage_hint"] = report["g2_project_hint"] + (
+        " [alias de compatibilidade; ver g2_project_hint]"
     )
     if args.out:
         out = Path(args.out)
@@ -560,6 +656,8 @@ def _cmd_features_observations(args: argparse.Namespace) -> int:
 def _cmd_train_field(args: argparse.Namespace) -> int:
     from .training.field import train_field_model
 
+    import sys as _sys
+
     result = train_field_model(
         args.csv, args.out_dir, target=args.target,
         biome=args.biome,
@@ -569,7 +667,11 @@ def _cmd_train_field(args: argparse.Namespace) -> int:
         conformal_coverage=args.conformal_coverage,
         algorithm=args.algorithm,
         use_categoricals=not args.no_categoricals,
-        domain_classes=tuple(int(x.strip()) for x in args.domain_classes.split(",") if x.strip()),
+        allow_woody_fallback=getattr(args, "allow_woody_fallback", False),
+        command=" ".join(_sys.argv),
+        domain_classes=_parse_domain_classes(
+            args.domain_classes, context="train-field",
+        ),
     )
     print(json.dumps({k: v for k, v in result.items()
                       if k not in {"features", "importance", "by_fold"}},
@@ -580,7 +682,11 @@ def _cmd_train_field(args: argparse.Namespace) -> int:
 def _cmd_predict_field(args: argparse.Namespace) -> int:
     from .training.inference import predict_field_model
 
-    result = predict_field_model(args.model, args.csv, args.out, target_col=args.target)
+    result = predict_field_model(
+        args.model, args.csv, args.out, target_col=args.target,
+        allow_legacy_contract=args.allow_legacy_contract,
+        contract_path=getattr(args, "contract", None),
+    )
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
@@ -613,7 +719,10 @@ def _cmd_model_compare(args: argparse.Namespace) -> int:
 def _cmd_model_promote(args: argparse.Namespace) -> int:
     from .model_registry import promote_model
 
-    result = promote_model(args.registry, args.model_id, reason=args.reason)
+    result = promote_model(
+        args.registry, args.model_id, reason=args.reason,
+        evidence_path=args.evidence, approved_by=args.approved_by,
+    )
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
@@ -621,7 +730,7 @@ def _cmd_model_promote(args: argparse.Namespace) -> int:
 def _cmd_fitofisionomia_reconcile(args: argparse.Namespace) -> int:
     from .stratification import compare_fitofisionomia_mapbiomas
 
-    classes = tuple(int(x.strip()) for x in args.classes.split(",") if x.strip())
+    classes = _parse_domain_classes(args.classes, context="fitofisionomia-reconcile")
     result = compare_fitofisionomia_mapbiomas(
         args.fit_raster, args.mapbiomas_raster, args.codes,
         mapbiomas_classes=classes, out_csv=args.out,
@@ -653,7 +762,12 @@ def _cmd_fitofisionomia(args: argparse.Namespace) -> int:
 def _cmd_polygon(args: argparse.Namespace) -> int:
     from .aggregation.polygon import polygon_raster_stats
 
-    domain = tuple(int(x.strip()) for x in args.domain_classes.split(",") if x.strip())
+    domain = (_parse_domain_classes(args.domain_classes, context="polygon")
+              if getattr(args, "domain_classes", None) is not None else None)
+    supported = (_parse_supported_classes(
+        getattr(args, "supported_classes", None), context="polygon")
+        if getattr(args, "supported_classes", None) is not None else None)
+    contract = _load_contract_optional(getattr(args, "contract", None))
     result = polygon_raster_stats(
         args.raster,
         args.input,
@@ -662,10 +776,19 @@ def _cmd_polygon(args: argparse.Namespace) -> int:
         fitofisionomia_band=args.fitofisionomia_band,
         aoa_band=args.aoa_band,
         degraded_band=args.degraded_band,
+        uncertainty_band=getattr(args, "uncertainty_band", None),
+        model_uncertainty_band=getattr(args, "model_uncertainty_band", None),
+        uncertainty_raster=getattr(args, "uncertainty_raster", None),
+        model_uncertainty_raster=getattr(args, "model_uncertainty_raster", None),
+        sampling_uncertainty_mg_ha=getattr(args, "sampling_uncertainty", None),
+        fitofisionomia_substitute=getattr(args, "fitofisionomia_substitute", None),
         class_raster=args.class_raster,
         fitofisionomia_raster=args.fitofisionomia_raster,
         aoa_raster=args.aoa_raster,
         domain_classes=domain,
+        contract=contract,
+        supported_classes=supported,
+        allow_legacy_contract=getattr(args, "allow_legacy_contract", False),
         require_domain=not args.allow_outside_domain,
         require_aoa=args.require_aoa,
         block_size_m=args.block_size_m,
@@ -678,6 +801,7 @@ def _cmd_polygon(args: argparse.Namespace) -> int:
         year=args.year,
         out=args.out,
     )
+    _warn_if_diagnostic(result)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
@@ -1082,6 +1206,20 @@ def build_parser() -> argparse.ArgumentParser:
     mrv.add_argument("--value-col", default="pred")
     mrv.add_argument("--class-col", default="mapbiomas_class")
     mrv.add_argument("--aoa-col", default="aoa_inside")
+    mrv.add_argument("--obs-col", default=None,
+                     help="coluna de observado (default: autodetecta observed/agbd)")
+    mrv.add_argument("--lo-col", default="lo")
+    mrv.add_argument("--hi-col", default="hi")
+    mrv.add_argument("--map-raster", default=None,
+                     help="opcional: roda QA de raster de mapa (CRS/grade/nodata/bordas)")
+    mrv.add_argument("--map-class-raster", default=None,
+                     help="opcional: raster de classe para checar alinhamento")
+    mrv.add_argument("--domain-classes", default=None,
+                     help="override explicito; default = dominio canonico de vegetacao")
+    mrv.add_argument("--contract", default=None,
+                     help="JSON de contrato; fluxo de produto rejeita dominio ausente")
+    mrv.add_argument("--allow-legacy-contract", action="store_true",
+                     help="diagnostico: inspeciona contrato legado; resultado nao e produto oficial validado")
     mrv.set_defaults(func=_cmd_mrv_check)
 
     inv = sub.add_parser("inventory", help="ingere inventario/observacao no esquema canonico")
@@ -1338,7 +1476,9 @@ def build_parser() -> argparse.ArgumentParser:
     cchk.add_argument("--max-accuracy", type=float, default=30.0)
     cchk.add_argument("--min-decimals", type=int, default=4)
     cchk.add_argument("--allow-dependent", action="store_true",
-                      help="nao exigir coluna independent=True")
+                      help="nao exigir coluna independent=True (criterio do projeto)")
+    cchk.add_argument("--min-distance-km", type=float, default=25.0,
+                      help="buffer minimo do treino (criterio do projeto; usado se distance_to_training_km existir)")
     cchk.add_argument("--out", default=None)
     cchk.set_defaults(func=_cmd_ceos_check)
 
@@ -1368,6 +1508,10 @@ def build_parser() -> argparse.ArgumentParser:
     pfield.add_argument("--csv", required=True)
     pfield.add_argument("--out", default=None)
     pfield.add_argument("--target", default="agb_mg_ha")
+    pfield.add_argument("--allow-legacy-contract", action="store_true",
+                        help="diagnostico: inspeciona contrato legado; resultado nao e produto oficial validado")
+    pfield.add_argument("--contract", default=None,
+                        help="JSON de contrato sidecar; deve ser identico ao contrato embutido no bundle")
     pfield.set_defaults(func=_cmd_predict_field)
 
     mreg = sub.add_parser("model-register", help="registra um modelo no champion/challenger")
@@ -1375,7 +1519,7 @@ def build_parser() -> argparse.ArgumentParser:
     mreg.add_argument("--registry", required=True)
     mreg.add_argument("--model-id", default=None)
     mreg.add_argument("--family", default="field_first")
-    mreg.add_argument("--status", choices=["challenger", "champion", "retired"],
+    mreg.add_argument("--status", choices=["challenger", "retired"],
                       default="challenger")
     mreg.add_argument("--notes", default="")
     mreg.set_defaults(func=_cmd_model_register)
@@ -1394,7 +1538,11 @@ def build_parser() -> argparse.ArgumentParser:
     mprom = sub.add_parser("model-promote", help="promove um challenger a champion")
     mprom.add_argument("--registry", required=True)
     mprom.add_argument("--model-id", required=True)
-    mprom.add_argument("--reason", default="")
+    mprom.add_argument("--reason", required=True)
+    mprom.add_argument("--evidence", required=True,
+                       help="JSON de evidencia versionada (schema promotion_evidence_v1)")
+    mprom.add_argument("--approved-by", required=True,
+                       help="responsavel pela aprovacao (registrado no historico)")
     mprom.set_defaults(func=_cmd_model_promote)
 
     fit = sub.add_parser("fitofisionomia", help="rasteriza fitofisionomia na grade de um raster")
@@ -1410,7 +1558,8 @@ def build_parser() -> argparse.ArgumentParser:
     frec.add_argument("--fit-raster", required=True)
     frec.add_argument("--mapbiomas-raster", required=True)
     frec.add_argument("--codes", required=True)
-    frec.add_argument("--classes", default="3,4")
+    frec.add_argument("--classes", default=None,
+                      help="override explicito; default = dominio canonico de vegetacao")
     frec.add_argument("--out", default=None)
     frec.set_defaults(func=_cmd_fitofisionomia_reconcile)
 
@@ -1464,7 +1613,10 @@ def build_parser() -> argparse.ArgumentParser:
                                  "hist_gradient_boosting", "ridge"])
     tfield.add_argument("--seed", type=int, default=42)
     tfield.add_argument("--no-categoricals", action="store_true")
-    tfield.add_argument("--domain-classes", default="3,4")
+    tfield.add_argument("--allow-woody-fallback", action="store_true",
+                        help="opt-in explicito: mantem linhas woody_fallback no treino (default exclui)")
+    tfield.add_argument("--domain-classes", default=None,
+                        help="override explicito; default = dominio canonico de vegetacao")
     tfield.set_defaults(func=_cmd_train_field)
 
     poly = sub.add_parser("polygon", help="estoque e incerteza por poligono (Produto C)")
@@ -1483,7 +1635,25 @@ def build_parser() -> argparse.ArgumentParser:
     poly.add_argument("--aoa-band", type=int, default=None)
     poly.add_argument("--degraded-band", type=int, default=None,
                       help="banda 1=degradado do mapa (ex.: 5 = degraded_mask)")
-    poly.add_argument("--domain-classes", default="3,4")
+    poly.add_argument("--uncertainty-band", type=int, default=None,
+                      help="banda de incerteza do alvo (Mg/ha) no raster principal")
+    poly.add_argument("--uncertainty-raster", default=None,
+                      help="raster alinhado de incerteza do alvo (Mg/ha)")
+    poly.add_argument("--model-uncertainty-band", type=int, default=None)
+    poly.add_argument("--model-uncertainty-raster", default=None)
+    poly.add_argument("--sampling-uncertainty", type=float, default=None,
+                      help="incerteza de amostragem/desagregacao (Mg/ha)")
+    poly.add_argument("--fitofisionomia-substitute", default=None,
+                      choices=["mapbiomas_groups_temporary"],
+                      help="substituto temporario NOMEADO (nao e fitofisionomia IBGE)")
+    poly.add_argument("--domain-classes", default=None,
+                      help="override explicito; default = dominio canonico de vegetacao")
+    poly.add_argument("--contract", default=None,
+                      help="JSON de contrato; fluxo de produto rejeita dominio ausente")
+    poly.add_argument("--supported-classes", default=None,
+                      help="classes com suporte amostral (separadas por virgula)")
+    poly.add_argument("--allow-legacy-contract", action="store_true",
+                      help="diagnostico: inspeciona contrato legado; resultado nao e produto oficial validado")
     poly.add_argument("--allow-outside-domain", action="store_true")
     poly.add_argument("--require-aoa", action="store_true")
     poly.add_argument("--block-size-m", type=float, default=5000.0)
@@ -1506,6 +1676,8 @@ def build_parser() -> argparse.ArgumentParser:
     amap.add_argument("--merge-nc", default=None,
                       help="NetCDF diario MERGE/CPTEC para features clim_*")
     amap.add_argument("--merge-causal-years", type=int, default=10)
+    amap.add_argument("--landsat-tif", default=None,
+                      help="raster Landsat C2 L2 alinhado (bandas blue..swir22,nobs); gera ls_* no mapa")
     amap.add_argument("--mapbiomas-dir", required=True)
     amap.add_argument("--year", type=int, required=True)
     amap.add_argument("--out", required=True)
@@ -1527,6 +1699,8 @@ def build_parser() -> argparse.ArgumentParser:
                       help="retencao minima de AGB em degradacao (default 0.10)")
     amap.add_argument("--retention-alpha", type=float, default=None,
                       help="curvatura severidade->retencao (default 1.0)")
+    amap.add_argument("--allow-legacy-contract", action="store_true",
+                      help="diagnostico: inspeciona contrato legado; resultado nao e produto oficial validado")
     amap.set_defaults(func=_cmd_annual_map)
 
     mint = sub.add_parser("map-intervals", help="adiciona IC90 a um mapa por pixel")

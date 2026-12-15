@@ -102,6 +102,51 @@ def spatial_cv_folds(
     return folds, mode
 
 
+def leave_one_source_out_folds(
+    df: pd.DataFrame,
+    *,
+    source_col: str = "source",
+    min_test: int = 1,
+    min_train: int = 1,
+) -> list[dict[str, Any]]:
+    """Folds leave-one-source-out reutilizaveis (R-07/R-06).
+
+    Cada fold deixa uma fonte inteira fora do treino; nenhuma linha da fonte
+    held-out entra em ``train_idx``. Fontes com ``n < min_test`` ou que deixariam
+    treino com ``n < min_train`` sao ignoradas. Indices sao rotulos de
+    ``df.index`` (como em ``spatial_cv_folds``).
+    """
+    if source_col not in df.columns:
+        raise KeyError(f"leave_one_source_out_folds: coluna {source_col!r} ausente")
+    sources = df[source_col].astype(str)
+    unique_sources = sorted(sources.unique())
+    folds: list[dict[str, Any]] = []
+    for held_out in unique_sources:
+        test_mask = sources == held_out
+        test_idx = df.index[test_mask].to_numpy()
+        if len(test_idx) < min_test:
+            continue
+        train_idx = df.index[~test_mask].to_numpy()
+        if len(train_idx) < min_train:
+            continue
+        folds.append({
+            "fold": len(folds),
+            "held_out_source": held_out,
+            "train_idx": train_idx,
+            "test_idx": test_idx,
+            "n_train": int(len(train_idx)),
+            "n_test": int(len(test_idx)),
+            "train_sources": sorted(sources[~test_mask].unique().tolist()),
+            "test_sources": [held_out],
+            "leakage_check": bool(
+                set(test_idx.tolist()).isdisjoint(set(train_idx.tolist()))
+            ),
+        })
+    if not folds:
+        raise ValueError("nenhum fold leave-one-source-out valido")
+    return folds
+
+
 def nearest_training_distance_km(
     lon, lat, train_lon, train_lat,
 ) -> tuple[np.ndarray, np.ndarray]:

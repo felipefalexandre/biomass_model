@@ -26,7 +26,8 @@ META_COLUMNS = {
     "lon", "lat", "agb_mg_ha", "agbd", "agb_uncertainty_mg_ha", "site", "source",
     "source_version", "observation_type", "reference_date", "year", "biome",
     "fitofisionomia", "fitofisionomia_group", "model_status", "license", "citation",
-    "geometry_wkt", "crs", "support_area_ha", "evidence_tier", "fit_for_use", "feature_na",
+    "geometry_wkt", "crs", "support_area_ha", "evidence_tier", "fit_for_use",
+    "feature_na", "mapbiomas_class",
 }
 
 
@@ -51,10 +52,13 @@ class FeatureStore:
     def register_observations(self, frame: pd.DataFrame) -> int:
         if "observation_id" not in frame.columns:
             raise ValueError("frame sem observation_id")
+        target_version = frame.attrs.get("target_version")
+        woody_policy = frame.attrs.get("woody_fallback_policy")
+        excluded_fallback = frame.attrs.get("excluded_woody_fallback")
         # a camada de observacoes guarda metadados/alvo; features vao para os layers
         drop = [c for c in frame.columns
                 if c.startswith(("s2_", "s1_", "ls_", "mb_", "era5_", "clim_", "als_", "veg_"))
-                or c in ("elev", "slope", "aspect", "mapbiomas_class", "feature_na")]
+                or c in ("elev", "slope", "aspect", "feature_na")]
         frame = frame.drop(columns=drop, errors="ignore")
         if self.observations_path.exists():
             merged = pd.concat([pd.read_csv(self.observations_path), frame], ignore_index=True)
@@ -62,6 +66,20 @@ class FeatureStore:
         else:
             merged = frame.drop_duplicates("observation_id")
         merged.to_csv(self.observations_path, index=False, encoding="utf-8")
+        if target_version or woody_policy:
+            man = (json.loads(self.manifest_path.read_text(encoding="utf-8"))
+                   if self.manifest_path.exists() else {"layers": {}})
+            man["target"] = {
+                "version": str(target_version) if target_version else None,
+                "woody_fallback_policy": (
+                    str(woody_policy) if woody_policy is not None else None
+                ),
+                "excluded_woody_fallback": int(len(excluded_fallback or [])),
+                "updated": datetime.now(timezone.utc).isoformat(),
+            }
+            self.manifest_path.write_text(
+                json.dumps(man, indent=2, ensure_ascii=False), encoding="utf-8",
+            )
         return len(merged)
 
     def layer_path(self, name: str) -> Path:
@@ -130,6 +148,19 @@ class FeatureStore:
                     out["feature_year_offset"] = current.fillna(derived)
                 else:
                     out["feature_year_offset"] = derived
+        from .agb_total import plausibility_qa
+
+        qa_col = ("agb_total_mg_ha" if "agb_total_mg_ha" in out.columns
+                  else "agb_mg_ha")
+        if qa_col in out.columns:
+            out, _ = plausibility_qa(out, value_col=qa_col)
+        manifest = (json.loads(self.manifest_path.read_text(encoding="utf-8"))
+                    if self.manifest_path.exists() else {})
+        target_info = manifest.get("target") or {}
+        if target_info.get("version"):
+            out.attrs["target_version"] = target_info["version"]
+        if target_info.get("woody_fallback_policy"):
+            out.attrs["woody_fallback_policy"] = target_info["woody_fallback_policy"]
         return out
 
     def status(self) -> dict:

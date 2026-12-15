@@ -1,3 +1,5 @@
+import json
+
 import pandas as pd
 import pytest
 
@@ -102,3 +104,69 @@ def test_export_drops_feature_na(tmp_path):
     out = store.export()
     assert not any(c.startswith("feature_na") for c in out.columns)
     assert out.set_index("observation_id").loc["a", "s2_ndvi"] == 0.5
+
+
+def test_export_adds_plausibility_flags_with_reason(tmp_path):
+    store = FeatureStore(tmp_path / "area")
+    frame = pd.DataFrame({
+        "observation_id": ["ok", "low", "high"],
+        "lon": [-50.0, -50.1, -50.2],
+        "lat": [-10.0, -10.1, -10.2],
+        "agb_mg_ha": [50.0, 0.05, 1944.75],
+    })
+    store.register_observations(frame)
+    out = store.export().set_index("observation_id")
+    assert out.loc["ok", "plausibility_flag"] == False  # noqa: E712
+    assert out.loc["low", "plausibility_flag"] == True  # noqa: E712
+    assert "abaixo_minimo_suspeito" in out.loc["low", "plausibility_reason"]
+    assert "acima_limite_plausivel" in out.loc["high", "plausibility_reason"]
+
+
+def test_target_roundtrip_preserves_definition_total_and_plausibility(tmp_path):
+    from biomass_model.target_observations import target_to_observations
+
+    target = pd.DataFrame({
+        "ua": ["UA_1", "UA_2"],
+        "tier": ["B", "B"],
+        "suporte": ["celula_1km", "celula_1km"],
+        "source": ["IFN/SFB", "IFN/SFB"],
+        "source_version": ["teste", "teste"],
+        "ano": [2018, 2018],
+        "bioma": ["Amazônia", "Cerrado"],
+        "fitofisionomia": ["Floresta Ombrófila Densa", "Savana"],
+        "classe_mapbiomas": [3, 4],
+        "agb_min_mg_ha": [10.0, 10.0],
+        "agb_mg_ha": [20.0, 1944.75],
+        "agb_mediana_mg_ha": [20.0, 1944.75],
+        "agb_max_mg_ha": [30.0, 2000.0],
+        "n_equacoes": [5, 5],
+        "spread_razao": [2.0, 2.0],
+        "precisao_decimais": [2, 2],
+        "area_pegada_ha": [0.4, 0.4],
+        "n_repeticoes": [1, 1],
+        "lon": [-60.0, -47.0],
+        "lat": [-10.0, -15.0],
+    })
+    observations = target_to_observations(target)
+    store = FeatureStore(tmp_path / "store")
+    store.register_observations(observations)
+    store.upsert_layer(
+        "static", pd.DataFrame({"observation_id": ["target:UA_1", "target:UA_2"],
+                                "s2_ndvi": [0.5, 0.6]}), version="1",
+    )
+    exported = store.export()
+    assert exported.attrs["target_version"] == "agb_target_v1"
+    manifest = json.loads(store.manifest_path.read_text(encoding="utf-8"))
+    assert manifest["target"]["version"] == "agb_target_v1"
+    assert manifest["target"]["woody_fallback_policy"] == "exclude"
+    idx = exported.set_index("observation_id")
+    assert set(idx["agb_target_definition"]) == {"total_v1"}
+    assert idx.loc["target:UA_1", "agb_total_mg_ha"] == 22.0
+    assert idx.loc["target:UA_1", "agb_total_method"] == "woody_ifn_plus_nonwoody_default_v1"
+    assert str(idx.loc["target:UA_1", "plausibility_flag"]).lower() == "false"
+    assert "acima_limite_plausivel" in idx.loc["target:UA_2", "plausibility_reason"]
+    # mapbiomas_class e preservado em observations/export (R-04/D-T13)
+    assert "mapbiomas_class" in store.observations().columns
+    assert int(idx.loc["target:UA_1", "mapbiomas_class"]) == 3
+    assert int(idx.loc["target:UA_2", "mapbiomas_class"]) == 4
+    assert "mapbiomas_class" in exported.columns

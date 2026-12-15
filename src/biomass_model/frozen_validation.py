@@ -177,6 +177,78 @@ def landsat_feature_dict(stats: dict[str, Any]) -> dict[str, float]:
     return out
 
 
+def landsat_feature_dicts_for_points(
+    raster_path: str | Path,
+    lon,
+    lat,
+    *,
+    point_half_m: float = 15.0,
+) -> pd.DataFrame:
+    """Features ``ls_*`` para pontos no mesmo protocolo do treino Landsat.
+
+    Reabre a janela 3x3 (``point_half_m=15`` em raster de 30 m) centrada em
+    cada ponto e aplica ``landsat_feature_dict`` — paridade célula-a-célula com
+    ``extract_landsat_training.py``. O raster é aberto uma vez para eficiência.
+    """
+    lon_arr = np.asarray(lon, dtype="float64").ravel()
+    lat_arr = np.asarray(lat, dtype="float64").ravel()
+    if len(lon_arr) != len(lat_arr):
+        raise ValueError("lon e lat com tamanhos diferentes")
+    rows: list[dict[str, Any]] = []
+    with rasterio.open(raster_path) as ds:
+        names = [str(d).lower() for d in (ds.descriptions or ())]
+        if not names or not any(names):
+            names = [f"band{i}" for i in range(1, ds.count + 1)]
+        coords = _coords_in_crs(lon_arr, lat_arr, ds.crs)
+        res_x, res_y = abs(ds.transform.a), abs(ds.transform.e)
+        for (lon_i, lat_i), (x, y) in zip(zip(lon_arr, lat_arr), coords):
+            if ds.crs.is_geographic:
+                mx = res_x * 111_320.0 * np.cos(np.deg2rad(lat_i))
+                my = res_y * 110_574.0
+            else:
+                mx, my = res_x, res_y
+            hx = max(1, int(round(point_half_m / max(mx, 1e-12))))
+            hy = max(1, int(round(point_half_m / max(my, 1e-12))))
+            col, row = (~ds.transform) @ (x, y)
+            win = Window(int(col) - hx, int(row) - hy, 2 * hx + 1, 2 * hy + 1)
+            win = win.intersection(Window(0, 0, ds.width, ds.height))
+            data = ds.read(window=win).astype("float64")
+            mask = np.ones((data.shape[1], data.shape[2]), dtype=bool)
+            means: dict[str, float] = {}
+            stds: dict[str, float] = {}
+            for i, name in enumerate(names):
+                band = data[i]
+                valid = mask & np.isfinite(band)
+                if valid.any():
+                    means[name] = float(np.nanmean(band[valid]))
+                    stds[name] = float(np.nanstd(band[valid]))
+                else:
+                    means[name] = float("nan")
+                    stds[name] = float("nan")
+            pixel_count = int(mask.sum())
+            valid_fraction = (
+                float((mask & np.isfinite(data[names.index("nir08")])).sum()
+                      / max(pixel_count, 1))
+                if "nir08" in names else float("nan")
+            )
+            stats = {
+                "means": means,
+                "stds": stds,
+                "support_type": f"point_window_{2 * hx + 1}x{2 * hy + 1}",
+                "pixel_count": pixel_count,
+                "valid_fraction": valid_fraction,
+                "support_area_ha": float(
+                    pixel_count * abs(ds.transform.a * ds.transform.e) / 10_000.0
+                ),
+            }
+            record = landsat_feature_dict(stats)
+            record["_row"] = len(rows)
+            rows.append(record)
+    if not rows:
+        return pd.DataFrame()
+    return pd.DataFrame(rows).drop(columns=["_row"])
+
+
 def _polygon_majority_class(
     mapbiomas_dir: str | Path, year: int, geom_wkt: str,
 ) -> float:

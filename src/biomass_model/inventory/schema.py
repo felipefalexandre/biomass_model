@@ -47,6 +47,18 @@ OBSERVATION_COLUMNS = [
     "support_type",
     "spatial_use",
     "notes",
+    "agb_total_mg_ha",
+    "agb_total_uncertainty_mg_ha",
+    "agb_woody_mg_ha",
+    "agb_nonwoody_mg_ha",
+    "agb_total_method",
+    "agb_total_quality",
+    "agb_total_source",
+    "tree_reproducible",
+    "plausibility_flag",
+    "plausibility_reason",
+    "agb_target_definition",
+    "agb_fallback_reason",
 ]
 
 REQUIRED_COLUMNS = [
@@ -144,13 +156,21 @@ def normalize_observations(df: pd.DataFrame) -> pd.DataFrame:
         "biomass_definition", "method", "allometric_equation",
         "quality_flags", "license", "citation", "model_status", "independent",
         "evidence_tier", "fit_for_use", "support_type", "spatial_use", "notes",
+        "agb_total_method", "agb_total_quality", "agb_total_source",
+        "tree_reproducible", "plausibility_flag", "plausibility_reason",
+        "agb_target_definition", "agb_fallback_reason",
     ):
         out[col] = out[col].map(_as_text).astype("object")
 
     out["reference_date"] = out["reference_date"].map(_as_date)
+    out["plausibility_flag"] = out["plausibility_flag"].map(
+        {"True": "true", "False": "false"}
+    ).fillna(out["plausibility_flag"])
 
     for col in ("lon", "lat", "location_accuracy_m", "support_area_ha", "agb_mg_ha",
-                "agb_uncertainty_mg_ha", "mapbiomas_class"):
+                "agb_uncertainty_mg_ha", "mapbiomas_class",
+                "agb_total_mg_ha", "agb_total_uncertainty_mg_ha",
+                "agb_woody_mg_ha", "agb_nonwoody_mg_ha"):
         out[col] = out[col].map(_as_float).astype("float64")
 
     out["lon"] = out["lon"].where(out["lon"].between(-180, 180))
@@ -173,6 +193,8 @@ def validate_observations(df: pd.DataFrame) -> dict[str, list[str]]:
             df[col] = "" if col not in {
                 "lon", "lat", "location_accuracy_m", "support_area_ha", "agb_mg_ha",
                 "agb_uncertainty_mg_ha", "mapbiomas_class",
+                "agb_total_mg_ha", "agb_total_uncertainty_mg_ha",
+                "agb_woody_mg_ha", "agb_nonwoody_mg_ha",
             } else np.nan
 
     if df.empty:

@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any, Sequence
 
 import pandas as pd
+import numpy as np
 
 TIER_LAYERS: tuple[tuple[str, str, str], ...] = (
     ("pixels_confirmados", "A", "pixel_30m"),
@@ -281,7 +282,15 @@ def build_target(
     median = pd.to_numeric(target["agb_mediana_mg_ha"], errors="coerce")
     plausible = median.gt(0) & median.le(float(plausibility_max))
     rejected = target.loc[~plausible, ["ua", "agb_mediana_mg_ha"]].copy()
-    rejected["motivo"] = "agb_fora_da_faixa_plausivel"
+    rejected["motivo"] = np.where(
+        median.loc[~plausible] <= 0,
+        "agb_nao_positiva",
+        f"agb_acima_limite_plausivel(>{plausibility_max:g})",
+    )
+    suspicious_low = target.loc[
+        plausible & (median < 0.1), ["ua", "agb_mediana_mg_ha"]
+    ].copy()
+    suspicious_low["motivo"] = "abaixo_minimo_suspeito(<0.1)"
     target = target.loc[plausible].copy()
     target["plausivel"] = True
 
@@ -324,6 +333,7 @@ def build_target(
         "conflitos_tier_resolvidos": len(conflicts),
         "conflitos_tier_uas": conflicts,
         "implausiveis_removidos": rejected.to_dict(orient="records"),
+        "qa_minimos_suspeitos": suspicious_low.to_dict(orient="records"),
         "agb_mg_ha": {
             "min": float(agb.min()),
             "p25": float(agb.quantile(0.25)),
@@ -389,6 +399,9 @@ def export_target(
             json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8"
         )
         result["manifest"] = str(manifest_path)
+        result["manifest_sha256"] = sha256_file(manifest_path)
+        outputs["manifest"] = str(manifest_path)
+        outputs["sha256_manifest"] = result["manifest_sha256"]
     return result
 
 

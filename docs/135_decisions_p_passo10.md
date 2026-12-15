@@ -1,0 +1,153 @@
+# 135 — Decisões P do Passo 10 (alvo, features e reprocessamento)
+
+**Data:** 2026-12-15 · **Natureza:** registro de decisões antes do código (Passo 10b e
+política do Passo 10a.1), com dono e prazo. Nenhuma decisão altera `data/`, bundles ou
+mapas históricos; nenhum retreino nesta rodada.
+
+**Regra:** enquanto a decisão não estiver aqui, não entra em código. As decisões abaixo
+foram registradas antes da implementação do Passo 10a.
+
+---
+
+## 1. Política de definição do alvo (Passo 10a.1) — D-T1
+
+**Decisão:** o alvo canônico continua `agb_mg_ha`, mas cada linha passa a carregar
+`agb_target_definition`:
+
+- `total_v1`: AGB total (lenhosa + não lenhosa) obtida pela harmonização
+  `woody_ifn_plus_nonwoody_default_v1`;
+- `woody_fallback`: linha em que a harmonização total não foi possível; `agb_mg_ha` é a
+  AGB **lenhosa**.
+
+Regras:
+1. `target_to_observations(..., woody_fallback="exclude")` (default) **exclui** linhas
+   `woody_fallback` e devolve a lista em `df.attrs["excluded_woody_fallback"]` (id, motivo,
+   valor). `woody_fallback="allow"` é o opt-in explícito; a mistura fica marcada por linha.
+2. `mapbiomas_class` ausente/NaN → motivo `mapbiomas_class_missing`; classe sem default não
+   lenhoso → `unknown_class`; `agb_total_mg_ha` ausente/não finita → `agb_total_missing`.
+3. `write_observations(..., allow_woody_fallback=False)` recusa (fail-closed) tabela com
+   linhas `woody_fallback`; com `allow_woody_fallback=True` grava no relatório/manifesto
+   `target.version="agb_target_v1"`, contagem por definição e a política usada.
+4. Treino (`train_field_model`) exclui `woody_fallback` por default
+   (`allow_woody_fallback=False`) e registra `dropped_woody_fallback`; opt-in explícito
+   apenas via `allow_woody_fallback=True`. CSV legado sem a coluna não é afetado.
+5. Nenhum export novo é gerado nesta rodada (`data/` somente leitura).
+
+**Dono:** modelagem/alvo (engenharia de dados do pipeline). **Prazo:** implementado no
+Passo 10a; qualquer export novo só depois desta correção.
+
+## 2. Estado factual dos artefatos históricos (documentar em docs/134)
+
+Observado em modo read-only:
+- Os **11 bundles registrados** têm `target="agb_total_mg_ha"` (contrato e métricas) e
+  seus CSVs de treino congelados têm `agb_total_mg_ha = agb_mg_ha + não lenhosa`
+  (ex.: `models_strict/cerrado.csv`: diferença 2–8 Mg/ha; `amazon_baseline.csv`: 2–8).
+  Eles foram treinados no alvo **total**.
+- `data/processed/feature_store/biome/ready.csv` (7.475 linhas) e
+  `data/processed/features/features_ready.csv` têm apenas `agb_mg_ha` (lenhosa), sem
+  `agb_total_mg_ha`: são alvo **lenhoso**.
+- `tools/train_biome_models.py` tem `--target` default `agb_mg_ha` (lenhoso); o usuário
+  precisa passar `--target agb_total_mg_ha` para treinar total.
+
+**Consequência:** métricas antigas de modelo lenhoso e novas de alvo total não são
+comparáveis; toda comparação deve declarar a definição do alvo. O texto de docs/134 §1.1
+(limitações) usa esta redação factual.
+
+## 3. Demais decisões P (Passo 10b)
+
+| ID | Decisão | Dono | Prazo | Impacto |
+|---|---|---|---|---|
+| D-T2 | `mb_domain_years`/`mb_domain_frac`: **congelar como legado `{3,4}` documentado** (D1 mantida); não versionar agora. Se um retreino futuro quiser feature versionada (`mb_vegetation_years`), entra como feature nova em challenger `*_v2`. | Features/modelagem | Antes de qualquer retreino | Nenhuma mudança de código de feature nesta rodada |
+| D-T3 | Destino de `ls_*`: implementar extrator de mapa com paridade comprovada (**R-20**) antes de qualquer promoção/retreino de modelos Landsat para mapa; até lá Landsat só em inferência tabular com CSV contendo `ls_*`. Destino de `cat_fitofisionomia_group_*`: redefinir bloco ou levar IBGE ao mapa com paridade (**R-24**); não usar fitofisionomia de treino como preditor de mapa enquanto divergir. | Engenharia geoespacial + modelagem | R-20/R-24 na Sprint P1; antes de retreino | Bloqueia retreino dos 6 Landsat e do bloco de fitofisionomia |
+| D-T4 | `history_start`: alinhar default ao mapa (`2007`) e registrar janela efetiva no contrato/metadados (**R-21**). `by_class`: reportar todas as classes com n explícito, sem omitir n<3 (**R-22**). | Features/treino | Antes de retreino / próximo treino | Sem mudança agora |
+| D-T5 | **Plausibilidade: manter-com-motivo** no export canônico (não remover silenciosamente). `plausibility_flag`/`plausibility_reason` marcam `>500` e `<0,1`; qualquer treino/análise que exclua deve fazê-lo por filtro explícito e registrado (threshold no relatório). `targets.build_target` mantém a regra de remoção existente (`<=0` ou `>500`) com motivo por linha. | Ciência + modelagem | Regra ativa já no export; política por estrato revisada em R-08/R-11 | Nenhum dado atual regravado |
+| D-T6 | Reprocessamento do `ready.csv`: **somente como nova exportação versionada** (ex.: `ready_r04_v2.csv` + manifesto com hashes e `target_version="agb_target_v1"`), nunca sobrescrevendo `ready.csv`/`features_ready.csv`. Apenas a nova exportação com definição de alvo explícita pode ser usada como treino; a atual segue como legado lenhoso (inferência/diagnóstico, não treino novo de alvo total). O exportador (ex.: `FeatureStore.export`/script versionado) deve rodar após aprovação e gravar relatório de plausibilidade e hashes. | Engenharia de dados + revisão | Após decisão formal; antes de qualquer retreino | Bloqueia retreino até existir export versionado |
+| D-T7 | **Gate de retreino:** só após 10a.1 implementado + todas as decisões 10b registradas + R-04 reprocessado em export versionado + R-20/R-21/R-24 resolvidos ou explicitamente aceitos; novos `model_id`/challengers (`*_v2`), antigos preservados, política de crescimento do registry explícita (22+ registros possíveis) e nenhuma promoção automática (ADR-0033/G2). | Dono do produto + ciência | Após P1/R-06 | Retreino permanece não executado |
+
+## 4. Itens seguintes (Passo 11)
+
+Ordem registrada: **R-11** (política de suporte mínimo por classe → alimenta
+`supported_classes`/“sem cálculo”), **R-13** (incerteza agregada do Produto C), **R-24**
+(raster IBGE para `by_fitofisionomia`), depois **R-06** (evidência G2 real — único caminho
+para qualquer promoção) e **R-16** (protocolo alométrico de fontes árvore-a-árvore).
+
+## 5. Decisões P do Passo 11 (registradas antes do código)
+
+| ID | Decisão | Dono | Prazo | Impacto |
+|---|---|---|---|---|
+| D-T8 | `tools/train_biome_models.py`: default `--target` passa a ser `agb_total_mg_ha`; alvo lenhoso legado (`agb_mg_ha`/`agbd`) só com opt-in explícito `--allow-woody-target`, senão falha antes de ler os dados com aviso de legado. Nunca treino silencioso lenhoso pós-D-T6. | Engenharia de dados | Implementado no Passo 11.0 | Script apenas; nenhum dado alterado |
+| D-T9 (R-11) | Política de suporte mínimo **`support_min_n_v1`**: uma classe é “suportada” se tiver **≥3 linhas** no CSV de treino congelado do modelo (contagem por classe dentro daquele CSV/bioma). Classes com 1–2 linhas e classes ausentes ficam **sem suporte** → `sem_calculo`, excluídas do estoque e listadas com área/motivo no Produto C. Artefato oficial: relatório versionado `data/reference/model_registry/reissue_v2.json` + contratos `reissue_v2/<model>.contract.json` com bloco `support_policy` (`version`, `min_n=3`, `class_support_detail`), sem jamais sobrescrever `reissue_v1`. Limiar alinhado ao `n>=3` de `by_class` (R-22). | Ciência + produto | Implementado no Passo 11 (R-11) | Cria `reissue_v2`; `reissue_v1` preservado |
+| D-T10 (R-13) | Incerteza agregada no Produto C decomposta em 4 componentes: `target_equations` (banda/raster de incerteza do alvo), `model` (banda/raster de incerteza de modelo, se disponível), `sampling_disaggregation` (escalar Mg/ha) e `spatial_block_bootstrap` (método existente). Componentes não fornecidos aparecem **`not_available` com `null`** (nunca zero). Propagação em quadratura assumindo independência entre componentes; IC90 combinado por normal z=1,6448536, com método e seed registrados; `covered_components`/`not_covered_components` explícitos. | Ciência/modelagem | Implementado no Passo 11 (R-13) | Produto C ganha bloco `uncertainty` |
+| D-T11 (R-24) | Verificação read-only em 2026-12-15: `data/raw/ibge/` contém apenas malha municipal 2025 (`BR_Municipios_2025.*`), **não** camada de fitofisionomia IBGE; crosswalks existem em `data/reference/` mas não são raster temático. Bloqueio registrado. Alternativa temporária explicitamente nomeada: `fitofisionomia_substitute="mapbiomas_groups_temporary"` usando `vegetation_mask.class_group` (crosswalk declarado), reportada em campo separado `by_fitofisionomia_substitute`; **nunca** rotulada como “fitofisionomia IBGE”; `by_fitofisionomia` continua `not_provided` até o raster IBGE existir. | Geoespacial + ciência | Bloqueio até dado IBGE; alternativa disponível no Passo 11 | Não fecha G4 plenamente |
+| D-T12 (R-16) | Schema mínimo de ingestão árvore-a-árvore `tree_source_v1`: exige hash SHA-256 do arquivo de árvores, equação + versão + executável + fonte, WD com fonte e rank (`species`/`genus`/`global`), método de imputação de altura (ou cobertura declarada), regra de agregação por parcela. Sem todos os campos a ingestão é bloqueada; `tree_reproducible=true` só é concedido com esses campos; não se aplica ao painel IFN (sem dados por árvore) e nenhum coeficiente é inventado. | Engenharia de dados + alometria | Implementado no Passo 11 (R-16) | Nova validação de ingestão |
+| D-T7-forma | Forma do **aceite explícito** para retreino (D-T7): ver §6 abaixo. | Dono do produto + ciência | Antes de qualquer retreino | Registro versionado obrigatório |
+
+## 6. Forma do aceite explícito de D-T7 (restrições e rastreabilidade)
+
+Um retreino sob D-T7 só pode ser aceito com registro JSON versionado (ex.:
+`docs/aceites/<data>_retreino_<escopo>.json`) contendo, no mínimo:
+
+```json
+{
+  "schema_version": "d_t7_acceptance_v1",
+  "scope": {
+    "model_ids": ["..."],
+    "biomes": ["..."], "years": ["..."],
+    "classes_with_support": ["..."],
+    "excluded_classes": ["..."]
+  },
+  "known_defects": [
+    {"defect": "...", "ticket": "R-xx", "impact": "...", "mitigation": "..."}
+  ],
+  "model_card_updates": {
+    "target_definition": "total_v1",
+    "domain_source": "VEGETATION_CLASSES",
+    "support_policy": "support_min_n_v1",
+    "limitations": ["..."]
+  },
+  "prerequisites_evidence": {
+    "D_T6_export": {"path": "...", "sha256": "...", "target_version": "agb_target_v1"},
+    "R_04_reprocess": {"path": "...", "sha256": "..."},
+    "feature_parity": {"path": "...", "sha256": "..."},
+    "R_20_status": "resolvido|aceito_como_limitacao",
+    "R_21_status": "...",
+    "R_24_status": "..."
+  },
+  "signature": {"approved_by": "nome/função", "date": "YYYY-MM-DD"},
+  "review_deadline": "YYYY-MM-DD",
+  "cancellation_rule": "revogado se ..."
+}
+```
+
+Regras:
+1. **Escopo restrito** a `model_ids`/biomas/anos/classes listados; nenhum aceite cobre
+   outro modelo ou bioma.
+2. **Defeito conhecido no model card**: cada defeito remanescente (F1–F4, R-11/R-13 etc.)
+   precisa constar no `model_card` do bundle como limitação com ticket.
+3. **Assinatura** (`approved_by` + data) e **prazo de revisão** obrigatórios; sem
+   assinatura ou sem prazo, o aceite é inválido.
+4. **Novos model_id**: retreino sempre cria `*_v2`/challenger; antigos preservados;
+   `promotion_ready` continua sujeito a G2 (R-06) e o gate R-02 continua recusando
+   promoção sem evidência real.
+5. O aceite não promove nada, não altera `registry.json` e não sobrescreve artefatos
+   históricos.
+
+## 7. Decisões P do Passo 13 (registradas antes do código)
+
+| ID | Decisão | Dono | Prazo | Impacto |
+|---|---|---|---|---|
+| D-T13 | **Diagnóstico D-T6/população:** o `mapbiomas_class_missing` em `ready.csv` é artefato de `feature_store.py::register_observations` (linha ~60 removia `mapbiomas_class`; `META_COLUMNS` não o listava). Correção: preservar `mapbiomas_class` em `observations` e incluí-lo em `META_COLUMNS` (camadas não duplicam). Gerar **`ready_r04_v3.csv` + manifesto** versionados (nunca sobrescrever `v2`), documentando proveniência da classe (camada `static.csv`, hash) e raiz-causa. População de treino permanece **599 = 590 IFN + 9 Maracá**, exatamente o conjunto `train_611_temporal/total` (UAs, alvo e classes conferem 1:1); nenhum subconjunto (Maracá incluso) é perdido. As 6.865 observações do store fora do coorte de 611 extrações ficam excluídas com motivo `mapbiomas_class_missing`; recuperá-las exige reingestão/re-extração com o store corrigido, não é efeito colateral deste export. | Engenharia de dados + modelagem | Implementado no Passo 13.0 | `ready_r04_v3` novo; `v2`/`ready.csv` preservados |
+| D-T15 | **R-09:** implementar conformal agrupado (por bioma/fold) e variantes jackknife+/CV+ em OOF, reportando cobertura/largura por bioma/estrato/fold; caracterizar AOA (cobertura, erro dentro/fora, limitações). Incerteza de modelo (entropy/margin) não é IC de AGB; aceite 85–95% em sítios independentes fica **parcial pendente de R-06**. Componentes de incerteza seguem D-T10 (sem tratar ausente como zero). | Ciência/modelagem | Implementado no Passo 13 | Relatório/parcial |
+| D-T16 | **R-15:** QA automatizado por versão/ano/fonte/classe/raster: finitos, faixa, nodata, bordas, duplicatas espaciais/temporais, declive temporal abrupto, zero×NoData×fora do domínio, CRS/grade/alinhamento; integrado ao `mrv-check` e ao fluxo de mapa; toda anomalia recebe flag/motivo. | Engenharia + QA | Implementado no Passo 13 | Novo módulo/integração |
+| D-T14 | **R-08 (critério de adoção, antes do experimento):** avaliar dentro dos folds (nunca no fold de teste) baseline vs transformação log/Box-Cox-like, pesos/oversampling de alta biomassa e recalibração linear/isotônica/quantílica; adotar somente se houver ganho consistente em OOF espacial (slope≈1, sd_ratio≈1, redução de viés por faixa sem piorar RMSE e cobertura IC90); caso contrário **não adotar** e manter baseline. Validação independente fica pendente de R-06 (escopo parcial declarado). **Resultado (docs/139 §2):** nenhum candidato obteve ganho consistente — baseline spatial rmse=71,17, slope=0,159, sd_ratio=0,475; log_target pior (73,60; slope 0,097); high_weight/oversample pior (78,26/76,25); linear_calibration ganho marginal (70,70; r2 0,102) sem corrigir slope/sd_ratio e sem ganho em LOSO; isotônica pior (72,78); quantílica muito pior (86,18). **Decisão: NÃO adotar transformação/recalibração; manter baseline; sem correção pós-hoc; validação independente R-06 pendente.** | Ciência/modelagem | Resultado registrado em docs/139 após experimento | Sem correção pós-hoc; sem retreino |
+
+## 8. Decisões P do Passo 14 (registradas antes do código)
+
+| ID | Decisão | Dono | Prazo | Impacto |
+|---|---|---|---|---|
+| D-T17 | **Bloqueador G3:** cobertura IC90 de **0,333** em Maracá/biomassa alta (n=9; widths ~310 Mg/ha) é insuficiente e bloqueia G3. **Consequência explícita:** nenhum IC de produto (mapa/Produto C) pode ser apresentado como calibrado em biomassa alta até R-06/correção validada em sítios independentes; os ICs atuais são OOF internos/exploratórios. | Ciência + QA | Bloqueio até R-06 | Relatórios/Produto C devem rotular IC como não calibrado em alta biomassa |
+| D-T18 | **Produto C em mapa real:** usar `par2018_agb_5km_30m_degrad.tif` (calibração/validação experimental, 30 m, EPSG:32722) e polígono real do município de Paragominas/PA (IBGE Malha Municipal 2025, arquivo novo derivado em `data/processed/produto_c/inputs/`), contrato canônico `reissue_v2/s2_strict_amazon_baseline.contract.json`; saída versionada `produto_c_paragominas_2018_v1.json`, **experimental, sem champion**; fitofisionomia IBGE ausente → `not_provided` + substituto nomeado `mapbiomas_groups_temporary_v1`; componentes de incerteza ausentes = `not_available`; validação de campo do polígono insuficiente (0 sítios independentes dentro do polígono/mapa vs mínimo ≥30 parcelas do projeto; base disponível 114 linhas/89 sítios fora) — R-13 permanece parcial nessa metade. | Geoespacial + ciência | Executado no Passo 14 | Novo relatório; nenhum mapa histórico alterado |
+| D-T19 | **R-14:** validar colunas de treino/inferência contra `feature_catalog.py` bloqueando `als_*`, tokens GEDI/LiDAR/ICESat, `lon`/`lat` (e aliases) e famílias fora do catálogo; registrar em metrics/registry `data_sha256`, `features_sha256`, `environment` (versões de libs), `seed`, `commit`, `command` e `reproducibility.record_hash`; reprodução em fixture com mesmo comando deve dar mesmo hash; artefatos grandes continuam fora do Git (reprodução via comando+hash). | Engenharia de ML + QA | Implementado no Passo 14 | Fail-closed em features vedadas |
+| D-T20 | **R-17:** benchmark diagnóstico de arquiteturas (baseline RF, compartilhado com bioma/fitofisionomia, pooling hierárquico, especialista por classe com fallback, dois estágios) usando `ready_r04_v3` + folds espaciais + LOSO sob seed/protocolo idênticos; relatório versionado em `data/reference/validation/architecture_benchmark_v1.json`; **nenhum vencedor declarado** sem G2/R-06; nenhuma candidata registrada/promovida no registry; comparação por estrato/faixa/IC com n explícito. | Ciência/modelagem | Executado no Passo 14 | Diagnóstico apenas; registry intacto |
+
+

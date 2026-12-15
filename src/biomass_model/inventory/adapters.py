@@ -189,6 +189,7 @@ def load_ifn_panel(
             "uncertainty_type": "approx_se_from_subunit_variance",
             "method": "ifn_panel_equation",
             "allometric_equation": row["equacoes"],
+            "tree_reproducible": "false",
             "quality_flags": flags,
             "license": "CC BY",
             "citation": IFN_CITATION,

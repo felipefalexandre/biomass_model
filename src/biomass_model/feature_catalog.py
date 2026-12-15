@@ -39,6 +39,84 @@ ALLOWED_STATUS = {
 FORBIDDEN_STATUS = "vedada_como_feature"
 EXPERIMENTAL_STATUS = "permitida_experimental"
 
+ALLOWED_COLUMN_PREFIXES = (
+    "s2_", "s1_", "ls_", "clim_", "era5_", "mb_", "soil_", "veg_", "cat_",
+)
+ALLOWED_EXACT_COLUMNS = {"elev", "slope", "aspect", "mapbiomas_class"}
+FORBIDDEN_COLUMN_PREFIXES = ("als_",)
+FORBIDDEN_COLUMN_TOKENS = ("gedi", "lidar", "icesat", "icesat2")
+FORBIDDEN_COLUMN_EXACT = {"lon", "lat", "longitude", "latitude"}
+
+
+def default_catalog_path() -> Path:
+    root = Path(__file__).resolve().parents[2]
+    path = root / "data" / "reference" / "features_biomassa.csv"
+    if path.exists():
+        return path
+    candidates = sorted((root / "data" / "reference").glob("*biomassa*.csv"))
+    if not candidates:
+        raise FileNotFoundError("catalogo de features ausente em data/reference")
+    return candidates[0]
+
+
+def validate_feature_columns(
+    columns: Iterable[str],
+    *,
+    catalog: pd.DataFrame | None = None,
+    catalog_path: str | Path | None = None,
+    allow_experimental: bool = False,
+    context: str = "features",
+) -> dict[str, Any]:
+    """Valida colunas de treino/inferencia contra o catalogo e prefixos vedados.
+
+    Bloqueia ``als_*``, tokens GEDI/LiDAR/ICESat, ``lon``/``lat`` (e aliases) e
+    colunas sem familia permitida derivada do catalogo. Falha alto com
+    ``ValueError``; retorna hashes auditaveis de catalogo e colunas.
+    """
+    catalog_df = (catalog if catalog is not None
+                  else load_catalog(catalog_path or default_catalog_path()))
+    names = [str(c).strip() for c in columns if str(c).strip()]
+    forbidden: list[dict[str, str]] = []
+    unknown: list[str] = []
+    for name in names:
+        low = name.lower()
+        reason = None
+        if any(low.startswith(prefix) for prefix in FORBIDDEN_COLUMN_PREFIXES):
+            reason = "prefixo_vedado_als_"
+        elif any(token in low for token in FORBIDDEN_COLUMN_TOKENS):
+            reason = "token_vedado_gedi_lidar_icesat"
+        elif low in FORBIDDEN_COLUMN_EXACT or low.startswith(("lon_", "lat_")):
+            reason = "coordenada_lon_lat_vedada"
+        if reason:
+            forbidden.append({"feature": name, "reason": reason})
+            continue
+        if name in ALLOWED_EXACT_COLUMNS:
+            continue
+        if low.startswith(ALLOWED_COLUMN_PREFIXES):
+            continue
+        unknown.append(name)
+    if forbidden:
+        raise ValueError(
+            f"{context}: features vedadas como feature: {forbidden}"
+        )
+    if unknown:
+        raise ValueError(
+            f"{context}: features fora do catalogo/familias permitidas: {unknown}"
+        )
+    return {
+        "context": context,
+        "n_columns": int(len(names)),
+        "feature_columns_hash": feature_columns_hash(names),
+        "catalog_feature_set_hash": feature_set_hash(catalog_df),
+        "catalog_rows": int(len(catalog_df)),
+        "forbidden_blocked": [f["feature"] for f in forbidden],
+        "unknown_blocked": unknown,
+        "allowed_prefixes": list(ALLOWED_COLUMN_PREFIXES),
+        "forbidden_prefixes": list(FORBIDDEN_COLUMN_PREFIXES),
+        "forbidden_tokens": list(FORBIDDEN_COLUMN_TOKENS),
+        "allow_experimental": bool(allow_experimental),
+    }
+
 
 def _normalize_text(value: Any) -> str:
     text = unicodedata.normalize("NFKD", str(value))

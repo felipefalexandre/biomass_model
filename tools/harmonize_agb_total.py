@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from biomass_model.agb_total import harmonize_frame
+from biomass_model.agb_total import harmonize_frame, plausibility_qa
 from biomass_model.vegetation_mask import class_name, vegetation_mask
 
 
@@ -32,6 +32,7 @@ def _prepare(frame: pd.DataFrame, *, filter_vegetation: bool) -> tuple[pd.DataFr
         frame = frame[keep].copy()
     else:
         excluded = frame.iloc[0:0]
+    frame_qa, qa_report = plausibility_qa(frame, value_col="agb_total_mg_ha")
     summary = {
         "rows": int(len(frame)),
         "excluded_non_vegetation": int(len(excluded)),
@@ -46,8 +47,9 @@ def _prepare(frame: pd.DataFrame, *, filter_vegetation: bool) -> tuple[pd.DataFr
         "woody_mean": float(pd.to_numeric(frame["agb_mg_ha"], errors="coerce").mean()),
         "nonwoody_mean": float(pd.to_numeric(frame["agb_nonwoody_mg_ha"], errors="coerce").mean()),
         "quality": frame["agb_total_quality"].value_counts().to_dict(),
+        "plausibility": qa_report,
     }
-    return frame, summary
+    return frame_qa, summary
 
 
 def main() -> int:
@@ -70,6 +72,16 @@ def main() -> int:
 
     ifn_total.to_csv(out / "ifn_features_total.csv", index=False, encoding="utf-8")
     maraca_total.to_csv(out / "maraca_features_total.csv", index=False, encoding="utf-8")
+
+    import hashlib
+
+    def _sha(path: Path) -> str:
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+
     summary = {
         "ifn": ifn_summary,
         "maraca": maraca_summary,
@@ -77,6 +89,10 @@ def main() -> int:
         "woody_column": "agb_mg_ha",
         "method": "woody + nonwoody_default_v1",
         "vegetation_filter": filter_vegetation,
+        "artifacts": {
+            "ifn_features_total.csv": _sha(out / "ifn_features_total.csv"),
+            "maraca_features_total.csv": _sha(out / "maraca_features_total.csv"),
+        },
     }
     (out / "summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")

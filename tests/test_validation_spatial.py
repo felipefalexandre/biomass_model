@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 
 from biomass_model.validation.spatial import (assign_spatial_blocks,
+                                              leave_one_source_out_folds,
                                               nearest_training_distance_km,
                                               spatial_block_folds,
                                               spatial_cv_folds)
@@ -61,3 +62,26 @@ def test_spatial_cv_folds_groups_when_too_many_blocks():
     tested = np.concatenate([np.asarray(f["test_idx"]) for f in folds])
     assert mode == "spatial_group_buffer"
     assert len(set(tested.tolist())) == len(df)
+
+
+def test_leave_one_source_out_folds_hold_out_whole_source():
+    df = pd.DataFrame({
+        "source": ["A", "A", "B", "B", "B", "C"],
+        "value": [1, 2, 3, 4, 5, 6],
+    })
+    folds = leave_one_source_out_folds(df, source_col="source")
+    assert [fold["held_out_source"] for fold in folds] == ["A", "B", "C"]
+    by_source = {fold["held_out_source"]: fold for fold in folds}
+    for source, fold in by_source.items():
+        test_sources = set(df.loc[fold["test_idx"], "source"])
+        train_sources = set(df.loc[fold["train_idx"], "source"])
+        assert test_sources == {source}
+        assert source not in train_sources
+        assert fold["leakage_check"] is True
+        assert fold["n_train"] + fold["n_test"] == len(df)
+    assert by_source["A"]["n_test"] == 2
+    assert by_source["C"]["n_test"] == 1
+
+    # fontes com teste pequeno demais sao ignoradas
+    small = leave_one_source_out_folds(df, source_col="source", min_test=2)
+    assert [fold["held_out_source"] for fold in small] == ["A", "B"]

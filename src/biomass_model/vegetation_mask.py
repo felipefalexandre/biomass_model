@@ -12,6 +12,7 @@ máscara e podem ser reportados (`group_table`).
 
 from __future__ import annotations
 
+import numbers
 from typing import Iterable
 
 import numpy as np
@@ -114,11 +115,89 @@ def class_name(code: object) -> str:
         return "Desconhecida"
 
 
+def canonical_domain_classes() -> tuple[int, ...]:
+    """Domínio canônico do produto: todas as classes de vegetação, ordenadas.
+
+    Fonte única: :data:`VEGETATION_CLASSES`. Não há segunda lista de domínio.
+    """
+    return tuple(sorted(VEGETATION_CLASSES))
+
+
+def _domain_code(value: object, *, context: str) -> int:
+    """Converte um código de domínio para int, rejeitando valores inválidos."""
+    if isinstance(value, (bool, np.bool_)):
+        raise ValueError(f"{context}: código booleano inválido: {value!r}")
+    if isinstance(value, numbers.Integral):
+        return int(value)
+    if isinstance(value, numbers.Real):
+        number = float(value)
+        if not np.isfinite(number) or not number.is_integer():
+            raise ValueError(f"{context}: código não inteiro ou não finito: {value!r}")
+        return int(number)
+    raise ValueError(f"{context}: código de domínio não numérico: {value!r}")
+
+
+def validate_domain_classes(
+    domain_classes: Iterable | None,
+    *,
+    context: str = "domínio",
+    allow_empty: bool = False,
+) -> tuple[int, ...]:
+    """Valida e normaliza uma coleção de classes de domínio.
+
+    Fail-closed por padrão: ``None``, coleção vazia, NaN/inf, códigos não
+    inteiros, classes excluídas e códigos desconhecidos levantam ``ValueError``.
+    ``allow_empty=True`` é reservado a overrides explícitos de diagnóstico ou
+    compatibilidade controlada. Retorna tupla ordenada e sem duplicatas.
+    """
+    if domain_classes is None:
+        if allow_empty:
+            return ()
+        raise ValueError(f"{context}: domain_classes ausente (fail-closed)")
+    if isinstance(domain_classes, (str, bytes)):
+        raise ValueError(f"{context}: domain_classes deve ser coleção de códigos inteiros")
+    try:
+        items = list(domain_classes)
+    except TypeError as exc:
+        raise ValueError(
+            f"{context}: domain_classes deve ser coleção de códigos inteiros"
+        ) from exc
+    if not items:
+        if allow_empty:
+            return ()
+        raise ValueError(f"{context}: domain_classes vazio (fail-closed)")
+    codes: set[int] = set()
+    for value in items:
+        code = _domain_code(value, context=context)
+        if code not in VEGETATION_CLASSES:
+            if code in EXCLUDED_CLASSES:
+                raise ValueError(
+                    f"{context}: classe excluída do domínio: {code} ({class_name(code)})"
+                )
+            raise ValueError(f"{context}: código desconhecido/não vegetação: {code}")
+        codes.add(code)
+    return tuple(sorted(codes))
+
+
+def domain_kind(domain_classes: Iterable | None) -> str:
+    """Classifica um domínio validado como ``canonical``, ``reduced`` ou ``empty_override``.
+
+    Um override explícito como ``(3, 4)`` é sempre ``reduced`` e não é
+    tratado como equivalente ao domínio canônico de produção.
+    """
+    codes = validate_domain_classes(
+        domain_classes, context="domínio", allow_empty=True,
+    )
+    if not codes:
+        return "empty_override"
+    return "canonical" if codes == canonical_domain_classes() else "reduced"
+
+
 def is_vegetation(code: object) -> bool:
     """True se a classe entra na máscara de vegetação do produto."""
     try:
         return int(code) in VEGETATION_CLASSES
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return False
 
 

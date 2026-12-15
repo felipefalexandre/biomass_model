@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -10,10 +11,19 @@ import numpy as np
 import pandas as pd
 
 from ..applicability import fit_aoa
+from ..agb_total import filter_target_definition, plausibility_qa
 from ..contract import build_contract
+from ..feature_catalog import validate_feature_columns
+from ..features import HISTORY_START_DEFAULT
 from ..observation_features import FEATURE_PREFIXES
+from ..reproducibility import record_hash, reproducibility_record
 from ..uncertainty.conformal import cross_conformal
 from ..validation.spatial import assign_spatial_blocks, spatial_cv_folds
+from ..vegetation_mask import (
+    canonical_domain_classes,
+    domain_kind,
+    validate_domain_classes,
+)
 
 
 def _metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
@@ -179,11 +189,24 @@ def train_field_model(
     seed: int = 42,
     use_categoricals: bool = True,
     domain_classes: tuple[int, ...] | None = None,
+    allow_empty_domain: bool = False,
     conformal_coverage: float = 0.90,
     algorithm: str = "rf",
+    allow_woody_fallback: bool = False,
+    history_start: int = HISTORY_START_DEFAULT,
+    history_end: int | None = None,
+    command: str | None = None,
 ) -> dict[str, Any]:
     """Treina um modelo campo-first com validação espacial em blocos e buffer."""
     df = pd.read_csv(csv_path).reset_index(drop=True)
+    df, dropped_fallback, n_fallback = filter_target_definition(
+        df, allow_woody_fallback=allow_woody_fallback,
+    )
+    history_window = {
+        "start": int(history_start),
+        "end": int(history_end) if history_end is not None else None,
+        "protocol": "map_history_start_2007",
+    }
     if target not in df.columns and "agbd" in df.columns:
         target = "agbd"
     if target not in df.columns:
@@ -201,13 +224,42 @@ def train_field_model(
     else:
         dropped_na = 0
     df = df[np.isfinite(df[target]) & (df[target] >= 0)].reset_index(drop=True)
+    if domain_classes is None:
+        resolved_domain = (() if allow_empty_domain else canonical_domain_classes())
+    else:
+        resolved_domain = validate_domain_classes(
+            domain_classes, context="train_field_model", allow_empty=allow_empty_domain,
+        )
     dropped_domain = 0
-    if domain_classes and "mapbiomas_class" in df.columns:
-        keep = df["mapbiomas_class"].isin(list(domain_classes))
+    if resolved_domain:
+        if "mapbiomas_class" not in df.columns:
+            raise ValueError(
+                "train_field_model: domínio exige coluna 'mapbiomas_class' "
+                "(fail-closed: filtro de domínio não pode ser comprovado)"
+            )
+        classes = pd.to_numeric(df["mapbiomas_class"], errors="coerce")
+        keep = classes.isin(list(resolved_domain)).to_numpy()
         dropped_domain = int((~keep).sum())
         df = df[keep].reset_index(drop=True)
     if len(df) < 10:
         raise ValueError("amostra insuficiente para treinamento campo-first")
+    if "plausibility_flag" in df.columns:
+        n_plausibility_flagged = int(
+            df["plausibility_flag"].astype(str).str.strip().str.lower()
+            .isin({"true", "1", "yes"}).sum()
+        )
+    else:
+        _, plausibility_report = plausibility_qa(df, value_col=target)
+        n_plausibility_flagged = int(plausibility_report["n_flagged"])
+    supported_classes: list[int] = []
+    if resolved_domain and "mapbiomas_class" in df.columns:
+        supported_values = pd.to_numeric(
+            df["mapbiomas_class"], errors="coerce"
+        ).dropna()
+        supported_classes = sorted({int(v) for v in supported_values.unique()})
+    unsupported_domain_classes = sorted(set(resolved_domain) - set(supported_classes))
+    domain_kind_value = domain_kind(resolved_domain)
+    domain_applied = bool(resolved_domain)
 
     if use_categoricals:
         df, categorical_levels = _encode_categoricals(df)
@@ -216,6 +268,14 @@ def train_field_model(
     features = _feature_columns(df)
     if not features:
         raise ValueError("nenhuma feature disponível na tabela")
+    feature_validation = validate_feature_columns(
+        features, context="train_field_model",
+    )
+    reproducibility = reproducibility_record(
+        csv_path, features, seed=seed,
+        command=str(command if command is not None else " ".join(sys.argv)),
+    )
+    reproducibility["record_hash"] = record_hash(reproducibility)
     X = df[features].to_numpy(dtype="float64")
     y = df[target].to_numpy(dtype="float64")
     if not np.isfinite(X).all():
@@ -289,10 +349,19 @@ def train_field_model(
         classes = pd.to_numeric(df["mapbiomas_class"], errors="coerce")
         for value in sorted(classes.dropna().unique()):
             sub = mask & (classes == value).to_numpy()
-            if sub.sum() >= 3:
+            n_sub = int(sub.sum())
+            if n_sub >= 3:
                 row = _metrics(y[sub], oof[sub])
                 row["mapbiomas_class"] = int(value)
+                row["metrics_status"] = "ok"
                 by_class.append(row)
+            else:
+                by_class.append({
+                    "mapbiomas_class": int(value),
+                    "n": n_sub,
+                    "metrics_status": "not_reported_n_lt_3",
+                    "reason": "n<3: metricas instaveis nao reportadas; n explicito",
+                })
 
     final_model = _make_model(
         algorithm, n_estimators=n_estimators,
@@ -309,11 +378,16 @@ def train_field_model(
         "features": features,
         "categorical_levels": categorical_levels,
         "aoa": aoa,
-        "contract": build_contract(
-            features, categorical_levels=categorical_levels, aoa=aoa,
-            domain_classes=domain_classes, prediction_clip=(0.0, 600.0),
-            support=support,
-        ),
+        "contract": {
+            **build_contract(
+                features, categorical_levels=categorical_levels, aoa=aoa,
+                domain_classes=resolved_domain if resolved_domain else (),
+                allow_empty_domain=allow_empty_domain,
+                supported_classes=supported_classes,
+                prediction_clip=(0.0, 600.0), support=support,
+            ),
+            "history_window": history_window,
+        },
         "target": target,
         "metadata": {
             "csv": str(csv_path),
@@ -330,7 +404,19 @@ def train_field_model(
             "n_features": len(features),
             "dropped_feature_na": dropped_na,
             "dropped_outside_domain": dropped_domain,
-            "domain_classes": list(domain_classes) if domain_classes else None,
+            "dropped_woody_fallback": dropped_fallback,
+            "n_woody_fallback_in_input": n_fallback,
+            "woody_fallback_allowed": bool(allow_woody_fallback and n_fallback > 0),
+            "n_plausibility_flagged": n_plausibility_flagged,
+            "history_window": history_window,
+            "feature_validation": feature_validation,
+            "reproducibility": reproducibility,
+            "domain_classes": list(resolved_domain) if resolved_domain else None,
+            "domain_kind": domain_kind_value,
+            "domain_applied": domain_applied,
+            "supported_classes": supported_classes,
+            "unsupported_domain_classes": unsupported_domain_classes,
+            "allow_empty_domain": bool(allow_empty_domain),
             "conformal_coverage": conformal_coverage,
             "algorithm": algorithm,
             "field_first": True,
@@ -369,7 +455,25 @@ def train_field_model(
         "n_features": len(features),
         "dropped_feature_na": dropped_na,
         "dropped_outside_domain": dropped_domain,
-        "domain_classes": list(domain_classes) if domain_classes else None,
+        "dropped_woody_fallback": dropped_fallback,
+        "n_woody_fallback_in_input": n_fallback,
+        "woody_fallback_allowed": bool(allow_woody_fallback and n_fallback > 0),
+        "n_plausibility_flagged": n_plausibility_flagged,
+        "history_window": history_window,
+        "feature_validation": feature_validation,
+        "reproducibility": reproducibility,
+        "data_sha256": reproducibility["data_sha256"],
+        "features_sha256": reproducibility["features_sha256"],
+        "environment": reproducibility["environment"],
+        "seed": reproducibility["seed"],
+        "commit": reproducibility["commit"],
+        "command": reproducibility["command"],
+        "domain_classes": list(resolved_domain) if resolved_domain else None,
+        "domain_kind": domain_kind_value,
+        "domain_applied": domain_applied,
+        "supported_classes": supported_classes,
+        "unsupported_domain_classes": unsupported_domain_classes,
+        "allow_empty_domain": bool(allow_empty_domain),
         "cv_mode": cv_mode,
         "cv_warning": cv_warning,
         "block_size_m": block_size_m,

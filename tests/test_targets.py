@@ -179,6 +179,8 @@ def test_export_writes_csv_gpkg_manifest_and_is_reproducible(tmp_path):
 
     digest = hashlib.sha256(csv_path.read_bytes()).hexdigest()
     assert digest == first["outputs"]["sha256_csv"]
+    assert first["outputs"]["sha256_gpkg"] == hashlib.sha256(gpkg_out.read_bytes()).hexdigest()
+    assert first["outputs"]["sha256_manifest"] == hashlib.sha256(manifest.read_bytes()).hexdigest()
 
     second = consolidate_target(
         gpkg, csv_path, gpkg_path=gpkg_out, manifest_path=manifest,

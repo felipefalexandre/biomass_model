@@ -29,9 +29,16 @@ que está validado e qual é o próximo passo. Não reinicie o projeto nem sobre
 - **MRV:** requisitos **do produto de biomassa** são obrigatórios (G0–G7 em `docs/44`):
   escopo, proveniência, validação, incerteza, estratificação, reprodutibilidade, QA/QC, auditoria.
   Atividade, adicionalidade, leakage e permanência continuam externas.
-- **Escala:** 30 m oficial; 1 km experimental/diagnóstico (ADR-0030, 2026-11-24). Classes 3/4 do MapBiomas são
-  filtro espacial; fitofisionomia é camada separada (ADR-0025).
-- **Classes 2 (campestre) e 6 (floresta alagável):** fora do domínio atual; decisão pendente.
+- **Escala:** 30 m oficial; 1 km experimental/diagnóstico (ADR-0030, 2026-11-24). O domínio é a máscara de
+  vegetação (ADR-0038): **todas as classes de vegetação** de `VEGETATION_CLASSES` em
+  `src/biomass_model/vegetation_mask.py` (naturais, pastagem, agricultura e mosaico); não vegetação (água,
+  urbano, mineração, solo exposto, afloramento rochoso e demais excluídas explícitas + desconhecidas) fica
+  fora. Fitofisionomia é camada separada (ADR-0025).
+- **Decisão do usuário (2026-12-15):** o critério é vegetação × não vegetação; classes de vegetação sem
+  suporte amostral podem ser excluídas/declaradas "sem cálculo" com área e motivo. Não há "classe 2" na
+  legenda da Coleção 11; a classe 6 (Floresta Alagável) integra as naturais desde o adendo do ADR-0038.
+  **Pendência de implementação:** a máscara ainda não está ligada ao contrato/mapa (bundles com
+  `domain_classes=None`; defaults antigos 3/4 no código) — ver `docs/128`/`docs/130` (R-01).
 
 ---
 
@@ -1182,3 +1189,78 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   `model-list`/`model-compare` CLI validados sobre o registry versionado.
 - Testes: **203 passed**. Próximo bloqueio: dados independentes G2 (RAINFOR/ORNL 2018
   seguem bloqueados por decisões de área/altura; `docs/125` §6).
+
+### 11.61 Auditoria científica e plano de desbloqueio (2026-12-15, somente leitura)
+
+- **Entregáveis criados:** `docs/128_scientific_unblock_audit.md` (estado científico e achados),
+  `docs/129_gates_evidence_matrix.md` (matriz G0–G7), `docs/130_development_unblock_roadmap.md`
+  (P0–P3 com critérios), `docs/131_model_architecture_assessment.md` (arquiteturas candidatas,
+  sem declarar vencedor) e `data/reference/validation/independent_inventory_eligibility.csv`
+  (23 fontes, existentes e candidatas por busca web; nada baixado). `README.md:6` e `HANDOFF.md` §1
+  corrigidos para o domínio de todas as classes de vegetação (ADR-0038). Nenhum código, modelo,
+  dataset ou challenger foi alterado/promovido nesta entrega; testes de código não reexecutados
+  (último registro: 203 passed).
+- **Bloqueios P0/P1 identificados (detalhes em `docs/128`/`docs/129`):**
+  1. **Máscara de vegetação não ligada ao mapa/Produto C:** `inference/map.py:282,290-291,481,493-494`
+     usa só `contract["domain_classes"]`; os 11 challengers e bundles têm `domain_classes=None`
+     (`dropped_outside_domain=0`), então o mapa não exclui água/urbano; defaults antigos `(3,4)`
+     persistem em `contract.py:70`, `mrv.py:23`, `aggregation/polygon.py:195`, `cli.py:1413,1467,1486`,
+     `features.py`, `land_context.py`, `observation_features.py`; `tools/train_biome_models.py` não
+     passa domínio (R-01/R-05).
+  2. **Registry permite promoção indevida:** `promote_model` (`registry.py:162-189`) não verifica
+     `promotion_ready`/blockers/G2; `register_model` aceita `champion`; 11 challengers, 0 champions
+     (R-02).
+  3. **G2 é o bloqueio científico crítico:** 0 sítios independentes pós-2017; 104→81 parcelas
+     pré-2017 condicionais (PLOS 27, CEDA 23, ORNL-FN 31); Maracá é holdout interno (3 células);
+     sem leave-one-source-out reutilizável; CEOS estágio 0/1 (R-06/R-07). Critérios CEOS e do
+     projeto estão misturados (≥50% altura em `docs/125`, 25 km, ≥30 parcelas; "80–90%" não existe);
+     `mrv-check` G3 espera `agbd` e a inferência grava `observed`; G4 usa `(3,4)` (R-03).
+  4. **Alvo e cadeia alométrica:** catálogo tem 230 equações (222 `SFB_painel` só em catálogo,
+     sem coeficientes); execução vetada tem 5 equações; alvo IFN é mediana entre 222 equações não
+     reprodutível a partir de árvore; `target_observations.py:127-130` fixa definição lenhosa e
+     `AGB_Chave (SFB)`; `ready.csv` tem 7.475 linhas sem `agb_total_*` e AGB 0,081–1.944,75, enquanto
+     `total/` tem 599 linhas (590 IFN + 9 Maracá) e 12 IFN não vegetadas removidas (7 classe 33,
+     3 classe 29, 1 classe 25). Componente não lenhoso é default de literatura sem campo de
+     calibração (`docs/124:84-99`) (R-04/R-10/R-16).
+  5. **Regressão à média severa (OOF `models_strict_ls_matched`):** slope pred~obs 0,294/0,293/0,219;
+     sd_ratio 0,564/0,534/0,525; r 0,521/0,548/0,417 (baseline 0,289/0,310/0,381); viés
+     +451%/+454%/+189% em `<20 Mg ha⁻¹` e −47%/−48%/−67% em `>150`; OOF R² 0,267/0,300/0,160
+     (todos os modelos 0,16–0,33) (R-08).
+  6. **Suporte amostral final:** 11/24 classes de vegetação com observação (3=198, 15=187, 4=118,
+     11=34, 12=20, 6=17, 21=12, 39=8, 9=2, 41=2, 32=1); 13 sem nenhuma (5,7,20,35,40,46,47,48,49,50,62,77,84)
+     → declarar "sem cálculo" com área/motivo (decisão do usuário 2026-12-15; R-11).
+  7. **Incerteza:** conformal simétrico OOF (cobertura global ~0,90; largura 283,5/291,2/117,7 Mg ha⁻¹;
+     mín. por fold 0,429; Maracá 0,333; exclui erro de referência/alometria); AOA só sinaliza (R-09).
+- **Próxima ordem recomendada:** R-01/R-05/R-03/R-04/R-02 (P0) → R-06/R-07/R-08 (G2 e regressão à
+  média) → R-10/R-11/R-12/R-09/R-13 → R-14/R-15/R-16/R-17 → R-18/R-19 (SITS/exploratório).
+- **Decisões pendentes:** critério explícito do projeto para cobertura de altura em parcela (não
+  atribuir a CEOS); escolha/registro das fontes a adquirir (ForestPlots.net, Beltrán-Alemán 2017/2018,
+  AFEX 2017–2020, GEO-TREES, ForestGEO, Sano 2020, Zimbres condicional); protocolo de calibração do
+  componente não lenhoso; definição de suporte mínimo por estrato/classe; arquitetura vencedora só
+  após benchmark com validação independente. Produto segue **experimental** (não MRV).
+
+## Passo 14 concluído — ponto de retomada (2026-12-15)
+
+- **Plano executado:** Passos 6–14 concluídos; evidências em `docs/132`–`docs/140`; decisões
+  D-T1–D-T20 em `docs/135`; contrato canônico `reissue_v2` em `data/reference/model_registry/`;
+  insumo de treino novo `ready_r04_v3.csv` (599 linhas, `29ed02f2…`, manifesto `b4ad7a34…`).
+- **Estado validado:** suíte **330 passed** (`junit_p14_final.xml`); registry
+  `99d8ce3c…` com 11 challengers e 0 champion; nenhum retreino/promoção; artefatos históricos
+  (`ready.csv`, `features_ready.csv`, bundles/métricas originais, reissue_v1/v2) preservados.
+- **Produto C real:** `produto_c_paragominas_2018_v1.json` (mapa `par2018_agb_5km_30m_degrad.tif`
+  + polígono Paragominas/IBGE 2025, contrato reissue_v2 s2_strict_amazon_baseline, experimental/sem
+  champion; soma Σ densidade×área confere; 0 sítios independentes no polígono vs mínimo ≥30 do
+  projeto; R-13 parcial nessa metade; D-T17 bloqueia IC calibrado em biomassa alta).
+- **R-14 fechado:** `validate_feature_columns` bloqueia `als_/GEDI/LiDAR/ICESat/lon-lat` e
+  famílias fora do catálogo; metrics/registry registram `data_sha256`, `features_sha256`,
+  `environment`, `seed`, `commit`, `command`, `reproducibility.record_hash`.
+- **R-17:** benchmark diagnóstico de 5 arquiteturas (dados em
+  `data/reference/validation/architecture_benchmark_v1.json`), sem vencedor; G2/R-06 ainda ausente.
+- **Evidências versionadas em `data/reference/validation/`:** `calibration_r08_v1.json`,
+  `r09_conformal_aoa_v1.json`, `ready_r04_v2/v3.manifest.json`,
+  `architecture_benchmark_v1.json`, `produto_c_paragominas_2018_v1.json` (hashes em `docs/140`).
+- **Pendências para amanhã:** R-06/R-07 execução do plano de aquisição (`docs/137 §5`), G2 real e
+  validação de campo R-13; R-24/R-12 camada IBGE de fitofisionomia; D-T17/R-09 aceite 85–95% em
+  sítios independentes; D-T7 retreino continua adiado até aceite `d_t7_acceptance_v1` assinado
+  (R-24 bloqueado) e decisão explícita do dono; backlog R-10/R-18/R-19 mantido.
+

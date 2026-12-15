@@ -41,9 +41,21 @@ META = ["observation_id", "site", "source", "source_version", "observation_type"
         "agb_mg_ha", "agb_total_mg_ha", "agb_total_mg_ha_low",
         "agb_total_mg_ha_high", "agb_woody_mg_ha", "agb_nonwoody_mg_ha",
         "agb_total_uncertainty_mg_ha", "agb_total_quality", "agb_total_method",
-        "agb_total_source",
+        "agb_total_source", "agb_target_definition", "agb_fallback_reason",
         "license", "citation", "model_status", "evidence_tier",
         "fit_for_use", "support_type", "spatial_use", "notes"]
+
+LEGACY_WOODY_TARGETS = {"agb_mg_ha", "agbd"}
+
+
+def resolve_target(target: str, *, allow_woody_target: bool = False) -> str:
+    """Fail-fast contra treino silencioso em alvo lenhoso legado (D-T8)."""
+    if target in LEGACY_WOODY_TARGETS and not allow_woody_target:
+        raise SystemExit(
+            f"alvo lenhoso legado {target!r} exige opt-in explicito "
+            "--allow-woody-target; use o default agb_total_mg_ha (D-T8/D-T6)"
+        )
+    return target
 
 
 def _feature_columns(ifn: pd.DataFrame) -> list[str]:
@@ -74,9 +86,12 @@ def main() -> int:
     ap.add_argument("--buffer-m", type=float, default=25000.0)
     ap.add_argument("--trees", type=int, default=400)
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--target", default="agb_mg_ha",
-                    help="coluna-alvo (ex.: agb_total_mg_ha)")
+    ap.add_argument("--target", default="agb_total_mg_ha",
+                    help="coluna-alvo (default: agb_total_mg_ha; alvo lenhoso legado exige --allow-woody-target)")
+    ap.add_argument("--allow-woody-target", action="store_true",
+                    help="opt-in explicito para alvo lenhoso legado (agb_mg_ha/agbd)")
     args = ap.parse_args()
+    resolve_target(args.target, allow_woody_target=args.allow_woody_target)
 
     ifn = pd.read_csv(args.ifn)
     maraca = pd.read_csv(args.maraca)

@@ -1,0 +1,406 @@
+{
+  "schema_version": "r09_conformal_aoa_v1",
+  "csv": "data/processed/feature_store/biome/ready_r04_v3.csv",
+  "n": 599,
+  "trees": 60,
+  "cross_conformal": {
+    "overall": {
+      "coverage_nominal": 0.9,
+      "coverage": 0.8931552587646077,
+      "width": 223.20441265935744,
+      "n": 599
+    },
+    "by_fold": [
+      {
+        "fold": 0,
+        "n": 78,
+        "q": 97.07733267538205,
+        "coverage": 0.6794871794871795,
+        "width": 194.1546653507642
+      },
+      {
+        "fold": 1,
+        "n": 95,
+        "q": 100.3635477739685,
+        "coverage": 0.7894736842105263,
+        "width": 200.72709554793695
+      },
+      {
+        "fold": 2,
+        "n": 93,
+        "q": 105.10457551275567,
+        "coverage": 0.8924731182795699,
+        "width": 210.2091510255114
+      },
+      {
+        "fold": 3,
+        "n": 169,
+        "q": 121.36789141565066,
+        "coverage": 0.9763313609467456,
+        "width": 242.73578283130135
+      },
+      {
+        "fold": 4,
+        "n": 164,
+        "q": 118.64178922158237,
+        "coverage": 0.9695121951219512,
+        "width": 237.28357844316474
+      }
+    ],
+    "by_group": [
+      {
+        "fitofisionomia_group": "ecotone",
+        "n": 19,
+        "coverage": 0.7894736842105263,
+        "width": 210.76357933730384
+      },
+      {
+        "fitofisionomia_group": "forest",
+        "n": 292,
+        "coverage": 0.8184931506849316,
+        "width": 216.69050982616676
+      },
+      {
+        "fitofisionomia_group": "savanna",
+        "n": 271,
+        "coverage": 0.974169741697417,
+        "width": 230.3120291519908
+      },
+      {
+        "fitofisionomia_group": "unknown",
+        "n": 17,
+        "coverage": 1.0,
+        "width": 235.69096506565572
+      },
+      {
+        "biome": "Amazônia",
+        "n": 235,
+        "coverage": 0.7872340425531915,
+        "width": 212.25222461501804
+      },
+      {
+        "biome": "Cerrado",
+        "n": 364,
+        "coverage": 0.9615384615384616,
+        "width": 230.27519340226885
+      },
+      {
+        "source": "IFN_SFB",
+        "n": 590,
+        "coverage": 0.9050847457627119,
+        "width": 223.64754439796312
+      },
+      {
+        "source": "MARACA_PPBIO",
+        "n": 9,
+        "coverage": 0.1111111111111111,
+        "width": 194.1546653507641
+      }
+    ],
+    "note": "Cobertura empírica dos resíduos OOF; não inclui erro de referência/alometria."
+  },
+  "cv_plus": {
+    "overall": {
+      "method": "cv_plus",
+      "coverage_nominal": 0.9,
+      "coverage": 0.9015025041736227,
+      "width": 225.93997488410466,
+      "n": 599,
+      "unit": "Mg/ha (IC AGB; nao inclui erro de referencia/alometria)"
+    },
+    "by_group": [
+      {
+        "group_col": "biome",
+        "group": "Amazônia",
+        "n": 235,
+        "coverage": 0.8042553191489362,
+        "width": 215.33279265856623
+      },
+      {
+        "group_col": "biome",
+        "group": "Cerrado",
+        "n": 364,
+        "coverage": 0.9642857142857143,
+        "width": 232.78801835388907
+      },
+      {
+        "group_col": "fitofisionomia_group",
+        "group": "ecotone",
+        "n": 19,
+        "coverage": 0.8421052631578947,
+        "width": 212.89805609470486
+      },
+      {
+        "group_col": "fitofisionomia_group",
+        "group": "forest",
+        "n": 292,
+        "coverage": 0.8287671232876712,
+        "width": 219.54787409118714
+      },
+      {
+        "group_col": "fitofisionomia_group",
+        "group": "savanna",
+        "n": 271,
+        "coverage": 0.977859778597786,
+        "width": 232.79320700508248
+      },
+      {
+        "group_col": "fitofisionomia_group",
+        "group": "unknown",
+        "n": 17,
+        "coverage": 1.0,
+        "width": 241.0613856926638
+      },
+      {
+        "group_col": "source",
+        "group": "IFN_SFB",
+        "n": 590,
+        "coverage": 0.9135593220338983,
+        "width": 226.35474459968333
+      },
+      {
+        "group_col": "source",
+        "group": "MARACA_PPBIO",
+        "n": 9,
+        "coverage": 0.1111111111111111,
+        "width": 198.7495157517252
+      }
+    ],
+    "note": "IC conformal de AGB (residuos OOF); nao confundir com incerteza de modelo (entropy/margin) nem com componentes D-T10 de calibracao/referencia; aceite 85-95% em sitios independentes fica pendente R-06.",
+    "by_fold": [
+      {
+        "fold": 0,
+        "n": 78,
+        "q": 99.37475787586258,
+        "coverage": 0.717948717948718,
+        "width": 198.7495157517252
+      },
+      {
+        "fold": 1,
+        "n": 95,
+        "q": 100.76226529134301,
+        "coverage": 0.8,
+        "width": 201.5245305826861
+      },
+      {
+        "fold": 2,
+        "n": 93,
+        "q": 106.66819599101876,
+        "coverage": 0.8924731182795699,
+        "width": 213.33639198203755
+      },
+      {
+        "fold": 3,
+        "n": 169,
+        "q": 121.39709889978897,
+        "coverage": 0.9763313609467456,
+        "width": 242.79419779957794
+      },
+      {
+        "fold": 4,
+        "n": 164,
+        "q": 121.39709889978897,
+        "coverage": 0.975609756097561,
+        "width": 242.79419779957797
+      }
+    ],
+    "finite_sample": true
+  },
+  "grouped_conformal": {
+    "overall": {
+      "method": "grouped_conformal",
+      "coverage_nominal": 0.9,
+      "coverage": 0.9015025041736227,
+      "width": 220.16536124512677,
+      "n": 599,
+      "unit": "Mg/ha (IC AGB; nao inclui erro de referencia/alometria)"
+    },
+    "by_group": [
+      {
+        "group_col": "biome",
+        "group": "Amazônia",
+        "n": 235,
+        "coverage": 0.902127659574468,
+        "width": 315.89644200655215
+      },
+      {
+        "group_col": "biome",
+        "group": "Cerrado",
+        "n": 364,
+        "coverage": 0.9010989010989011,
+        "width": 158.36095470959114
+      },
+      {
+        "group_col": "fitofisionomia_group",
+        "group": "ecotone",
+        "n": 19,
+        "coverage": 1.0,
+        "width": 295.68530924824563
+      },
+      {
+        "group_col": "fitofisionomia_group",
+        "group": "forest",
+        "n": 292,
+        "coverage": 0.8527397260273972,
+        "width": 250.94144821151582
+      },
+      {
+        "group_col": "fitofisionomia_group",
+        "group": "savanna",
+        "n": 271,
+        "coverage": 0.9446494464944649,
+        "width": 184.3147534071512
+      },
+      {
+        "group_col": "fitofisionomia_group",
+        "group": "unknown",
+        "n": 17,
+        "coverage": 0.9411764705882353,
+        "width": 178.63702700080475
+      },
+      {
+        "group_col": "source",
+        "group": "IFN_SFB",
+        "n": 590,
+        "coverage": 0.9101694915254237,
+        "width": 218.78189984509314
+      },
+      {
+        "group_col": "source",
+        "group": "MARACA_PPBIO",
+        "n": 9,
+        "coverage": 0.3333333333333333,
+        "width": 310.85894191399575
+      }
+    ],
+    "note": "IC conformal de AGB (residuos OOF); nao confundir com incerteza de modelo (entropy/margin) nem com componentes D-T10 de calibracao/referencia; aceite 85-95% em sitios independentes fica pendente R-06.",
+    "by_fold_group": [
+      {
+        "fold": 0,
+        "group": "Amazônia",
+        "n": 78,
+        "q": 155.42947095699787,
+        "fallback": false,
+        "coverage": 0.8846153846153846,
+        "width": 310.85894191399586
+      },
+      {
+        "fold": 1,
+        "group": "Amazônia",
+        "n": 51,
+        "q": 135.5602891926047,
+        "fallback": false,
+        "coverage": 0.7450980392156863,
+        "width": 271.12057838520946
+      },
+      {
+        "fold": 1,
+        "group": "Cerrado",
+        "n": 44,
+        "q": 77.69593025996072,
+        "fallback": false,
+        "coverage": 0.8863636363636364,
+        "width": 155.39186051992144
+      },
+      {
+        "fold": 2,
+        "group": "Amazônia",
+        "n": 31,
+        "q": 164.80541893866135,
+        "fallback": false,
+        "coverage": 0.967741935483871,
+        "width": 329.61083787732264
+      },
+      {
+        "fold": 2,
+        "group": "Cerrado",
+        "n": 62,
+        "q": 78.4513064662211,
+        "fallback": false,
+        "coverage": 0.9032258064516129,
+        "width": 156.90261293244228
+      },
+      {
+        "fold": 3,
+        "group": "Amazônia",
+        "n": 34,
+        "q": 170.4133443163032,
+        "fallback": false,
+        "coverage": 1.0,
+        "width": 340.82668863260636
+      },
+      {
+        "fold": 3,
+        "group": "Cerrado",
+        "n": 135,
+        "q": 86.8358523269983,
+        "fallback": false,
+        "coverage": 0.9481481481481482,
+        "width": 173.67170465399656
+      },
+      {
+        "fold": 4,
+        "group": "Amazônia",
+        "n": 41,
+        "q": 175.06675020605843,
+        "fallback": false,
+        "coverage": 1.0,
+        "width": 350.1335004121169
+      },
+      {
+        "fold": 4,
+        "group": "Cerrado",
+        "n": 123,
+        "q": 71.67684358257586,
+        "fallback": false,
+        "coverage": 0.8536585365853658,
+        "width": 143.35368716515174
+      }
+    ],
+    "group_col": "biome",
+    "min_calibration": 5,
+    "finite_sample": true
+  },
+  "aoa": {
+    "n": 599,
+    "threshold": null,
+    "coverage_fraction": 0.8113522537562604,
+    "n_inside": 486,
+    "n_outside": 113,
+    "distance_mean_inside": 4.823445299410703,
+    "distance_mean_outside": 8.083569623467271,
+    "error_inside_mean_abs": 46.337136075814755,
+    "error_outside_mean_abs": 62.975047061828185,
+    "error_ratio_outside_inside": 1.3590621345003113,
+    "by_group": [
+      {
+        "group": "Amazônia",
+        "n": 235,
+        "coverage_fraction": 0.7574468085106383,
+        "n_inside": 178,
+        "n_outside": 57,
+        "error_inside_mean_abs": 68.0951535105923,
+        "error_outside_mean_abs": 72.50778340510251
+      },
+      {
+        "group": "Cerrado",
+        "n": 364,
+        "coverage_fraction": 0.8461538461538461,
+        "n_inside": 308,
+        "n_outside": 56,
+        "error_inside_mean_abs": 33.762697428443325,
+        "error_outside_mean_abs": 53.2720832838525
+      }
+    ],
+    "limitations": [
+      "AOA mede extrapolacao no espaco de features; nao garante acuracia nem substitui validacao independente (R-06).",
+      "Erro dentro/fora usa o erro fornecido (ex.: |pred-obs|); se ausente, fica None e nao zero.",
+      "Cobertura 85-95% de IC em sitios independentes permanece pendente de R-06."
+    ]
+  },
+  "limitations": [
+    "OOF espacial interno; aceite 85-95% em sitios independentes pendente de R-06.",
+    "AOA e conformal usam o mesmo OOF surrogate; nao substituem validacao externa.",
+    "Incerteza de modelo (entropy/margin) nao e IC de AGB."
+  ]
+}

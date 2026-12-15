@@ -114,3 +114,87 @@ def harmonize_frame(
     else:
         out["agb_total_uncertainty_mg_ha"] = (high - low) / 2.0
     return out
+
+
+PLAUSIBILITY_DEFAULTS = {"min_mg_ha": 0.1, "max_mg_ha": 500.0}
+
+
+def plausibility_qa(
+    frame: pd.DataFrame,
+    *,
+    value_col: str = "agb_mg_ha",
+    id_cols: tuple[str, ...] = ("observation_id", "site", "ua", "plot_id"),
+    min_mg_ha: float = 0.1,
+    max_mg_ha: float = 500.0,
+) -> tuple[pd.DataFrame, dict]:
+    """Marca plausibilidade de AGB com motivo por outlier, sem remover linhas.
+
+    Flags:
+    - ``nao_finito``: valor ausente/NaN/inf;
+    - ``nao_positivo``: valor <= 0;
+    - ``abaixo_minimo_suspeito(<0.1)``: 0 < valor < 0.1 Mg/ha;
+    - ``acima_limite_plausivel(>500)``: valor > 500 Mg/ha (inclui 1.944,75).
+    """
+    if value_col not in frame.columns:
+        raise KeyError(f"coluna de AGB ausente para plausibilidade: {value_col}")
+    out = frame.copy()
+    values = pd.to_numeric(out[value_col], errors="coerce").to_numpy(dtype="float64")
+    reason = np.full(len(out), "", dtype=object)
+    finite = np.isfinite(values)
+    reason[~finite] = "nao_finito"
+    nonpositive = finite & (values <= 0)
+    reason[nonpositive] = "nao_positivo"
+    low = finite & ~nonpositive & (values < float(min_mg_ha))
+    reason[low] = f"abaixo_minimo_suspeito(<{min_mg_ha:g})"
+    high = finite & ~nonpositive & (values > float(max_mg_ha))
+    reason[high] = f"acima_limite_plausivel(>{max_mg_ha:g})"
+    flagged = reason != ""
+    out["plausibility_flag"] = flagged
+    out["plausibility_reason"] = reason
+
+    identity_col = next((c for c in id_cols if c in out.columns), None)
+    outliers = []
+    for position in np.nonzero(flagged)[0]:
+        record = {
+            "value_mg_ha": (float(values[position]) if finite[position] else None),
+            "reason": str(reason[position]),
+        }
+        if identity_col is not None:
+            record["id"] = str(out[identity_col].iloc[position])
+            record["id_column"] = identity_col
+        outliers.append(record)
+    by_reason = (
+        pd.Series(reason[flagged]).value_counts().to_dict() if flagged.any() else {}
+    )
+    report = {
+        "value_col": value_col,
+        "min_mg_ha": float(min_mg_ha),
+        "max_mg_ha": float(max_mg_ha),
+        "n": int(len(out)),
+        "n_flagged": int(flagged.sum()),
+        "by_reason": {str(k): int(v) for k, v in by_reason.items()},
+        "outliers": outliers,
+    }
+    return out, report
+
+
+def filter_target_definition(
+    frame: pd.DataFrame,
+    *,
+    allow_woody_fallback: bool = False,
+    column: str = "agb_target_definition",
+) -> tuple[pd.DataFrame, int, int]:
+    """Exclui linhas ``woody_fallback`` do treino por default (D-T1).
+
+    Retorna ``(frame_filtrado, n_excluidas, n_fallback_no_input)``. CSV legado
+    sem a coluna não é alterado. Com ``allow_woody_fallback=True`` a mistura é
+    mantida (opt-in explícito) e ``n_excluidas`` é 0.
+    """
+    if column not in frame.columns:
+        return frame, 0, 0
+    values = frame[column].astype(str).str.strip()
+    fallback = values == "woody_fallback"
+    n_fallback = int(fallback.sum())
+    if n_fallback == 0 or allow_woody_fallback:
+        return frame, 0, n_fallback
+    return frame.loc[~fallback].reset_index(drop=True), n_fallback, n_fallback

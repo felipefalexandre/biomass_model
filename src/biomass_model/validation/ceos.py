@@ -10,6 +10,7 @@ métricas com a terminologia recomendada (desvio sistemático, RMSD, por classe)
 
 from __future__ import annotations
 
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -18,11 +19,96 @@ import pandas as pd
 
 CEOS_STAGES = {
     0: "sem validação (beta)",
-    1: "validação com <30 locais/períodos",
-    2: ">30 locais/períodos, consistência espacial/temporal, publicação",
+    1: "validação preliminar (amostra limitada)",
+    2: "validação com consistência espacial/temporal e publicação",
     3: "incerteza quantificada + boas práticas + publicação",
     4: "atualização sistemática e fiducial reference measurements",
 }
+
+#: Tabela de origem dos critérios. Separa explicitamente requisitos do protocolo
+#: CEOS/WGCV/LPV dos critérios do projeto (docs/44, docs/125, docs/127); nenhum
+#: critério local é atribuído ao CEOS.
+CRITERIA_ORIGINS: list[dict[str, Any]] = [
+    {
+        "criterion": "criterion_area",
+        "scope": "ceos",
+        "rule": ">= 0.25 ha de suporte (ou upscaled declarado)",
+        "origin": "CEOS/WGCV/LPV (Duncanson et al. 2021, cap. 6.2.1)",
+    },
+    {
+        "criterion": "criterion_coords",
+        "scope": "ceos",
+        "rule": "precisão <= 30 m ou >= 4 casas decimais (protocolo cita 4-6 casas)",
+        "origin": "CEOS/WGCV/LPV (Duncanson et al. 2021)",
+    },
+    {
+        "criterion": "criterion_temporal",
+        "scope": "ceos",
+        "rule": "|ano da parcela - ano do mapa| <= 2 anos (default; ±10 anos apenas "
+                "com crescimento-mortalidade declarado)",
+        "origin": "CEOS/WGCV/LPV (Duncanson et al. 2021)",
+    },
+    {
+        "criterion": "criterion_metadata",
+        "scope": "ceos",
+        "rule": "equação alométrica, definição de biomassa e data/ano presentes",
+        "origin": "CEOS/WGCV/LPV (Duncanson et al. 2021)",
+    },
+    {
+        "criterion": "criterion_allometry",
+        "scope": "ceos",
+        "rule": "equação alométrica informada e dentro do domínio quando declarado",
+        "origin": "CEOS/WGCV/LPV (Duncanson et al. 2021)",
+    },
+    {
+        "criterion": "criterion_definition",
+        "scope": "ceos",
+        "rule": "definição de biomassa acima do solo (AGB)",
+        "origin": "CEOS/WGCV/LPV (Duncanson et al. 2021)",
+    },
+    {
+        "criterion": "project_criterion_independent",
+        "scope": "projeto",
+        "rule": "parcela independente do treino (independent=true)",
+        "origin": "critério do projeto (docs/44 §7.5; não é triagem CEOS)",
+    },
+    {
+        "criterion": "project_criterion_buffer",
+        "scope": "projeto",
+        "rule": "distância >= 25 km do treino (quando distance_to_training_km existe)",
+        "origin": "critério do projeto (HANDOFF §11.58/11.59; docs/127)",
+    },
+    {
+        "criterion": "g2_min_30_plots",
+        "scope": "projeto",
+        "rule": ">= 30 parcelas independentes triadas para G2",
+        "origin": "critério do projeto (docs/44 §7.5; não é requisito numérico do CEOS)",
+    },
+    {
+        "criterion": "height_50pct",
+        "scope": "projeto",
+        "rule": "medida de altura em >= 50% dos indivíduos quando aplicável",
+        "origin": "critério do projeto (docs/125; decisão pendente de registro formal)",
+    },
+]
+
+#: Texto citado em auditorias antigas; registrado como inexistente para não ser
+#: reutilizado por engano.
+NONEXISTENT_CRITERIA = [
+    {
+        "criterion": "80-90% de cobertura de altura",
+        "status": "inexistente",
+        "note": "não existe no protocolo CEOS nem em critério do projeto registrado",
+    },
+]
+
+
+def criteria_table() -> dict[str, Any]:
+    """Retorna a tabela de origem dos critérios (cópia defensiva)."""
+    return {
+        "criteria": deepcopy(CRITERIA_ORIGINS),
+        "nonexistent": deepcopy(NONEXISTENT_CRITERIA),
+    }
 
 
 def uncertainty_budget(
@@ -59,12 +145,20 @@ def screen_reference_plots(
     max_location_accuracy_m: float = 30.0,
     min_coord_decimals: int = 4,
     require_independent: bool = True,
+    min_distance_to_training_km: float = 25.0,
 ) -> pd.DataFrame:
-    """Aplica os critérios mínimos de triagem do CEOS (cap. 6.2.1).
+    """Aplica a triagem separando critérios CEOS e critérios do projeto.
+
+    Critérios CEOS (``criterion_*``) definem ``n_fail`` e ``ceos_level``.
+    Critérios do projeto (``project_criterion_*``: independência e buffer de
+    25 km quando a distância estiver disponível) são reportados à parte em
+    ``project_n_fail`` e NÃO alteram ``ceos_level``. A exigência de >=30
+    parcelas para G2 é critério do projeto (ver ``criteria_table``).
 
     Colunas esperadas: `plot_id`, `agb_mg_ha`, `support_area_ha`,
     `allometric_equation`, `biomass_definition`, `reference_date` ou `year`,
-    `location_accuracy_m` ou `coord_decimals`, e `independent` (se exigido).
+    `location_accuracy_m` ou `coord_decimals`, `independent` (critério do
+    projeto) e opcionalmente `distance_to_training_km` (critério do projeto).
     """
     if plot_col != "plot_id" and plot_col in frame.columns:
         frame = frame.rename(columns={plot_col: "plot_id"})
@@ -124,14 +218,30 @@ def screen_reference_plots(
     out["criterion_coords"] = coord_ok
     out["criterion_temporal"] = temporal_ok
     out["temporal_checked"] = temporal_checked
-    out["criterion_independent"] = independent
-    criteria = [column for column in out.columns if column.startswith("criterion_")]
-    out["n_fail"] = (~out[criteria]).sum(axis=1)
+    ceos_criteria = [
+        "criterion_metadata", "criterion_allometry", "criterion_definition",
+        "criterion_area", "criterion_coords", "criterion_temporal",
+    ]
+    out["n_fail"] = (~out[ceos_criteria]).sum(axis=1)
+    out["ceos_n_fail"] = out["n_fail"]
     critical_ok = allometry & definition & metadata
     out["ceos_level"] = np.where(
         out["n_fail"] == 0, "full",
         np.where(critical_ok & (out["n_fail"] <= 2), "conditional", "fail"),
     )
+
+    # Critérios do projeto: separados do CEOS e reportados sem alterar ceos_level.
+    out["project_criterion_independent"] = independent
+    out["project_independence_checked"] = bool(require_independent)
+    project_criteria = ["project_criterion_independent"]
+    if "distance_to_training_km" in out.columns:
+        distance = pd.to_numeric(out["distance_to_training_km"], errors="coerce")
+        out["project_criterion_buffer"] = (
+            distance >= float(min_distance_to_training_km)
+        ).fillna(False)
+        project_criteria.append("project_criterion_buffer")
+    out["project_n_fail"] = (~out[project_criteria]).sum(axis=1)
+    out.attrs["criteria_origins"] = criteria_table()
     return out
 
 
@@ -229,3 +339,86 @@ def _year_series(frame: pd.DataFrame) -> pd.Series:
 
 def load_and_screen(path: str | Path, **kwargs) -> pd.DataFrame:
     return screen_reference_plots(pd.read_csv(path), **kwargs)
+
+
+#: Checklist de triagem por fonte (R-06). Campos do CSV de elegibilidade ->
+#: dimensao do protocolo CEOS. Nao substitui a triagem por parcela.
+SOURCE_CHECKLIST_FIELDS: list[dict[str, str]] = [
+    {"field": "parcel_support_ha", "dimension": "area",
+     "rule": "area de suporte >= 0.25 ha ou upscaled declarado"},
+    {"field": "spatial_accuracy", "dimension": "coords",
+     "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"},
+    {"field": "height_available", "dimension": "height",
+     "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"},
+    {"field": "wood_density_available", "dimension": "wood_density",
+     "rule": "WD por especie/genero ou fonte/rank declarados"},
+    {"field": "year_range", "dimension": "period",
+     "rule": "periodo/ano da observacao; recorte temporal do mapa"},
+    {"field": "provenance_license", "dimension": "license",
+     "rule": "licenca e proveniencia documentadas"},
+]
+
+
+def _classify_presence(value: Any) -> str:
+    text = str(value or "").strip().lower()
+    if not text or text in {"nan", "-", "—"}:
+        return "ausente"
+    if text in {"não informado", "nao informado", "não aplicável",
+                "nao aplicavel", "não aplicável", "nao aplicavel"}:
+        return "nao_informado"
+    if text.startswith(("não", "nao")) and "parcial" not in text:
+        return "ausente"
+    if "sem coordenada" in text:
+        return "ausente"
+    if any(token in text for token in ("a verificar", "a confirmar",
+                                       "depende", "pendente", "incompleto")):
+        return "verificar"
+    if "parcial" in text or "máx" in text or "max." in text:
+        return "parcial"
+    if text.startswith("sim") or "sim (" in text or "lidar" in text:
+        return "disponivel"
+    return "informado"
+
+
+def source_checklist(
+    frame: pd.DataFrame,
+    *,
+    id_col: str = "source_id",
+    source_col: str = "source",
+) -> dict[str, Any]:
+    """Checklist CEOS por fonte (R-06) a partir do CSV de elegibilidade.
+
+    Leitura direta das colunas existentes; nao inventa dado ausente. Cada
+    criterio traz ``value`` bruto e ``status`` heuristico de presenca.
+    """
+    missing = [c for c in (id_col, source_col,
+                           *(item["field"] for item in SOURCE_CHECKLIST_FIELDS))
+               if c not in frame.columns]
+    if missing:
+        raise ValueError(f"source_checklist: colunas ausentes {missing}")
+    sources = []
+    for _, row in frame.iterrows():
+        checklist = {}
+        for item in SOURCE_CHECKLIST_FIELDS:
+            value = row[item["field"]]
+            checklist[item["dimension"]] = {
+                "field": item["field"],
+                "value": "" if value is None else str(value),
+                "status": _classify_presence(value),
+                "rule": item["rule"],
+            }
+        sources.append({
+            "source_id": str(row[id_col]),
+            "source": str(row[source_col]),
+            "status": str(row.get("status", "")),
+            "eligibility": str(row.get("eligibility", "")),
+            "recommended_role": str(row.get("recommended_role", "")),
+            "blockers": str(row.get("blockers", "")),
+            "checklist": checklist,
+        })
+    return {
+        "protocol": "ceos_source_checklist_v1",
+        "criteria": deepcopy(SOURCE_CHECKLIST_FIELDS),
+        "n_sources": len(sources),
+        "sources": sources,
+    }
