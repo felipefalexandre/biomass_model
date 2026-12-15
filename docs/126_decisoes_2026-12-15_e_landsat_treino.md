@@ -90,6 +90,10 @@ S2/clima/ERA5); CV: Amazon baseline 0,207 / amazon_maraca 0,214 / Cerrado **−0
   produto nem validação pronta. A AOA alta na Amazônia não deve ser lida como acurácia.
 - Por região/fonte completos em `data/reference/validation/landsat_ref_metrics.csv`
   (também por BA/DF/GO/MA/MG/MT/PI/TO para PLOS).
+- **Sensibilidade ao buffer de proximidade (decisão 1):** PLOS cerrado >5 km n=49
+  R² −1,75/RMSE 16,7/viés +8,1; >10 km n=46 R² −1,96/17,0/+8,4; >25 km principal n=27
+  R² −2,97/16,3/+10,3. Amazon (CEDA+FN) tem todos os pontos >25 km, então métricas
+  idênticas em 5/10/25 km (baseline R² −0,18/RMSE 67,7/viés +27,4; maraca R² −0,25/69,6/+31,8).
 
 ## 3. Limitações
 

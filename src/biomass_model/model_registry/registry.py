@@ -26,6 +26,19 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _portable_path(path: Path) -> str:
+    """Caminho relativo ao diretório de trabalho se dentro dele; senão absoluto.
+
+    Facilita continuar o registro em outro clone do repositório sem gravar
+    ``C:\\Users\\...`` no JSON versionado.
+    """
+    resolved = path.resolve()
+    try:
+        return str(resolved.relative_to(Path.cwd().resolve()))
+    except ValueError:
+        return str(resolved)
+
+
 def load_registry(registry_dir: str | Path) -> dict[str, Any]:
     path = Path(registry_dir) / REGISTRY_FILE
     if not path.exists():
@@ -81,14 +94,18 @@ def register_model(
         "family": family,
         "status": status,
         "created_at": _now(),
-        "metrics_path": str(metrics_file.resolve()),
+        "metrics_path": _portable_path(metrics_file),
         "metrics_sha256": metrics_hash,
-        "model_path": str(model_path.resolve()) if model_path.exists() else None,
-        "predictions_path": str(predictions_path.resolve()) if predictions_path.exists() else None,
+        "model_path": _portable_path(model_path) if model_path.exists() else None,
+        "predictions_path": (_portable_path(predictions_path)
+                             if predictions_path.exists() else None),
         "target": metrics.get("target", "agb_mg_ha"),
         "n": metrics.get("n"),
         "n_features": metrics.get("n_features") or len(metrics.get("features", [])),
         "cv_mode": metrics.get("cv_mode"),
+        "oof_coverage": metrics.get("oof_coverage"),
+        "promotion_ready": metrics.get("promotion_ready"),
+        "promotion_blockers": metrics.get("promotion_blockers"),
         "metrics": _metrics_summary(metrics),
         "notes": notes,
     }

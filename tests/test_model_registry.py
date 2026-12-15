@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 from biomass_model.model_registry import (
     compare_models,
@@ -19,6 +20,16 @@ def _metrics(path, rmse):
         "features": ["a", "b", "c"],
     }
     path.write_text(json.dumps(data), encoding="utf-8")
+
+
+def test_registry_saves_relative_paths_inside_cwd(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    metrics = tmp_path / "model_a.metrics.json"
+    _metrics(metrics, 10.0)
+    register_model(metrics, tmp_path / "registry")
+    rec = load_registry(tmp_path / "registry")["models"][0]
+    assert not Path(rec["metrics_path"]).is_absolute()
+    assert rec["metrics_path"] == "model_a.metrics.json"
 
 
 def test_registry_register_compare_promote(tmp_path):

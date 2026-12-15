@@ -2,7 +2,7 @@
 
 **Atualizado:** 2026-12-15 - **Ultimo commit:** consulte git log -1 - **Branch:** main
 **Repo:** https://github.com/felipefalexandre/biomass_model · **Clone local:** ajuste ao seu caminho
-**Testes:** `python -m pytest` → 202 passed (2026-12-14).
+**Testes:** `python -m pytest` → 203 passed (2026-12-15).
 
 Leia este arquivo antes de qualquer ação. Ele resume o que foi feito, onde estão os dados, o
 que está validado e qual é o próximo passo. Não reinicie o projeto nem sobrescreva resultados.
@@ -1164,3 +1164,21 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
 - **Próximo:** validação independente real (G2), calibrar não lenhoso, testar Landsat em
   folds externos/por fonte e registros challenger; STILL nenhum champion.
 - Testes: **202 passed**. Detalhes: `docs/126`; `docs/125` §6 atualizado.
+
+### 11.60 Model registry: 11 challengers S2/Landsat (2026-12-15)
+
+- Registry versionado em `data/reference/model_registry/registry.json` (cópias das
+  métricas em `data/reference/model_registry/metrics/`); antes só existia caminho externo
+  ausente. `tools/register_challengers.py` registra de forma idempotente **11 challengers**
+  (S2 strict, S2 strict matched, S2+Landsat, Landsat ref) com `family=field_first`; **0
+  champions**. `registry.py` ganhou `_portable_path` (caminhos relativos quando dentro do
+  repo), campos `oof_coverage`/`promotion_ready`/`promotion_blockers` e teste novo.
+- Notas de todos os registros deixam explícito que `promotion_ready` técnico (OOF/buffer)
+  não substitui **G2/validação independente CEOS** nem G0–G7 (`docs/44`); todos seguem
+  challengers. Comparação pareada S2 matched × +Landsat em `docs/127`.
+- Sensibilidade da linha Landsat ref a 5/10/25 km documentada em `docs/127` (PLOS cerrado
+  R² −1,75/−1,96/−2,97; Amazon CEDA+FN inalterada por todos >25 km).
+- `docs/49` §5 atualizado; `docs/127_registry_challengers_s2_landsat.md` criado;
+  `model-list`/`model-compare` CLI validados sobre o registry versionado.
+- Testes: **203 passed**. Próximo bloqueio: dados independentes G2 (RAINFOR/ORNL 2018
+  seguem bloqueados por decisões de área/altura; `docs/125` §6).

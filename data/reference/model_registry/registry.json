@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "model_id": "s2_strict_amazon_baseline",
+      "family": "field_first",
+      "status": "challenger",
+      "created_at": "2026-12-15T13:21:40.294657+00:00",
+      "metrics_path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_baseline.metrics.json",
+      "metrics_sha256": "220bc6ebc8e270ef047910bdcc20c029ba9891d1b7d449421ac5fe426b6b1310",
+      "model_path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_baseline.joblib",
+      "predictions_path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_baseline.predictions.csv",
+      "target": "agb_total_mg_ha",
+      "n": 151,
+      "n_features": 59,
+      "cv_mode": "spatial_group_buffer",
+      "oof_coverage": 1.0,
+      "promotion_ready": true,
+      "promotion_blockers": [],
+      "metrics": {
+        "n": 151,
+        "r2": 0.2509504863667197,
+        "rmse": 84.14038653809307,
+        "mae": 60.61963411339723,
+        "medae": 43.3426968430445,
+        "bias": 6.063774108396402,
+        "rmse_relative": 1.0449133880194337,
+        "mae_relative": 0.7528164519811334
+      },
+      "notes": "S2+clima/ERA5+terreno+MapBiomas strict; alvo AGB total; CV espacial com buffer; challenger. Bloqueio de promoção: G2/validação independente CEOS ainda ausente; promotion_ready técnico (OOF/buffer) não equivale a promoção.",
+      "history": [
+        {
+          "event": "registered",
+          "at": "2026-12-15T13:21:40.298659+00:00",
+          "status": "challenger"
+        },
+        {
+          "event": "re-registered",
+          "at": "2026-12-15T13:22:24.320304+00:00",
+          "status": "challenger",
+          "metrics_sha256": "220bc6ebc8e270ef047910bdcc20c029ba9891d1b7d449421ac5fe426b6b1310"
+        }
+      ]
+    },
+    {
+      "model_id": "s2_strict_amazon_maraca",
+      "family": "field_first",
+      "status": "challenger",
+      "created_at": "2026-12-15T13:21:40.306047+00:00",
+      "metrics_path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_maraca.metrics.json",
+      "metrics_sha256": "9671db42533235c55dd0a5b07654bed9578ad82c6f9e54a37b4c3fe80c4522a4",
+      "model_path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_maraca.joblib",
+      "predictions_path": "data\\processed\\features\\train_611_temporal\\models_strict\\amazon_maraca.predictions.csv",
+      "target": "agb_total_mg_ha",
+      "n": 157,
+      "n_features": 59,
+      "cv_mode": "spatial_group_buffer",
+      "oof_coverage": 1.0,
+      "promotion_ready": true,
+      "promotion_blockers": [],
+      "metrics": {
+        "n": 157,
+        "r2": 0.27183660179799163,
+        "rmse": 87.7226783248673,
+        "mae": 64.4419972144762,
+        "medae": 42.93110346136931,
+        "bias": 3.3717355674596963,
+        "rmse_relative": 1.0012897927382987,
+        "mae_relative": 0.7355579568098248
+      },
+      "notes": "S2 strict + 6 células Maracá treino; holdout Maracá interno (3 células); challenger. Bloqueio de promoção: G2/validação independente CEOS ainda ausente; promotion_ready técnico (OOF/buffer) não equivale a promoção.",
+      "history": [
+        {
+          "event": "registered",
+          "at": "2026-12-15T13:21:40.310754+00:00",
+          "status": "challenger"
+        },
+        {
+          "event": "re-registered",
+          "at": "2026-12-15T13:22:24.331554+00:00",
+          "status": "challenger",
+          "metrics_sha256": "9671db42533235c55dd0a5b07654bed9578ad82c6f9e54a37b4c3fe80c4522a4"
+        }
+      ]
+    },
+    {
+      "model_id": "s2_strict_cerrado",
+      "family": "field_first",
+      "status": "challenger",
+      "created_at": "2026-12-15T13:21:40.323043+00:00",
+      "metrics_path": "data\\processed\\features\\train_611_temporal\\models_strict\\cerrado.metrics.json",
+      "metrics_sha256": "117658e6d336300cf0123fa61679c7b4a7fcaa7ec39fab358b49d97cc45124e6",
+      "model_path": "data\\processed\\features\\train_611_temporal\\models_strict\\cerrado.joblib",
+      "predictions_path": "data\\processed\\features\\train_611_temporal\\models_strict\\cerrado.predictions.csv",
+      "target": "agb_total_mg_ha",
+      "n": 361,
+      "n_features": 59,
+      "cv_mode": "spatial_group_buffer",
+      "oof_coverage": 1.0,
+      "promotion_ready": true,
+      "promotion_blockers": [],
+      "metrics": {
+        "n": 361,
+        "r2": 0.16028161454325573,
+        "rmse": 41.446915829231024,
+        "mae": 26.817330836186144,
+        "medae": 17.706475443494483,
+        "bias": 1.9076000939196218,
+        "rmse_relative": 1.115598683490752,
+        "mae_relative": 0.7218240097490091
+      },
+      "notes": "S2 strict Cerrado; classes de vegetação; challenger. Bloqueio de promoção: G2/validação independente CEOS ainda ausente; promotion_ready técnico (OOF/buffer) não equivale a promoção.",
+      "history": [
+        {
+          "event": "registered",
+          "at": "2026-12-15T13:21:40.325041+00:00",
+          "status": "challenger"
+        },
+        {
+          "event": "re-registered",
+          "at": "2026-12-15T13:22:24.342815+00:00",
+          "status": "challenger",
+          "metrics_sha256": "117658e6d336300cf0123fa61679c7b4a7fcaa7ec39fab358b49d97cc45124e6"
+        }
+      ]
+    },
+    {
+      "model_id": "s2_strict_matched_amazon_baseline",
+      "family": "field_first",
+      "status": "challenger",
+      "created_at": "2026-12-15T13:21:40.331553+00:00",
+      "metrics_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_baseline.metrics.json",
+      "metrics_sha256": "389e5edcde99e3b80ba5f933bf4d6ab3cb21e93d824c7bf9922a7e0386373d71",
+      "model_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_baseline.joblib",
+      "predictions_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_baseline.predictions.csv",
+      "target": "agb_total_mg_ha",
+      "n": 148,
+      "n_features": 59,
+      "cv_mode": "spatial_group_buffer",
+      "oof_coverage": 1.0,
+      "promotion_ready": true,
+      "promotion_blockers": [],
+      "metrics": {
+        "n": 148,
+        "r2": 0.26662443512213163,
+        "rmse": 83.00551978789885,
+        "mae": 59.16000284382303,
+        "medae": 40.238045898395015,
+        "bias": 5.679012915963031,
+        "rmse_relative": 1.0332236971032533,
+        "mae_relative": 0.7364030369923079
+      },
+      "notes": "Baseline S2 strict nas MESMAS linhas válidas de Landsat (referência pareada). Bloqueio de promoção: G2/validação independente CEOS ainda ausente; promotion_ready técnico (OOF/buffer) não equivale a promoção.",
+      "history": [
+        {
+          "event": "registered",
+          "at": "2026-12-15T13:21:40.333067+00:00",
+          "status": "challenger"
+        },
+        {
+          "event": "re-registered",
+          "at": "2026-12-15T13:22:24.355892+00:00",
+          "status": "challenger",
+          "metrics_sha256": "389e5edcde99e3b80ba5f933bf4d6ab3cb21e93d824c7bf9922a7e0386373d71"
+        }
+      ]
+    },
+    {
+      "model_id": "s2_strict_matched_amazon_maraca",
+      "family": "field_first",
+      "status": "challenger",
+      "created_at": "2026-12-15T13:21:40.341624+00:00",
+      "metrics_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_maraca.metrics.json",
+      "metrics_sha256": "289c6e811ba133603f31311fe3b5a809ea8fbd8620974575f120bf9145766710",
+      "model_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_maraca.joblib",
+      "predictions_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls_matched\\amazon_maraca.predictions.csv",
+      "target": "agb_total_mg_ha",
+      "n": 154,
+      "n_features": 59,
+      "cv_mode": "spatial_group_buffer",
+      "oof_coverage": 1.0,
+      "promotion_ready": true,
+      "promotion_blockers": [],
+      "metrics": {
+        "n": 154,
+        "r2": 0.2999947755404583,
+        "rmse": 85.88323642031227,
+        "mae": 62.651182768754694,
+        "medae": 44.34734376952201,
+        "bias": 2.3561606704997713,
+        "rmse_relative": 0.9807641881825558,
+        "mae_relative": 0.7154601872029825
+      },
+      "notes": "Baseline S2 strict pareado (mesmas linhas de Landsat) com 6 células Maracá. Bloqueio de promoção: G2/validação independente CEOS ainda ausente; promotion_ready técnico (OOF/buffer) não equivale a promoção.",
+      "history": [
+        {
+          "event": "registered",
+          "at": "2026-12-15T13:21:40.344133+00:00",
+          "status": "challenger"
+        },
+        {
+          "event": "re-registered",
+          "at": "2026-12-15T13:22:24.364903+00:00",
+          "status": "challenger",
+          "metrics_sha256": "289c6e811ba133603f31311fe3b5a809ea8fbd8620974575f120bf9145766710"
+        }
+      ]
+    },
+    {
+      "model_id": "s2_landsat_amazon_baseline",
+      "family": "field_first",
+      "status": "challenger",
+      "created_at": "2026-12-15T13:21:40.351136+00:00",
+      "metrics_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_baseline.metrics.json",
+      "metrics_sha256": "93a6716349b786ff3e885983ebc5a8a7a079336f2157230e528195c25fe3740d",
+      "model_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_baseline.joblib",
+      "predictions_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_baseline.predictions.csv",
+      "target": "agb_total_mg_ha",
+      "n": 148,
+      "n_features": 91,
+      "cv_mode": "spatial_group_buffer",
+      "oof_coverage": 1.0,
+      "promotion_ready": true,
+      "promotion_blockers": [],
+      "metrics": {
+        "n": 148,
+        "r2": 0.28716773043929766,
+        "rmse": 81.8346881022051,
+        "mae": 59.35386586747447,
+        "medae": 42.96862789262838,
+        "bias": 5.216414300560364,
+        "rmse_relative": 1.0186495935247286,
+        "mae_relative": 0.7388161761490842
+      },
+      "notes": "S2 strict + 32 features Landsat C2 L2; ganho CV modesto; challenger. Bloqueio de promoção: G2/validação independente CEOS ainda ausente; promotion_ready técnico (OOF/buffer) não equivale a promoção.",
+      "history": [
+        {
+          "event": "registered",
+          "at": "2026-12-15T13:21:40.353197+00:00",
+          "status": "challenger"
+        },
+        {
+          "event": "re-registered",
+          "at": "2026-12-15T13:22:24.377277+00:00",
+          "status": "challenger",
+          "metrics_sha256": "93a6716349b786ff3e885983ebc5a8a7a079336f2157230e528195c25fe3740d"
+        }
+      ]
+    },
+    {
+      "model_id": "s2_landsat_amazon_maraca",
+      "family": "field_first",
+      "status": "challenger",
+      "created_at": "2026-12-15T13:21:40.361202+00:00",
+      "metrics_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_maraca.metrics.json",
+      "metrics_sha256": "b0d29783f0eec46cd1e6b6c5266db299acb027bfe97ddaf5a937240ee38557e9",
+      "model_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_maraca.joblib",
+      "predictions_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\amazon_maraca.predictions.csv",
+      "target": "agb_total_mg_ha",
+      "n": 154,
+      "n_features": 91,
+      "cv_mode": "spatial_group_buffer",
+      "oof_coverage": 1.0,
+      "promotion_ready": true,
+      "promotion_blockers": [],
+      "metrics": {
+        "n": 154,
+        "r2": 0.32973628196509674,
+        "rmse": 84.03894987734573,
+        "mae": 61.677891467028864,
+        "medae": 42.70224221000237,
+        "bias": 2.510472652416099,
+        "rmse_relative": 0.9597029162803621,
+        "mae_relative": 0.7043454540700739
+      },
+      "notes": "S2 strict + Landsat + Maracá treino; melhor CV/Maracá interno; challenger. Bloqueio de promoção: G2/validação independente CEOS ainda ausente; promotion_ready técnico (OOF/buffer) não equivale a promoção.",
+      "history": [
+        {
+          "event": "registered",
+          "at": "2026-12-15T13:21:40.366204+00:00",
+          "status": "challenger"
+        },
+        {
+          "event": "re-registered",
+          "at": "2026-12-15T13:22:24.389312+00:00",
+          "status": "challenger",
+          "metrics_sha256": "b0d29783f0eec46cd1e6b6c5266db299acb027bfe97ddaf5a937240ee38557e9"
+        }
+      ]
+    },
+    {
+      "model_id": "s2_landsat_cerrado",
+      "family": "field_first",
+      "status": "challenger",
+      "created_at": "2026-12-15T13:21:40.377723+00:00",
+      "metrics_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\cerrado.metrics.json",
+      "metrics_sha256": "c2975af682e7ad9389cba98e441232888b0f3b8e0ec353e5fad35d4049d3d03f",
+      "model_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\cerrado.joblib",
+      "predictions_path": "data\\processed\\features\\train_611_temporal\\models_strict_ls\\cerrado.predictions.csv",
+      "target": "agb_total_mg_ha",
+      "n": 361,
+      "n_features": 91,
+      "cv_mode": "spatial_group_buffer",
+      "oof_coverage": 1.0,
+      "promotion_ready": true,
+      "promotion_blockers": [],
+      "metrics": {
+        "n": 361,
+        "r2": 0.16785507540015354,
+        "rmse": 41.25958661740796,
+        "mae": 27.25240137721948,
+        "medae": 16.998568676785972,
+        "bias": 2.635725513903085,
+        "rmse_relative": 1.110556469422274,
+        "mae_relative": 0.7335345101105363
+      },
+      "notes": "S2 strict + Landsat Cerrado; ganho CV pequeno; challenger. Bloqueio de promoção: G2/validação independente CEOS ainda ausente; promotion_ready técnico (OOF/buffer) não equivale a promoção.",
+      "history": [
+        {
+          "event": "registered",
+          "at": "2026-12-15T13:21:40.380239+00:00",
+          "status": "challenger"
+        },
+        {
+          "event": "re-registered",
+          "at": "2026-12-15T13:22:24.408319+00:00",
+          "status": "challenger",
+          "metrics_sha256": "c2975af682e7ad9389cba98e441232888b0f3b8e0ec353e5fad35d4049d3d03f"
+        }
+      ]
+    },
+    {
+      "model_id": "landsat_ref_amazon_baseline",
+      "family": "field_first",
+      "status": "challenger",
+      "created_at": "2026-12-15T13:21:40.392764+00:00",
+      "metrics_path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_baseline.metrics.json",
+      "metrics_sha256": "ecfa741372297db969c8ec6c877675655506f149152f8aea4bede34647ca1dfa",
+      "model_path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_baseline.joblib",
+      "predictions_path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_baseline.predictions.csv",
+      "target": "agb_total_mg_ha",
+      "n": 151,
+      "n_features": 49,
+      "cv_mode": "spatial_group_buffer",
+      "oof_coverage": 1.0,
+      "promotion_ready": true,
+      "promotion_blockers": [],
+      "metrics": {
+        "n": 151,
+        "r2": 0.2070462841744053,
+        "rmse": 85.64779740427996,
+        "mae": 62.458099509710436,
+        "medae": 42.62434234107704,
+        "bias": 4.411030241821938,
+        "rmse_relative": 1.0746836383295109,
+        "mae_relative": 0.7837060573479269
+      },
+      "notes": "Referência histórica só Landsat+terreno+MapBiomas (sem S2/clima/ERA5); avaliada em PLOS/CEDA/FN; fraca. Bloqueio de promoção: G2/validação independente CEOS ainda ausente; promotion_ready técnico (OOF/buffer) não equivale a promoção.",
+      "history": [
+        {
+          "event": "registered",
+          "at": "2026-12-15T13:21:40.396765+00:00",
+          "status": "challenger"
+        },
+        {
+          "event": "re-registered",
+          "at": "2026-12-15T13:22:24.422834+00:00",
+          "status": "challenger",
+          "metrics_sha256": "ecfa741372297db969c8ec6c877675655506f149152f8aea4bede34647ca1dfa"
+        }
+      ]
+    },
+    {
+      "model_id": "landsat_ref_amazon_maraca",
+      "family": "field_first",
+      "status": "challenger",
+      "created_at": "2026-12-15T13:21:40.406915+00:00",
+      "metrics_path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_maraca.metrics.json",
+      "metrics_sha256": "4e8f191c0c8c403e7753eaa36768c75368a73de5129972d9d9a84486da142cd6",
+      "model_path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_maraca.joblib",
+      "predictions_path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\amazon_maraca.predictions.csv",
+      "target": "agb_total_mg_ha",
+      "n": 157,
+      "n_features": 49,
+      "cv_mode": "spatial_group_buffer",
+      "oof_coverage": 1.0,
+      "promotion_ready": true,
+      "promotion_blockers": [],
+      "metrics": {
+        "n": 157,
+        "r2": 0.21377903932338282,
+        "rmse": 90.36633235803922,
+        "mae": 65.85700589711773,
+        "medae": 43.780943344246964,
+        "bias": 4.224707877718835,
+        "rmse_relative": 1.0409266207084484,
+        "mae_relative": 0.7586045467337652
+      },
+      "notes": "Referência histórica Landsat + Maracá; avaliação pré-2017; challenger. Bloqueio de promoção: G2/validação independente CEOS ainda ausente; promotion_ready técnico (OOF/buffer) não equivale a promoção.",
+      "history": [
+        {
+          "event": "registered",
+          "at": "2026-12-15T13:21:40.408424+00:00",
+          "status": "challenger"
+        },
+        {
+          "event": "re-registered",
+          "at": "2026-12-15T13:22:24.443332+00:00",
+          "status": "challenger",
+          "metrics_sha256": "4e8f191c0c8c403e7753eaa36768c75368a73de5129972d9d9a84486da142cd6"
+        }
+      ]
+    },
+    {
+      "model_id": "landsat_ref_cerrado",
+      "family": "field_first",
+      "status": "challenger",
+      "created_at": "2026-12-15T13:21:40.422017+00:00",
+      "metrics_path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\cerrado.metrics.json",
+      "metrics_sha256": "c03310b539e9838d3d5a9f8222c8ba942b142fc4a984f5189a94bc01b25a9ec1",
+      "model_path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\cerrado.joblib",
+      "predictions_path": "data\\processed\\features\\train_611_temporal\\models_landsat_ref\\cerrado.predictions.csv",
+      "target": "agb_total_mg_ha",
+      "n": 363,
+      "n_features": 49,
+      "cv_mode": "spatial_group_buffer",
+      "oof_coverage": 1.0,
+      "promotion_ready": true,
+      "promotion_blockers": [],
+      "metrics": {
+        "n": 363,
+        "r2": -0.013689848302670615,
+        "rmse": 45.43850329447588,
+        "mae": 30.363635199533835,
+        "medae": 21.843680124628147,
+        "bias": 3.1473506321592346,
+        "rmse_relative": 1.2266513520393028,
+        "mae_relative": 0.8196923637417525
+      },
+      "notes": "Referência histórica Landsat Cerrado; CV negativa; não promover. Bloqueio de promoção: G2/validação independente CEOS ainda ausente; promotion_ready técnico (OOF/buffer) não equivale a promoção.",
+      "history": [
+        {
+          "event": "registered",
+          "at": "2026-12-15T13:21:40.426345+00:00",
+          "status": "challenger"
+        },
+        {
+          "event": "re-registered",
+          "at": "2026-12-15T13:22:24.461072+00:00",
+          "status": "challenger",
+          "metrics_sha256": "c03310b539e9838d3d5a9f8222c8ba942b142fc4a984f5189a94bc01b25a9ec1"
+        }
+      ]
+    }
+  ],
+  "updated_at": "2026-12-15T13:22:24.461072+00:00"
+}

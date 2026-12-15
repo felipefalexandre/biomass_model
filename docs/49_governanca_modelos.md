@@ -58,6 +58,13 @@ no cenário de blocos ficou abaixo do nominal.
 `spatial_block_buffer_loo`). A comparação por RMSE no registro é descritiva; não é uma decisão de
 promoção. Comparações de promoção exigem o mesmo split congelado.
 
+**Atualização 2026-12-15 (`docs/127`):** o registro passou a ser versionado em
+`data/reference/model_registry/registry.json` (cópias das métricas em `metrics/`), com
+caminhos relativos quando possível. Foram registrados **11 challengers** (S2 strict,
+matched, S2+Landsat e Landsat de referência; `family=field_first`) via
+`tools/register_challengers.py`; **nenhum champion**. `promotion_ready` técnico nos
+`.metrics.json` (OOF/buffer) não substitui G2 independente nem G0–G7 (`docs/44`).
+
 ## 6. Próximos passos
 
 1. Registrar também o baseline A0 GEDI como `retired`/referência histórica.
