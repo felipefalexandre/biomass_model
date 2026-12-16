@@ -1,0 +1,515 @@
+{
+  "schema_version": "polygon_raster_stats_v2",
+  "raster": "data/processed/validation_base/par2018_agb_5km_30m_degrad.tif",
+  "year": 2018,
+  "polygon_crs": "EPSG:4674",
+  "raster_crs": "EPSG:32722",
+  "polygon_area_ha": 1939761.817687156,
+  "raster_inside_area_ha": 2601.0,
+  "raster_intersection_area_ha": 2601.0,
+  "outside_raster_ha": 1937160.817687156,
+  "area_analyzed_ha": 1445.5800000000002,
+  "area_excluded_ha": 1938316.2376871558,
+  "area_excluded_inside_raster_ha": 1155.4199999999998,
+  "zero_agb_cells": 0,
+  "zero_agb_area_ha": 0.0,
+  "zero_agb_fraction": 0.0,
+  "nodata_area_ha": 319.5899999999999,
+  "outside_domain_area_ha": 0.8999999999999999,
+  "unsupported_area_ha": 799.1999999999998,
+  "outside_aoa_area_ha": 0.0,
+  "excluded_by_reason_ha": {
+    "outside_domain_class": 0.8999999999999999,
+    "unsupported_class": 799.1999999999998,
+    "degraded_ndfi": 126.98999999999997,
+    "outside_aoa": 0.0,
+    "nodata_or_cloud": 319.5899999999999
+  },
+  "degraded_area_ha": 126.98999999999997,
+  "degraded_fraction": 0.048823529411764696,
+  "analyzed_fraction": 0.5557785467128028,
+  "mean_agbd_mg_ha": 193.18217050336006,
+  "median_agbd_mg_ha": 194.90950012206582,
+  "total_mg": 279260.28203624726,
+  "total_tg": 0.27926028203624725,
+  "ci90_mean": [
+    189.75421994443423,
+    195.88342843520869
+  ],
+  "ci90_total_mg": [
+    274304.90526727523,
+    283165.166477369
+  ],
+  "n_cells": 16062,
+  "n_blocks": 35,
+  "aoa_fraction": 0.9133358236832275,
+  "by_class": [
+    {
+      "n_cells": 16062,
+      "n_blocks": 35,
+      "area_ha": 1445.5800000000002,
+      "mean_agbd_mg_ha": 193.18217050336006,
+      "median_agbd_mg_ha": 194.90950012206582,
+      "total_mg": 279260.28203624726,
+      "total_tg": 0.27926028203624725,
+      "ci90_mean": [
+        189.75421994443423,
+        195.88342843520869
+      ],
+      "ci90_total_mg": [
+        274304.90526727523,
+        283165.166477369
+      ],
+      "n_boot": 200,
+      "code": 3,
+      "label": "3"
+    }
+  ],
+  "by_fitofisionomia": [
+    {
+      "n_cells": 10989,
+      "n_blocks": 24,
+      "area_ha": 989.0099999999998,
+      "mean_agbd_mg_ha": 194.5300030617624,
+      "median_agbd_mg_ha": 194.80735778808616,
+      "total_mg": 192392.11832811357,
+      "total_tg": 0.19239211832811356,
+      "ci90_mean": [
+        189.9651643716988,
+        197.75278056198496
+      ],
+      "ci90_total_mg": [
+        187877.44721525378,
+        195579.4775036087
+      ],
+      "n_boot": 200,
+      "code": 1,
+      "label": "Floresta Ombrófila Densa Submontana"
+    },
+    {
+      "n_cells": 1719,
+      "n_blocks": 18,
+      "area_ha": 154.70999999999998,
+      "mean_agbd_mg_ha": 183.88413657831413,
+      "median_agbd_mg_ha": 194.40419769287115,
+      "total_mg": 28448.714770030976,
+      "total_tg": 0.028448714770030976,
+      "ci90_mean": [
+        176.6562045983886,
+        189.54619596889745
+      ],
+      "ci90_total_mg": [
+        27330.481413416695,
+        29324.69197834812
+      ],
+      "n_boot": 200,
+      "code": 2,
+      "label": "Pecuária (pastagens)"
+    },
+    {
+      "n_cells": 3354,
+      "n_blocks": 16,
+      "area_ha": 301.86,
+      "mean_agbd_mg_ha": 193.53160053701293,
+      "median_agbd_mg_ha": 195.53500366210835,
+      "total_mg": 58419.44893810272,
+      "total_tg": 0.058419448938102726,
+      "ci90_mean": [
+        191.3100866733885,
+        195.39807835167113
+      ],
+      "ci90_total_mg": [
+        57748.86276322906,
+        58982.86393123546
+      ],
+      "n_boot": 200,
+      "code": 3,
+      "label": "Vegetação Secundária"
+    }
+  ],
+  "value_band": 1,
+  "class_band": 6,
+  "fitofisionomia_band": null,
+  "aoa_band": 11,
+  "degraded_band": 5,
+  "fitofisionomia_groups": null,
+  "domain_classes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    11,
+    12,
+    15,
+    20,
+    21,
+    32,
+    35,
+    39,
+    40,
+    41,
+    46,
+    47,
+    48,
+    49,
+    50,
+    62,
+    77,
+    84
+  ],
+  "domain_kind": "canonical",
+  "domain_enforced": true,
+  "legacy_contract": false,
+  "diagnostic_only": false,
+  "product_status": "nominal_contract",
+  "supported_classes": [
+    3,
+    6,
+    11,
+    12,
+    15
+  ],
+  "supported_classes_status": "declared",
+  "unsupported_classes": [
+    {
+      "code": 4,
+      "label": "Formação Savânica",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 5,
+      "label": "Mangue",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 7,
+      "label": "Savana Alagada (beta)",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 9,
+      "label": "Silvicultura",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 20,
+      "label": "Cana",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 21,
+      "label": "Mosaico de usos",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 89.01000000000211,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 32,
+      "label": "Apicum",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 35,
+      "label": "Dendê",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 39,
+      "label": "Soja",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 386.18999999997226,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 40,
+      "label": "Arroz",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 41,
+      "label": "Outras Lavouras Temporárias",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 323.99999999998954,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 46,
+      "label": "Café",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 47,
+      "label": "Citrus",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 48,
+      "label": "Outras Lavouras Perenes",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 49,
+      "label": "Restinga Arbórea",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 50,
+      "label": "Restinga Herbácea ou Arbustiva",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 62,
+      "label": "Algodão (beta)",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 77,
+      "label": "Formação Herbáceo Arbustiva",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    },
+    {
+      "code": 84,
+      "label": "Marismas (beta)",
+      "status": "sem_calculo",
+      "calculation": false,
+      "area_ha": 0.0,
+      "reason": "classe sem suporte amostral no contrato; sem cálculo (política final por classe é R-11)"
+    }
+  ],
+  "fitofisionomia_source": "ibge_raster",
+  "by_fitofisionomia_status": "ok",
+  "fitofisionomia_substitute": null,
+  "fitofisionomia_substitute_version": null,
+  "fitofisionomia_substitute_is_ibge": false,
+  "fitofisionomia_substitute_source": null,
+  "by_fitofisionomia_substitute": [],
+  "uncertainty": {
+    "method": "decomposicao_componentes_independentes + block_bootstrap",
+    "seed": 42,
+    "covered_components": [
+      "spatial_block_bootstrap"
+    ],
+    "not_covered_components": [
+      "target_equations",
+      "model",
+      "sampling_disaggregation"
+    ],
+    "components": {
+      "target_equations": {
+        "status": "not_available",
+        "sd_total_mg": null,
+        "sd_mean_mg_ha": null,
+        "n_cells": null,
+        "source": "uncertainty_band/raster (agb_total_uncertainty)",
+        "reason": "banda/raster de incerteza do alvo nao fornecido"
+      },
+      "model": {
+        "status": "not_available",
+        "sd_total_mg": null,
+        "sd_mean_mg_ha": null,
+        "n_cells": null,
+        "source": "model_uncertainty_band/raster",
+        "reason": "banda/raster de incerteza de modelo nao fornecido"
+      },
+      "sampling_disaggregation": {
+        "status": "not_available",
+        "sd_total_mg": null,
+        "sd_mean_mg_ha": null,
+        "n_cells": null,
+        "source": "sampling_uncertainty_mg_ha",
+        "reason": "componente de amostragem/desagregacao nao fornecido"
+      },
+      "spatial_block_bootstrap": {
+        "status": "available",
+        "sd_total_mg": 2693.328167599682,
+        "sd_mean_mg_ha": 1.8631470880889782,
+        "ci90_total_mg": [
+          274304.90526727523,
+          283165.166477369
+        ],
+        "ci90_mean": [
+          189.75421994443423,
+          195.88342843520869
+        ],
+        "method": "block_bootstrap",
+        "seed": 42,
+        "n_boot": 200,
+        "n_blocks": 35,
+        "source": "bootstrap espacial por blocos das predicoes",
+        "reason": "sd derivado do IC90 bootstrap ((hi-lo)/(2*z90)); cobre variabilidade espacial, nao calibracao/alometria"
+      }
+    },
+    "combined": {
+      "status": "available",
+      "method": "quadratura_componentes_independentes",
+      "seed": 42,
+      "components_used": [
+        "spatial_block_bootstrap"
+      ],
+      "components_excluded": [
+        "target_equations",
+        "model",
+        "sampling_disaggregation"
+      ],
+      "sd_total_mg": 2693.328167599682,
+      "sd_mean_mg_ha": 1.8631470880889782,
+      "ci90_total_mg": [
+        274830.1514312003,
+        283690.4126412942
+      ],
+      "ci90_mean": [
+        190.11756625797284,
+        196.24677474874727
+      ],
+      "note": "assume independencia entre componentes; IC normal com z90=1.6448536269514722; espacial vem do bootstrap por blocos"
+    },
+    "limitations": [
+      "Componentes ausentes aparecem como status='not_available' com sd_total_mg/sd_mean_mg_ha nulos; nunca zero.",
+      "A propagacao em quadratura assume independencia entre componentes; correlacoes nao sao modeladas.",
+      "O componente espacial cobre variabilidade espacial das predicoes, nao erro de referencia, alometria ou calibracao."
+    ]
+  },
+  "block_size_m": 1000.0,
+  "n_boot": 200,
+  "limitations": [
+    "Os campos de topo ci90_mean/ci90_total_mg sao o bootstrap espacial; uncertainty.combined decompoe target_equations/model/sampling_disaggregation/spatial_block_bootstrap e declara componentes ausentes como not_available (nunca zero).",
+    "Área elegível depende da máscara de domínio/AOA do raster e usa a interseção geométrica célula-polígono, inclusive em células cujo centro cai fora do polígono.",
+    "Zero de AGB é valor válido e permanece nas estatísticas; é reportado separadamente de NoData, área fora do domínio e área fora do raster.",
+    "Fora do domínio, classe sem suporte amostral e NoData são categorias distintas; quando supported_classes não é informado, o suporte é desconhecido.",
+    "Área por motivo usa a mesma interseção real, mas os motivos podem se sobrepor e não somam necessariamente a exclusão total.",
+    "Área fora da extensão do raster é reportada como outside_raster_ha e não entra em area_analyzed_ha.",
+    "Classes sem suporte amostral no contrato estão listadas em unsupported_classes com status 'sem_calculo' e área; a política final por classe é R-11."
+  ],
+  "stock_sum_check": {
+    "method": "soma celula a celula de agb (Mg/ha) * area elegivel (ha)",
+    "total_mg": 279260.28203624726,
+    "mean_times_area_mg": 279260.28203624726,
+    "matches": true
+  },
+  "fitofisionomia_ibge": {
+    "source": "https://geoftp.ibge.gov.br/informacoes_ambientais/vegetacao/vetores/escala_250_mil/versao_2026/",
+    "version": "2026",
+    "dataset": "vegetacao_1_250_000_areas",
+    "license": "IBGE — dados públicos (verificar termos de uso e citação)",
+    "raster": {
+      "path": "data/processed/fitofisionomia/par2018_5km_ibge_legenda2.tif",
+      "sha256": "8aa0082b9bb93a815cba5c1369beb04975b60c7eeb859458d128ab1b1decd8fc"
+    },
+    "codes": {
+      "path": "data/processed/fitofisionomia/par2018_5km_ibge_legenda2.json",
+      "sha256": "c7535659a5945b029baef1fceab1da93c6b242eec4a840dc024b61a8e30f6bec"
+    },
+    "vector": {
+      "path": "data/raw/ibge/versao_2026/areas/vege_area.shp",
+      "sha256": "d581dc1b723fca3f5cd733471c75be11534b5136140d38525704268959840eb2"
+    },
+    "grid_validation": {
+      "crs_equal": true,
+      "transform_equal": true,
+      "shape_equal": true,
+      "crs": "EPSG:32722",
+      "width": 170,
+      "height": 170,
+      "pixel_size": [
+        30.0,
+        -30.0
+      ],
+      "n_codes": 3,
+      "codes": [
+        1,
+        2,
+        3
+      ],
+      "n_pixels_nonzero": 28900
+    },
+    "reconcile_csv": {
+      "path": "data/processed/fitofisionomia/par2018_5km_ibge_mapbiomas_reconcile.csv",
+      "sha256": "5ed7540c7a294e525c292e13306981397c15b8f5c639813bafe811944c94b266"
+    },
+    "note": "by_fitofisionomia real com legenda_2 IBGE; substitute temporario nao usado nesta saida v2; v1 preservado."
+  },
+  "product_meta": {
+    "version": "produto_c_paragominas_2018_v2",
+    "product": "produto_c",
+    "experimental": true,
+    "champion": false,
+    "model_status": "experimental_sem_champion",
+    "map": {
+      "path": "data/processed/validation_base/par2018_agb_5km_30m_degrad.tif",
+      "sha256": "4c03cebd5a96a5a0a7e297766cf88670c265810ecef1edd5ea8ff7e89df86e15"
+    },
+    "polygon": {
+      "path": "data/processed/produto_c/inputs/paragominas_municipio_ibge2025.gpkg",
+      "sha256": "596f462778120a7d7af1f1505d3d4d56f760d0c3c19080cce11e12200e43ee37"
+    },
+    "contract": {
+      "path": "data/processed/features/train_611_temporal/reissue_v2/s2_strict_amazon_baseline.contract.json",
+      "sha256": "be9b17d23b5cf3e41a20cc57c715ed2f709940161f3eccd515b05ca2f6eef75e",
+      "contract_digest": "ee92704d4f61c4b4082035d2ef13488023bf0e42e848c63ff54609dcb1c37ad0",
+      "domain_kind": "canonical",
+      "supported_classes": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ]
+    },
+    "notes": [
+      "Produto experimental; nenhum champion/promocao; nao e base MRV.",
+      "Fitofisionomia IBGE 1:250.000 v2026 (legenda_2) rasterizada na grade do mapa; by_fitofisionomia real (fitofisionomia_source=ibge_raster).",
+      "Validacao de campo independente insuficiente no poligono (R-13/R-06).",
+      "v1 (substituto nomeado mapbiomas_groups_temporary) preservado."
+    ]
+  }
+}

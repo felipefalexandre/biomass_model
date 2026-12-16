@@ -84,3 +84,24 @@ def test_loso_preprocess_never_receives_heldout_source():
         assert train_sources.isdisjoint(test_sources)
         assert len(test_sources) == 1
     assert len(report["folds"]) == 3
+
+def test_loso_return_oof_rows_aligns_with_sources_without_leakage():
+    frame = _fixture()
+    report = evaluate_leave_one_source_out(
+        frame, source_col="source", target_col="agb_mg_ha",
+        feature_cols=["x_feature"], model_factory=lambda: Ridge(alpha=1e-6),
+        return_oof=True,
+    )
+    assert len(report["oof_rows"]) == len(frame)
+    assert report["n_oof"] == len(frame)
+    for row in report["oof_rows"]:
+        assert set(row) >= {"index", "source", "observed", "predicted"}
+        assert row["source"] in {"A", "B", "C"}
+        assert np.isfinite(row["predicted"])
+        expected = float(frame.loc[row["index"], "agb_mg_ha"])
+        assert row["observed"] == expected
+    default = evaluate_leave_one_source_out(
+        frame, source_col="source", target_col="agb_mg_ha",
+        feature_cols=["x_feature"], model_factory=lambda: Ridge(alpha=1e-6),
+    )
+    assert "oof_rows" not in default

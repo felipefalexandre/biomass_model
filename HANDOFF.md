@@ -1264,3 +1264,27 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   sítios independentes; D-T7 retreino continua adiado até aceite `d_t7_acceptance_v1` assinado
   (R-24 bloqueado) e decisão explícita do dono; backlog R-10/R-18/R-19 mantido.
 
+## Passo 15 concluído — ponto de retomada (2026-12-16)
+
+- **R-06/R-07 (G2 draft):** 3 fontes reais congeladas processadas (PLOS2018, CEDA_MANAUS,
+  ORNL_MODERN_FN2015): `g2_source_checklist_v1.json` (checklist CEOS + SHA-256), LOSO real
+  (`validation/source_eval.py`, RF baseline vs média, OOF 1,0) e `g2_draft_v1.json`
+  (`status=draft`, `g2_closed=false`, `promotion_eligible=false`); primary kept n=81 RF
+  R² 0,317/RMSE 60,70; 0 sítios pós-2017; blocos por fonte com dono/prazo (I19/I22/I23/I10/
+  I07/I16–I21; I03–I05 condicionais). Nenhuma promoção.
+- **R-24/R-12 reaberto:** IBGE 1:250.000 v2026 baixado (`data/raw/ibge/versao_2026`,
+  `vege_area.zip` sha256 `bcacc740…`, manifesto `7538092e…`), rasterizado na grade do mapa
+  de Paragominas 2018 (`legenda_2`, 3 classes, CRS/grade iguais), reconciliado com MapBiomas
+  e Produto C v2 `produto_c_paragominas_2018_v2_ibge_fitofisionomia.json`
+  (`fitofisionomia_source=ibge_raster`, status `ok`, hash `2afde345…`); v1 preservado;
+  alternativa `mapbiomas_groups_temporary_v1` (`is_ibge=false`) mantida para mapas sem IBGE.
+- **R-13/R-09:** decisão D-T22 — permanecem parciais/pendentes; revisão 2027-01-31 após R-06;
+  D-T17 continua (nenhum IC calibrado em biomassa alta).
+- **D-T7:** matriz atualizada em `docs/141 §3`; retreino continua adiado; nenhum aceite
+  `d_t7_acceptance_v1` assinado; promoção impossível sem G2 real; registry `99d8ce3c…`
+  (11 challengers, 0 champion). Suíte **334 passed** (`junit_p15_final.xml`,
+  sha256 `d476ebe4…`); evidências/hashes em `docs/141`; `data/reference/` novo commitado.
+- **Próximo:** executar aquisição das fontes bloqueadas (ForestPlots/Beltrán-Alemán/ForestGEO
+  e dados plot-level), obter G2 real pós-2017 e então reavaliar R-13/R-09/D-T7; rasterizar
+  fitofisionomia IBGE para outros mapas/anos sob demanda; backlog R-10/R-18/R-19 mantido.
+

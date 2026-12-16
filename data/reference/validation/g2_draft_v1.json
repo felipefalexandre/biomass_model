@@ -1,0 +1,1243 @@
+{
+  "schema_version": "g2_draft_v1",
+  "status": "draft",
+  "g2_closed": false,
+  "promotion_eligible": false,
+  "champion": false,
+  "registry_changed": false,
+  "flags": [
+    "nao_fecha_g2",
+    "rascunho_nao_validacao_oficial",
+    "sem_promocao"
+  ],
+  "sources_processed": [
+    "PLOS2018",
+    "CEDA_MANAUS",
+    "ORNL_MODERN_FN2015"
+  ],
+  "n_sources_processed": 3,
+  "source_checklist": {
+    "protocol": "ceos_source_checklist_v1",
+    "n_sources": 23,
+    "eligibility_csv_sha256": "098128582a53d08007b960b020089d0db5fd08a33e30e8522d197bddd6683dc1",
+    "checklist_file": "data/reference/validation/g2_source_checklist_v1.json"
+  },
+  "artifact_hashes": {
+    "PLOS2018": [
+      {
+        "path": "data\\raw\\inventarios\\plos\\plos_s3.xlsx",
+        "bytes": 116300,
+        "sha256": "a175fde712f5f983a08307abe1c2979318385577fca4b188a26a39ae91b630eb"
+      }
+    ],
+    "CEDA_MANAUS": [
+      {
+        "path": "data\\raw\\inventarios\\ceda\\Manaus2014_Plots100x60m_AGB.shp",
+        "bytes": 3244,
+        "sha256": "cddcaaaaa61259b0d45ab56255860e54d8daf6f5192a9c221d029374185c7505"
+      },
+      {
+        "path": "data\\raw\\inventarios\\ceda\\Manaus2014_Plots100x60m_AGB.dbf",
+        "bytes": 8745,
+        "sha256": "30fa7c663010e2c2196f24c65eff9bb63916992fbc547d554f847783430b9de0"
+      },
+      {
+        "path": "data\\raw\\inventarios\\ceda\\Manaus2014_Plots100x60m_AGB.prj",
+        "bytes": 409,
+        "sha256": "693557f8e699aae3a62e393c8c917a3ea42813517f953695634d5af2d0293f79"
+      },
+      {
+        "path": "data\\raw\\inventarios\\ceda\\Manaus2014_Plots100x60m_AGB.shx",
+        "bytes": 284,
+        "sha256": "23bd5e28babf473ba260ed61dbe9c35897145017d1ddd0021852a271b910a5ae"
+      },
+      {
+        "path": "data\\raw\\inventarios\\ceda\\00README_catalogue_and_licence.txt",
+        "bytes": 787,
+        "sha256": "6ee81bc3c1186659117dd1909c6f76f76ce91d94d33fa186465629faa7c02b50"
+      }
+    ],
+    "ORNL_MODERN_FN2015": [
+      {
+        "path": "data\\raw\\inventarios\\ornl\\FN_A01_2015_inventory_plots.zip",
+        "bytes": 5954,
+        "sha256": "0755aebcec06bc346e926e9a8e08286391b13196c7736ed187ddec2ff6b8372e"
+      },
+      {
+        "path": "data\\raw\\inventarios\\ornl\\FN_A01_2015_inventory_plots.zip.sha256",
+        "bytes": 64,
+        "sha256": "b6a8b7011c545f4fc26be79a6ff617b9ac5526c8148f93441e9212d8184d9fd2"
+      },
+      {
+        "path": "data\\raw\\inventarios\\ornl\\bundle\\extracted\\Forest_Inventory_Brazil_2007\\data\\FN_A01_2015_Inventory.csv",
+        "bytes": 94914,
+        "sha256": "dc64f4533613b293320afba83f657ddd6dfcdaa45b6e16b83319f5778fe71400"
+      }
+    ],
+    "RAINFOR": [
+      {
+        "path": "data\\raw\\inventarios\\rainfor\\data\\tree_data.csv",
+        "bytes": 278359,
+        "sha256": "fd297f5686b5d8d7ec155ba71c0133d80f3e6a6fbe38b18aa649d33f2eafeee7"
+      },
+      {
+        "path": "data\\raw\\inventarios\\rainfor\\ro-crate-metadata.json",
+        "bytes": 11035,
+        "sha256": "4fc69e55f96b151f741522147001bd4313e1bbd22eab71d3483959961dc6955a"
+      },
+      {
+        "path": "data\\reference\\validation\\rainfor_audit.json",
+        "bytes": 1502,
+        "sha256": "e62526a98d50301651674843141319157ad6aa0a50b7e073eb16c1adb9d3d695"
+      }
+    ],
+    "FROZEN_PRE2017": [
+      {
+        "path": "data\\reference\\validation\\frozen_pre2017_features.csv",
+        "bytes": 148859,
+        "sha256": "b7d6d7da33818592cac41591f0633d30d8be9735c234c05875db297ca3c9a1db"
+      },
+      {
+        "path": "data\\reference\\validation\\frozen_pre2017_parcels.csv",
+        "bytes": 56550,
+        "sha256": "f6af931841babba91b08bbcebb83167c8d361bd71ada95cde38243963d36b71f"
+      },
+      {
+        "path": "data\\reference\\validation\\frozen_pre2017_manifest.json",
+        "bytes": 1089,
+        "sha256": "259c30427ba43b36740eb9b195ef1a64465e78414362a8e7c71c593a7884b479"
+      },
+      {
+        "path": "data\\reference\\validation\\frozen_pre2017_proximity_summary.json",
+        "bytes": 1503,
+        "sha256": "d0ce129018b4df8f5380bd719995e2142cd48220bdfeb1d392e920f165798f02"
+      }
+    ],
+    "MARACA_PPBIO": [
+      {
+        "path": "data\\raw\\inventarios\\maraca\\biomass\\Dataset to estimate biomass and carbon stocks in ecotone forests on the eastern of Maracá Island, northern Brazilian Amazon\\biomass_carbon.xlsx",
+        "bytes": 31795,
+        "sha256": "7288a554d5b1fc9627a93bb261ecf8d6aed39fff0cbb585d69eaf9a813c48955"
+      },
+      {
+        "path": "data\\raw\\inventarios\\maraca\\biomass\\Dataset to estimate biomass and carbon stocks in ecotone forests on the eastern of Maracá Island, northern Brazilian Amazon\\location_plot.xlsx",
+        "bytes": 16113,
+        "sha256": "c917a9be9d5c74dcc15b0e5ee35c0a6b2f40d71d4a8726573e1f6e9569362c45"
+      }
+    ],
+    "MARACA_CENSO_ARVORE_I10": [
+      {
+        "path": "data\\raw\\inventarios\\maraca\\biometric\\maracá_data_base_forest-inventory.xlsm",
+        "bytes": 235566,
+        "sha256": "6f77a61f2249af4230a2d4dd0063857921c6612308877c57387df81b3faef638"
+      }
+    ]
+  },
+  "loso": {
+    "primary_kept": {
+      "n": 81,
+      "n_oof": 81,
+      "oof_coverage": 1.0,
+      "rf_baseline": {
+        "n": 81,
+        "r2": 0.3170690953928662,
+        "rmse": 60.70172857415353,
+        "mae": 48.09217237379984,
+        "bias": 0.8489122653871062
+      },
+      "mean_baseline": {
+        "n": 81,
+        "r2": -0.6818732024953711,
+        "rmse": 95.25972003490847,
+        "mae": 83.68822756806723,
+        "bias": -1.0025348650597576
+      },
+      "by_source": {
+        "CEDA_MANAUS": {
+          "n_test": 23,
+          "r2": -1.1875941143152398,
+          "rmse": 52.206675903871286,
+          "mae": 41.287768608103185,
+          "bias": 12.826286988584071
+        },
+        "ORNL_MODERN_FN2015": {
+          "n_test": 31,
+          "r2": -0.08337088060319497,
+          "rmse": 79.0975272283402,
+          "mae": 63.25908350141412,
+          "bias": -39.06640009640821
+        },
+        "PLOS2018": {
+          "n_test": 27,
+          "r2": -22.097182788064245,
+          "rmse": 39.3579741907982,
+          "mae": 36.474655398058395,
+          "bias": 36.474655398058395
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "held_out_source": "CEDA_MANAUS",
+          "train_sources": [
+            "ORNL_MODERN_FN2015",
+            "PLOS2018"
+          ],
+          "test_sources": [
+            "CEDA_MANAUS"
+          ],
+          "n_train": 58,
+          "n_test": 23,
+          "n": 23,
+          "r2": -1.1875941143152398,
+          "rmse": 52.206675903871286,
+          "mae": 41.287768608103185,
+          "bias": 12.826286988584071
+        },
+        {
+          "fold": 1,
+          "held_out_source": "ORNL_MODERN_FN2015",
+          "train_sources": [
+            "CEDA_MANAUS",
+            "PLOS2018"
+          ],
+          "test_sources": [
+            "ORNL_MODERN_FN2015"
+          ],
+          "n_train": 50,
+          "n_test": 31,
+          "n": 31,
+          "r2": -0.08337088060319497,
+          "rmse": 79.0975272283402,
+          "mae": 63.25908350141412,
+          "bias": -39.06640009640821
+        },
+        {
+          "fold": 2,
+          "held_out_source": "PLOS2018",
+          "train_sources": [
+            "CEDA_MANAUS",
+            "ORNL_MODERN_FN2015"
+          ],
+          "test_sources": [
+            "PLOS2018"
+          ],
+          "n_train": 54,
+          "n_test": 27,
+          "n": 27,
+          "r2": -22.097182788064245,
+          "rmse": 39.3579741907982,
+          "mae": 36.474655398058395,
+          "bias": 36.474655398058395
+        }
+      ],
+      "leakage_checks": {
+        "sources_disjoint": true,
+        "preprocess_fit_on_train_only": true
+      },
+      "mean_baseline_by_source": {
+        "CEDA_MANAUS": {
+          "n_test": 23,
+          "r2": -1.5336747462727014,
+          "rmse": 56.18470436256901,
+          "mae": 46.8754669749895,
+          "bias": -43.712868039911434
+        },
+        "ORNL_MODERN_FN2015": {
+          "n_test": 31,
+          "r2": -0.7958956196141387,
+          "rmse": 101.83917516273345,
+          "mae": 86.28232941547604,
+          "bias": -67.7957367697035
+        },
+        "PLOS2018": {
+          "n_test": 27,
+          "r2": -187.26785423139742,
+          "rmse": 112.36765491502273,
+          "mae": 112.0688326188493,
+          "bias": 112.0688326188493
+        }
+      },
+      "stratification": {
+        "overall": {
+          "n": 81,
+          "r2": 0.3170690953928662,
+          "rmse": 60.70172857415353,
+          "mae": 48.09217237379984,
+          "bias": 0.8489122653871062,
+          "slope": 0.3079461603225546,
+          "intercept": 70.24428321420078,
+          "sd_ratio": 0.5465250752852568,
+          "r": 0.5634620884720125,
+          "mean_observed": 100.27452630153415,
+          "mean_predicted": 101.12343856692127
+        },
+        "by_stratum": {
+          "source": {
+            "CEDA_MANAUS": {
+              "n": 23,
+              "status": "ok",
+              "r2": -1.1875941143152398,
+              "rmse": 52.206675903871286,
+              "mae": 41.287768608103185,
+              "bias": 12.826286988584071,
+              "slope": -0.17055688536398855,
+              "sd_ratio": 0.845243741777907,
+              "r": -0.2017842628508966,
+              "mean_observed": 131.57509847826086,
+              "mean_predicted": 144.40138546684494
+            },
+            "ORNL_MODERN_FN2015": {
+              "n": 31,
+              "status": "ok",
+              "r2": -0.08337088060319497,
+              "rmse": 79.0975272283402,
+              "mae": 63.25908350141412,
+              "bias": -39.06640009640821,
+              "slope": 0.15550943431659411,
+              "sd_ratio": 0.36071249141641754,
+              "r": 0.4311174079554376,
+              "mean_observed": 142.12374652974617,
+              "mean_predicted": 103.05734643333797
+            },
+            "PLOS2018": {
+              "n": 27,
+              "status": "ok",
+              "r2": -22.097182788064245,
+              "rmse": 39.3579741907982,
+              "mae": 36.474655398058395,
+              "bias": 36.474655398058395,
+              "slope": -0.4880095604874776,
+              "sd_ratio": 1.133210667774658,
+              "r": -0.43064328139957253,
+              "mean_observed": 25.561971222301306,
+              "mean_predicted": 62.036626620359705
+            }
+          },
+          "biome": {
+            "Amazônia": {
+              "n": 54,
+              "status": "ok",
+              "r2": -0.22705203899916393,
+              "rmse": 68.93855751053644,
+              "mae": 53.900930861670574,
+              "bias": -16.963959300948538,
+              "slope": 0.08220927787929151,
+              "sd_ratio": 0.5631783655987188,
+              "r": 0.14597378539549208,
+              "mean_observed": 137.6308038411506,
+              "mean_predicted": 120.66684454020205
+            },
+            "Cerrado": {
+              "n": 27,
+              "status": "ok",
+              "r2": -22.097182788064245,
+              "rmse": 39.3579741907982,
+              "mae": 36.474655398058395,
+              "bias": 36.474655398058395,
+              "slope": -0.4880095604874776,
+              "sd_ratio": 1.133210667774658,
+              "r": -0.43064328139957253,
+              "mean_observed": 25.561971222301306,
+              "mean_predicted": 62.036626620359705
+            }
+          },
+          "region": {
+            "BA": {
+              "n": 2,
+              "status": "not_reported_n_lt_3",
+              "r2": null,
+              "rmse": null,
+              "mae": null,
+              "bias": null,
+              "slope": null,
+              "sd_ratio": null,
+              "r": null
+            },
+            "DF": {
+              "n": 1,
+              "status": "not_reported_n_lt_3",
+              "r2": null,
+              "rmse": null,
+              "mae": null,
+              "bias": null,
+              "slope": null,
+              "sd_ratio": null,
+              "r": null
+            },
+            "Feliz Natal-MT": {
+              "n": 31,
+              "status": "ok",
+              "r2": -0.08337088060319497,
+              "rmse": 79.0975272283402,
+              "mae": 63.25908350141412,
+              "bias": -39.06640009640821,
+              "slope": 0.15550943431659411,
+              "sd_ratio": 0.36071249141641754,
+              "r": 0.4311174079554376,
+              "mean_observed": 142.12374652974617,
+              "mean_predicted": 103.05734643333797
+            },
+            "GO": {
+              "n": 4,
+              "status": "ok",
+              "r2": -67.1432445380124,
+              "rmse": 49.34781789499963,
+              "mae": 47.698364708673665,
+              "bias": 47.698364708673665,
+              "slope": -0.6653743841410943,
+              "sd_ratio": 1.4657768399313749,
+              "r": -0.4539397580959496,
+              "mean_observed": 18.970767272910805,
+              "mean_predicted": 66.66913198158447
+            },
+            "MA": {
+              "n": 2,
+              "status": "not_reported_n_lt_3",
+              "r2": null,
+              "rmse": null,
+              "mae": null,
+              "bias": null,
+              "slope": null,
+              "sd_ratio": null,
+              "r": null
+            },
+            "MG": {
+              "n": 2,
+              "status": "not_reported_n_lt_3",
+              "r2": null,
+              "rmse": null,
+              "mae": null,
+              "bias": null,
+              "slope": null,
+              "sd_ratio": null,
+              "r": null
+            },
+            "MT": {
+              "n": 4,
+              "status": "ok",
+              "r2": -30.705419802939165,
+              "rmse": 32.551963869441636,
+              "mae": 31.020989292873757,
+              "bias": 31.020989292873757,
+              "slope": 1.096854995569706,
+              "sd_ratio": 2.02630167963764,
+              "r": 0.541308832042155,
+              "mean_observed": 29.62563355548218,
+              "mean_predicted": 60.64662284835594
+            },
+            "Manaus-AM": {
+              "n": 23,
+              "status": "ok",
+              "r2": -1.1875941143152398,
+              "rmse": 52.206675903871286,
+              "mae": 41.287768608103185,
+              "bias": 12.826286988584071,
+              "slope": -0.17055688536398855,
+              "sd_ratio": 0.845243741777907,
+              "r": -0.2017842628508966,
+              "mean_observed": 131.57509847826086,
+              "mean_predicted": 144.40138546684494
+            },
+            "PI": {
+              "n": 1,
+              "status": "not_reported_n_lt_3",
+              "r2": null,
+              "rmse": null,
+              "mae": null,
+              "bias": null,
+              "slope": null,
+              "sd_ratio": null,
+              "r": null
+            },
+            "TO": {
+              "n": 11,
+              "status": "ok",
+              "r2": -25.595373437759267,
+              "rmse": 32.568466891551196,
+              "mae": 29.53626017523663,
+              "bias": 29.53626017523663,
+              "slope": -0.8731645074538539,
+              "sd_ratio": 1.4054655146727228,
+              "r": -0.6212635588267563,
+              "mean_observed": 30.1443713725016,
+              "mean_predicted": 59.68063154773822
+            }
+          },
+          "mapbiomas_class": {
+            "12.0": {
+              "n": 2,
+              "status": "not_reported_n_lt_3",
+              "r2": null,
+              "rmse": null,
+              "mae": null,
+              "bias": null,
+              "slope": null,
+              "sd_ratio": null,
+              "r": null
+            },
+            "15.0": {
+              "n": 2,
+              "status": "not_reported_n_lt_3",
+              "r2": null,
+              "rmse": null,
+              "mae": null,
+              "bias": null,
+              "slope": null,
+              "sd_ratio": null,
+              "r": null
+            },
+            "21.0": {
+              "n": 3,
+              "status": "ok",
+              "r2": -33.39004378008504,
+              "rmse": 30.24792901567376,
+              "mae": 30.09611112091088,
+              "bias": 30.09611112091088,
+              "slope": 0.49653059350006956,
+              "sd_ratio": 0.5808701711959938,
+              "r": 0.8548047707075889,
+              "mean_observed": 8.299643304835898,
+              "mean_predicted": 38.39575442574678
+            },
+            "3.0": {
+              "n": 55,
+              "status": "ok",
+              "r2": -0.2387652724819076,
+              "rmse": 68.91493197610495,
+              "mae": 54.2603144924284,
+              "bias": -15.316123121779444,
+              "slope": 0.05109289236276135,
+              "sd_ratio": 0.5289271509523745,
+              "r": 0.09659721999667528,
+              "mean_observed": 136.39597137148493,
+              "mean_predicted": 121.07984824970548
+            },
+            "4.0": {
+              "n": 19,
+              "status": "ok",
+              "r2": -18.46145495248865,
+              "rmse": 39.97268893114256,
+              "mae": 36.960030451852745,
+              "bias": 36.960030451852745,
+              "slope": -0.48561169775480345,
+              "sd_ratio": 0.9229128122842538,
+              "r": -0.5261728857711824,
+              "mean_observed": 26.092358044745637,
+              "mean_predicted": 63.05238849659839
+            }
+          }
+        },
+        "by_range": [
+          {
+            "range": "0-50",
+            "n": 31,
+            "status": "ok",
+            "r2": -18.956827585941113,
+            "rmse": 41.727419783197966,
+            "mae": 37.80953122458586,
+            "bias": 37.80953122458586,
+            "slope": 0.030327721578831165,
+            "sd_ratio": 1.622439553035137,
+            "r": 0.018692666560116672
+          },
+          {
+            "range": "50-100",
+            "n": 8,
+            "status": "ok",
+            "r2": -23.41593697819942,
+            "rmse": 68.93072923575346,
+            "mae": 63.28519292462699,
+            "bias": 63.28519292462699,
+            "slope": 0.2659132857122652,
+            "sd_ratio": 1.8350628710086796,
+            "r": 0.14490690750344712
+          },
+          {
+            "range": "100-150",
+            "n": 22,
+            "status": "ok",
+            "r2": -2.1966784108475057,
+            "rmse": 29.38743567962298,
+            "mae": 22.715414903489247,
+            "bias": 0.05972833453701363,
+            "slope": 0.27754365171466955,
+            "sd_ratio": 1.6588407124671691,
+            "r": 0.1673118157932612
+          },
+          {
+            "range": "150-300",
+            "n": 19,
+            "status": "ok",
+            "r2": -7.263791808513023,
+            "rmse": 87.60776421972646,
+            "mae": 79.64616484887893,
+            "bias": -74.0450763320784,
+            "slope": -0.10883808572817955,
+            "sd_ratio": 1.0690783894957259,
+            "r": -0.10180552408277298
+          },
+          {
+            "range": ">=300",
+            "n": 1,
+            "status": "not_reported_n_lt_3",
+            "r2": null,
+            "rmse": null,
+            "mae": null,
+            "bias": null,
+            "slope": null,
+            "sd_ratio": null,
+            "r": null
+          }
+        ],
+        "min_n": 3,
+        "agb_edges": [
+          0.0,
+          50.0,
+          100.0,
+          150.0,
+          300.0,
+          Infinity
+        ],
+        "oof_coverage": 1.0
+      },
+      "report_file": "data/reference/validation/g2_loso_v1.json"
+    },
+    "all": {
+      "n": 104,
+      "n_oof": 104,
+      "oof_coverage": 1.0,
+      "rf_baseline": {
+        "n": 104,
+        "r2": 0.37861774319658026,
+        "rmse": 56.78071378323417,
+        "mae": 46.38683857407499,
+        "bias": 15.915808226585245
+      },
+      "mean_baseline": {
+        "n": 104,
+        "r2": -1.1119393119568999,
+        "rmse": 104.67962081043665,
+        "mae": 96.00517047591575,
+        "bias": 15.491358855519259
+      },
+      "by_source": {
+        "CEDA_MANAUS": {
+          "n_test": 23,
+          "r2": -1.7453189130365132,
+          "rmse": 58.484269491508805,
+          "mae": 47.3502284793206,
+          "bias": 30.14810881411967
+        },
+        "ORNL_MODERN_FN2015": {
+          "n_test": 31,
+          "r2": 0.007559608301635601,
+          "rmse": 75.70534506114257,
+          "mae": 60.86510816605114,
+          "bias": -28.597420990055706
+        },
+        "PLOS2018": {
+          "n_test": 50,
+          "r2": -14.091911907974412,
+          "rmse": 39.73951215495446,
+          "mae": 36.9671520706368,
+          "bias": 36.9671520706368
+        }
+      },
+      "leakage_checks": {
+        "sources_disjoint": true,
+        "preprocess_fit_on_train_only": true
+      }
+    }
+  },
+  "stratification_primary_kept": {
+    "overall": {
+      "n": 81,
+      "r2": 0.3170690953928662,
+      "rmse": 60.70172857415353,
+      "mae": 48.09217237379984,
+      "bias": 0.8489122653871062,
+      "slope": 0.3079461603225546,
+      "intercept": 70.24428321420078,
+      "sd_ratio": 0.5465250752852568,
+      "r": 0.5634620884720125,
+      "mean_observed": 100.27452630153415,
+      "mean_predicted": 101.12343856692127
+    },
+    "by_stratum": {
+      "source": {
+        "CEDA_MANAUS": {
+          "n": 23,
+          "status": "ok",
+          "r2": -1.1875941143152398,
+          "rmse": 52.206675903871286,
+          "mae": 41.287768608103185,
+          "bias": 12.826286988584071,
+          "slope": -0.17055688536398855,
+          "sd_ratio": 0.845243741777907,
+          "r": -0.2017842628508966,
+          "mean_observed": 131.57509847826086,
+          "mean_predicted": 144.40138546684494
+        },
+        "ORNL_MODERN_FN2015": {
+          "n": 31,
+          "status": "ok",
+          "r2": -0.08337088060319497,
+          "rmse": 79.0975272283402,
+          "mae": 63.25908350141412,
+          "bias": -39.06640009640821,
+          "slope": 0.15550943431659411,
+          "sd_ratio": 0.36071249141641754,
+          "r": 0.4311174079554376,
+          "mean_observed": 142.12374652974617,
+          "mean_predicted": 103.05734643333797
+        },
+        "PLOS2018": {
+          "n": 27,
+          "status": "ok",
+          "r2": -22.097182788064245,
+          "rmse": 39.3579741907982,
+          "mae": 36.474655398058395,
+          "bias": 36.474655398058395,
+          "slope": -0.4880095604874776,
+          "sd_ratio": 1.133210667774658,
+          "r": -0.43064328139957253,
+          "mean_observed": 25.561971222301306,
+          "mean_predicted": 62.036626620359705
+        }
+      },
+      "biome": {
+        "Amazônia": {
+          "n": 54,
+          "status": "ok",
+          "r2": -0.22705203899916393,
+          "rmse": 68.93855751053644,
+          "mae": 53.900930861670574,
+          "bias": -16.963959300948538,
+          "slope": 0.08220927787929151,
+          "sd_ratio": 0.5631783655987188,
+          "r": 0.14597378539549208,
+          "mean_observed": 137.6308038411506,
+          "mean_predicted": 120.66684454020205
+        },
+        "Cerrado": {
+          "n": 27,
+          "status": "ok",
+          "r2": -22.097182788064245,
+          "rmse": 39.3579741907982,
+          "mae": 36.474655398058395,
+          "bias": 36.474655398058395,
+          "slope": -0.4880095604874776,
+          "sd_ratio": 1.133210667774658,
+          "r": -0.43064328139957253,
+          "mean_observed": 25.561971222301306,
+          "mean_predicted": 62.036626620359705
+        }
+      },
+      "region": {
+        "BA": {
+          "n": 2,
+          "status": "not_reported_n_lt_3",
+          "r2": null,
+          "rmse": null,
+          "mae": null,
+          "bias": null,
+          "slope": null,
+          "sd_ratio": null,
+          "r": null
+        },
+        "DF": {
+          "n": 1,
+          "status": "not_reported_n_lt_3",
+          "r2": null,
+          "rmse": null,
+          "mae": null,
+          "bias": null,
+          "slope": null,
+          "sd_ratio": null,
+          "r": null
+        },
+        "Feliz Natal-MT": {
+          "n": 31,
+          "status": "ok",
+          "r2": -0.08337088060319497,
+          "rmse": 79.0975272283402,
+          "mae": 63.25908350141412,
+          "bias": -39.06640009640821,
+          "slope": 0.15550943431659411,
+          "sd_ratio": 0.36071249141641754,
+          "r": 0.4311174079554376,
+          "mean_observed": 142.12374652974617,
+          "mean_predicted": 103.05734643333797
+        },
+        "GO": {
+          "n": 4,
+          "status": "ok",
+          "r2": -67.1432445380124,
+          "rmse": 49.34781789499963,
+          "mae": 47.698364708673665,
+          "bias": 47.698364708673665,
+          "slope": -0.6653743841410943,
+          "sd_ratio": 1.4657768399313749,
+          "r": -0.4539397580959496,
+          "mean_observed": 18.970767272910805,
+          "mean_predicted": 66.66913198158447
+        },
+        "MA": {
+          "n": 2,
+          "status": "not_reported_n_lt_3",
+          "r2": null,
+          "rmse": null,
+          "mae": null,
+          "bias": null,
+          "slope": null,
+          "sd_ratio": null,
+          "r": null
+        },
+        "MG": {
+          "n": 2,
+          "status": "not_reported_n_lt_3",
+          "r2": null,
+          "rmse": null,
+          "mae": null,
+          "bias": null,
+          "slope": null,
+          "sd_ratio": null,
+          "r": null
+        },
+        "MT": {
+          "n": 4,
+          "status": "ok",
+          "r2": -30.705419802939165,
+          "rmse": 32.551963869441636,
+          "mae": 31.020989292873757,
+          "bias": 31.020989292873757,
+          "slope": 1.096854995569706,
+          "sd_ratio": 2.02630167963764,
+          "r": 0.541308832042155,
+          "mean_observed": 29.62563355548218,
+          "mean_predicted": 60.64662284835594
+        },
+        "Manaus-AM": {
+          "n": 23,
+          "status": "ok",
+          "r2": -1.1875941143152398,
+          "rmse": 52.206675903871286,
+          "mae": 41.287768608103185,
+          "bias": 12.826286988584071,
+          "slope": -0.17055688536398855,
+          "sd_ratio": 0.845243741777907,
+          "r": -0.2017842628508966,
+          "mean_observed": 131.57509847826086,
+          "mean_predicted": 144.40138546684494
+        },
+        "PI": {
+          "n": 1,
+          "status": "not_reported_n_lt_3",
+          "r2": null,
+          "rmse": null,
+          "mae": null,
+          "bias": null,
+          "slope": null,
+          "sd_ratio": null,
+          "r": null
+        },
+        "TO": {
+          "n": 11,
+          "status": "ok",
+          "r2": -25.595373437759267,
+          "rmse": 32.568466891551196,
+          "mae": 29.53626017523663,
+          "bias": 29.53626017523663,
+          "slope": -0.8731645074538539,
+          "sd_ratio": 1.4054655146727228,
+          "r": -0.6212635588267563,
+          "mean_observed": 30.1443713725016,
+          "mean_predicted": 59.68063154773822
+        }
+      },
+      "mapbiomas_class": {
+        "12.0": {
+          "n": 2,
+          "status": "not_reported_n_lt_3",
+          "r2": null,
+          "rmse": null,
+          "mae": null,
+          "bias": null,
+          "slope": null,
+          "sd_ratio": null,
+          "r": null
+        },
+        "15.0": {
+          "n": 2,
+          "status": "not_reported_n_lt_3",
+          "r2": null,
+          "rmse": null,
+          "mae": null,
+          "bias": null,
+          "slope": null,
+          "sd_ratio": null,
+          "r": null
+        },
+        "21.0": {
+          "n": 3,
+          "status": "ok",
+          "r2": -33.39004378008504,
+          "rmse": 30.24792901567376,
+          "mae": 30.09611112091088,
+          "bias": 30.09611112091088,
+          "slope": 0.49653059350006956,
+          "sd_ratio": 0.5808701711959938,
+          "r": 0.8548047707075889,
+          "mean_observed": 8.299643304835898,
+          "mean_predicted": 38.39575442574678
+        },
+        "3.0": {
+          "n": 55,
+          "status": "ok",
+          "r2": -0.2387652724819076,
+          "rmse": 68.91493197610495,
+          "mae": 54.2603144924284,
+          "bias": -15.316123121779444,
+          "slope": 0.05109289236276135,
+          "sd_ratio": 0.5289271509523745,
+          "r": 0.09659721999667528,
+          "mean_observed": 136.39597137148493,
+          "mean_predicted": 121.07984824970548
+        },
+        "4.0": {
+          "n": 19,
+          "status": "ok",
+          "r2": -18.46145495248865,
+          "rmse": 39.97268893114256,
+          "mae": 36.960030451852745,
+          "bias": 36.960030451852745,
+          "slope": -0.48561169775480345,
+          "sd_ratio": 0.9229128122842538,
+          "r": -0.5261728857711824,
+          "mean_observed": 26.092358044745637,
+          "mean_predicted": 63.05238849659839
+        }
+      }
+    },
+    "by_range": [
+      {
+        "range": "0-50",
+        "n": 31,
+        "status": "ok",
+        "r2": -18.956827585941113,
+        "rmse": 41.727419783197966,
+        "mae": 37.80953122458586,
+        "bias": 37.80953122458586,
+        "slope": 0.030327721578831165,
+        "sd_ratio": 1.622439553035137,
+        "r": 0.018692666560116672
+      },
+      {
+        "range": "50-100",
+        "n": 8,
+        "status": "ok",
+        "r2": -23.41593697819942,
+        "rmse": 68.93072923575346,
+        "mae": 63.28519292462699,
+        "bias": 63.28519292462699,
+        "slope": 0.2659132857122652,
+        "sd_ratio": 1.8350628710086796,
+        "r": 0.14490690750344712
+      },
+      {
+        "range": "100-150",
+        "n": 22,
+        "status": "ok",
+        "r2": -2.1966784108475057,
+        "rmse": 29.38743567962298,
+        "mae": 22.715414903489247,
+        "bias": 0.05972833453701363,
+        "slope": 0.27754365171466955,
+        "sd_ratio": 1.6588407124671691,
+        "r": 0.1673118157932612
+      },
+      {
+        "range": "150-300",
+        "n": 19,
+        "status": "ok",
+        "r2": -7.263791808513023,
+        "rmse": 87.60776421972646,
+        "mae": 79.64616484887893,
+        "bias": -74.0450763320784,
+        "slope": -0.10883808572817955,
+        "sd_ratio": 1.0690783894957259,
+        "r": -0.10180552408277298
+      },
+      {
+        "range": ">=300",
+        "n": 1,
+        "status": "not_reported_n_lt_3",
+        "r2": null,
+        "rmse": null,
+        "mae": null,
+        "bias": null,
+        "slope": null,
+        "sd_ratio": null,
+        "r": null
+      }
+    ],
+    "min_n": 3,
+    "agb_edges": [
+      0.0,
+      50.0,
+      100.0,
+      150.0,
+      300.0,
+      Infinity
+    ],
+    "oof_coverage": 1.0
+  },
+  "ceos_check": {
+    "temporal_checked": false,
+    "temporal_note": "map_year=None na linha pre-2017 (anos distintos por sitio); criterion_temporal nao avaliado",
+    "n": 104,
+    "by_source_level": [
+      {
+        "source": "CEDA_MANAUS",
+        "ceos_level": "full",
+        "n": 23
+      },
+      {
+        "source": "ORNL_MODERN_FN2015",
+        "ceos_level": "full",
+        "n": 31
+      },
+      {
+        "source": "PLOS2018",
+        "ceos_level": "conditional",
+        "n": 50
+      }
+    ],
+    "by_level": {
+      "full": 54,
+      "conditional": 50
+    },
+    "n_fail_distribution": {
+      "0": 54,
+      "1": 50
+    },
+    "criteria_pass_counts": {
+      "criterion_metadata": 104,
+      "criterion_allometry": 104,
+      "criterion_definition": 104,
+      "criterion_area": 54,
+      "criterion_coords": 104,
+      "criterion_temporal": 104,
+      "project_criterion_independent": 104
+    },
+    "n_fail_by_source": {
+      "CEDA_MANAUS": 0,
+      "ORNL_MODERN_FN2015": 0,
+      "PLOS2018": 50
+    },
+    "metadata_handling": {
+      "support_area_ha_from": "parcel_area_ha (NaN em PLOS = area nao informada)",
+      "biomass_definition_filled_from_validation_base": 73,
+      "allometric_equation_filled_from_validation_base": 73,
+      "independent_source": "linha congelada pre-2017 fora do treino IFN/Maraca"
+    },
+    "interpretation": "ceos_level e triagem automatica sobre os campos disponiveis, sem criterion_temporal (temporal_checked=false); 'full' nao significa validacao CEOS plena: CEDA tem equacao nao detalhada no shapefile, PLOS tem area/suporte desconhecido e equacao de sitio, FN tem ponto sem poligono e subparcela 0,025 ha; altura/WD por arvore sao parciais ou ausentes. A linha pre-2017 segue condicional (docs/125/docs/128) e nao fecha G2.",
+    "primary_kept": {
+      "n": 81,
+      "by_level": {
+        "full": 54,
+        "conditional": 27
+      },
+      "by_source_level": [
+        {
+          "source": "CEDA_MANAUS",
+          "ceos_level": "full",
+          "n": 23
+        },
+        {
+          "source": "ORNL_MODERN_FN2015",
+          "ceos_level": "full",
+          "n": 31
+        },
+        {
+          "source": "PLOS2018",
+          "ceos_level": "conditional",
+          "n": 27
+        }
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "source_id": "I19",
+      "source": "ForestPlots_network",
+      "status": "bloqueado_acesso_por_registro",
+      "what_is_missing": "registro/aceite de termos e download dos pacotes (CC-BY-SA; ex. 10.5521/forestplots.net/2025_3)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-27",
+      "action": "solicitar registro e baixar pacote; deduplicar contra IFN/RAINFOR/PLOS"
+    },
+    {
+      "source_id": "I22",
+      "source": "BeltranAleman2021",
+      "status": "bloqueado_dados_nao_baixados",
+      "what_is_missing": "dados plot-level (RR), coords/altura/WD/periodo a verificar",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-27",
+      "action": "localizar deposito publico/licenca e baixar; triagem CEOS por parcela"
+    },
+    {
+      "source_id": "I23",
+      "source": "ForestGEO_Manaus",
+      "status": "bloqueado_acesso_registro",
+      "what_is_missing": "acesso/registro ForestGEO; dados nao baixados",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-27",
+      "action": "solicitar acesso; 1 parcela = 1 sitio (limite de independencia)"
+    },
+    {
+      "source_id": "I10",
+      "source": "MARACA_CENSO_ARVORE",
+      "status": "bloqueado_ingerivel_para_G2",
+      "what_is_missing": "altura e especie/WD por arvore ausentes; mesmo sitio de I08 MARACA_PPBIO (nao independente do holdout); exige decisao de alometria/imputacao e independencia",
+      "owner": "ciencia/modelagem",
+      "deadline": "2027-02-10",
+      "action": "usar como auditoria alometrica/sensibilidade, nao como G2 independente",
+      "local_artifacts": [
+        "data/raw/inventarios/maraca/biometric/maracá_data_base_forest-inventory.xlsm"
+      ],
+      "audit": {
+        "read_only": true,
+        "ingested": false,
+        "path": "data\\raw\\inventarios\\maraca\\biometric\\maracá_data_base_forest-inventory.xlsm",
+        "rows": 3122,
+        "n_plots": 129,
+        "columns": [
+          "plotID",
+          "lat_wgs84",
+          "long_wgs84",
+          "date_C1",
+          "date_C2",
+          "date_C3",
+          "date_C4",
+          "ind_code",
+          "POM_mm",
+          "diameter_C1",
+          "diameter_C2",
+          "diameter_C3",
+          "diameter_C4",
+          "group"
+        ],
+        "groups": {
+          "tree": 2897,
+          "palm": 225
+        },
+        "has_height": false,
+        "has_species": false,
+        "censuses": {
+          "date_C1": "2016-03-04",
+          "date_C2": "2017-02-21",
+          "date_C3": "2018-01-20",
+          "date_C4": "2019-01-20"
+        },
+        "blocker": "sem altura e sem especie/WD por arvore; mesmo sitio de I08 MARACA_PPBIO (nao independente do holdout); exige decisao de alometria/imputacao e de independencia antes de uso"
+      }
+    },
+    {
+      "source_id": "I07",
+      "source": "RAINFOR",
+      "status": "bloqueado_metadados",
+      "what_is_missing": "area, altura, WD, especie, condicao e data ausentes; coordenadas ~556 m; sem AGB/ha (T3)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "action": "obter metadados de area/altura/WD ou manter apenas AGB total"
+    },
+    {
+      "source_id": "I16",
+      "source": "Zimbres2021",
+      "status": "bloqueado_dados_plot_level_nao_publicados",
+      "what_is_missing": "dados plot-level nao publicados",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "action": "solicitar aos autores dados com area/altura/WD/coords"
+    },
+    {
+      "source_id": "I17",
+      "source": "Costa2021",
+      "status": "bloqueado_dados_nao_baixados",
+      "what_is_missing": "dados plot-level nao baixados; coords/WD a verificar",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "action": "baixar e triar CEOS por parcela"
+    },
+    {
+      "source_id": "I18",
+      "source": "Sano2020",
+      "status": "bloqueado_dados_nao_baixados",
+      "what_is_missing": "dados plot-level nao baixados; area/coords/WD a verificar",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "action": "baixar (Cerrado, n=15) e triar; pode ser insuficiente sozinho"
+    },
+    {
+      "source_id": "I20",
+      "source": "Cunha2021_AFEX",
+      "status": "bloqueado_dados_nao_baixados",
+      "what_is_missing": "dados plot-level nao baixados; altura/WD ausentes; documentar fertilizacao",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "action": "baixar e documentar controle de fertilizacao"
+    },
+    {
+      "source_id": "I21",
+      "source": "GEO_TREES",
+      "status": "bloqueado_acesso_login",
+      "what_is_missing": "acesso por login; dados nao baixados",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "action": "solicitar acesso e baixar parcela-a-parcela"
+    },
+    {
+      "source_id": "I03",
+      "source": "PLOS2018",
+      "status": "processado_condicional_frozen",
+      "what_is_missing": "area/suporte nao informado; H/WD parciais; coords de sitio; pre-2017 (condicional, nao G2 pleno)",
+      "owner": "ciencia",
+      "deadline": "revisao 2027-01-31",
+      "action": "manter na linha congelada e no rascunho G2 como condicional"
+    },
+    {
+      "source_id": "I04",
+      "source": "CEDA_MANAUS",
+      "status": "processado_condicional_frozen",
+      "what_is_missing": "alometria nao detalhada no shapefile; H/WD parciais; pre-2017 (condicional)",
+      "owner": "ciencia",
+      "deadline": "revisao 2027-01-31",
+      "action": "manter na linha congelada e no rascunho G2 como condicional"
+    },
+    {
+      "source_id": "I05",
+      "source": "ORNL_SLB_2009_2016/FN2015",
+      "status": "processado_condicional_frozen",
+      "what_is_missing": "FN 2015: poligono ausente (ponto), subparcela 0,025 ha; 2018 excluido por decisao; pre-2017 (condicional)",
+      "owner": "ciencia",
+      "deadline": "revisao 2027-01-31",
+      "action": "manter FN2015 como condicional; 2018 excluido"
+    }
+  ],
+  "notes": [
+    "rascunho G2: contribui para R-06/R-07; nao fecha G2 nem autoriza promocao",
+    "fontes reais processadas sao congeladas pre-2017 e condicionais (CEOS)",
+    "sites held-out nunca entram no ajuste do fold (leave-one-source-out); filtro primary_kept exclui <=25 km do treino IFN",
+    "dados de 2019+ (pos-2017) continuam ausentes; Maraca e holdout interno",
+    "R-13/R-09: aceite 85-95% em sitios independentes permanece pendente; D-T17 bloqueia IC calibrado em biomassa alta",
+    "R-24: camada IBGE de fitofisionomia segue bloqueada; substituto nomeado mapbiomas_groups_temporary_v1 (nao IBGE)",
+    "nenhum retreino, nenhuma promocao, registry intacto (11 challengers, 0 champion)"
+  ],
+  "files": {
+    "source_checklist": "data/reference/validation/g2_source_checklist_v1.json",
+    "loso": "data/reference/validation/g2_loso_v1.json",
+    "predictions": "data/reference/validation/g2_loso_predictions_v1.csv"
+  }
+}

@@ -46,8 +46,14 @@ def evaluate_leave_one_source_out(
     preprocess_fn: Callable[[pd.DataFrame, pd.DataFrame], tuple[pd.DataFrame, pd.DataFrame]] | None = None,
     min_test: int = 1,
     min_train: int = 1,
+    return_oof: bool = False,
 ) -> dict[str, Any]:
-    """Executa LOSO e devolve relatorio por fonte/fold + cobertura OOF."""
+    """Executa LOSO e devolve relatorio por fonte/fold + cobertura OOF.
+
+    Com ``return_oof=True`` inclui ``oof_rows`` (``index``, ``source``,
+    ``observed``, ``predicted``) para estratificacao posterior sem ajustar nada
+    no fold de teste.
+    """
     if source_col not in frame.columns:
         raise KeyError(f"coluna de fonte ausente: {source_col}")
     missing_features = [c for c in [*feature_cols, target_col] if c not in frame.columns]
@@ -102,7 +108,7 @@ def evaluate_leave_one_source_out(
         }
         for row in fold_rows
     }
-    return {
+    report: dict[str, Any] = {
         "schema_version": "loso_eval_v1",
         "source_col": source_col,
         "target_col": target_col,
@@ -118,6 +124,20 @@ def evaluate_leave_one_source_out(
             "preprocess_fit_on_train_only": preprocess_fn is not None,
         },
     }
+    if return_oof:
+        oof_rows = []
+        for idx in frame.index:
+            pred_value = oof.loc[idx]
+            pred = float(pred_value) if np.isfinite(pred_value) else None
+            observed = frame.at[idx, target_col]
+            oof_rows.append({
+                "index": int(idx) if isinstance(idx, (int, np.integer)) else str(idx),
+                "source": str(frame.at[idx, source_col]),
+                "observed": float(observed) if np.isfinite(observed) else None,
+                "predicted": pred,
+            })
+        report["oof_rows"] = oof_rows
+    return report
 
 
 __all__ = ["evaluate_leave_one_source_out"]

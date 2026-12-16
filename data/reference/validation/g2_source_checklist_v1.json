@@ -1,0 +1,1419 @@
+{
+  "schema_version": "g2_source_checklist_v1",
+  "protocol": "ceos_source_checklist_v1",
+  "generated_by": "tools/run_g2_draft.py",
+  "eligibility_csv": {
+    "path": "data/reference/validation/independent_inventory_eligibility.csv",
+    "sha256": "098128582a53d08007b960b020089d0db5fd08a33e30e8522d197bddd6683dc1"
+  },
+  "sources_processed": [
+    "PLOS2018",
+    "CEDA_MANAUS",
+    "ORNL_MODERN_FN2015"
+  ],
+  "artifact_hashes": {
+    "PLOS2018": [
+      {
+        "path": "data\\raw\\inventarios\\plos\\plos_s3.xlsx",
+        "bytes": 116300,
+        "sha256": "a175fde712f5f983a08307abe1c2979318385577fca4b188a26a39ae91b630eb"
+      }
+    ],
+    "CEDA_MANAUS": [
+      {
+        "path": "data\\raw\\inventarios\\ceda\\Manaus2014_Plots100x60m_AGB.shp",
+        "bytes": 3244,
+        "sha256": "cddcaaaaa61259b0d45ab56255860e54d8daf6f5192a9c221d029374185c7505"
+      },
+      {
+        "path": "data\\raw\\inventarios\\ceda\\Manaus2014_Plots100x60m_AGB.dbf",
+        "bytes": 8745,
+        "sha256": "30fa7c663010e2c2196f24c65eff9bb63916992fbc547d554f847783430b9de0"
+      },
+      {
+        "path": "data\\raw\\inventarios\\ceda\\Manaus2014_Plots100x60m_AGB.prj",
+        "bytes": 409,
+        "sha256": "693557f8e699aae3a62e393c8c917a3ea42813517f953695634d5af2d0293f79"
+      },
+      {
+        "path": "data\\raw\\inventarios\\ceda\\Manaus2014_Plots100x60m_AGB.shx",
+        "bytes": 284,
+        "sha256": "23bd5e28babf473ba260ed61dbe9c35897145017d1ddd0021852a271b910a5ae"
+      },
+      {
+        "path": "data\\raw\\inventarios\\ceda\\00README_catalogue_and_licence.txt",
+        "bytes": 787,
+        "sha256": "6ee81bc3c1186659117dd1909c6f76f76ce91d94d33fa186465629faa7c02b50"
+      }
+    ],
+    "ORNL_MODERN_FN2015": [
+      {
+        "path": "data\\raw\\inventarios\\ornl\\FN_A01_2015_inventory_plots.zip",
+        "bytes": 5954,
+        "sha256": "0755aebcec06bc346e926e9a8e08286391b13196c7736ed187ddec2ff6b8372e"
+      },
+      {
+        "path": "data\\raw\\inventarios\\ornl\\FN_A01_2015_inventory_plots.zip.sha256",
+        "bytes": 64,
+        "sha256": "b6a8b7011c545f4fc26be79a6ff617b9ac5526c8148f93441e9212d8184d9fd2"
+      },
+      {
+        "path": "data\\raw\\inventarios\\ornl\\bundle\\extracted\\Forest_Inventory_Brazil_2007\\data\\FN_A01_2015_Inventory.csv",
+        "bytes": 94914,
+        "sha256": "dc64f4533613b293320afba83f657ddd6dfcdaa45b6e16b83319f5778fe71400"
+      }
+    ],
+    "RAINFOR": [
+      {
+        "path": "data\\raw\\inventarios\\rainfor\\data\\tree_data.csv",
+        "bytes": 278359,
+        "sha256": "fd297f5686b5d8d7ec155ba71c0133d80f3e6a6fbe38b18aa649d33f2eafeee7"
+      },
+      {
+        "path": "data\\raw\\inventarios\\rainfor\\ro-crate-metadata.json",
+        "bytes": 11035,
+        "sha256": "4fc69e55f96b151f741522147001bd4313e1bbd22eab71d3483959961dc6955a"
+      },
+      {
+        "path": "data\\reference\\validation\\rainfor_audit.json",
+        "bytes": 1502,
+        "sha256": "e62526a98d50301651674843141319157ad6aa0a50b7e073eb16c1adb9d3d695"
+      }
+    ],
+    "FROZEN_PRE2017": [
+      {
+        "path": "data\\reference\\validation\\frozen_pre2017_features.csv",
+        "bytes": 148859,
+        "sha256": "b7d6d7da33818592cac41591f0633d30d8be9735c234c05875db297ca3c9a1db"
+      },
+      {
+        "path": "data\\reference\\validation\\frozen_pre2017_parcels.csv",
+        "bytes": 56550,
+        "sha256": "f6af931841babba91b08bbcebb83167c8d361bd71ada95cde38243963d36b71f"
+      },
+      {
+        "path": "data\\reference\\validation\\frozen_pre2017_manifest.json",
+        "bytes": 1089,
+        "sha256": "259c30427ba43b36740eb9b195ef1a64465e78414362a8e7c71c593a7884b479"
+      },
+      {
+        "path": "data\\reference\\validation\\frozen_pre2017_proximity_summary.json",
+        "bytes": 1503,
+        "sha256": "d0ce129018b4df8f5380bd719995e2142cd48220bdfeb1d392e920f165798f02"
+      }
+    ],
+    "MARACA_PPBIO": [
+      {
+        "path": "data\\raw\\inventarios\\maraca\\biomass\\Dataset to estimate biomass and carbon stocks in ecotone forests on the eastern of Maracá Island, northern Brazilian Amazon\\biomass_carbon.xlsx",
+        "bytes": 31795,
+        "sha256": "7288a554d5b1fc9627a93bb261ecf8d6aed39fff0cbb585d69eaf9a813c48955"
+      },
+      {
+        "path": "data\\raw\\inventarios\\maraca\\biomass\\Dataset to estimate biomass and carbon stocks in ecotone forests on the eastern of Maracá Island, northern Brazilian Amazon\\location_plot.xlsx",
+        "bytes": 16113,
+        "sha256": "c917a9be9d5c74dcc15b0e5ee35c0a6b2f40d71d4a8726573e1f6e9569362c45"
+      }
+    ],
+    "MARACA_CENSO_ARVORE_I10": [
+      {
+        "path": "data\\raw\\inventarios\\maraca\\biometric\\maracá_data_base_forest-inventory.xlsm",
+        "bytes": 235566,
+        "sha256": "6f77a61f2249af4230a2d4dd0063857921c6612308877c57387df81b3faef638"
+      }
+    ]
+  },
+  "source_checklist": {
+    "protocol": "ceos_source_checklist_v1",
+    "criteria": [
+      {
+        "field": "parcel_support_ha",
+        "dimension": "area",
+        "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+      },
+      {
+        "field": "spatial_accuracy",
+        "dimension": "coords",
+        "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+      },
+      {
+        "field": "height_available",
+        "dimension": "height",
+        "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+      },
+      {
+        "field": "wood_density_available",
+        "dimension": "wood_density",
+        "rule": "WD por especie/genero ou fonte/rank declarados"
+      },
+      {
+        "field": "year_range",
+        "dimension": "period",
+        "rule": "periodo/ano da observacao; recorte temporal do mapa"
+      },
+      {
+        "field": "provenance_license",
+        "dimension": "license",
+        "rule": "licenca e proveniencia documentadas"
+      }
+    ],
+    "n_sources": 23,
+    "sources": [
+      {
+        "source_id": "I01",
+        "source": "IFN_painel_SFB",
+        "status": "ingerido",
+        "eligibility": "apto_treino",
+        "recommended_role": "treino e validação condicional histórica dentro do congelado pré-2017",
+        "blockers": "coordenada grosseira; sem DAP/H/WD por árvore; sem medição do componente não lenhoso; datas ausentes em parte; 222 equações não executáveis",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "por tipologia (área da UA)",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "2–3 casas decimais (~0.1–1.1 km; adaptador registra 11 km)",
+            "status": "informado",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "não publicado por árvore",
+            "status": "ausente",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não; 222 equações de catálogo, sem coeficientes transcritos",
+            "status": "ausente",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "parcial (ano ausente em parte; recorte 602 tem feature_year 2015–2023)",
+            "status": "parcial",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "SFB/IFN Painel de Biomassa e Carbono (CC BY)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I02",
+        "source": "IFN_interno",
+        "status": "não disponível",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "treino/equação/validação se houver acordo de acesso",
+        "blockers": "acesso restrito; não está no repositório; precisão de coordenada a confirmar",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "sim",
+            "status": "disponivel",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "depende da campanha",
+            "status": "verificar",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "sim",
+            "status": "disponivel",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não",
+            "status": "ausente",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "depende da campanha",
+            "status": "verificar",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "SFB/IFN (acesso restrito)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I03",
+        "source": "PLOS2018",
+        "status": "congelado_parcial",
+        "eligibility": "apto_validacao_condicional",
+        "recommended_role": "validação condicional histórica pré-2017 (Cerrado e Amazônia conforme sítio)",
+        "blockers": "área/suporte não informado; H/WD parciais; 23/50 parcelas excluídas por ≤25 km do treino;0 independente pós-2017",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "não informado",
+            "status": "nao_informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "sitio (coordenada de sítio; precisão não informada)",
+            "status": "informado",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "parcial",
+            "status": "parcial",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não",
+            "status": "ausente",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2007–2014 (data do sítio)",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "Roitman et al. 2018, PLOS ONE, CC BY, doi:10.1371/journal.pone.0196742",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I04",
+        "source": "CEDA_Manaus",
+        "status": "congelado_parcial",
+        "eligibility": "apto_validacao_condicional",
+        "recommended_role": "validação condicional histórica pré-2017 na Amazônia",
+        "blockers": "H/WD parciais; alometria da fonte a documentar; dúvida de independência de localização face ao treino resolvida por >25 km",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "0.60 ha (100×60 m)",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "centroide de parcela; location_accuracy_m=30 m",
+            "status": "informado",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "parcial (meanH)",
+            "status": "parcial",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não",
+            "status": "ausente",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2014",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "CEDA/NCEO Manaus 2014 (licença do pacote)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I05",
+        "source": "ORNL_SLB_2009_2016",
+        "status": "ingerido_parcial",
+        "eligibility": "apto_validacao_condicional",
+        "recommended_role": "referência histórica complementar pré-2017 (validação condicional/sensibilidade)",
+        "blockers": "suporte e cobertura de altura heterogêneos; sem herbáceo; campos de área/ano a confirmar por arquivo",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "derivada de transectos/arquivo (não uniforme)",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "coordenada de sítio (tabela de coordenação própria)",
+            "status": "informado",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "parcial (FN2015 e outros; vários arquivos com 0%)",
+            "status": "parcial",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "parcial (13 arquivos com WSD)",
+            "status": "parcial",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2009–2016 (sem 2017)",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "ORNL DAAC Sustainable Landscapes Brazil, NASA open, doi:10.3334/ORNLDAAC/2007",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I06",
+        "source": "ORNL_SLB_2018",
+        "status": "excluido_por_decisao",
+        "eligibility": "excluido",
+        "recommended_role": "reavaliar como validação pós-2017 somente se obtiver altura medida",
+        "blockers": "alturas não medidas; desenho aninhado de recrutas; área explícita ausente",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "derivada de transectos",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "sitio",
+            "status": "informado",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "máx. 75.5% (AND_A01_2018); maioria 0%",
+            "status": "parcial",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não em 2018",
+            "status": "ausente",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2018",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "ORNL DAAC (NASA open)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I07",
+        "source": "RAINFOR",
+        "status": "ingerido_parcial",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "potencial validação/tuning apenas após obter área, H e WD por árvore/parcela",
+        "blockers": "área, altura e densidade da madeira ausentes; decisão 2026-12-15: manter somente AGB total por parcela, sem imputação",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "não informado como área utilizável por parcela (0.25 ou 1 ha no card, a confirmar)",
+            "status": "ausente",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "2 casas decimais (~1.1 km) no material auditado",
+            "status": "informado",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "não",
+            "status": "ausente",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não",
+            "status": "ausente",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2000+ (conforme parcela; EIDC 2017–2019)",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "ForestPlots.net/RAINFOR; EIDC (OGL no pacote 2017–2019); DOI de pacote a registrar",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I08",
+        "source": "Maraca_PPBIO",
+        "status": "ingerido",
+        "eligibility": "holdout_interno",
+        "recommended_role": "teste de estresse interno/holdout espacial de alta biomassa, não validação externa",
+        "blockers": "suporte 0.05 ha; alta biomassa 134–374 Mg/ha; 3 células apenas no holdout; usado em treino na variante com Maracá",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "0.05 ha por célula (500 m²)",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "lat/lon/UTM",
+            "status": "informado",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "não",
+            "status": "ausente",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não",
+            "status": "ausente",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2019",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "PPBio/INPA, dataset de biomassa (ver docs/118)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I09",
+        "source": "Maraca_floristico",
+        "status": "ingerido",
+        "eligibility": "apenas_contexto",
+        "recommended_role": "contexto florístico, não AGB",
+        "blockers": "sem DAP/AGB",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "não aplicável",
+            "status": "nao_informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "sim",
+            "status": "disponivel",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "não",
+            "status": "ausente",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não",
+            "status": "ausente",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "—",
+            "status": "ausente",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "PPBio/INPA (DwC)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I10",
+        "source": "Maraca_censo_arvore",
+        "status": "baixado_nao_ingerido",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "recalcular AGB do Maracá com alometria e WD documentados, em vez de usar valores pré-agregados",
+        "blockers": "altura não disponível no dataset de biomassa; risco de circularidade com Maraca_PPBIO",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "0.05 ha por célula",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "lat/lon/UTM (conforme dataset)",
+            "status": "informado",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "não (DAP; altura não no dataset de biomassa)",
+            "status": "ausente",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "sim (WD local separado, 108 spp/680 fustes)",
+            "status": "disponivel",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2019 (censo 4)",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "PPBio/INPA, Mendeley Data doi:10.17632/8cdwkhcsy7/2; doi:10.17632/n4kzj3d2g7.5",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I11",
+        "source": "Vourlitis",
+        "status": "ingerido_nao_utilizavel",
+        "eligibility": "excluido",
+        "recommended_role": "não utilizável para AGB espacial até recuperar coordenadas/área/metadados",
+        "blockers": "sem coordenadas; área e WD a confirmar",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "pendente",
+            "status": "verificar",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "sem coordenadas no arquivo (tree-level)",
+            "status": "ausente",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "parcial",
+            "status": "parcial",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não",
+            "status": "ausente",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "a confirmar",
+            "status": "verificar",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "Vourlitis et al. (dataset Mendeley Data doi:10.17632/2989vngvys.1)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I12",
+        "source": "JCarbon",
+        "status": "excluido",
+        "eligibility": "excluido",
+        "recommended_role": "não utilizável",
+        "blockers": "sem área/data; tipologia em texto; sem DAP/H",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "não (30/1984)",
+            "status": "ausente",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "sem coordenadas",
+            "status": "ausente",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "não",
+            "status": "ausente",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não",
+            "status": "ausente",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "30/1984 (incompleto)",
+            "status": "verificar",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "JCarbon (histórico)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I13",
+        "source": "GCA_ALS",
+        "status": "ingerido",
+        "eligibility": "apenas_benchmark",
+        "recommended_role": "índice estrutural/benchmark; nunca feature ou prior no inference",
+        "blockers": "não é AGB; LiDAR vedado como preditor (ADR-0022/0027)",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "não aplicável",
+            "status": "nao_informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "sim",
+            "status": "disponivel",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "não aplicável",
+            "status": "nao_informado",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não aplicável",
+            "status": "nao_informado",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "conforme levantamento",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "GCA/ALS (ver docs/46)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I14",
+        "source": "GEDI_L4A",
+        "status": "ingerido_auxiliar",
+        "eligibility": "apenas_benchmark",
+        "recommended_role": "auxiliar de avaliação/calibração com agb_se e comparação GEDI×GEDI; baseline A0 experimental",
+        "blockers": "não é medição de campo; suporte 0.0625 ha; erro do modelo GEDI",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "0.0625 ha",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "fotograma GEDI (25 m nominal; 0.0625 ha registrado no adaptador)",
+            "status": "informado",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "não (produto modelado)",
+            "status": "ausente",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não aplicável",
+            "status": "nao_informado",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "conforme granule",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "GEDI L4A V2.1, NASA open, doi:10.5067/GEDI/GEDI04_A.002",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I15",
+        "source": "EBA_mapa_global",
+        "status": "benchmark_externo",
+        "eligibility": "apenas_benchmark",
+        "recommended_role": "benchmark comparativo apenas",
+        "blockers": "não é verdade de campo; não usar como treino/validação",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "não aplicável",
+            "status": "nao_informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "global",
+            "status": "informado",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "não aplicável",
+            "status": "nao_informado",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não aplicável",
+            "status": "nao_informado",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "conforme produto",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "EBA (mapa global)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I16",
+        "source": "Zimbres2021",
+        "status": "publicado; dados plot-level não publicados",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "potencial validação condicional/triagem de duplicatas se dados plot-level acessíveis",
+        "blockers": "dados plot-level não publicados; sobreposição com PLOS/Roitman; parcelas <0.25 ha (algumas)",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "0.04–0.1 ha",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "sitio/parcela (ver publicação)",
+            "status": "informado",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "a verificar",
+            "status": "verificar",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "a verificar",
+            "status": "verificar",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "1995–2020",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "Zimbres et al. 2021, Forest Ecology and Management, doi:10.1016/j.foreco.2021.119615; figshare maps doi:10.6084/m9.figshare.16607417",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I17",
+        "source": "Costa2021",
+        "status": "publicado; dados não baixados",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "candidato a calibrar o componente não lenhoso (não usar como feature) e possível referência secundária",
+        "blockers": "dados não baixados; suporte 0.09 ha <0.25 ha CEOS; separar componente herbáceo de LiDAR de campo",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "0.09 ha (30×30 m)",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "UAV-LiDAR georreferenciado (a confirmar)",
+            "status": "verificar",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "sim (LiDAR)",
+            "status": "disponivel",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "a verificar",
+            "status": "verificar",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2021 (publicação)",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "Costa et al. 2021, Forest Ecology and Management, doi:10.1016/j.foreco.2021.119155",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I18",
+        "source": "Sano2020",
+        "status": "publicado; dados não baixados",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "candidato a validação condicional pré-2017 no Cerrado (n pequeno)",
+        "blockers": "n=15 pequeno; dados não baixados; suporte local (GO) não representativo do Cerrado todo",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "a confirmar",
+            "status": "verificar",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "parcelas georreferenciadas (a confirmar)",
+            "status": "verificar",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "sim (altura)",
+            "status": "disponivel",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "a verificar",
+            "status": "verificar",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2014",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "Sano et al. 2020, Remote Sensing, doi:10.3390/rs12172685",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I19",
+        "source": "ForestPlots_network",
+        "status": "acesso por registro; pacotes CC-BY-SA (ex. 10.5521/forestplots.net/2025_3)",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "fonte prioritária potencial para obter área/H/WD por árvore e validar pós-2000, após registro e triagem",
+        "blockers": "registro/termos de uso; coordenadas ~1.1 km em parte; risco de sobreposição com RAINFOR/PLOS; esforço de harmonização",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "a confirmar",
+            "status": "verificar",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "2 casas em parte (~1.1 km) — a confirmar por módulo",
+            "status": "verificar",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "variável (H por árvore em módulos)",
+            "status": "informado",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "variável (WD por módulo; GWDD disponível)",
+            "status": "informado",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "variado (desde 2000+ conforme módulo)",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "ForestPlots.net (pacotes CC-BY-SA; DOI por módulo)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I20",
+        "source": "Cunha2021_AFEX",
+        "status": "publicado; dados não baixados",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "candidato raro a validação pós-2017 na Amazônia (atenção a tratamento fertilizado)",
+        "blockers": "parcelas fertilizadas não representativas do manejo comum; H/WD/área a confirmar; dados não baixados",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "a confirmar",
+            "status": "verificar",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "georreferenciadas (a confirmar)",
+            "status": "verificar",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "não (DAP; verificar H)",
+            "status": "ausente",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "não (WD por espécie via GWDD)",
+            "status": "ausente",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2017–2020",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "Cunha et al. 2021, EIDC, doi:10.5285/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3 (OGL)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I21",
+        "source": "GEO_TREES",
+        "status": "acesso por login; dados não baixados",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "candidato a validação independente se houver sítios na Amazônia/Cerrado com metadados CEOS",
+        "blockers": "acesso/login; cobertura de sítios na região e licença a confirmar",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "a confirmar",
+            "status": "verificar",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "a confirmar por sítio",
+            "status": "verificar",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "a confirmar",
+            "status": "verificar",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "a confirmar",
+            "status": "verificar",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "a confirmar",
+            "status": "verificar",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "GEO-TREES (data.geo-trees.org)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I22",
+        "source": "BeltranAleman2021",
+        "status": "publicado; dados não baixados",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "candidato a validação prioritária pós-2017 (RR, 2017/2018) se coords/altura/documentação forem compatíveis",
+        "blockers": "H medida só em 2018; coords e licença a confirmar; dados não baixados",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "0.192/0.334/0.530 ha",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "parcelas georreferenciadas (a confirmar)",
+            "status": "verificar",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "apenas 2018",
+            "status": "informado",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "a verificar (GWDD)",
+            "status": "verificar",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2016–2018",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "Beltrán-Alemán et al. 2021, Mendeley Data, doi:10.17632/x7nrbr98yt.1",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      },
+      {
+        "source_id": "I23",
+        "source": "ForestGEO_Manaus",
+        "status": "acesso/registro; dados não baixados",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "candidato de alta qualidade para validação/sensibilidade (parcela única; pseudorreplicação espacial a controlar)",
+        "blockers": "acesso/termos; uma única parcela (não substitui ≥30 sítios independentes); metadados de altura/coords a confirmar",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "25 ha",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "alta (georreferenciada; a confirmar)",
+            "status": "verificar",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "sim (medidas por censo, a confirmar)",
+            "status": "verificar",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "a verificar (GWDD)",
+            "status": "verificar",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "séries de censo (a confirmar)",
+            "status": "verificar",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "ForestGEO (Smithsonian; acesso mediante registro)",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      }
+    ]
+  },
+  "local_source_audit": {
+    "maraca_census_i10": {
+      "read_only": true,
+      "ingested": false,
+      "path": "data\\raw\\inventarios\\maraca\\biometric\\maracá_data_base_forest-inventory.xlsm",
+      "rows": 3122,
+      "n_plots": 129,
+      "columns": [
+        "plotID",
+        "lat_wgs84",
+        "long_wgs84",
+        "date_C1",
+        "date_C2",
+        "date_C3",
+        "date_C4",
+        "ind_code",
+        "POM_mm",
+        "diameter_C1",
+        "diameter_C2",
+        "diameter_C3",
+        "diameter_C4",
+        "group"
+      ],
+      "groups": {
+        "tree": 2897,
+        "palm": 225
+      },
+      "has_height": false,
+      "has_species": false,
+      "censuses": {
+        "date_C1": "2016-03-04",
+        "date_C2": "2017-02-21",
+        "date_C3": "2018-01-20",
+        "date_C4": "2019-01-20"
+      },
+      "blocker": "sem altura e sem especie/WD por arvore; mesmo sitio de I08 MARACA_PPBIO (nao independente do holdout); exige decisao de alometria/imputacao e de independencia antes de uso"
+    },
+    "rainfor": "data/reference/validation/rainfor_audit.json (8729 arvores, 29 parcelas, sem area/altura/WD/data; T3)",
+    "ornl_inventory": "data/reference/validation/ornl_inventory_audit.json (47 site-anos; 8 site-anos 2018 excluidos por decisao)"
+  },
+  "blocks": [
+    {
+      "source_id": "I19",
+      "source": "ForestPlots_network",
+      "status": "bloqueado_acesso_por_registro",
+      "what_is_missing": "registro/aceite de termos e download dos pacotes (CC-BY-SA; ex. 10.5521/forestplots.net/2025_3)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-27",
+      "action": "solicitar registro e baixar pacote; deduplicar contra IFN/RAINFOR/PLOS"
+    },
+    {
+      "source_id": "I22",
+      "source": "BeltranAleman2021",
+      "status": "bloqueado_dados_nao_baixados",
+      "what_is_missing": "dados plot-level (RR), coords/altura/WD/periodo a verificar",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-27",
+      "action": "localizar deposito publico/licenca e baixar; triagem CEOS por parcela"
+    },
+    {
+      "source_id": "I23",
+      "source": "ForestGEO_Manaus",
+      "status": "bloqueado_acesso_registro",
+      "what_is_missing": "acesso/registro ForestGEO; dados nao baixados",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-27",
+      "action": "solicitar acesso; 1 parcela = 1 sitio (limite de independencia)"
+    },
+    {
+      "source_id": "I10",
+      "source": "MARACA_CENSO_ARVORE",
+      "status": "bloqueado_ingerivel_para_G2",
+      "what_is_missing": "altura e especie/WD por arvore ausentes; mesmo sitio de I08 MARACA_PPBIO (nao independente do holdout); exige decisao de alometria/imputacao e independencia",
+      "owner": "ciencia/modelagem",
+      "deadline": "2027-02-10",
+      "action": "usar como auditoria alometrica/sensibilidade, nao como G2 independente",
+      "local_artifacts": [
+        "data/raw/inventarios/maraca/biometric/maracá_data_base_forest-inventory.xlsm"
+      ],
+      "audit": {
+        "read_only": true,
+        "ingested": false,
+        "path": "data\\raw\\inventarios\\maraca\\biometric\\maracá_data_base_forest-inventory.xlsm",
+        "rows": 3122,
+        "n_plots": 129,
+        "columns": [
+          "plotID",
+          "lat_wgs84",
+          "long_wgs84",
+          "date_C1",
+          "date_C2",
+          "date_C3",
+          "date_C4",
+          "ind_code",
+          "POM_mm",
+          "diameter_C1",
+          "diameter_C2",
+          "diameter_C3",
+          "diameter_C4",
+          "group"
+        ],
+        "groups": {
+          "tree": 2897,
+          "palm": 225
+        },
+        "has_height": false,
+        "has_species": false,
+        "censuses": {
+          "date_C1": "2016-03-04",
+          "date_C2": "2017-02-21",
+          "date_C3": "2018-01-20",
+          "date_C4": "2019-01-20"
+        },
+        "blocker": "sem altura e sem especie/WD por arvore; mesmo sitio de I08 MARACA_PPBIO (nao independente do holdout); exige decisao de alometria/imputacao e de independencia antes de uso"
+      }
+    },
+    {
+      "source_id": "I07",
+      "source": "RAINFOR",
+      "status": "bloqueado_metadados",
+      "what_is_missing": "area, altura, WD, especie, condicao e data ausentes; coordenadas ~556 m; sem AGB/ha (T3)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "action": "obter metadados de area/altura/WD ou manter apenas AGB total"
+    },
+    {
+      "source_id": "I16",
+      "source": "Zimbres2021",
+      "status": "bloqueado_dados_plot_level_nao_publicados",
+      "what_is_missing": "dados plot-level nao publicados",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "action": "solicitar aos autores dados com area/altura/WD/coords"
+    },
+    {
+      "source_id": "I17",
+      "source": "Costa2021",
+      "status": "bloqueado_dados_nao_baixados",
+      "what_is_missing": "dados plot-level nao baixados; coords/WD a verificar",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "action": "baixar e triar CEOS por parcela"
+    },
+    {
+      "source_id": "I18",
+      "source": "Sano2020",
+      "status": "bloqueado_dados_nao_baixados",
+      "what_is_missing": "dados plot-level nao baixados; area/coords/WD a verificar",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "action": "baixar (Cerrado, n=15) e triar; pode ser insuficiente sozinho"
+    },
+    {
+      "source_id": "I20",
+      "source": "Cunha2021_AFEX",
+      "status": "bloqueado_dados_nao_baixados",
+      "what_is_missing": "dados plot-level nao baixados; altura/WD ausentes; documentar fertilizacao",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "action": "baixar e documentar controle de fertilizacao"
+    },
+    {
+      "source_id": "I21",
+      "source": "GEO_TREES",
+      "status": "bloqueado_acesso_login",
+      "what_is_missing": "acesso por login; dados nao baixados",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "action": "solicitar acesso e baixar parcela-a-parcela"
+    },
+    {
+      "source_id": "I03",
+      "source": "PLOS2018",
+      "status": "processado_condicional_frozen",
+      "what_is_missing": "area/suporte nao informado; H/WD parciais; coords de sitio; pre-2017 (condicional, nao G2 pleno)",
+      "owner": "ciencia",
+      "deadline": "revisao 2027-01-31",
+      "action": "manter na linha congelada e no rascunho G2 como condicional"
+    },
+    {
+      "source_id": "I04",
+      "source": "CEDA_MANAUS",
+      "status": "processado_condicional_frozen",
+      "what_is_missing": "alometria nao detalhada no shapefile; H/WD parciais; pre-2017 (condicional)",
+      "owner": "ciencia",
+      "deadline": "revisao 2027-01-31",
+      "action": "manter na linha congelada e no rascunho G2 como condicional"
+    },
+    {
+      "source_id": "I05",
+      "source": "ORNL_SLB_2009_2016/FN2015",
+      "status": "processado_condicional_frozen",
+      "what_is_missing": "FN 2015: poligono ausente (ponto), subparcela 0,025 ha; 2018 excluido por decisao; pre-2017 (condicional)",
+      "owner": "ciencia",
+      "deadline": "revisao 2027-01-31",
+      "action": "manter FN2015 como condicional; 2018 excluido"
+    }
+  ]
+}

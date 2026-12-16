@@ -148,6 +148,9 @@ def test_polygon_with_separate_class_and_fitofisionomia_rasters(tmp_path):
     )
     assert np.isclose(result["area_analyzed_ha"], 0.81)
     assert {int(c["code"]) for c in result["by_class"]} == {3, 4}
+    assert result["fitofisionomia_source"] == "ibge_raster"
+    assert result["by_fitofisionomia_status"] == "ok"
+    assert result["fitofisionomia_substitute"] is None
     labels = {c["label"] for c in result["by_fitofisionomia"]}
     assert labels == {"Savana Arborizada", "Pecuária (pastagens)"}
     filtered = polygon_raster_stats(
