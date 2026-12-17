@@ -1375,3 +1375,39 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   (B1P1..B4P8) + decisão de fertilização; avançar registro ForestPlots/ForestGEO/GEO-TREES
   e dados plot-level Zimbres/Costa/Sano para fechar as 30 vagas por bioma (D-T25).
 
+## Passo 18 concluído — ponto de retomada (2026-12-17)
+
+- **Decisões antes do código (`docs/135 §12`):** D-T26-confirmado (teste pareado
+  `avaliado_mantido_bloqueado`; não é preditor liberado; `cat_fitofisionomia_*` bloqueado até
+  F1), D-T29-confirmado (I22/PSM e I20/AFEX bloqueios formais; coords + decisão de
+  fertilização; dono ciência/dados; 2027-01-31), D-T30-confirmado (R-13/R-09 parciais),
+  nota D-T25 (`criterion_temporal` avaliado obrigatório), D-T31 (R-24/D-T24 sem novo mapa
+  nesta janela), D-T7-passo18 (retreino adiado).
+- **Verificação `docs/135 §10/§11`:** D-T24–D-T30 e D-T7-passo16/17 únicos (1 linha cada);
+  seções 10/11/12 únicas; notas de resultado D-T26/D-T24 presentes (`g2_pass18_report_v1.json`,
+  `16f2522f…`, `docs135_unique=true`).
+- **Auditoria pública 2026-12-17 (sem nova coordenada/fonte elegível):** I22 Mendeley sem
+  coords e ForestPlots/DOI anônimos 404; I20 AFEX EIDC/PDF/GitHub sem coords (só centro
+  ~02°24'S 59°52'W); I19 ForestPlots registro; I23 ForestGEO registro; I21 GEO-TREES login
+  (site público só mapa/GeoWiki); I16 Zimbres Figshare só PDF (13,6 MB); I17 Costa sem
+  depósito público localizado; I18 Sano/Bispo 2020 = 15 parcelas 0,10 ha de 2014 (pre-2017,
+  não elegível D-T25). Bloqueios formais com dono/prazo mantidos (2027-01-31/2027-02-10).
+- **Lacuna D-T25 reafirmada:** Amazônia **0/30** (faltam 30; condicional pré-2017 54 = CEDA 23
+  + FN 31 não conta), Cerrado **0/30** (faltam 30; condicional 27 = PLOS 27 não conta).
+  **G2 mantido `draft`** (`g2_closed=false`, `promotion_eligible=false`); nenhum G2 final;
+  futura G2 final exige `criterion_temporal` avaliado (`map_year≠None`).
+- **R-13/R-09:** D-T30/D-T27 confirmadas parciais/pendentes; revisão 2027-01-31; D-T17 ativo.
+- **R-24/R-12:** D-T31/D-T24 mantidas (sem novo mapa; IBGE 1:250k oficial per-map para
+  estratificação/reporte, não preditor); v1/v2 e Produto C v2 preservados; substituto
+  `mapbiomas_groups_temporary_v1` para mapas sem IBGE; teste pareado R-12 segue
+  `avaliado_mantido_bloqueado`.
+- **D-T7:** matriz atualizada em `docs/144 §4`; retreino adiado; nenhum aceite
+  `d_t7_acceptance_v1` assinado; promoção impossível sem G2 final (gate R-02 recusa os 11);
+  registry `99d8ce3c…` (11 challengers, 0 champion); backlog R-10/R-18/R-19 mantido.
+- **Verificação:** suíte **342 passed** (`junit_p18_final.xml`,
+  `sha256=8b8bc819…`); sem testes novos nesta rodada (só script de relatório/auditoria +
+  docs); `g2_pass18_report_v1.json` (`16f2522f…`) commitado; `data/` rastreado limpo.
+  **Próximo:** executar/concluir pedidos de coords PSM-01/02/03 e AFEX B1P1..B4P8 + decisão
+  de fertilização; registro ForestPlots/ForestGEO/GEO-TREES; obter base plot-level Zimbres e
+  dados Costa/Sano para fechar as 30 vagas por bioma (D-T25).
+

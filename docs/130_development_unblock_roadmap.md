@@ -5,14 +5,15 @@
 **Regra de precedência:** P0 = bloqueio de correção do produto/rastreabilidade ou risco de promoção indevida; P1 = bloqueio científico de G2/G3 e decisões de alvo/estratificação; P2 = robustez, QA e arquitetura; P3 = exploração com validação externa obrigatória. Nenhuma promoção de modelo ocorre antes de P0 + G2 (`docs/44:113-124`; ADR-0033).
 
 **Baseline única de testes (atualizada 2026-12-17):** **342 passed, 0 failed, 0 errors,
-0 skipped** (`junit_p17_final.xml`, `sha256=eb6031a8…`; 259→278 nos Passos 6–9, 278→284 no
+0 skipped** (`junit_p18_final.xml`, `sha256=8b8bc819…`; 259→278 nos Passos 6–9, 278→284 no
 Passo 10a, 284→299 no Passo 11, 299→314 no Passo 12, 314→324 no Passo 13, 324→330 no
-Passo 14, 330→334 no Passo 15, 334→337 no Passo 16 e 337→342 no Passo 17; ver `docs/134 §6`,
-`docs/137`, `docs/138`, `docs/139`, `docs/140`, `docs/141`, `docs/142`, `docs/143`). O
-número 203 citado no plano original estava desatualizado. Execução e decisões recentes:
-`docs/143`; evidências anteriores em `docs/132`–`docs/142`.
+Passo 14, 330→334 no Passo 15, 334→337 no Passo 16, 337→342 no Passo 17 e 342→342 no
+Passo 18; ver `docs/134 §6`, `docs/137`, `docs/138`, `docs/139`, `docs/140`, `docs/141`,
+`docs/142`, `docs/143`, `docs/144`). O número 203 citado no plano original estava
+desatualizado. Execução e decisões recentes: `docs/144`; evidências anteriores em
+`docs/132`–`docs/143`.
 
-## Status de execução (após Passo 17)
+## Status de execução (após Passo 18)
 
 | Item | Status | Evidência / observação |
 |---|---|---|
@@ -21,7 +22,7 @@ número 203 citado no plano original estava desatualizado. Execução e decisõe
 | R-03 | **fechado** | `validation/ceos.py` separa CEOS×projeto; `mrv-check` G3 autodetecta observed/agbd e G4 canônico; tabela critério→origem em docs/134 §2.2 |
 | R-04 | **fechado (novo insumo v3)** | metadados reais, harmonização canônica, plausibilidade, hashes; D-T6 executado (`ready_r04_v2`) e D-T13 corrigiu `feature_store` preservando `mapbiomas_class`, gerando `ready_r04_v3.csv` (mesmas 599 linhas; manifesto `b4ad7a34…`), 30 CSVs históricos congelados — docs/138 §2, docs/139 §1 |
 | R-05 | **parcial (avança com Produto C v2)** | Produto C com domínio/suporte/sem_calculo/CRS/interseção real/decomposição; `by_fitofisionomia` real entregue no v2 de Paragominas (R-24 reaberto); incerteza agregada completa e validação independente seguem dependentes de R-13/R-06 — docs/134 §1.1, docs/137, docs/141 §2 |
-| R-06 | **parcial (2 fontes pós-2017 ingeridas sem coords; G2 segue draft)** | G2 draft (PLOS/CEDA/FN; `g2_draft_coverage_v1.json`: primary 81=54 full/27 conditional por área; lacuna D-T25 0/30 em Amazônia e 0/30 no Cerrado); **I20 AFEX** adquirido/ingerido (`tree_reproducible=true`, 32 parcelas 0,25 ha, sem coords/altura; `afex_2021_ingest_v1.json`, AGB p50 564,26 Mg/ha; ceos 32 conditional) e **I22 Beltrán-Alemán** bloqueio reaberto (sem coords, 3 parcelas, PSM-03 0,192 ha, altura 341/676) — ambos não elegíveis D-T25; `g2_pass17_report_v1.json` mantém G2 `draft` (`g2_closed=false`), blocos formais com dono/prazo (PSM coords ForestPlots/autores 2027-01-31) — docs/142 §1–§2, docs/143 §1–§2 |
+| R-06 | **parcial (2 fontes pós-2017 ingeridas sem coords; G2 segue draft)** | G2 draft (PLOS/CEDA/FN; `g2_draft_coverage_v1.json`: primary 81=54 full/27 conditional por área; lacuna D-T25 0/30 em Amazônia e 0/30 no Cerrado); **I20 AFEX** adquirido/ingerido (`tree_reproducible=true`, 32 parcelas 0,25 ha, sem coords/altura; `afex_2021_ingest_v1.json`, AGB p50 564,26 Mg/ha; ceos 32 conditional) e **I22 Beltrán-Alemán** bloqueio reaberto (sem coords, 3 parcelas, PSM-03 0,192 ha, altura 341/676) — ambos não elegíveis D-T25; `g2_pass18_report_v1.json` (`16f2522f…`) audita acesso público 2026-12-17 (sem coords/fonte nova; I19/I23/I21 registro/login; I16 só PDF; I17 não baixado; I18 pre-2017/0,10 ha não elegível) e mantém G2 `draft` (`g2_closed=false`), blocos formais com dono/prazo (PSM/AFEX coords 2027-01-31), D-T25 exige `criterion_temporal` avaliado — docs/142 §1–§2, docs/143 §1–§2, docs/144 §1–§2 |
 | R-07 | **fechado (módulo/teste + execução real)** | `leave_one_source_out_folds` + `evaluate_leave_one_source_out` (agora com `return_oof=True`) executado nas 3 fontes congeladas, RF baseline vs média, métricas por fonte/bioma/classe/faixa com n e OOF cobertura 1,0 — docs/138 §1.3, docs/141 §1 |
 | R-08 | **fechado (decisão D-T14: não adotar)** | estudo R-08 em `ready_r04_v3` com folds espaciais/LOSO; D-T14 = **não adotar** transformação/recalibração (baseline RMSE 71,17; nenhum candidato com ganho consistente); validação independente segue como R-06 — docs/139 §2 |
 | R-09 | **parcial (decisão de fechamento registrada: permanece pendente)** | OOF real (599 linhas; cobertura agrupada 0,901; AOA 0,811) em docs/139 §3; G2 draft condicional sem sítios pós-2017 → aceite 85–95% em sítios independentes não pode ser avaliado/fechado; dono ciência/modelagem, revisão 2027-01-31; D-T17 bloqueia IC calibrado em biomassa alta — docs/141 §1.5 |
