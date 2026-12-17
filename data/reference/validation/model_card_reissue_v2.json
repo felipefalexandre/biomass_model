@@ -1,0 +1,273 @@
+{
+  "schema_version": "model_card_v1",
+  "card_id": "model_card_reissue_v2",
+  "artifact_type": "bundle_set",
+  "artifact_version": "reissue_v2",
+  "created_date": "2026-12-17",
+  "base_commit": "9cb8d11",
+  "status": {
+    "experimental": true,
+    "champion": false,
+    "mrv_ready": false,
+    "mrv_status": "not_MRV",
+    "n_models": 11,
+    "statuses": {
+      "challenger": 11
+    },
+    "champions": 0
+  },
+  "domain": {
+    "source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+    "domain_kind": "canonical",
+    "domain_classes": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      12,
+      15,
+      20,
+      21,
+      32,
+      35,
+      39,
+      40,
+      41,
+      46,
+      47,
+      48,
+      49,
+      50,
+      62,
+      77,
+      84
+    ],
+    "supported_classes": [
+      3,
+      4,
+      6,
+      11,
+      12,
+      15,
+      21,
+      39
+    ],
+    "supported_classes_by_model": {
+      "s2_strict_amazon_baseline": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "s2_strict_amazon_maraca": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "s2_strict_cerrado": [
+        3,
+        4,
+        11,
+        12,
+        15,
+        21,
+        39
+      ],
+      "s2_strict_matched_amazon_baseline": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "s2_strict_matched_amazon_maraca": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "s2_landsat_amazon_baseline": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "s2_landsat_amazon_maraca": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "s2_landsat_cerrado": [
+        3,
+        4,
+        11,
+        12,
+        15,
+        21,
+        39
+      ],
+      "landsat_ref_amazon_baseline": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "landsat_ref_amazon_maraca": [
+        3,
+        6,
+        11,
+        12,
+        15
+      ],
+      "landsat_ref_cerrado": [
+        3,
+        4,
+        11,
+        12,
+        15,
+        21,
+        39
+      ]
+    },
+    "support_policy": {
+      "version": "support_min_n_v1",
+      "min_support_n": 3,
+      "rule": "classe suportada se n >= 3; n < 3 ou classe ausente => sem suporte / sem cálculo"
+    }
+  },
+  "target": {
+    "version": "agb_target_v1",
+    "definition": "total_v1",
+    "woody_fallback_excluded": true,
+    "unit": "Mg/ha",
+    "column": "agb_total_mg_ha",
+    "targets_in_registry": [
+      "agb_total_mg_ha"
+    ]
+  },
+  "hashes": {
+    "registry": "99d8ce3c4315a78dc4f9efd26c302b98846209c0d71b6349287637c8e1b7231d",
+    "reissue_v2_report": "255f76215ed9d6e02cb318ac2d20f5d0009d1109414c2ae7218276c6e8d5e60c",
+    "reissue_v1_report": "bb1f8b47f66e694a57cab5b08595211d24be551fd4c4385545cbea9dfd9ff771",
+    "ready_r04_v3": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+    "ready_r04_v3_manifest": "b4ad7a34ea08187a6268e9f9a202b8828ea8aca90c981aaeb0cd06d56ec14154",
+    "bundle_s2_strict_amazon_baseline": "6e1d974d2c0f164b58e8eee7c66b5188cb0e7dd3c9f049055d961f52b76f44cc",
+    "contract_file_s2_strict_amazon_baseline": "be9b17d23b5cf3e41a20cc57c715ed2f709940161f3eccd515b05ca2f6eef75e",
+    "contract_s2_strict_amazon_baseline": "ee92704d4f61c4b4082035d2ef13488023bf0e42e848c63ff54609dcb1c37ad0",
+    "bundle_s2_strict_amazon_maraca": "cf2ee3409df57f25827e0bfb5d64588f660b1cffb09a0121bbe2048409a96e2f",
+    "contract_file_s2_strict_amazon_maraca": "62814504690cf3533dffe18e44a175b5c228e9bb06f0875380088050d7be0665",
+    "contract_s2_strict_amazon_maraca": "d8de5d52e7f32263ac233fb5b98ea2a2cb723962bb3bf9b6326cb67210627ef5",
+    "bundle_s2_strict_cerrado": "056d5a33bc24bc3c46ed3977c9faaf0919db980a1a68c6ead73fe159ab708294",
+    "contract_file_s2_strict_cerrado": "0c47bbdecf83384a94d317b8735736644d65e7cd34ca3b0b87904d7a669183ee",
+    "contract_s2_strict_cerrado": "2366729123c0d137b9df5569549b0e436987d65c226c2026bc24ef85e7f37b14",
+    "bundle_s2_strict_matched_amazon_baseline": "0b3bdb15f837d910a455ab76096e83f0823a1556dbcd53a065d79635af9e5761",
+    "contract_file_s2_strict_matched_amazon_baseline": "ffa1c6b5ba7a9b064ac6b86897e29d3743862eeae4855a35496eb279563d3109",
+    "contract_s2_strict_matched_amazon_baseline": "388671a1c7841ed95c548200b8ca7cc32d4c0af5b33a8a030579b58eca2cdb37",
+    "bundle_s2_strict_matched_amazon_maraca": "9e90ad8f32ae1da5151f59954d4c1bcbfc8d8b66845d3b4bbc3bcd3f37c9342c",
+    "contract_file_s2_strict_matched_amazon_maraca": "89d8a89f62699337882ca01f4e42fdd3c32b8b90631b0f5aec0ce3a5b77d5809",
+    "contract_s2_strict_matched_amazon_maraca": "614fa7f2fda41b96824e62455344d4dec4324ddcce11c40d10e67a9c548537fe",
+    "bundle_s2_landsat_amazon_baseline": "1666c3aaea6dfd59d5d6fc1a2efbcf1445d718e184460cff5fbcbbd27772dc83",
+    "contract_file_s2_landsat_amazon_baseline": "b5e03ade6b31a36de95c2d1eea37db5565e8f7daa531ae98a85f3e75adfd7d39",
+    "contract_s2_landsat_amazon_baseline": "d0606f451a5156e50163901afe4f5e84f5846f0d2efef1ab38a9cab565f97db5",
+    "bundle_s2_landsat_amazon_maraca": "e7e193466a5864316be8c02f5028f24c01620ab70ce9bbdb087d92ac9dc608fc",
+    "contract_file_s2_landsat_amazon_maraca": "f5fe7f5e7a24e0b50950263985a8bbe68faff2eaf4e7453ba664eb0e69a58235",
+    "contract_s2_landsat_amazon_maraca": "4a153cb7ca5bb3ef2002007a9b26f222100c95859223105dc5e4f44229795328",
+    "bundle_s2_landsat_cerrado": "4e881a31fee32b7a8c1189ee255f9ac4cd68685f5ede8a55c5055925d3cdd601",
+    "contract_file_s2_landsat_cerrado": "6b18df003f54b10f13f68a53216b06d89f04a5978017a3e3c96f3b3024eafc00",
+    "contract_s2_landsat_cerrado": "5af0fad6f73d94f101f06384d432565786d875d8a7dadbbd62a9b5289be13f33",
+    "bundle_landsat_ref_amazon_baseline": "6fa9d4fe65b38d988f14e408949e10fb434004e229182ec14618d7e54a67cf8c",
+    "contract_file_landsat_ref_amazon_baseline": "ee32356158900c0ed40c88bc54ba556ab638f2bc384fcb3f9e87a37f8ee1cc9b",
+    "contract_landsat_ref_amazon_baseline": "aa7839ee60977e84a1e209d14e62f4b352293c6ae1d5c8df1353b0a484092b8d",
+    "bundle_landsat_ref_amazon_maraca": "d9be76454d8d38443387e624582319e45b339912081756d8776a3b948d141c2a",
+    "contract_file_landsat_ref_amazon_maraca": "355895a7df6346eba5c399cad87a707b9e7f5737b8eef4ac28a2ae006199a906",
+    "contract_landsat_ref_amazon_maraca": "fdc9128e9563d09063ce385a2c140a585fd232ee7b89ca94fc963fb3b0dfcb1e",
+    "bundle_landsat_ref_cerrado": "be73116bef11ce295506c41e347149c7381e8e9db124473b14e1c6a27a8f745f",
+    "contract_file_landsat_ref_cerrado": "1fd1a8f7338ab1437198fa022230c3b311127b9677550959e2bd6d4fdce98caa",
+    "contract_landsat_ref_cerrado": "aaa505822d4001dffea5e296d1a92a4d5d76e543efc6cba423b94a6defd98197"
+  },
+  "gates_assessment": {
+    "G0": "partial_experimental_model_card_only_not_complete_for_MRV",
+    "G2": "open_g2_draft_no_final_validation_D-T25",
+    "G3": "blocked_D-T17_high_biomass_IC_not_calibrated",
+    "G4": "partial_IBGE_raster_stratification_named_substitute_fallback",
+    "G6": "partial_QA_warn",
+    "G7": "experimental_changelog_present"
+  },
+  "limitations": [
+    {
+      "ticket": "F1",
+      "description": "cat_fitofisionomia_group_* treino IBGE x mapa MapBiomas divergente (ecotone/forest/savanna/unknown); by_fitofisionomia usa camada IBGE raster; nao e preditor (R-12/D-T26)"
+    },
+    {
+      "ticket": "F2",
+      "description": "6 bundles Landsat sem ls_* no caminho de mapa (historico); R-20 implementou extrator com paridade, mas bundles nao foram retreinados/promovidos"
+    },
+    {
+      "ticket": "F3",
+      "description": "history_start legado 2004 quebrava paridade; R-21 alinhou default a 2007 e registra janela no contrato (historico)"
+    },
+    {
+      "ticket": "F4",
+      "description": "by_class omitia n<3 no historico; R-22 passou a reportar todas as classes com n explicito/status"
+    },
+    {
+      "ticket": "D-T8",
+      "description": "alvo lenhoso historico em ready.csv/features_ready.csv nao e usado em treino novo; bundles canonicos/Produto C usam agb_target_v1 total"
+    },
+    {
+      "ticket": "D-T17",
+      "description": "cobertura IC90 0,333 em Maraca/biomassa alta (n=9) bloqueia G3; nenhum IC de produto deve ser apresentado como calibrado em biomassa alta ate correcao validada em sitios independentes"
+    },
+    {
+      "ticket": "D-T25",
+      "description": "G2 draft (g2_closed=false): 0/30 parcelas independentes pos-2017 elegiveis em Amazonia e Cerrado; condicionais pre-2017 54/27 nao contam; I22/I20 sem coordenadas; G2 final exige criterion_temporal avaliado (map_year!=None)"
+    },
+    {
+      "ticket": "R-24/D-T24",
+      "description": "IBGE 1:250.000 v2026 e mapa estatico generalizado por mapa-template; nao tem atribuicao anual; v1 usa substituto nomeado mapbiomas_groups_temporary_v1 (NAO e IBGE) e v2 usa raster IBGE real (fitofisionomia_source=ibge_raster, by_fitofisionomia_status=ok)"
+    },
+    {
+      "ticket": "R-12/D-T26",
+      "description": "fitofisionomia como preditor avaliada e mantida bloqueada (fitofisionomia_paired_v1.json: width_worse); cat_fitofisionomia_* bloqueado para retreino ate F1 ser resolvido"
+    },
+    {
+      "ticket": "D-T26",
+      "description": "fitofisionomia IBGE permanece camada de estratificacao/avaliacao/reporte, nao preditor; nenhum preditor novo liberado"
+    },
+    {
+      "ticket": "R-13",
+      "description": "validacao de campo/estoque do Produto C em sitios independentes pendente (0 sitios no poligono vs >=30 do projeto; D-T30)"
+    },
+    {
+      "ticket": "R-09",
+      "description": "aceite 85-95% de cobertura IC90 em sitios independentes pendente; OOF interno ~0,90 nao e aceite independente (D-T30/D-T27)"
+    },
+    {
+      "ticket": "D-T7",
+      "description": "retreino adiado; nenhum aceite d_t7_acceptance_v1 assinado; nenhum champion/promocao (registry 11 challengers)"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-15",
+      "commit": "eb6cfc8",
+      "change": "reissue_v2 contracts/support_min_n_v1: 11 challengers reemitidos com dominio canonico e supported_classes (sem retreino/promocao)"
+    },
+    {
+      "date": "2026-12-17",
+      "commit": "9cb8d11",
+      "change": "model_card_v1 do conjunto canonico reissue_v2 gerado/validado (docs/145); 11 challengers, 0 champion; sem retreino/promocao"
+    }
+  ]
+}

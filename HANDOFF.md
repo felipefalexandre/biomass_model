@@ -1411,3 +1411,57 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   de fertilização; registro ForestPlots/ForestGEO/GEO-TREES; obter base plot-level Zimbres e
   dados Costa/Sano para fechar as 30 vagas por bioma (D-T25).
 
+## Passo 19 concluído — ponto de retomada (2026-12-17)
+
+- **Decisões antes do código (`docs/135 §13`):** D-T32 (model card `model_card_v1`),
+  D-T33 (G2 acceptance runner `g2_acceptance_runner_v1` dry-run), D-T34 (protocolo
+  R-13/R-09), D-T35 (ledger/templates R-06) e D-T7-passo19 (retreino adiado). Verificação
+  `docs/135 §10–§13`: D-T24–D-T34 e D-T7-passo16/17/18/19 únicos (1 linha cada); notas de
+  resultado D-T26/D-T24 presentes.
+- **G0/G7 — model card experimental (`model_card_v1`):** `src/biomass_model/model_card.py`
+  validador fail-closed + `tools/build_model_card.py`; 3 cards versionados válidos
+  (`valid=true`, `experimental=true`, `champion=false`, `mrv_ready=false`,
+  `mrv_status=not_MRV`, 13 limitações F1–F4/D-T17/D-T25/R-24-D-T24/R-12-D-T26/D-T26/D-T8/
+  R-13/R-09/D-T7, 2 changelog): `model_card_produto_c_paragominas_2018_v1.json`
+  (`84a477ba…`, 8 hashes), `model_card_produto_c_paragominas_2018_v2.json`
+  (`05f6dfe7…`, 11 hashes), `model_card_reissue_v2.json` (`d74ce9b7…`, 38 hashes,
+  11 challengers/0 champion). G0 = lacuna de card fechada para status experimental
+  (`partial_experimental_model_card_only_not_complete_for_MRV`), sem afirmar G0 completo
+  para MRV nem tocar G2; testes `tests/test_model_card.py` (1 positivo + 15 negativos).
+- **R-06 — G2 acceptance runner (dry-run):** `src/biomass_model/validation/g2_acceptance.py`
+  + `tools/run_g2_acceptance.py`; `g2_acceptance_current_v1.json` (`c07a49e1…`) executado
+  read-only no conjunto atual (104 frozen + 3 I22 + 32 AFEX; LOSO `g2_loso_v1.json`):
+  **`status=blocked`**, `g2_closed=false`, `n_eligible=0`, falhas
+  `temporal_not_evaluated`, `stratum_Amazônia_count_0_lt_30`, `stratum_Cerrado_count_0_lt_30`;
+  Amazônia n_total=89/0 elegível, Cerrado n_total=50/0 elegível; `loso_ok=true`,
+  `holdout_i08_excluded=true`; runner só retorna closed com `real_data_confirmed=true`
+  (testes: fixture bloqueada + sintética 30+30 que fecha só com confirmação; holdout I08/
+  used_in_fit nunca fecham). Nenhum G2 final gerado.
+- **R-06 — ledger operacional e templates:** `r06_block_ledger_v1.json` (`8bd79eb9…`,
+  10 fontes com falta/licença/dono/prazo/checklist CEOS pré-preenchido/template/próximo
+  comando) + `tools/build_r06_ledger.py`; prazos 2027-01-31 (I22/I20/I19/I23) e
+  2027-02-10 (I10/I07/I16/I17/I18/I21); busca só read-only, sem simular acesso; qualquer
+  resposta entra por `ceos_source_checklist_v1` + SHA-256 + ingestão canônica
+  (`tree_source_v1`/`tree_reproducible=true` se tree-level) + LOSO real + runner.
+- **R-13/R-09 — protocolo pré-definido:** `r13_r09_acceptance_protocol_v1.json`
+  (`dbbf022a…`, `status=blocked_without_real_data`; D-T34): R-09 cobertura IC90 85–95%
+  por bioma/estrato com n/largura sob `cv_plus`/`grouped_conformal`, respeitando D-T17;
+  R-13 estoque/IC do Produto C em sítios independentes com Σ densidade×área conferindo e
+  componentes D-T10 declarados; sem dados reais nenhum número de aceitação produzido.
+- **R-24/R-12:** D-T31/D-T24 mantidas (sem novo mapa; IBGE 1:250k oficial per-map para
+  estratificação/reporte, não preditor); v1/v2 (`4ae02ab3…`, `fbfc05f7…`), Produto C v2
+  (`2afde345…`) e substituto `mapbiomas_groups_temporary_v1` preservados; R-12/D-T26
+  avaliado_mantido_bloqueado (`c613670c…`).
+- **D-T7:** matriz atualizada em `docs/145 §5`; retreino adiado; nenhum aceite
+  `d_t7_acceptance_v1` assinado; promoção impossível sem G2 final (gate R-02 recusa os 11);
+  registry `99d8ce3c…` (11 challengers, 0 champion); candidatas R-17 não registradas;
+  backlog R-10/R-18/R-19 mantido.
+- **Verificação:** suíte **361 passed** (`junit_p19_final.xml`,
+  `sha256=3d5b5cee…`); +19 testes (test_model_card 16 + test_g2_acceptance 3);
+  6 evidências novas versionadas em `data/reference/validation/` com hashes em `docs/145`;
+  `data/` rastreado limpo. **Próximo:** concluir pedidos de coords PSM-01/02/03 e AFEX
+  B1P1..B4P8 (+ decisão de fertilização) e registro ForestPlots/ForestGEO/GEO-TREES/
+  Zimbres/Costa; com dados reais rodar ingestion + LOSO + `python tools/run_g2_acceptance.py`
+  (com `real_data_confirmed` só quando houver dados reais) e, então, reavaliar R-13/R-09
+  pelo protocolo D-T34.
+

@@ -1,0 +1,164 @@
+{
+  "schema_version": "model_card_v1",
+  "card_id": "model_card_produto_c_paragominas_2018_v1",
+  "artifact_type": "product_c",
+  "artifact_version": "produto_c_paragominas_2018_v1",
+  "created_date": "2026-12-17",
+  "base_commit": "9cb8d11",
+  "status": {
+    "experimental": true,
+    "champion": false,
+    "mrv_ready": false,
+    "mrv_status": "not_MRV",
+    "model_status": "experimental_sem_champion"
+  },
+  "domain": {
+    "source": "biomass_model.vegetation_mask.VEGETATION_CLASSES (dominio canonico R-01/ADR-0038)",
+    "domain_kind": "canonical",
+    "domain_classes": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      11,
+      12,
+      15,
+      20,
+      21,
+      32,
+      35,
+      39,
+      40,
+      41,
+      46,
+      47,
+      48,
+      49,
+      50,
+      62,
+      77,
+      84
+    ],
+    "supported_classes": [
+      3,
+      6,
+      11,
+      12,
+      15
+    ],
+    "support_policy": {
+      "version": "support_min_n_v1",
+      "min_support_n": 3,
+      "source": "data/reference/model_registry/reissue_v2.json"
+    }
+  },
+  "target": {
+    "version": "agb_target_v1",
+    "definition": "total_v1",
+    "woody_fallback_excluded": true,
+    "unit": "Mg/ha",
+    "column": "agb_total_mg_ha"
+  },
+  "grid": {
+    "resolution_m": 30.0,
+    "crs": "EPSG:32722",
+    "year": 2018,
+    "source": "data/processed/validation_base/par2018_agb_5km_30m_degrad.tif"
+  },
+  "hashes": {
+    "map": "4c03cebd5a96a5a0a7e297766cf88670c265810ecef1edd5ea8ff7e89df86e15",
+    "polygon": "596f462778120a7d7af1f1505d3d4d56f760d0c3c19080cce11e12200e43ee37",
+    "contract": "be9b17d23b5cf3e41a20cc57c715ed2f709940161f3eccd515b05ca2f6eef75e",
+    "contract_digest": "ee92704d4f61c4b4082035d2ef13488023bf0e42e848c63ff54609dcb1c37ad0",
+    "bundle": "6e1d974d2c0f164b58e8eee7c66b5188cb0e7dd3c9f049055d961f52b76f44cc",
+    "product_report": "66bb9d0d73a5575963ec89efe92df0bff347976a25f95c9756650f55901ba8c2",
+    "registry": "99d8ce3c4315a78dc4f9efd26c302b98846209c0d71b6349287637c8e1b7231d",
+    "reissue_v2_report": "255f76215ed9d6e02cb318ac2d20f5d0009d1109414c2ae7218276c6e8d5e60c"
+  },
+  "product_features": {
+    "fitofisionomia_source": null,
+    "by_fitofisionomia_status": "not_provided",
+    "fitofisionomia_substitute": "mapbiomas_groups_temporary",
+    "fitofisionomia_substitute_version": "mapbiomas_groups_temporary_v1",
+    "experimental": true,
+    "champion": false,
+    "year": 2018,
+    "raster_crs": "EPSG:32722"
+  },
+  "gates_assessment": {
+    "G0": "partial_experimental_model_card_only_not_complete_for_MRV",
+    "G2": "open_g2_draft_no_final_validation_D-T25",
+    "G3": "blocked_D-T17_high_biomass_IC_not_calibrated",
+    "G4": "partial_IBGE_raster_stratification_named_substitute_fallback",
+    "G6": "partial_QA_warn",
+    "G7": "experimental_changelog_present"
+  },
+  "limitations": [
+    {
+      "ticket": "F1",
+      "description": "cat_fitofisionomia_group_* treino IBGE x mapa MapBiomas divergente (ecotone/forest/savanna/unknown); by_fitofisionomia usa camada IBGE raster; nao e preditor (R-12/D-T26)"
+    },
+    {
+      "ticket": "F2",
+      "description": "6 bundles Landsat sem ls_* no caminho de mapa (historico); R-20 implementou extrator com paridade, mas bundles nao foram retreinados/promovidos"
+    },
+    {
+      "ticket": "F3",
+      "description": "history_start legado 2004 quebrava paridade; R-21 alinhou default a 2007 e registra janela no contrato (historico)"
+    },
+    {
+      "ticket": "F4",
+      "description": "by_class omitia n<3 no historico; R-22 passou a reportar todas as classes com n explicito/status"
+    },
+    {
+      "ticket": "D-T8",
+      "description": "alvo lenhoso historico em ready.csv/features_ready.csv nao e usado em treino novo; bundles canonicos/Produto C usam agb_target_v1 total"
+    },
+    {
+      "ticket": "D-T17",
+      "description": "cobertura IC90 0,333 em Maraca/biomassa alta (n=9) bloqueia G3; nenhum IC de produto deve ser apresentado como calibrado em biomassa alta ate correcao validada em sitios independentes"
+    },
+    {
+      "ticket": "D-T25",
+      "description": "G2 draft (g2_closed=false): 0/30 parcelas independentes pos-2017 elegiveis em Amazonia e Cerrado; condicionais pre-2017 54/27 nao contam; I22/I20 sem coordenadas; G2 final exige criterion_temporal avaliado (map_year!=None)"
+    },
+    {
+      "ticket": "R-24/D-T24",
+      "description": "IBGE 1:250.000 v2026 e mapa estatico generalizado por mapa-template; nao tem atribuicao anual; v1 usa substituto nomeado mapbiomas_groups_temporary_v1 (NAO e IBGE) e v2 usa raster IBGE real (fitofisionomia_source=ibge_raster, by_fitofisionomia_status=ok)"
+    },
+    {
+      "ticket": "R-12/D-T26",
+      "description": "fitofisionomia como preditor avaliada e mantida bloqueada (fitofisionomia_paired_v1.json: width_worse); cat_fitofisionomia_* bloqueado para retreino ate F1 ser resolvido"
+    },
+    {
+      "ticket": "D-T26",
+      "description": "fitofisionomia IBGE permanece camada de estratificacao/avaliacao/reporte, nao preditor; nenhum preditor novo liberado"
+    },
+    {
+      "ticket": "R-13",
+      "description": "validacao de campo/estoque do Produto C em sitios independentes pendente (0 sitios no poligono vs >=30 do projeto; D-T30)"
+    },
+    {
+      "ticket": "R-09",
+      "description": "aceite 85-95% de cobertura IC90 em sitios independentes pendente; OOF interno ~0,90 nao e aceite independente (D-T30/D-T27)"
+    },
+    {
+      "ticket": "D-T7",
+      "description": "retreino adiado; nenhum aceite d_t7_acceptance_v1 assinado; nenhum champion/promocao (registry 11 challengers)"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-15",
+      "commit": "42b3666",
+      "change": "Produto C experimental Paragominas 2018 v1 (substituto nomeado mapbiomas_groups_temporary_v1; experimental sem champion)"
+    },
+    {
+      "date": "2026-12-17",
+      "commit": "9cb8d11",
+      "change": "model_card_v1 gerado/validado (docs/145); artefato historico nao alterado; sem retreino/promocao"
+    }
+  ]
+}

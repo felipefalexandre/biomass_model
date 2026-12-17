@@ -1,0 +1,58 @@
+{
+  "schema_version": "r13_r09_acceptance_protocol_v1",
+  "date": "2026-12-17",
+  "decision_docs": "docs/135 §13 D-T34",
+  "status": "blocked_without_real_data",
+  "r09": {
+    "criterion": "cobertura IC90 empirica 85-95% em sitios independentes pos-2017, reportada por bioma/estrato com n explicito e largura media do IC, sob cv_plus/grouped_conformal",
+    "methods": [
+      "cv_plus",
+      "grouped_conformal"
+    ],
+    "coverage_nominal": 0.9,
+    "coverage_acceptance_interval": [
+      0.85,
+      0.95
+    ],
+    "by_stratum_required": [
+      "Amazônia",
+      "Cerrado"
+    ],
+    "n_min_independent_plots_project": 30,
+    "respect_constraints": [
+      "D-T17: nenhum IC de produto apresentado como calibrado em biomassa alta ate correcao validada em sitios independentes",
+      "D-T30/D-T27: R-09 parcial/pendente; revisao 2027-01-31",
+      "sem sitios do holdout I08; sem condicionais pre-2017"
+    ],
+    "outputs_required": [
+      "n por bioma/estrato",
+      "largura media IC90",
+      "cobertura empirica IC90",
+      "metodo cv_plus/grouped_conformal",
+      "hashes dos inputs e relatorio"
+    ]
+  },
+  "r13": {
+    "criterion": "validacao de estoque/IC do Produto C em sitios independentes dentro/ao redor do poligono",
+    "checks": [
+      "stock_sum_check.matches=true (soma densidade*area = total)",
+      "uncertainty D-T10 com components used/excluded declarados (ausente=not_available, nunca zero)",
+      "fitofisionomia_source e by_fitofisionomia_status reportados",
+      "AOA declarada",
+      "n >= 30 parcelas independentes do projeto; sem holdout I08"
+    ],
+    "respect_constraints": [
+      "D-T17 ativo (sem IC calibrado em biomassa alta)",
+      "D-T30/D-T27: R-13 parcial/pendente; revisao 2027-01-31",
+      "sitios independentes pos-2017, nunca usados no ajuste"
+    ],
+    "outputs_required": [
+      "n por estrato/fonte/fold",
+      "estoque Mg e IC90",
+      "soma densidade*area conferida",
+      "componentes D-T10",
+      "hashes dos inputs e relatorio"
+    ]
+  },
+  "execution_rule": "sem dados reais elegiveis (D-T25/G2 final), status permanece 'blocked_without_real_data' e nenhum numero de aceitacao e produzido; qualquer execucao futura exige registro em docs/135 antes do codigo"
+}

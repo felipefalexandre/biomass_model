@@ -1,0 +1,123 @@
+{
+  "schema_version": "g2_acceptance_runner_v1",
+  "status": "blocked",
+  "g2_closed": false,
+  "promotion_eligible": false,
+  "registry_changed": false,
+  "champion": false,
+  "n_observations": 139,
+  "n_eligible": 0,
+  "required_per_stratum": 30,
+  "min_year": 2018,
+  "min_area_ha": 0.25,
+  "max_coord_accuracy_m": 30.0,
+  "min_coord_decimals": 4,
+  "by_stratum": {
+    "Amazônia": {
+      "n_total": 89,
+      "n_eligible": 0,
+      "n_missing": 30,
+      "required": 30
+    },
+    "Cerrado": {
+      "n_total": 50,
+      "n_eligible": 0,
+      "n_missing": 30,
+      "required": 30
+    }
+  },
+  "eligible_counts": {
+    "Amazônia": 0,
+    "Cerrado": 0
+  },
+  "failures": [
+    "temporal_not_evaluated",
+    "stratum_Amazônia_count_0_lt_30",
+    "stratum_Cerrado_count_0_lt_30"
+  ],
+  "failures_by_source": {
+    "AFEX_2021": {
+      "n_total": 32,
+      "n_eligible": 0,
+      "reasons": {
+        "coords_missing_or_coarse": 32,
+        "ceos_criterion_coords": 32
+      }
+    },
+    "BELTRAN_ALEMAN_2021": {
+      "n_total": 3,
+      "n_eligible": 0,
+      "reasons": {
+        "coords_missing_or_coarse": 3,
+        "ceos_criterion_coords": 3,
+        "area_lt_min": 1,
+        "ceos_criterion_area": 1
+      }
+    },
+    "CEDA_MANAUS": {
+      "n_total": 23,
+      "n_eligible": 0,
+      "reasons": {
+        "period_pre_min_year": 23,
+        "height_wd_missing": 23,
+        "temporal_not_evaluated": 23
+      }
+    },
+    "ORNL_MODERN_FN2015": {
+      "n_total": 31,
+      "n_eligible": 0,
+      "reasons": {
+        "period_pre_min_year": 31,
+        "height_wd_missing": 31,
+        "temporal_not_evaluated": 31
+      }
+    },
+    "PLOS2018": {
+      "n_total": 50,
+      "n_eligible": 0,
+      "reasons": {
+        "period_pre_min_year": 50,
+        "area_lt_min": 50,
+        "height_wd_missing": 50,
+        "temporal_not_evaluated": 50,
+        "ceos_criterion_area": 50
+      }
+    }
+  },
+  "checks": {
+    "temporal_evaluated": false,
+    "holdout_i08_excluded": true,
+    "loso_ok": true,
+    "real_data_confirmed": false,
+    "criteria_met": false
+  },
+  "note": "D-T33: runner valida D-T25; closed exige real_data_confirmed=true e todos os criterios; nunca fecha sem dados reais; nao promove modelo",
+  "inputs": {
+    "data/reference/validation/frozen_pre2017_features.csv": {
+      "sha256": "b7d6d7da33818592cac41591f0633d30d8be9735c234c05875db297ca3c9a1db"
+    },
+    "data/reference/validation/beltran_aleman_2021_observations_v1.csv": {
+      "sha256": "c90751e2ea499c829d23d46aaf092d25bde67b39dfc8ce1f52025e15f410476e"
+    },
+    "data/reference/validation/afex_2021_observations_v1.csv": {
+      "sha256": "f67ba9003f113f514621efb259041600719fdbbd92eb531b44db5e280f941e85"
+    },
+    "data/reference/validation/g2_loso_v1.json": {
+      "sha256": "5e4d68ff16c4e3044853ea17be38ab76c975251db32efe14e82e0f542da58719"
+    }
+  },
+  "current_set_summary": {
+    "by_source_counts": {
+      "PLOS2018": 50,
+      "AFEX_2021": 32,
+      "ORNL_MODERN_FN2015": 31,
+      "CEDA_MANAUS": 23,
+      "BELTRAN_ALEMAN_2021": 3
+    },
+    "frozen_temporal_checked": false,
+    "frozen_map_year": null,
+    "i22_map_year": 2018,
+    "afex_map_year": 2019,
+    "note": "execucao dry-run do conjunto atual (real_data_confirmed=false); 0/30 elegiveis pos-2017 em Amazonia e Cerrado; temporal nao avaliado na linha congelada (map_year=None)"
+  }
+}
