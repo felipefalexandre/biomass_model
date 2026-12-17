@@ -1327,3 +1327,51 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   fontes pós-2017 com coords (ForestPlots/ForestGEO/GEO-TREES etc.) para D-T25; depois
   reavaliar R-13/R-09/D-T7.
 
+## Passo 17 concluído — ponto de retomada (2026-12-17)
+
+- **Decisões antes do código:** `docs/135 §11` D-T28 (teste pareado R-12 pré-registrado),
+  D-T29 (bloqueio formal reaberto I22/PSM coords), D-T30 (R-13/R-09 parciais), D-T7-passo17;
+  D-T26/D-T24 atualizadas com resultados em §10; verificação pós-merge `aa908c8`: §10 sem
+  duplicidade, D-T24–D-T27 presentes.
+- **Lacuna D-T25 por bioma/estrato (`g2_pass17_report_v1.json`, `41d47446…`):** Amazônia
+  **0/30** pós-2017 elegíveis (faltam 30; referência condicional pré-2017 54 = CEDA 23 + FN 31
+  não conta); Cerrado **0/30** (faltam 30; condicional pré-2017 27 = PLOS 27, 23 excluídas
+  ≤25 km, não conta). Fontes que podem fechar: Amazônia → I19 ForestPlots (principal), I20
+  AFEX até 32 parcelas 0,25 ha (se coords + decisão de fertilização), I22 até 2 parcelas
+  elegíveis (PSM-01/02; PSM-03 0,192 ha falha área); Cerrado → I16 Zimbres (1.373 parcelas
+  campo 1995–2020 + LiDAR, dados não públicos), I17 Costa, I18 Sano (n≈15, insuficiente
+  sozinho), I19 ForestPlots; I10 Maracá nunca (holdout I08 proibido em D-T25).
+- **R-06 — nova fonte pós-2017 I20 AFEX (Cunha 2021):** NERC EIDC OGL v3, DOI
+  10.5285/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3, zip `7f9c9a65…`, `tree_census.csv`
+  `2284c51f…`; 32 parcelas 0,25 ha (4 blocos × 8 tratamentos), 4.915 registros (4.809
+  válidos), censo 3 2019; `tree_reproducible=true` (Chave 2005 moist DAP apenas; sem altura
+  total; mortos/perdidos excluídos); AGB p50 564,26 Mg/ha (faixa 342–804; ressalva vs
+  322±54 do PDF de suporte); **sem coordenadas** e experimento de fertilização → não
+  elegível D-T25; ceos-check 32 conditional (coords). Artefatos:
+  `afex_2021_{source_checklist_v1.json (28a87f9d…),observations_v1.csv (f67ba900…),
+  ingest_v1.json (643f6929…)}`. I22/PSM-01/02/03 segue bloqueio formal reaberto (sem coords,
+  3 parcelas, PSM-03 0,192 ha, altura 341/676; pedido via ForestPlots/autores; dono
+  ciência/dados, 2027-01-31); I20 coords/decisão de fertilização também 2027-01-31.
+- **G2/R-13/R-09:** G2 mantido `draft` (`g2_closed=false`, `promotion_eligible=false`);
+  R-13/R-09 parciais (D-T30/D-T27; revisão 2027-01-31); D-T17 ativo.
+- **R-12 — teste pareado (D-T26/D-T28):** `fitofisionomia_paired_v1.json`
+  (`c613670c…`, n=599, spatial 5 folds/LOSO 2, seed 42, RF 60, one-hot fitofisionomia_group
+  só no treino): spatial baseline R² 0,090/RMSE 71,17 vs candidato R² 0,171/RMSE 67,93
+  (ΔR² +0,081, ΔRMSE −3,23; ambos biomas positivos; viés |4,05|→|2,37|; cobertura
+  0,860→0,898) e LOSO −7,594→−7,506/218,66→217,54, mas largura IC90 pior 201,68→204,15
+  (`width_worse`) → **`avaliado_mantido_bloqueado`**, sem retreino/registry/champion;
+  `cat_fitofisionomia_*` segue bloqueado para retreino (F1 não resolvido).
+- **R-24/R-12:** D-T24 mantida (IBGE 1:250k oficial per-map; 2 templates generalizados
+  `r24_ibge_fitofisionomia_v1.json` `4ae02ab3…` e `r24_ibge_par2018_map42_v1.json`
+  `fbfc05f7…`); Produto C v2 `2afde345…` preservado; `mapbiomas_groups_temporary_v1`
+  mantido para mapas sem IBGE.
+- **D-T7:** matriz atualizada em `docs/143 §4`; retreino adiado; nenhum aceite
+  `d_t7_acceptance_v1` assinado; promoção impossível sem G2 final (gate R-02 recusa os 11);
+  registry `99d8ce3c…` (11 challengers, 0 champion); backlog R-10/R-18/R-19 mantido.
+- **Verificação:** suíte **342 passed** (`junit_p17_final.xml`, `sha256=eb6031a8…`); +5
+  testes (test_fitofisionomia_paired 3 + test_afex 2); evidências/hashes em `docs/143`;
+  novos `data/reference/validation/` commitados; `data/` rastreado limpo. **Próximo:**
+  registrar/concluir pedidos de coords PSM-01/02/03 (ForestPlots/autores) e AFEX
+  (B1P1..B4P8) + decisão de fertilização; avançar registro ForestPlots/ForestGEO/GEO-TREES
+  e dados plot-level Zimbres/Costa/Sano para fechar as 30 vagas por bioma (D-T25).
+

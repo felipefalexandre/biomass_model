@@ -4,15 +4,15 @@
 
 **Regra de precedência:** P0 = bloqueio de correção do produto/rastreabilidade ou risco de promoção indevida; P1 = bloqueio científico de G2/G3 e decisões de alvo/estratificação; P2 = robustez, QA e arquitetura; P3 = exploração com validação externa obrigatória. Nenhuma promoção de modelo ocorre antes de P0 + G2 (`docs/44:113-124`; ADR-0033).
 
-**Baseline única de testes (atualizada 2026-12-17):** **337 passed, 0 failed, 0 errors,
-0 skipped** (`junit_p16_final.xml`, `sha256=da94408d…`; 259→278 nos Passos 6–9, 278→284 no
+**Baseline única de testes (atualizada 2026-12-17):** **342 passed, 0 failed, 0 errors,
+0 skipped** (`junit_p17_final.xml`, `sha256=eb6031a8…`; 259→278 nos Passos 6–9, 278→284 no
 Passo 10a, 284→299 no Passo 11, 299→314 no Passo 12, 314→324 no Passo 13, 324→330 no
-Passo 14, 330→334 no Passo 15 e 334→337 no Passo 16; ver `docs/134 §6`, `docs/137`,
-`docs/138`, `docs/139`, `docs/140`, `docs/141`, `docs/142`). O número 203 citado no plano
-original estava desatualizado. Execução e decisões recentes: `docs/142`; evidências
-anteriores em `docs/132`–`docs/141`.
+Passo 14, 330→334 no Passo 15, 334→337 no Passo 16 e 337→342 no Passo 17; ver `docs/134 §6`,
+`docs/137`, `docs/138`, `docs/139`, `docs/140`, `docs/141`, `docs/142`, `docs/143`). O
+número 203 citado no plano original estava desatualizado. Execução e decisões recentes:
+`docs/143`; evidências anteriores em `docs/132`–`docs/142`.
 
-## Status de execução (após Passo 16)
+## Status de execução (após Passo 17)
 
 | Item | Status | Evidência / observação |
 |---|---|---|
@@ -21,14 +21,14 @@ anteriores em `docs/132`–`docs/141`.
 | R-03 | **fechado** | `validation/ceos.py` separa CEOS×projeto; `mrv-check` G3 autodetecta observed/agbd e G4 canônico; tabela critério→origem em docs/134 §2.2 |
 | R-04 | **fechado (novo insumo v3)** | metadados reais, harmonização canônica, plausibilidade, hashes; D-T6 executado (`ready_r04_v2`) e D-T13 corrigiu `feature_store` preservando `mapbiomas_class`, gerando `ready_r04_v3.csv` (mesmas 599 linhas; manifesto `b4ad7a34…`), 30 CSVs históricos congelados — docs/138 §2, docs/139 §1 |
 | R-05 | **parcial (avança com Produto C v2)** | Produto C com domínio/suporte/sem_calculo/CRS/interseção real/decomposição; `by_fitofisionomia` real entregue no v2 de Paragominas (R-24 reaberto); incerteza agregada completa e validação independente seguem dependentes de R-13/R-06 — docs/134 §1.1, docs/137, docs/141 §2 |
-| R-06 | **parcial (1 fonte pós-2017 ingerida; G2 segue draft)** | G2 draft anterior (PLOS/CEDA/FN; `g2_loso_v1.json`, `g2_draft_coverage_v1.json`: primary 81=54 full/27 conditional por área; 0/30 pós-2017 por bioma); **I22 Beltrán-Alemán 2021** adquirido/ingerido (`tree_reproducible=true`, 3 parcelas PSM-01/02/03, 722 indivíduos, AGB 391,35/276,20/166,28 Mg/ha; `beltran_aleman_2021_ingest_v1.json`) mas **sem coordenadas** e só 3 parcelas → não elegível D-T25; blocos formais com dono/prazo; `g2_pass16_report_v1.json` mantém `g2_closed=false` — docs/142 §1–§2 |
+| R-06 | **parcial (2 fontes pós-2017 ingeridas sem coords; G2 segue draft)** | G2 draft (PLOS/CEDA/FN; `g2_draft_coverage_v1.json`: primary 81=54 full/27 conditional por área; lacuna D-T25 0/30 em Amazônia e 0/30 no Cerrado); **I20 AFEX** adquirido/ingerido (`tree_reproducible=true`, 32 parcelas 0,25 ha, sem coords/altura; `afex_2021_ingest_v1.json`, AGB p50 564,26 Mg/ha; ceos 32 conditional) e **I22 Beltrán-Alemán** bloqueio reaberto (sem coords, 3 parcelas, PSM-03 0,192 ha, altura 341/676) — ambos não elegíveis D-T25; `g2_pass17_report_v1.json` mantém G2 `draft` (`g2_closed=false`), blocos formais com dono/prazo (PSM coords ForestPlots/autores 2027-01-31) — docs/142 §1–§2, docs/143 §1–§2 |
 | R-07 | **fechado (módulo/teste + execução real)** | `leave_one_source_out_folds` + `evaluate_leave_one_source_out` (agora com `return_oof=True`) executado nas 3 fontes congeladas, RF baseline vs média, métricas por fonte/bioma/classe/faixa com n e OOF cobertura 1,0 — docs/138 §1.3, docs/141 §1 |
 | R-08 | **fechado (decisão D-T14: não adotar)** | estudo R-08 em `ready_r04_v3` com folds espaciais/LOSO; D-T14 = **não adotar** transformação/recalibração (baseline RMSE 71,17; nenhum candidato com ganho consistente); validação independente segue como R-06 — docs/139 §2 |
 | R-09 | **parcial (decisão de fechamento registrada: permanece pendente)** | OOF real (599 linhas; cobertura agrupada 0,901; AOA 0,811) em docs/139 §3; G2 draft condicional sem sítios pós-2017 → aceite 85–95% em sítios independentes não pode ser avaliado/fechado; dono ciência/modelagem, revisão 2027-01-31; D-T17 bloqueia IC calibrado em biomassa alta — docs/141 §1.5 |
 | R-10 | **adiado** | só com fonte externa + decisão registrada |
 | R-11 | **fechado (política v1)** | `support_min_n_v1` (n≥3), `reissue_v2`, Produto C `unsupported_classes` sem_calculo — docs/137 §2 |
-| R-12 | **parcial (camada IBGE disponível/Produto C v2; preditor bloqueado)** | R-24 reaberto com IBGE 1:250.000 v2026 (`legenda_2`): licença/hash, rasterização alinhada ao mapa (CRS/grade iguais), reconciliação MapBiomas; Produto C v2 com `by_fitofisionomia` real (`fitofisionomia_source=ibge_raster`, status `ok`); D-T24 generalizou `audit_r24_ibge.py` (2º template `par2018_agb_map_42px`, `r24_ibge_par2018_map42_v1.json` `fbfc05f7…`); D-T26 mantém `cat_fitofisionomia_group_*` bloqueado como preditor sem teste pareado — docs/141 §2, docs/142 §3 |
-| R-13 | **parcial (D-T27: permanece pendente)** | Produto C v1/v2 experimentais em mapa real de Paragominas (`produto_c_paragominas_2018_v2_ibge_fitofisionomia.json`, `by_fitofisionomia` real, total 279260 Mg, soma confere, sem champion); componentes D-T10 e QA R-15; 0 sítios independentes no polígono vs ≥30 do projeto; I22 adquirido sem coords/3 parcelas não valida mapa; validação de campo/estoque/IC independente pendente; dono ciência/modelagem, revisão 2027-01-31; D-T17 bloqueia IC calibrado em biomassa alta — docs/140 §2, docs/141 §1.5, docs/142 §2 |
+| R-12 | **parcial (camada IBGE/Produto C v2; preditor avaliado e mantido bloqueado)** | R-24 com IBGE 1:250.000 v2026 (`legenda_2`): licença/hash, raster alinhado ao mapa, reconciliação MapBiomas; Produto C v2 `by_fitofisionomia` real (`ibge_raster`/`ok`); D-T24 generalizou `audit_r24_ibge.py` (2º template `par2018_agb_map_42px` `fbfc05f7…`); teste pareado D-T28/D-T26 (`fitofisionomia_paired_v1.json`, `c613670c…`, n=599): spatial R² 0,090→0,171/RMSE 71,17→67,93/ΔR² +0,081/ΔRMSE −3,23 (ambos biomas), LOSO −7,594→−7,506/218,66→217,54, mas IC90 largura pior +2,47 (`width_worse`) → **avaliado_mantido_bloqueado**, sem retreino/registry/champion; `cat_fitofisionomia_*` segue bloqueado — docs/141 §2, docs/142 §3, docs/143 §3 |
+| R-13 | **parcial (D-T30/D-T27: permanece pendente)** | Produto C v1/v2 experimentais em mapa real de Paragominas (`produto_c_paragominas_2018_v2_ibge_fitofisionomia.json`, `by_fitofisionomia` real, total 279260 Mg, soma confere, sem champion); componentes D-T10 e QA R-15; 0 sítios independentes no polígono vs ≥30 do projeto; I20/I22 sem coords não validam mapa; validação de campo/estoque/IC independente pendente; dono ciência/modelagem, revisão 2027-01-31; D-T17 bloqueia IC calibrado em biomassa alta — docs/140 §2, docs/141 §1.5, docs/142 §2, docs/143 §2 |
 | R-14 | **fechado (P2)** | `feature_catalog.validate_feature_columns` bloqueia `als_*/GEDI/LiDAR/ICESat/lon-lat` e famílias fora do catálogo em treino/inferência/mapa; metrics+registry gravam `data_sha256`, `features_sha256`, `environment`, `seed`, `commit`, `command`, `reproducibility.record_hash`; teste de reprodução em fixture — docs/140 §3 |
 | R-15 | **fechado** | `qa.py` (`qa_predictions`/`qa_raster_map`) integrado ao `mrv-check` e ao fluxo de mapa; toda anomalia com flag/motivo; fixture de anomalias conhecidas e raster desalinhado — docs/139 §4 |
 | R-16 | **fechado (schema+protocolo)** | `inventory/tree_sources.py` (`tree_source_v1`) e `allometry/protocol.py` (catálogo vetado, domínio DAP, H/WD cobertura/rank, sensibilidade planejada) — docs/138 §1.2 |

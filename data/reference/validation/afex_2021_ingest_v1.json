@@ -1,0 +1,474 @@
+{
+  "schema_version": "afex_2021_ingest_v1",
+  "date": "2026-12-17",
+  "ticket": "R-06/I20 (Passo 17)",
+  "source": "AFEX_2021",
+  "source_version": "eidc_c2587e20_census3_2019",
+  "doi": "10.5285/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3",
+  "license": "OGL-UK-3.0 (Open Government Licence v3)",
+  "citation": "Cunha et al. 2021, Tree census and diameter increment in fertilised plots in the Central Amazon, 2017-2020, NERC EIDC, doi:10.5285/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3",
+  "raw_file": {
+    "path": "data/raw/inventarios/afex_2021/afex_tree_census/data/tree_census.csv",
+    "sha256": "2284c51fa46e9b0f243699191040854a1ed670539210d285815e5e388126b700",
+    "zip_sha256": "7f9c9a65168a87ab4f2c3ae63491f87b19a0fcc771ba8fcf7b8036000ed7cea5",
+    "treatments_csv_sha256": "c0a47a1a8ca4bc95bcf004495afb1f88e841d506eb965798ac220f6e69c5bb9a"
+  },
+  "tree_source_v1": {
+    "tree_file_sha256": "2284c51fa46e9b0f243699191040854a1ed670539210d285815e5e388126b700",
+    "equation": {
+      "name": "AGB_Chave_2005_moist (trees, all live individuals DBH>=10cm)",
+      "version": "project_vetted_equations_v1",
+      "executable": true,
+      "source": "allometry/execution.py EQUATIONS; Chave et al. 2005 moist (DAP apenas, equacao vetada do projeto)"
+    },
+    "wood_density": {
+      "source": "data/reference/wood_density.csv (GWDD Zanne et al. 2009; lookup especie>genero>global)",
+      "rank": "global"
+    },
+    "height_imputation": {
+      "method": "sem imputacao: AGB usa Chave 2005 moist (DAP apenas); fontes nao trazem altura total de arvore (MH e altura de medicao/POM)"
+    },
+    "plot_aggregation_rule": "soma da AGB (Mg) de individuos vivos (OBS diferente de death/lost/pendent) com DBH>=10 cm no censo 3 (2019) dividida por 0,25 ha (parcela 50x50 m); individuos sem DBH_3 ou mortos/perdidos excluidos",
+    "schema_version": "tree_source_v1",
+    "tree_reproducible": true
+  },
+  "tree_reproducible": true,
+  "summary": {
+    "n_records": 4915,
+    "n_valid": 4809,
+    "n_invalid": 106,
+    "status_counts": {
+      "ok": 4809,
+      "morto_ou_perdido": 86,
+      "abaixo_dominio": 18,
+      "dap_invalido": 2
+    },
+    "n_plots": 32,
+    "n_plots_expected_afex": 32,
+    "plot_area_ha": 0.25,
+    "plots": [
+      {
+        "plot_id": "B1P1",
+        "n_trees": 158,
+        "agb_total_mg": 119.85257016227392,
+        "dap_mean_cm": 20.518037974683544,
+        "dap_max_cm": 69.8,
+        "n_trees_total": 170,
+        "n_invalid": 12,
+        "area_ha": 0.25,
+        "agb_mg_ha": 479.4102806490957
+      },
+      {
+        "plot_id": "B1P2",
+        "n_trees": 148,
+        "agb_total_mg": 147.09509025304516,
+        "dap_mean_cm": 22.66722972972973,
+        "dap_max_cm": 77.6,
+        "n_trees_total": 151,
+        "n_invalid": 3,
+        "area_ha": 0.25,
+        "agb_mg_ha": 588.3803610121806
+      },
+      {
+        "plot_id": "B1P3",
+        "n_trees": 142,
+        "agb_total_mg": 142.05723960813975,
+        "dap_mean_cm": 21.489084507042254,
+        "dap_max_cm": 108.6,
+        "n_trees_total": 151,
+        "n_invalid": 9,
+        "area_ha": 0.25,
+        "agb_mg_ha": 568.228958432559
+      },
+      {
+        "plot_id": "B1P4",
+        "n_trees": 175,
+        "agb_total_mg": 128.54386188280066,
+        "dap_mean_cm": 20.806,
+        "dap_max_cm": 59.9,
+        "n_trees_total": 183,
+        "n_invalid": 8,
+        "area_ha": 0.25,
+        "agb_mg_ha": 514.1754475312026
+      },
+      {
+        "plot_id": "B1P5",
+        "n_trees": 173,
+        "agb_total_mg": 140.90867846329192,
+        "dap_mean_cm": 21.47919075144509,
+        "dap_max_cm": 79.7,
+        "n_trees_total": 174,
+        "n_invalid": 1,
+        "area_ha": 0.25,
+        "agb_mg_ha": 563.6347138531677
+      },
+      {
+        "plot_id": "B1P6",
+        "n_trees": 142,
+        "agb_total_mg": 127.00905904146114,
+        "dap_mean_cm": 21.09401408450704,
+        "dap_max_cm": 74.5,
+        "n_trees_total": 151,
+        "n_invalid": 9,
+        "area_ha": 0.25,
+        "agb_mg_ha": 508.03623616584457
+      },
+      {
+        "plot_id": "B1P7",
+        "n_trees": 136,
+        "agb_total_mg": 138.41833227230447,
+        "dap_mean_cm": 21.636029411764707,
+        "dap_max_cm": 92.3,
+        "n_trees_total": 139,
+        "n_invalid": 3,
+        "area_ha": 0.25,
+        "agb_mg_ha": 553.6733290892179
+      },
+      {
+        "plot_id": "B1P8",
+        "n_trees": 144,
+        "agb_total_mg": 132.4220297272263,
+        "dap_mean_cm": 20.546527777777776,
+        "dap_max_cm": 90.1,
+        "n_trees_total": 147,
+        "n_invalid": 3,
+        "area_ha": 0.25,
+        "agb_mg_ha": 529.6881189089052
+      },
+      {
+        "plot_id": "B2P1",
+        "n_trees": 159,
+        "agb_total_mg": 162.60852883459987,
+        "dap_mean_cm": 22.329245283018867,
+        "dap_max_cm": 76.9,
+        "n_trees_total": 162,
+        "n_invalid": 3,
+        "area_ha": 0.25,
+        "agb_mg_ha": 650.4341153383995
+      },
+      {
+        "plot_id": "B2P2",
+        "n_trees": 143,
+        "agb_total_mg": 155.75038081764146,
+        "dap_mean_cm": 21.947552447552447,
+        "dap_max_cm": 93.5,
+        "n_trees_total": 143,
+        "n_invalid": 0,
+        "area_ha": 0.25,
+        "agb_mg_ha": 623.0015232705658
+      },
+      {
+        "plot_id": "B2P3",
+        "n_trees": 164,
+        "agb_total_mg": 147.73389757051777,
+        "dap_mean_cm": 22.299390243902437,
+        "dap_max_cm": 72.7,
+        "n_trees_total": 165,
+        "n_invalid": 1,
+        "area_ha": 0.25,
+        "agb_mg_ha": 590.9355902820711
+      },
+      {
+        "plot_id": "B2P4",
+        "n_trees": 140,
+        "agb_total_mg": 201.1142456934266,
+        "dap_mean_cm": 22.512142857142855,
+        "dap_max_cm": 134.0,
+        "n_trees_total": 147,
+        "n_invalid": 7,
+        "area_ha": 0.25,
+        "agb_mg_ha": 804.4569827737064
+      },
+      {
+        "plot_id": "B2P5",
+        "n_trees": 132,
+        "agb_total_mg": 128.28419382033584,
+        "dap_mean_cm": 22.163636363636364,
+        "dap_max_cm": 66.1,
+        "n_trees_total": 132,
+        "n_invalid": 0,
+        "area_ha": 0.25,
+        "agb_mg_ha": 513.1367752813434
+      },
+      {
+        "plot_id": "B2P6",
+        "n_trees": 128,
+        "agb_total_mg": 142.93237619922834,
+        "dap_mean_cm": 21.77,
+        "dap_max_cm": 109.2,
+        "n_trees_total": 131,
+        "n_invalid": 3,
+        "area_ha": 0.25,
+        "agb_mg_ha": 571.7295047969134
+      },
+      {
+        "plot_id": "B2P7",
+        "n_trees": 117,
+        "agb_total_mg": 133.5302365947614,
+        "dap_mean_cm": 22.87350427350427,
+        "dap_max_cm": 84.2,
+        "n_trees_total": 119,
+        "n_invalid": 2,
+        "area_ha": 0.25,
+        "agb_mg_ha": 534.1209463790456
+      },
+      {
+        "plot_id": "B2P8",
+        "n_trees": 162,
+        "agb_total_mg": 143.6066429685118,
+        "dap_mean_cm": 20.627592592592592,
+        "dap_max_cm": 93.5,
+        "n_trees_total": 164,
+        "n_invalid": 2,
+        "area_ha": 0.25,
+        "agb_mg_ha": 574.4265718740472
+      },
+      {
+        "plot_id": "B3P1",
+        "n_trees": 141,
+        "agb_total_mg": 147.5257537471584,
+        "dap_mean_cm": 22.150000000000002,
+        "dap_max_cm": 95.0,
+        "n_trees_total": 143,
+        "n_invalid": 2,
+        "area_ha": 0.25,
+        "agb_mg_ha": 590.1030149886336
+      },
+      {
+        "plot_id": "B3P2",
+        "n_trees": 150,
+        "agb_total_mg": 172.99721740967777,
+        "dap_mean_cm": 22.81266666666667,
+        "dap_max_cm": 100.5,
+        "n_trees_total": 150,
+        "n_invalid": 0,
+        "area_ha": 0.25,
+        "agb_mg_ha": 691.9888696387111
+      },
+      {
+        "plot_id": "B3P3",
+        "n_trees": 139,
+        "agb_total_mg": 176.4207896274016,
+        "dap_mean_cm": 24.63776978417266,
+        "dap_max_cm": 82.1,
+        "n_trees_total": 139,
+        "n_invalid": 0,
+        "area_ha": 0.25,
+        "agb_mg_ha": 705.6831585096064
+      },
+      {
+        "plot_id": "B3P4",
+        "n_trees": 132,
+        "agb_total_mg": 159.95998189077326,
+        "dap_mean_cm": 22.774242424242424,
+        "dap_max_cm": 90.6,
+        "n_trees_total": 135,
+        "n_invalid": 3,
+        "area_ha": 0.25,
+        "agb_mg_ha": 639.839927563093
+      },
+      {
+        "plot_id": "B3P5",
+        "n_trees": 140,
+        "agb_total_mg": 85.62287981186222,
+        "dap_mean_cm": 18.99892857142857,
+        "dap_max_cm": 98.3,
+        "n_trees_total": 142,
+        "n_invalid": 2,
+        "area_ha": 0.25,
+        "agb_mg_ha": 342.4915192474489
+      },
+      {
+        "plot_id": "B3P6",
+        "n_trees": 153,
+        "agb_total_mg": 155.8722673783325,
+        "dap_mean_cm": 21.587581699346405,
+        "dap_max_cm": 78.0,
+        "n_trees_total": 154,
+        "n_invalid": 1,
+        "area_ha": 0.25,
+        "agb_mg_ha": 623.48906951333
+      },
+      {
+        "plot_id": "B3P7",
+        "n_trees": 147,
+        "agb_total_mg": 126.59916006547434,
+        "dap_mean_cm": 20.922108843537416,
+        "dap_max_cm": 67.9,
+        "n_trees_total": 152,
+        "n_invalid": 5,
+        "area_ha": 0.25,
+        "agb_mg_ha": 506.39664026189735
+      },
+      {
+        "plot_id": "B3P8",
+        "n_trees": 149,
+        "agb_total_mg": 108.68194831013071,
+        "dap_mean_cm": 20.628187919463087,
+        "dap_max_cm": 59.5,
+        "n_trees_total": 150,
+        "n_invalid": 1,
+        "area_ha": 0.25,
+        "agb_mg_ha": 434.72779324052283
+      },
+      {
+        "plot_id": "B4P1",
+        "n_trees": 169,
+        "agb_total_mg": 133.38532729465678,
+        "dap_mean_cm": 20.92485207100592,
+        "dap_max_cm": 69.6,
+        "n_trees_total": 175,
+        "n_invalid": 6,
+        "area_ha": 0.25,
+        "agb_mg_ha": 533.5413091786271
+      },
+      {
+        "plot_id": "B4P2",
+        "n_trees": 156,
+        "agb_total_mg": 141.21981514886548,
+        "dap_mean_cm": 20.45576923076923,
+        "dap_max_cm": 79.3,
+        "n_trees_total": 157,
+        "n_invalid": 1,
+        "area_ha": 0.25,
+        "agb_mg_ha": 564.8792605954619
+      },
+      {
+        "plot_id": "B4P3",
+        "n_trees": 176,
+        "agb_total_mg": 103.30105249049213,
+        "dap_mean_cm": 18.509375000000002,
+        "dap_max_cm": 60.7,
+        "n_trees_total": 177,
+        "n_invalid": 1,
+        "area_ha": 0.25,
+        "agb_mg_ha": 413.2042099619685
+      },
+      {
+        "plot_id": "B4P4",
+        "n_trees": 151,
+        "agb_total_mg": 150.00128735682404,
+        "dap_mean_cm": 20.303311258278146,
+        "dap_max_cm": 102.8,
+        "n_trees_total": 156,
+        "n_invalid": 5,
+        "area_ha": 0.25,
+        "agb_mg_ha": 600.0051494272961
+      },
+      {
+        "plot_id": "B4P5",
+        "n_trees": 156,
+        "agb_total_mg": 129.86530243512587,
+        "dap_mean_cm": 20.8825641025641,
+        "dap_max_cm": 74.4,
+        "n_trees_total": 163,
+        "n_invalid": 7,
+        "area_ha": 0.25,
+        "agb_mg_ha": 519.4612097405035
+      },
+      {
+        "plot_id": "B4P6",
+        "n_trees": 142,
+        "agb_total_mg": 127.66882305067277,
+        "dap_mean_cm": 20.862676056338028,
+        "dap_max_cm": 84.3,
+        "n_trees_total": 143,
+        "n_invalid": 1,
+        "area_ha": 0.25,
+        "agb_mg_ha": 510.6752922026911
+      },
+      {
+        "plot_id": "B4P7",
+        "n_trees": 169,
+        "agb_total_mg": 144.74482586149438,
+        "dap_mean_cm": 21.116568047337278,
+        "dap_max_cm": 92.4,
+        "n_trees_total": 173,
+        "n_invalid": 4,
+        "area_ha": 0.25,
+        "agb_mg_ha": 578.9793034459775
+      },
+      {
+        "plot_id": "B4P8",
+        "n_trees": 176,
+        "agb_total_mg": 113.34904877822586,
+        "dap_mean_cm": 19.635227272727274,
+        "dap_max_cm": 62.9,
+        "n_trees_total": 177,
+        "n_invalid": 1,
+        "area_ha": 0.25,
+        "agb_mg_ha": 453.39619511290346
+      }
+    ],
+    "agb_total_mg": 4469.082844566734,
+    "wd_rank_counts": {
+      "species": 2665,
+      "genus": 1877,
+      "global": 373
+    },
+    "coordinates_available": false,
+    "height_total_available": false,
+    "treatment_counts": {
+      "P": 4,
+      "N+CATIONS": 4,
+      "P+CATIONS": 4,
+      "CATIONS": 4,
+      "N": 4,
+      "N+P+CATIONS": 4,
+      "N+P": 4,
+      "CONTROL": 4
+    },
+    "period": "census 3 em 2019-05-07..14 (DBH_3); censos 2017/2018/2019",
+    "license": "OGL-UK-3.0 (Open Government Licence v3)",
+    "doi": "10.5285/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3",
+    "tree_reproducible": true
+  },
+  "ceos_check": {
+    "map_year": 2019,
+    "temporal_checked": true,
+    "by_level": {
+      "conditional": 32
+    },
+    "n_fail_distribution": {
+      "1": 32
+    },
+    "criteria_pass_counts": {
+      "criterion_metadata": 32,
+      "criterion_allometry": 32,
+      "criterion_definition": 32,
+      "criterion_area": 32,
+      "criterion_coords": 0,
+      "criterion_temporal": 32
+    },
+    "note": "sem coordenadas de parcela -> criterion_coords falha em todas as 32 parcelas (conditional); area 0.25 ha passa; nao elegivel D-T25/G2 espacial sem coords e decisao sobre fertilizacao"
+  },
+  "canonical_observations": {
+    "path": "data/reference/validation/afex_2021_observations_v1.csv",
+    "sha256": "f67ba9003f113f514621efb259041600719fdbbd92eb531b44db5e280f941e85",
+    "rows": 32,
+    "spatial_use": "no_location",
+    "coordinates_available": false
+  },
+  "derived_trees_csv": {
+    "path": "data/processed/afex_2021/afex_2021_trees_v1.csv",
+    "sha256": "a1bf7b579ff9d1d9b1a131c7337580f735019b72ec5d27b830e175ae514eb204",
+    "rows": 4915,
+    "gitignored": true
+  },
+  "data_quality_notes": [
+    "NERC EIDC OGL v3; 32 parcelas 50x50 m (0,25 ha) em 4 blocos; experimento de fertilizacao com 8 tratamentos (4 blocos x 8)",
+    "pacote publico nao contem lat/lon por parcela; apenas Block/Plot/PlotID; PDF de suporte da apenas ~02o24'S 59o52'W como centro do sitio; nao inventar coordenada",
+    "sem altura total de arvore (colunas MH sao altura de medicao/POM); AGB primaria Chave 2005 moist (DAP apenas) no censo 3 (2019)",
+    "individuos vivos (OBS diferente de death/lost/pendent) com DBH>=10 cm; mortos/perdidos excluidos; area 0,25 ha por parcela",
+    "WD lookup GWDD especie>genero>global para auditoria; nao usada na Chave 2005 moist",
+    "elegibilidade G2/D-T25: NAO elegivel agora (sem coordenadas); mesmo com coords, decisao explicita necessaria sobre desenho de fertilizacao (32 parcelas experimentais, 4 blocos, controle n=4; pseudorreplicacao espacial dentro de um sitio) antes de contar para >=30 parcelas independentes por bioma/estrato"
+  ],
+  "g2_decision": {
+    "status": "g2_continua_draft",
+    "g2_closed": false,
+    "reason": "I20 AFEX adquirido/ingerido (tree_reproducible=true) mas sem coordenadas de parcela e experimento de fertilizacao; nao conta para D-T25 sem coords e decisao de desenho",
+    "blocker_owner": "ciencia/dados",
+    "blocker_deadline": "2027-01-31",
+    "next_action": "solicitar coordenadas oficiais das 32 parcelas aos autores/EIDC e decisao sobre uso de parcelas fertilizadas; I22 PSM-01/02/03 segue pendente de coords"
+  }
+}

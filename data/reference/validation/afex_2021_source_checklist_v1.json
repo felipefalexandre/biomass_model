@@ -1,0 +1,115 @@
+{
+  "schema_version": "afex_2021_source_checklist_v1",
+  "protocol": "ceos_source_checklist_v1",
+  "source_id": "I20",
+  "source": "AFEX_2021",
+  "acquisition": {
+    "doi": "10.5285/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3",
+    "license": "OGL-UK-3.0 (Open Government Licence v3)",
+    "citation": "Cunha et al. 2021, Tree census and diameter increment in fertilised plots in the Central Amazon, 2017-2020, NERC EIDC, doi:10.5285/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3",
+    "data_url": "https://data-package.ceh.ac.uk/data/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3.zip",
+    "treatments_url": "https://raw.githubusercontent.com/kmander7/Paper-AFEX-NPP/master/AFEX2.0_Treatments.csv",
+    "raw_zip": {
+      "path": "data/raw/inventarios/afex_2021/afex_tree_census.zip",
+      "bytes": 493604,
+      "sha256": "7f9c9a65168a87ab4f2c3ae63491f87b19a0fcc771ba8fcf7b8036000ed7cea5",
+      "sha256_expected": "7f9c9a65168a87ab4f2c3ae63491f87b19a0fcc771ba8fcf7b8036000ed7cea5",
+      "downloaded_this_run": false
+    },
+    "tree_csv": {
+      "path": "data/raw/inventarios/afex_2021/afex_tree_census/data/tree_census.csv",
+      "bytes": 674708,
+      "sha256": "2284c51fa46e9b0f243699191040854a1ed670539210d285815e5e388126b700"
+    },
+    "treatments_csv": {
+      "path": "data/raw/inventarios/afex_2021/AFEX2.0_Treatments.csv",
+      "bytes": 1063,
+      "sha256": "c0a47a1a8ca4bc95bcf004495afb1f88e841d506eb965798ac220f6e69c5bb9a",
+      "downloaded_this_run": false
+    }
+  },
+  "source_checklist": {
+    "protocol": "ceos_source_checklist_v1",
+    "criteria": [
+      {
+        "field": "parcel_support_ha",
+        "dimension": "area",
+        "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+      },
+      {
+        "field": "spatial_accuracy",
+        "dimension": "coords",
+        "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+      },
+      {
+        "field": "height_available",
+        "dimension": "height",
+        "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+      },
+      {
+        "field": "wood_density_available",
+        "dimension": "wood_density",
+        "rule": "WD por especie/genero ou fonte/rank declarados"
+      },
+      {
+        "field": "year_range",
+        "dimension": "period",
+        "rule": "periodo/ano da observacao; recorte temporal do mapa"
+      },
+      {
+        "field": "provenance_license",
+        "dimension": "license",
+        "rule": "licenca e proveniencia documentadas"
+      }
+    ],
+    "n_sources": 1,
+    "sources": [
+      {
+        "source_id": "I20",
+        "source": "Cunha2021_AFEX",
+        "status": "ingerido_parcial_sem_coordenadas",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "equation/alometria e contexto; nao elegivel G2 espacial sem coordenadas e decisao sobre fertilizacao",
+        "blockers": "sem coordenadas de parcela no deposito publico; sem altura total; experimento de fertilizacao 32 parcelas/4 blocos/8 tratamentos",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "0.25 ha (32 parcelas 50x50 m)",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "sem coordenadas de parcela no deposito publico; apenas Block/Plot/PlotID e bbox do sitio (PDF: ~02o24'S 59o52'W)",
+            "status": "ausente",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "ausente (MH = altura de medicao/POM, nao altura total); AGB Chave 2005 moist DAP apenas",
+            "status": "informado",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "sim por lookup GWDD especie>genero>global; nao usada na AGB primaria Chave 2005 moist",
+            "status": "disponivel",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2017-2019 (censo 3 em 2019-05-07..14)",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "OGL v3 (OGL-UK-3.0); NERC EIDC doi:10.5285/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      }
+    ]
+  }
+}
