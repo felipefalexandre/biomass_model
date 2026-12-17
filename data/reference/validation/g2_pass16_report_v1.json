@@ -1,0 +1,244 @@
+{
+  "schema_version": "g2_pass16_report_v1",
+  "date": "2026-12-17",
+  "ticket": "R-06/R-07 (Passo 16)",
+  "decision_docs": "docs/135 §10 (D-T24, D-T25, D-T26, D-T27)",
+  "files": {
+    "g2_draft_v1.json": {
+      "path": "data/reference/validation/g2_draft_v1.json",
+      "sha256": "fc1065c11b425a7335420abad838c55602e17f348ca1ee7926f595d7e2872ecd"
+    },
+    "g2_loso_v1.json": {
+      "path": "data/reference/validation/g2_loso_v1.json",
+      "sha256": "5e4d68ff16c4e3044853ea17be38ab76c975251db32efe14e82e0f542da58719"
+    },
+    "g2_source_checklist_v1.json": {
+      "path": "data/reference/validation/g2_source_checklist_v1.json",
+      "sha256": "3c81c075b05bb7015a91420bf8bb5e0880b05e25b919dd3c5d7d0014b141153d"
+    },
+    "g2_draft_coverage_v1.json": {
+      "path": "data/reference/validation/g2_draft_coverage_v1.json",
+      "sha256": "222b5eef3745ccf084bc1b2267e793619e481ecad1332795e4184d35e995de1d"
+    },
+    "beltran_aleman_2021_source_checklist_v1.json": {
+      "path": "data/reference/validation/beltran_aleman_2021_source_checklist_v1.json",
+      "sha256": "13bf45ae1dd0a1daa46df86f5ac53e28dde164ba0839d0f56f0526b3f9dbf290"
+    },
+    "beltran_aleman_2021_ingest_v1.json": {
+      "path": "data/reference/validation/beltran_aleman_2021_ingest_v1.json",
+      "sha256": "63cf4c57c0f68a9f9bc09e238c62f05af09acdb7885e862e3bce46fe4c0ea730"
+    },
+    "beltran_aleman_2021_observations_v1.csv": {
+      "path": "data/reference/validation/beltran_aleman_2021_observations_v1.csv",
+      "sha256": "c90751e2ea499c829d23d46aaf092d25bde67b39dfc8ce1f52025e15f410476e"
+    }
+  },
+  "acquisition": {
+    "new_source": {
+      "source_id": "I22",
+      "source": "BeltranAleman2021",
+      "status": "adquirido_ingerido_auditado",
+      "doi": "10.17632/x7nrbr98yt.1",
+      "license": "CC BY 4.0",
+      "raw_sha256": "e6a5fb96989ea6f428be9f76b83c8704175108fdd4cb0b368a55f48af420f8da",
+      "raw_sha256_matches_mendeley": true,
+      "tree_reproducible": true,
+      "n_plots": 3,
+      "n_records": 722,
+      "n_valid": 676,
+      "agb_mg_ha_by_plot": {
+        "PSM-01": 391.3507802456021,
+        "PSM-02": 276.19898084164004,
+        "PSM-03": 166.2799088579597
+      },
+      "coordinates_available": false,
+      "ceos_levels": {
+        "conditional": 3
+      },
+      "g2_eligible_D_T25": false,
+      "g2_eligibility_reason": "sem coordenadas de parcela; 3 parcelas; nao atinge >=30 independentes pos-2017 por bioma/estrato"
+    },
+    "blocks": [
+      {
+        "source_id": "I19",
+        "source": "ForestPlots_network",
+        "status": "bloqueado_acesso_por_registro",
+        "what_is_missing": "registro/login ForestPlots.net e aceite de termos (CC-BY-SA; ex. 10.5521/forestplots.net/2025_3); inclui metadados/coords de PSM-01/02/03 e outras parcelas",
+        "owner": "ciencia/dados",
+        "deadline": "2027-01-31",
+        "action": "solicitar registro; baixar pacotes/metadados e deduplicar contra IFN/RAINFOR/PLOS/Maraca"
+      },
+      {
+        "source_id": "I22",
+        "source": "BeltranAleman2021",
+        "status": "ingerido_parcial_sem_coordenadas",
+        "what_is_missing": "coordenadas lat/lon das parcelas PSM-01/02/03 ausentes no deposito Mendeley; apenas 3 parcelas; PSM-03 0.192 ha; altura medida em 341/722",
+        "owner": "ciencia/dados",
+        "deadline": "2027-01-31",
+        "action": "obter coords oficiais via ForestPlots (PSM-01/02/03) ou autores; sem coords nao elegivel D-T25; usar como evidencia de equacao/alometria (tree_reproducible=true, 3 parcelas)",
+        "evidence": {
+          "path": "data/reference/validation/beltran_aleman_2021_ingest_v1.json",
+          "sha256": "63cf4c57c0f68a9f9bc09e238c62f05af09acdb7885e862e3bce46fe4c0ea730"
+        }
+      },
+      {
+        "source_id": "I23",
+        "source": "ForestGEO_Manaus",
+        "status": "bloqueado_acesso_registro",
+        "what_is_missing": "acesso/registro ForestGEO; dados nao baixados; 1 parcela = 1 sitio (limite de independencia)",
+        "owner": "ciencia/dados",
+        "deadline": "2027-01-31",
+        "action": "solicitar acesso e baixar metadados/dados"
+      },
+      {
+        "source_id": "I10",
+        "source": "MARACA_CENSO_ARVORE",
+        "status": "bloqueado_ingerivel_para_G2",
+        "what_is_missing": "sem altura e sem especie/WD por arvore; mesmo sitio de I08 MARACA_PPBIO (holdout interno; nao usar como validacao externa); exige decisao de alometria/imputacao",
+        "owner": "ciencia/modelagem",
+        "deadline": "2027-02-10",
+        "action": "manter como auditoria alometrica/sensibilidade, nao como G2"
+      },
+      {
+        "source_id": "I07",
+        "source": "RAINFOR",
+        "status": "bloqueado_metadados",
+        "what_is_missing": "area, altura, WD, especie, condicao e data ausentes; coords ~556 m; sem AGB/ha (T3)",
+        "owner": "ciencia/dados",
+        "deadline": "2027-02-10",
+        "action": "obter metadados completos ou manter apenas AGB total"
+      },
+      {
+        "source_id": "I16",
+        "source": "Zimbres2021",
+        "status": "bloqueado_dados_plot_level_nao_publicados",
+        "what_is_missing": "dados plot-level nao publicados",
+        "owner": "ciencia/dados",
+        "deadline": "2027-02-10",
+        "action": "solicitar aos autores dados com area/altura/WD/coords"
+      },
+      {
+        "source_id": "I17",
+        "source": "Costa2021",
+        "status": "bloqueado_dados_nao_baixados",
+        "what_is_missing": "dados plot-level nao baixados; coords/WD a verificar",
+        "owner": "ciencia/dados",
+        "deadline": "2027-02-10",
+        "action": "baixar e triar CEOS por parcela"
+      },
+      {
+        "source_id": "I18",
+        "source": "Sano2020",
+        "status": "bloqueado_dados_nao_baixados",
+        "what_is_missing": "dados plot-level nao baixados; area/coords/WD a verificar",
+        "owner": "ciencia/dados",
+        "deadline": "2027-02-10",
+        "action": "baixar (Cerrado, n=15) e triar; insuficiente sozinho para >=30"
+      },
+      {
+        "source_id": "I20",
+        "source": "Cunha2021_AFEX",
+        "status": "bloqueado_dados_nao_baixados",
+        "what_is_missing": "dados plot-level nao baixados; altura/WD ausentes; documentar fertilizacao",
+        "owner": "ciencia/dados",
+        "deadline": "2027-02-10",
+        "action": "baixar e documentar controle de fertilizacao"
+      },
+      {
+        "source_id": "I21",
+        "source": "GEO_TREES",
+        "status": "bloqueado_acesso_login",
+        "what_is_missing": "acesso por login; dados nao baixados",
+        "owner": "ciencia/dados",
+        "deadline": "2027-02-10",
+        "action": "solicitar acesso e baixar parcela-a-parcela"
+      }
+    ]
+  },
+  "g2_draft_coverage": {
+    "primary_kept_by_level": {
+      "full": 54,
+      "conditional": 27
+    },
+    "primary_kept_by_source": {
+      "CEDA_MANAUS": {
+        "n": 23,
+        "by_level": {
+          "full": 23
+        },
+        "failed_criteria": {}
+      },
+      "ORNL_MODERN_FN2015": {
+        "n": 31,
+        "by_level": {
+          "full": 31
+        },
+        "failed_criteria": {}
+      },
+      "PLOS2018": {
+        "n": 27,
+        "by_level": {
+          "conditional": 27
+        },
+        "failed_criteria": {
+          "criterion_area": 27
+        }
+      }
+    },
+    "post2017_independent_eligible": {
+      "Amazônia": 0,
+      "Cerrado": 0
+    },
+    "gaps": [
+      {
+        "biome": "Amazônia",
+        "eligible_post2017": 0,
+        "needed": 30,
+        "conditional_reference": 54,
+        "what_is_missing": "0 parcelas independentes pos-2017; 54 condicionais pre-2017 (CEDA 23 + FN 31) nao contam pelo D-T25"
+      },
+      {
+        "biome": "Cerrado",
+        "eligible_post2017": 0,
+        "needed": 30,
+        "conditional_reference": 27,
+        "what_is_missing": "0 parcelas independentes pos-2017; 27 condicionais pre-2017 (PLOS, area/suporte ausente; 23 excluidas <=25 km) — faltam >=3 mesmo na referencia condicional"
+      }
+    ]
+  },
+  "g2_decision": {
+    "draft_to_final": "manter_draft",
+    "status": "draft",
+    "g2_closed": false,
+    "promotion_eligible": false,
+    "criteria_not_met": [
+      "D-T25: 0 parcelas independentes pos-2017 elegiveis (I22 sem coords e apenas 3 parcelas; fontes pos-2017 bloqueadas por acesso/registro)",
+      "D-T25: >=30 parcelas independentes por bioma/estrato nao atingido; referencia condicional pre-2017 (Amazonia 54, Cerrado 27) nao conta",
+      "g2_draft_v1 ja registrava g2_closed=false; nenhuma fonte nova elegivel nesta janela"
+    ],
+    "unchanged": {
+      "draft_file": {
+        "path": "data/reference/validation/g2_draft_v1.json",
+        "sha256": "fc1065c11b425a7335420abad838c55602e17f348ca1ee7926f595d7e2872ecd"
+      },
+      "loso_file": {
+        "path": "data/reference/validation/g2_loso_v1.json",
+        "sha256": "5e4d68ff16c4e3044853ea17be38ab76c975251db32efe14e82e0f542da58719"
+      },
+      "checklist_file": {
+        "path": "data/reference/validation/g2_source_checklist_v1.json",
+        "sha256": "3c81c075b05bb7015a91420bf8bb5e0880b05e25b919dd3c5d7d0014b141153d"
+      },
+      "draft_status": "draft",
+      "draft_g2_closed": false
+    }
+  },
+  "r13_r09_decision": {
+    "decision": "D-T27: permanecem parciais/pendentes",
+    "owner": "ciencia/modelagem",
+    "deadline": "2027-01-31",
+    "reason": "sem G2 final/D-T25; I22 adquirido mas sem coords/3 parcelas; D-T17 ativo (nenhum IC de produto como calibrado em biomassa alta)"
+  },
+  "registry_untouched": true,
+  "champion": false
+}

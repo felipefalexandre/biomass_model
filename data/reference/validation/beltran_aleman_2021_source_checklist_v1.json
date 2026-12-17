@@ -1,0 +1,105 @@
+{
+  "schema_version": "beltran_aleman_2021_source_checklist_v1",
+  "protocol": "ceos_source_checklist_v1",
+  "source_id": "I22",
+  "source": "BELTRAN_ALEMAN_2021",
+  "acquisition": {
+    "doi": "10.17632/x7nrbr98yt.1",
+    "license": "CC BY 4.0",
+    "citation": "Beltrán-Alemán et al. 2021, Mendeley Data, doi:10.17632/x7nrbr98yt.1",
+    "download_url": "https://data.mendeley.com/public-files/datasets/x7nrbr98yt/files/4539f090-9896-42e3-919d-e87349e8f27a/file_downloaded",
+    "raw_path": "data/raw/inventarios/beltran_aleman_2021/serra_da_mocidade_v1.xlsx",
+    "raw_gitignored": true,
+    "downloaded_this_run": false,
+    "filename": "serra_da_mocidade_v1.xlsx",
+    "bytes": 74334,
+    "sha256": "e6a5fb96989ea6f428be9f76b83c8704175108fdd4cb0b368a55f48af420f8da",
+    "sha256_expected_from_mendeley": "e6a5fb96989ea6f428be9f76b83c8704175108fdd4cb0b368a55f48af420f8da",
+    "sha256_matches": true,
+    "mendeley_dataset_page": "https://data.mendeley.com/datasets/x7nrbr98yt/1"
+  },
+  "source_checklist": {
+    "protocol": "ceos_source_checklist_v1",
+    "criteria": [
+      {
+        "field": "parcel_support_ha",
+        "dimension": "area",
+        "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+      },
+      {
+        "field": "spatial_accuracy",
+        "dimension": "coords",
+        "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+      },
+      {
+        "field": "height_available",
+        "dimension": "height",
+        "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+      },
+      {
+        "field": "wood_density_available",
+        "dimension": "wood_density",
+        "rule": "WD por especie/genero ou fonte/rank declarados"
+      },
+      {
+        "field": "year_range",
+        "dimension": "period",
+        "rule": "periodo/ano da observacao; recorte temporal do mapa"
+      },
+      {
+        "field": "provenance_license",
+        "dimension": "license",
+        "rule": "licenca e proveniencia documentadas"
+      }
+    ],
+    "n_sources": 1,
+    "sources": [
+      {
+        "source_id": "I22",
+        "source": "BeltranAleman2021",
+        "status": "ingerido_parcial_sem_coordenadas",
+        "eligibility": "requer_investigacao",
+        "recommended_role": "equation/alometria e contexto; nao elegivel G2 espacial sem coords",
+        "blockers": "sem coordenadas de parcela no deposito publico; apenas 3 parcelas (PSM-03 0.192 ha <0.25 ha); altura medida em 341/722",
+        "checklist": {
+          "area": {
+            "field": "parcel_support_ha",
+            "value": "0.530 ha (PSM-01), 0.334 ha (PSM-02), 0.192 ha (PSM-03)",
+            "status": "informado",
+            "rule": "area de suporte >= 0.25 ha ou upscaled declarado"
+          },
+          "coords": {
+            "field": "spatial_accuracy",
+            "value": "sem coordenadas de parcela no deposito publico; apenas forest_type e altitude; coords PSM-01/02/03 via ForestPlots/autores",
+            "status": "ausente",
+            "rule": "coordenadas 4-6 casas / precisao <= 30 m quando disponiveis"
+          },
+          "height": {
+            "field": "height_available",
+            "value": "parcial (341/722 arvores medidas em 2018; 0 palmeiras; nao usada na AGB primaria Chave 2005 moist)",
+            "status": "parcial",
+            "rule": "altura medida obrigatoria para G2; criterio local >=50% quando aplicavel"
+          },
+          "wood_density": {
+            "field": "wood_density_available",
+            "value": "sim por lookup GWDD especie>genero>global; arvores majoritariamente Indet -> global 0.613; nao usada na AGB primaria Chave 2005 moist",
+            "status": "disponivel",
+            "rule": "WD por especie/genero ou fonte/rank declarados"
+          },
+          "period": {
+            "field": "year_range",
+            "value": "2016-2018 (censo 3 em 2018-05-23/24)",
+            "status": "informado",
+            "rule": "periodo/ano da observacao; recorte temporal do mapa"
+          },
+          "license": {
+            "field": "provenance_license",
+            "value": "CC BY 4.0; Mendeley Data doi:10.17632/x7nrbr98yt.1",
+            "status": "informado",
+            "rule": "licenca e proveniencia documentadas"
+          }
+        }
+      }
+    ]
+  }
+}

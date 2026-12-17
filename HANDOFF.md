@@ -1288,3 +1288,42 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   e dados plot-level), obter G2 real pós-2017 e então reavaliar R-13/R-09/D-T7; rasterizar
   fitofisionomia IBGE para outros mapas/anos sob demanda; backlog R-10/R-18/R-19 mantido.
 
+## Passo 16 concluído — ponto de retomada (2026-12-17)
+
+- **Decisões antes do código:** `docs/135 §10` D-T24 (escopo do raster IBGE: fonte oficial
+  per-map para estratificação/reporte, não preditor), D-T25 (critério G2 final: ≥30 parcelas
+  independentes pós-2017 por bioma/estrato; pré-2017 condicional não conta; Maracá I08 não
+  é validação externa), D-T26 (fitofisionomia preditor bloqueada sem teste pareado), D-T27
+  (R-13/R-09 parciais até G2 final).
+- **G2 draft coverage:** `g2_draft_coverage_v1.json` (`222b5eef…`): 104 = 54 full/50
+  conditional (critério falho: área PLOS 50; buffer 23); primary kept 81 = 54 full/27
+  conditional (área PLOS 27); lacuna D-T25: 0/30 pós-2017 na Amazônia e 0/30 no Cerrado
+  (referência condicional pré-2017 não conta: Amazônia 54, Cerrado 27).
+- **R-06 fonte pós-2017 adquirida/ingerida (I22 Beltrán-Alemán 2021):** Mendeley Data
+  doi:10.17632/x7nrbr98yt.1, CC BY 4.0, `serra_da_mocidade_v1.xlsx`
+  `sha256=e6a5fb96…` confere; 722 indivíduos (660 árvores+62 palmeiras), 3 parcelas
+  PSM-01/02/03 (0,530/0,334/0,192 ha), censo 3 em 2018-05-23/24; AGB primária Chave 2005
+  moist (árvores) + palmeira ORNL = **391,35 / 276,20 / 166,28 Mg/ha**; `tree_reproducible=true`
+  (R-16); **sem coordenadas de parcela** e só 3 parcelas → **não elegível D-T25/G2**;
+  ceos-check 3 conditional (coords; PSM-03 área). Artefatos:
+  `beltran_aleman_2021_{source_checklist_v1.json,observations_v1.csv,ingest_v1.json}`;
+  blocos formais (ForestPlots/coords PSM-01/02/03: dono ciência/dados, 2027-01-31; ForestGEO;
+  Maracá censo; RAINFOR; Zimbres/Costa/Sano/AFEX/GEO-TREES; 2027-02-10).
+- **G2 draft→final:** `g2_pass16_report_v1.json` (`723f7d09…`) — **manter draft**
+  (`g2_closed=false`, `promotion_eligible=false`); R-13/R-09 seguem parciais (D-T27;
+  revisão 2027-01-31); D-T17 ativo (IC não calibrado em biomassa alta).
+- **R-24/R-12:** `tools/audit_r24_ibge.py` generalizado por template/args preservando o
+  relatório histórico (`4ae02ab3…`); 2º template `par2018_agb_map.tif` (42×42) rasterizado
+  (1 classe, 158,76 ha) e reconciliado → `r24_ibge_par2018_map42_v1.json` (`fbfc05f7…`),
+  `fitofisionomia_source=ibge_raster`, grid OK; Produto C v2 de Paragominas preservado
+  (`2afde345…`); `mapbiomas_groups_temporary_v1` mantido para mapas sem IBGE; preditor
+  IBGE não adicionado (D-T26).
+- **D-T7:** matriz atualizada em `docs/142 §4`; retreino continua adiado; nenhum aceite
+  `d_t7_acceptance_v1` assinado; promoção impossível sem G2 final; registry `99d8ce3c…`
+  (11 challengers, 0 champion); backlog R-10/R-18/R-19 mantido.
+- **Verificação:** suíte **337 passed** (`junit_p16_final.xml`, `sha256=da94408d…`);
+  evidências/hashes em `docs/142`; `data/reference/validation/` novo commitado; `data/`
+  rastreado limpo. **Próximo:** obter coords PSM-01/02/03 (ForestPlots/autores) e outras
+  fontes pós-2017 com coords (ForestPlots/ForestGEO/GEO-TREES etc.) para D-T25; depois
+  reavaliar R-13/R-09/D-T7.
+

@@ -1,0 +1,306 @@
+{
+  "schema_version": "g2_draft_coverage_v1",
+  "date": "2026-12-17",
+  "ticket": "R-06/R-07 (Passo 16.0.2)",
+  "source_files": {
+    "data/reference/validation/frozen_pre2017_features.csv": {
+      "sha256": "b7d6d7da33818592cac41591f0633d30d8be9735c234c05875db297ca3c9a1db"
+    },
+    "data/processed/frozen_pre2017/frozen_pre2017_proximity.csv": {
+      "sha256": "4c469a66915a478ad8c5f65217fecc6a6b656435ec80a02cc6cffd9b20a4b107"
+    },
+    "data/processed/validation_base/validation_base_all.csv": {
+      "sha256": "47a45d059face8750b1244ee7562eae04a31d3b7ee266d8b98faa0ad0fc50677"
+    }
+  },
+  "breakdown": {
+    "criteria_origin": {
+      "criterion_metadata": "CEOS: equacao/definicao/data presentes",
+      "criterion_allometry": "CEOS: equacao alometrica informada",
+      "criterion_definition": "CEOS: definicao AGB acima do solo",
+      "criterion_area": "CEOS: area de suporte >=0.25 ha ou upscaled declarado",
+      "criterion_coords": "CEOS: coords >=4 casas ou precisao <=30 m",
+      "criterion_temporal": "CEOS: |ano - ano do mapa| <=2 (nao avaliado: map_year=None)",
+      "project_criterion_independent": "projeto: parcela independente do treino",
+      "project_criterion_buffer": "projeto: distancia >=25 km do treino"
+    },
+    "screen_map_year": null,
+    "temporal_checked": false,
+    "metadata_filled_from_validation_base": {
+      "biomass_definition": 73,
+      "allometric_equation": 73
+    },
+    "all": {
+      "n": 104,
+      "by_level": {
+        "full": 54,
+        "conditional": 50
+      },
+      "n_fail_distribution": {
+        "0": 54,
+        "1": 50
+      },
+      "failed_criteria": {
+        "criterion_metadata": 0,
+        "criterion_allometry": 0,
+        "criterion_definition": 0,
+        "criterion_area": 50,
+        "criterion_coords": 0,
+        "criterion_temporal": 0,
+        "project_criterion_independent": 0,
+        "project_criterion_buffer": 23
+      },
+      "by_source": {
+        "CEDA_MANAUS": {
+          "n": 23,
+          "by_level": {
+            "full": 23
+          },
+          "n_fail_distribution": {
+            "0": 23
+          },
+          "failed_criteria": {
+            "criterion_metadata": 0,
+            "criterion_allometry": 0,
+            "criterion_definition": 0,
+            "criterion_area": 0,
+            "criterion_coords": 0,
+            "criterion_temporal": 0,
+            "project_criterion_independent": 0,
+            "project_criterion_buffer": 0
+          }
+        },
+        "ORNL_MODERN_FN2015": {
+          "n": 31,
+          "by_level": {
+            "full": 31
+          },
+          "n_fail_distribution": {
+            "0": 31
+          },
+          "failed_criteria": {
+            "criterion_metadata": 0,
+            "criterion_allometry": 0,
+            "criterion_definition": 0,
+            "criterion_area": 0,
+            "criterion_coords": 0,
+            "criterion_temporal": 0,
+            "project_criterion_independent": 0,
+            "project_criterion_buffer": 0
+          }
+        },
+        "PLOS2018": {
+          "n": 50,
+          "by_level": {
+            "conditional": 50
+          },
+          "n_fail_distribution": {
+            "1": 50
+          },
+          "failed_criteria": {
+            "criterion_metadata": 0,
+            "criterion_allometry": 0,
+            "criterion_definition": 0,
+            "criterion_area": 50,
+            "criterion_coords": 0,
+            "criterion_temporal": 0,
+            "project_criterion_independent": 0,
+            "project_criterion_buffer": 23
+          }
+        }
+      },
+      "criteria_checked": [
+        "criterion_metadata",
+        "criterion_allometry",
+        "criterion_definition",
+        "criterion_area",
+        "criterion_coords",
+        "criterion_temporal",
+        "project_criterion_independent",
+        "project_criterion_buffer"
+      ]
+    },
+    "primary_kept": {
+      "n": 81,
+      "by_level": {
+        "full": 54,
+        "conditional": 27
+      },
+      "n_fail_distribution": {
+        "0": 54,
+        "1": 27
+      },
+      "failed_criteria": {
+        "criterion_metadata": 0,
+        "criterion_allometry": 0,
+        "criterion_definition": 0,
+        "criterion_area": 27,
+        "criterion_coords": 0,
+        "criterion_temporal": 0,
+        "project_criterion_independent": 0,
+        "project_criterion_buffer": 0
+      },
+      "by_source": {
+        "CEDA_MANAUS": {
+          "n": 23,
+          "by_level": {
+            "full": 23
+          },
+          "n_fail_distribution": {
+            "0": 23
+          },
+          "failed_criteria": {
+            "criterion_metadata": 0,
+            "criterion_allometry": 0,
+            "criterion_definition": 0,
+            "criterion_area": 0,
+            "criterion_coords": 0,
+            "criterion_temporal": 0,
+            "project_criterion_independent": 0,
+            "project_criterion_buffer": 0
+          }
+        },
+        "ORNL_MODERN_FN2015": {
+          "n": 31,
+          "by_level": {
+            "full": 31
+          },
+          "n_fail_distribution": {
+            "0": 31
+          },
+          "failed_criteria": {
+            "criterion_metadata": 0,
+            "criterion_allometry": 0,
+            "criterion_definition": 0,
+            "criterion_area": 0,
+            "criterion_coords": 0,
+            "criterion_temporal": 0,
+            "project_criterion_independent": 0,
+            "project_criterion_buffer": 0
+          }
+        },
+        "PLOS2018": {
+          "n": 27,
+          "by_level": {
+            "conditional": 27
+          },
+          "n_fail_distribution": {
+            "1": 27
+          },
+          "failed_criteria": {
+            "criterion_metadata": 0,
+            "criterion_allometry": 0,
+            "criterion_definition": 0,
+            "criterion_area": 27,
+            "criterion_coords": 0,
+            "criterion_temporal": 0,
+            "project_criterion_independent": 0,
+            "project_criterion_buffer": 0
+          }
+        }
+      },
+      "criteria_checked": [
+        "criterion_metadata",
+        "criterion_allometry",
+        "criterion_definition",
+        "criterion_area",
+        "criterion_coords",
+        "criterion_temporal",
+        "project_criterion_independent",
+        "project_criterion_buffer"
+      ]
+    },
+    "by_source_primary_kept": {
+      "CEDA_MANAUS": {
+        "n": 23,
+        "by_level": {
+          "full": 23
+        },
+        "failed_criteria": {
+          "criterion_metadata": 0,
+          "criterion_allometry": 0,
+          "criterion_definition": 0,
+          "criterion_area": 0,
+          "criterion_coords": 0,
+          "criterion_temporal": 0,
+          "project_criterion_independent": 0,
+          "project_criterion_buffer": 0
+        }
+      },
+      "ORNL_MODERN_FN2015": {
+        "n": 31,
+        "by_level": {
+          "full": 31
+        },
+        "failed_criteria": {
+          "criterion_metadata": 0,
+          "criterion_allometry": 0,
+          "criterion_definition": 0,
+          "criterion_area": 0,
+          "criterion_coords": 0,
+          "criterion_temporal": 0,
+          "project_criterion_independent": 0,
+          "project_criterion_buffer": 0
+        }
+      },
+      "PLOS2018": {
+        "n": 27,
+        "by_level": {
+          "conditional": 27
+        },
+        "failed_criteria": {
+          "criterion_metadata": 0,
+          "criterion_allometry": 0,
+          "criterion_definition": 0,
+          "criterion_area": 27,
+          "criterion_coords": 0,
+          "criterion_temporal": 0,
+          "project_criterion_independent": 0,
+          "project_criterion_buffer": 0
+        }
+      }
+    }
+  },
+  "proximity_filter": {
+    "rule": "validation_primary_kept exclui <=25 km do treino (criterio do projeto)",
+    "excluded_all": 23,
+    "excluded_by_source": {
+      "PLOS2018": 23
+    },
+    "kept_all": 81
+  },
+  "g2_gap_project_criterion": {
+    "project_rule": "D-T25: >=30 parcelas independentes pos-2017 por bioma/estrato, CEOS sem falha critica, area/coords/H/WD/licenca documentados; holdout interno Maraca nao conta",
+    "post2017_independent_eligible": {
+      "Amazônia": 0,
+      "Cerrado": 0
+    },
+    "eligible_total": 0,
+    "conditional_pre2017_primary_kept_reference": {
+      "Amazônia": 54,
+      "Cerrado": 27
+    },
+    "conditional_pre2017_by_biome_source": {
+      "Amazônia|CEDA_MANAUS": 23,
+      "Amazônia|ORNL_MODERN_FN2015": 31,
+      "Cerrado|PLOS2018": 27
+    },
+    "gaps": [
+      {
+        "biome": "Amazônia",
+        "eligible_post2017": 0,
+        "needed": 30,
+        "conditional_reference": 54,
+        "what_is_missing": "0 parcelas independentes pos-2017; 54 condicionais pre-2017 (CEDA 23 + FN 31) nao contam pelo D-T25"
+      },
+      {
+        "biome": "Cerrado",
+        "eligible_post2017": 0,
+        "needed": 30,
+        "conditional_reference": 27,
+        "what_is_missing": "0 parcelas independentes pos-2017; 27 condicionais pre-2017 (PLOS, area/suporte ausente; 23 excluidas <=25 km) — faltam >=3 mesmo na referencia condicional"
+      }
+    ],
+    "g2_draft_decision": "g2 draft permanece draft (g2_closed=false); nenhuma fonte nova pos-2017 nesta janela se bloqueada por acesso/registro/metadados"
+  }
+}

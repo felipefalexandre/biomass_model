@@ -86,3 +86,29 @@ def test_build_g2_draft_is_explicitly_draft_never_promotion():
     assert draft["blocks"][0]["source_id"] == "I19"
     assert draft["source_checklist"]["protocol"] == "ceos_source_checklist_v1"
     assert draft["artifact_hashes"]["S1"][0]["sha256"] == "0" * 64
+
+def test_ceos_coverage_summary_counts_levels_and_failed_criteria():
+    from biomass_model.validation.g2_draft import ceos_coverage_summary
+
+    frame = pd.DataFrame({
+        "source": ["A", "A", "B", "B"],
+        "biome": ["x", "x", "y", "y"],
+        "ceos_level": ["full", "full", "conditional", "conditional"],
+        "criterion_metadata": [True, True, True, True],
+        "criterion_allometry": [True, True, True, True],
+        "criterion_definition": [True, True, True, True],
+        "criterion_area": [True, True, False, False],
+        "criterion_coords": [True, True, True, True],
+        "criterion_temporal": [True, True, True, True],
+        "n_fail": [0, 0, 1, 1],
+    })
+    summary = ceos_coverage_summary(frame)
+    assert summary["n"] == 4
+    assert summary["by_level"] == {"full": 2, "conditional": 2}
+    assert summary["by_source"]["A"]["n"] == 2
+    assert summary["by_source"]["A"]["by_level"] == {"full": 2}
+    assert summary["by_source"]["A"]["failed_criteria"]["criterion_area"] == 0
+    assert summary["by_source"]["B"]["by_level"] == {"conditional": 2}
+    assert summary["by_source"]["B"]["failed_criteria"]["criterion_area"] == 2
+    assert summary["by_source"]["B"]["failed_criteria"]["criterion_coords"] == 0
+    assert summary["failed_criteria"]["criterion_area"] == 2

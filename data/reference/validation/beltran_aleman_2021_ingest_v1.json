@@ -1,0 +1,187 @@
+{
+  "schema_version": "beltran_aleman_2021_ingest_v1",
+  "date": "2026-12-17",
+  "ticket": "R-06/I22 (Passo 16)",
+  "source": "BELTRAN_ALEMAN_2021",
+  "source_version": "mendeley_v1_census3_2018",
+  "doi": "10.17632/x7nrbr98yt.1",
+  "license": "CC BY 4.0",
+  "citation": "Beltrán-Alemán et al. 2021, Mendeley Data, doi:10.17632/x7nrbr98yt.1",
+  "raw_file": {
+    "path": "data/raw/inventarios/beltran_aleman_2021/serra_da_mocidade_v1.xlsx",
+    "bytes": 74334,
+    "sha256": "e6a5fb96989ea6f428be9f76b83c8704175108fdd4cb0b368a55f48af420f8da",
+    "sha256_matches_mendeley": true
+  },
+  "tree_source_v1": {
+    "tree_file_sha256": "e6a5fb96989ea6f428be9f76b83c8704175108fdd4cb0b368a55f48af420f8da",
+    "equation": {
+      "name": "AGB_Chave_2005_moist (trees) + AGB_palmeira_ORNL (palms)",
+      "version": "project_vetted_equations_v1",
+      "executable": true,
+      "source": "allometry/execution.py EQUATIONS: Chave et al. 2005 moist (DAP apenas); equacao de palmeira do adaptador ORNL (nao e Goodman); ver allometry/__init__.py"
+    },
+    "wood_density": {
+      "source": "data/reference/wood_density.csv (GWDD Zanne et al. 2009; lookup especie>genero>global; maioria global devido a 'Indet')",
+      "rank": "global"
+    },
+    "height_imputation": {
+      "method": "sem imputacao: AGB usa Chave 2005 moist (DAP apenas) para arvores e equacao de palmeira para palmeiras; height_3_m (2018, 341/722 individuos) fica preservada para auditoria H-D"
+    },
+    "plot_aggregation_rule": "soma da AGB (Mg) de arvores (DAP>=10 cm, Chave 2005 moist) e palmeiras (DAP>=10 cm, equacao de palmeira ORNL) no censo 3 (2018-05-23/24) dividida pela area da parcela em ha; individuos sem diametro no censo 3 sao excluidos",
+    "schema_version": "tree_source_v1",
+    "tree_reproducible": true
+  },
+  "tree_reproducible": true,
+  "forest_types": {
+    "Open-canopy rainforest on nonflooding lowlands (Ab)+submontane (As)": {
+      "plot_id": "PSM-01",
+      "area_ha": 0.53,
+      "fitofisionomia": "Floresta Ombrófila Aberta + Submontana (Ab+As)",
+      "fitofisionomia_group": "forest"
+    },
+    "Contact between campinarana and rainforesf (LO)": {
+      "plot_id": "PSM-02",
+      "area_ha": 0.334,
+      "fitofisionomia": "Área de Tensão Ecológica Campinarana-Floresta Ombrófila (LO)",
+      "fitofisionomia_group": "ecotone"
+    },
+    "Forested+Treed shade-loving (La+Ld)": {
+      "plot_id": "PSM-03",
+      "area_ha": 0.192,
+      "fitofisionomia": "Campinarana Florestada + Arborizada (La+Ld)",
+      "fitofisionomia_group": "forest"
+    }
+  },
+  "summary": {
+    "n_records": 722,
+    "n_trees": 660,
+    "n_palms": 62,
+    "n_valid": 676,
+    "n_invalid": 46,
+    "status_counts": {
+      "ok": 676,
+      "dap_invalido": 46
+    },
+    "n_height_measured": 341,
+    "height_measured_note": "341 arvores medidas em 2018 (0 palmeiras); nao usada na AGB primaria",
+    "n_plots": 3,
+    "plot_areas_ha": {
+      "PSM-01": 0.53,
+      "PSM-02": 0.334,
+      "PSM-03": 0.192
+    },
+    "plots": [
+      {
+        "plot_id": "PSM-01",
+        "n_trees": 268,
+        "agb_total_mg": 207.41591353016912,
+        "dap_mean_cm": 20.72126865671642,
+        "dap_max_cm": 99.2,
+        "n_trees_total": 276,
+        "n_invalid": 8,
+        "area_ha": 0.53,
+        "agb_mg_ha": 391.3507802456021
+      },
+      {
+        "plot_id": "PSM-02",
+        "n_trees": 234,
+        "agb_total_mg": 92.25045960110778,
+        "dap_mean_cm": 17.286752136752135,
+        "dap_max_cm": 59.3,
+        "n_trees_total": 261,
+        "n_invalid": 27,
+        "area_ha": 0.334,
+        "agb_mg_ha": 276.19898084164004
+      },
+      {
+        "plot_id": "PSM-03",
+        "n_trees": 174,
+        "agb_total_mg": 31.925742500728262,
+        "dap_mean_cm": 13.961494252873564,
+        "dap_max_cm": 25.2,
+        "n_trees_total": 185,
+        "n_invalid": 11,
+        "area_ha": 0.192,
+        "agb_mg_ha": 166.2799088579597
+      }
+    ],
+    "agb_total_mg": 331.5921156320052,
+    "wd_rank_counts": {
+      "global": 680,
+      "species": 21,
+      "genus": 21
+    },
+    "coordinates_available": false,
+    "coordinates_note": "deposito publico nao traz lat/lon por parcela; apenas forest_type/altitude; coordenadas PSM-01/02/03 via ForestPlots (registro) ou autores",
+    "period": "census 3 em 2018-05-23/24",
+    "license": "CC BY 4.0",
+    "doi": "10.17632/x7nrbr98yt.1",
+    "tree_reproducible": true,
+    "n_plots_full": 3
+  },
+  "ceos_check": {
+    "map_year": 2018,
+    "temporal_checked": true,
+    "by_level": {
+      "conditional": 3
+    },
+    "rows": [
+      {
+        "plot_id": "beltran_aleman:PSM-01",
+        "ceos_level": "conditional",
+        "n_fail": 1,
+        "failed_criteria": [
+          "criterion_coords"
+        ]
+      },
+      {
+        "plot_id": "beltran_aleman:PSM-02",
+        "ceos_level": "conditional",
+        "n_fail": 1,
+        "failed_criteria": [
+          "criterion_coords"
+        ]
+      },
+      {
+        "plot_id": "beltran_aleman:PSM-03",
+        "ceos_level": "conditional",
+        "n_fail": 2,
+        "failed_criteria": [
+          "criterion_area",
+          "criterion_coords"
+        ]
+      }
+    ],
+    "note": "sem coordenadas de parcela -> criterion_coords falha em todas; PSM-03 0.192 ha <0.25 ha -> criterion_area falha; nao elegivel D-T25/G2 espacial; source_checklist registra ausente coords"
+  },
+  "canonical_observations": {
+    "path": "data/reference/validation/beltran_aleman_2021_observations_v1.csv",
+    "sha256": "c90751e2ea499c829d23d46aaf092d25bde67b39dfc8ce1f52025e15f410476e",
+    "rows": 3,
+    "spatial_use": "no_location",
+    "coordinates_available": false
+  },
+  "derived_trees_csv": {
+    "path": "data/processed/beltran_aleman_2021/beltran_aleman_2021_trees_v1.csv",
+    "sha256": "93bbc57fdd6c6404dc6e0081d902561de0564eeb1a2fd14506e39ff1984346e3",
+    "rows": 722,
+    "gitignored": true
+  },
+  "data_quality_notes": [
+    "deposito Mendeley nao contem lat/lon por parcela/transecto; somente forest_type e altitude; nao inventar coordenada",
+    "3 parcelas/transecto (PSM-01 0.530 ha, PSM-02 0.334 ha, PSM-03 0.192 ha); PSM-03 abaixo de 0.25 ha",
+    "722 individuos (660 arvores, 62 palmeiras); census 3 em 2018-05-23/24; 676 com DAP no censo 3; 341 arvores com altura medida em 2018 (0 palmeiras)",
+    "AGB primaria: Chave 2005 moist (DAP apenas) para arvores e equacao de palmeira ORNL para palmeiras; nao usar altura parcial em subconjunto",
+    "WD lookup GWDD: global 680, species 21, genus 21; arvores 'Indet' -> global 0.613; nao usada na AGB primaria",
+    "elegibilidade G2/D-T25: NAO elegivel (sem coordenadas; 3 parcelas; nao atinge >=30 parcelas independentes por bioma/estrato)"
+  ],
+  "g2_decision": {
+    "status": "g2_continua_draft",
+    "g2_closed": false,
+    "reason": "fonte pos-2017 adquirida e ingerida como evidencia de equacao/alometria, mas sem coordenadas de parcela e com apenas 3 parcelas; nao atinge D-T25 (>=30 independentes pos-2017 por bioma/estrato com coords <=30 m)",
+    "blocker_owner": "ciencia/dados",
+    "blocker_deadline": "2027-01-31",
+    "next_action": "obter coordenadas oficiais de PSM-01/02/03 via ForestPlots (registro) ou autores e repetir triagem; adquirir outras fontes pos-2017 com coords"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schema_version": "r24_ibge_fitofisionomia_v1",
+  "date": "2026-12-17",
+  "ticket": "R-24/R-12",
+  "map_id": "par2018_agb_map_42px",
+  "status": "available_rasterized_map_templates",
+  "source": {
+    "url": "https://geoftp.ibge.gov.br/informacoes_ambientais/vegetacao/vetores/escala_250_mil/versao_2026/",
+    "version": "2026",
+    "dataset": "vegetacao_1_250_000_areas (legenda_2)",
+    "command": "python -m biomass_model.cli ibge-vegetacao --out-dir data/raw/ibge/versao_2026 --version 2026"
+  },
+  "license": {
+    "name": "IBGE — dados públicos (verificar termos de uso e citação)",
+    "note": "dados publicos IBGE; atributos_vege.pdf e vege_tabelas.zip baixados junto (temas/legendas); LEIA-ME da malha municipal preservado em data/raw/ibge/malha_2025."
+  },
+  "acquisition": {
+    "raw_dir": "data/raw/ibge/versao_2026",
+    "raw_dir_gitignored": true,
+    "downloads": [
+      {
+        "path": "data/raw/ibge/versao_2026/vege_area.zip",
+        "bytes": 371806036,
+        "sha256": "bcacc74011c86ba11ef4f4826bed38836340191208c9e98e821d52f0d68a5fb7"
+      },
+      {
+        "path": "data/raw/ibge/versao_2026/vege_tabelas.zip",
+        "bytes": 14188091,
+        "sha256": "cafc4fc8a909a13405a496818f63f1ddaa5419a968d029c7d04d89eb2115008c"
+      },
+      {
+        "path": "data/raw/ibge/versao_2026/atributos_vege.pdf",
+        "bytes": 296891,
+        "sha256": "12489d47ba87087a77323951f22ebd4ad53c5b6b442109259c1c00ab3364d613"
+      }
+    ],
+    "extracted_files": [
+      {
+        "path": "data/raw/ibge/versao_2026/areas/vege_area.cpg",
+        "bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+      },
+      {
+        "path": "data/raw/ibge/versao_2026/areas/vege_area.dbf",
+        "bytes": 171059442,
+        "sha256": "f2deda06ece1eab87f451d64aa2480947ba2637941e55ae3488192bd2177762b"
+      },
+      {
+        "path": "data/raw/ibge/versao_2026/areas/vege_area.prj",
+        "bytes": 196,
+        "sha256": "0a9b36922e4f0cba36bc47975e64351df88465b82b107bf604a7d497074a49d0"
+      },
+      {
+        "path": "data/raw/ibge/versao_2026/areas/vege_area.shp",
+        "bytes": 461530600,
+        "sha256": "d581dc1b723fca3f5cd733471c75be11534b5136140d38525704268959840eb2"
+      },
+      {
+        "path": "data/raw/ibge/versao_2026/areas/vege_area.shx",
+        "bytes": 1163764,
+        "sha256": "ecba421ad5e06eab928823bc78293a1910f3074d405f8483732eabd32515766c"
+      }
+    ],
+    "shapefile": {
+      "path": "data/raw/ibge/versao_2026/areas/vege_area.shp",
+      "bytes": 461530600,
+      "sha256": "d581dc1b723fca3f5cd733471c75be11534b5136140d38525704268959840eb2",
+      "crs": "EPSG:4674",
+      "features": 145458,
+      "geometry_type": "Polygon",
+      "has_legenda_2": true
+    },
+    "manifest": {
+      "path": "data/manifests/ibge_vegetacao_20261216T182402Z.json",
+      "bytes": 1593,
+      "sha256": "7538092e3025c6d947086b87c7c3c0b6ce88566a83a070a8a827191796ae9040"
+    }
+  },
+  "rasterization": {
+    "vector": "data/raw/ibge/versao_2026/areas/vege_area.shp",
+    "template": {
+      "path": "data/processed/validation_base/par2018_agb_map.tif",
+      "bytes": 23276,
+      "sha256": "df2f4056c0427c052466bf80d01d6038f508de933427810130f49b1a65bb44f2"
+    },
+    "attribute": "legenda_2",
+    "fit_raster": {
+      "path": "data/processed/fitofisionomia/par2018_map42_ibge_legenda2.tif",
+      "bytes": 1352,
+      "sha256": "3ef46d42fb2a8fcdfea882353190478caf293058619ffcb61c4c323b0489ac2a"
+    },
+    "codes": {
+      "path": "data/processed/fitofisionomia/par2018_map42_ibge_legenda2.json",
+      "bytes": 327,
+      "sha256": "2affea02cd22b51bf0a8d2f483185f675739740781f30dafd6ab46f5c7468e3c"
+    },
+    "grid_validation": {
+      "crs_equal": true,
+      "transform_equal": true,
+      "shape_equal": true,
+      "crs": "EPSG:32722",
+      "shape": [
+        42,
+        42
+      ],
+      "pixel_size": [
+        30.0,
+        -30.0
+      ],
+      "all_touched": false,
+      "resampling": "rasterize (centro de pixel; sem all_touched)"
+    },
+    "classes": [
+      {
+        "code": 1,
+        "label": "Floresta Ombrófila Densa Submontana",
+        "n_pixels": 1764,
+        "area_ha": 158.76
+      }
+    ],
+    "fitofisionomia_source": "ibge_raster"
+  },
+  "parity": {
+    "reconcile_csv": {
+      "path": "data/processed/fitofisionomia/par2018_map42_ibge_mapbiomas_reconcile.csv",
+      "bytes": 157,
+      "sha256": "12c89e0cf7d91c901be21fac7fe3c8e7fab68ad8977151b3b73f6f652d6a538d"
+    },
+    "total_area_ha": 158.76,
+    "n_pixels": 1764,
+    "by_group": [
+      {
+        "fitofisionomia_group": "forest",
+        "area_ha": 158.76,
+        "fraction": 1.0
+      }
+    ],
+    "by_mapbiomas_class": [
+      {
+        "mapbiomas_class": 3,
+        "area_ha": 158.76,
+        "fraction": 1.0
+      }
+    ],
+    "note": "reconciliacao na mesma grade; mede composicao IBGE x MapBiomas, nao e validacao de acuracia."
+  },
+  "produto_c": {
+    "v1_preserved": null,
+    "v2": null
+  },
+  "alternative_temporary": {
+    "name": "mapbiomas_groups_temporary",
+    "version": "mapbiomas_groups_temporary_v1",
+    "is_ibge": false,
+    "usage": "mantido para mapas/areas sem camada IBGE; nunca rotulado como IBGE"
+  },
+  "reopened": {
+    "by_fitofisionomia_real": false,
+    "fitofisionomia_source": "ibge_raster",
+    "by_fitofisionomia_status": "raster_validated_no_product_for_this_map",
+    "hash_no_relatorio": true
+  },
+  "limitations": [
+    "IBGE 1:250.000 e mais grosseira que o mapa 30 m (poligonos generalizados); classe IBGE nao e verdade de campo e nao tem atribuicao anual.",
+    "Rasterizacao por centro de pixel (all_touched=False) na grade exata do template; validar CRS/transform/shape por mapa.",
+    "Reconciliacao com MapBiomas mede coerencia tematica, nao acuracia.",
+    "Produto C permanece experimental, sem champion; R-13/R-06 e D-T17 continuam pendentes; IBGE nao e preditor (D-T26)."
+  ]
+}

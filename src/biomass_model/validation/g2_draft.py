@@ -162,6 +162,50 @@ def stratified_metrics(
     }
 
 
+def ceos_coverage_summary(screened: pd.DataFrame) -> dict[str, Any]:
+    """Cobertura CEOS por fonte: niveis e criterios falhos (n explicito)."""
+    criteria = [
+        "criterion_metadata", "criterion_allometry", "criterion_definition",
+        "criterion_area", "criterion_coords", "criterion_temporal",
+        "project_criterion_independent", "project_criterion_buffer",
+    ]
+    criteria = [c for c in criteria if c in screened.columns]
+
+    def _summarize(frame: pd.DataFrame) -> dict[str, Any]:
+        def _failed(sub: pd.DataFrame) -> dict[str, int]:
+            out: dict[str, int] = {}
+            for col in criteria:
+                values = sub[col].fillna(False).astype(bool)
+                out[col] = int((~values).sum())
+            return out
+
+        levels = (
+            frame["ceos_level"].value_counts().to_dict()
+            if "ceos_level" in frame.columns else {}
+        )
+        fail_dist = (
+            frame["n_fail"].value_counts().sort_index()
+            .astype(int).to_dict()
+            if "n_fail" in frame.columns else {}
+        )
+        return {
+            "n": int(len(frame)),
+            "by_level": {str(k): int(v) for k, v in levels.items()},
+            "n_fail_distribution": {str(k): int(v) for k, v in fail_dist.items()},
+            "failed_criteria": _failed(frame),
+        }
+
+    out = _summarize(screened)
+    by_source: dict[str, Any] = {}
+    if "source" in screened.columns:
+        for source in sorted(screened["source"].dropna().astype(str).unique()):
+            subset = screened[screened["source"].astype(str) == source]
+            by_source[source] = _summarize(subset)
+    out["by_source"] = by_source
+    out["criteria_checked"] = criteria
+    return out
+
+
 def build_g2_draft(
     *,
     source_checklist: dict[str, Any],
@@ -201,6 +245,7 @@ def build_g2_draft(
 __all__ = [
     "G2_DRAFT_SCHEMA_VERSION",
     "artifact_hashes",
+    "ceos_coverage_summary",
     "oof_metrics",
     "stratified_metrics",
     "build_g2_draft",
