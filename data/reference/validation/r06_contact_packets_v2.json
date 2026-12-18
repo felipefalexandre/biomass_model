@@ -1,0 +1,1202 @@
+{
+  "schema_version": "r06_contact_packets_v2",
+  "date": "2026-12-18",
+  "ticket": "R-06/D-T45/D-T53 (Passos 22/30)",
+  "previous_version": {
+    "path": "data/reference/validation/r06_contact_packets_v1.json",
+    "note": "v1 preservado em 496488dc…; v2 adiciona follow_up not_sent"
+  },
+  "source_ledger": {
+    "path": "data/reference/validation/r06_block_ledger_v2.json",
+    "sha256": "ef507376a608745e313332331e52fb2ab483fa510f425cfc552b6c62e416356e",
+    "schema_version": "r06_block_ledger_v2",
+    "n_blocks": 10
+  },
+  "required_checklist_dimensions": [
+    {
+      "field": "coords",
+      "ledger_key": "coords",
+      "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos"
+    },
+    {
+      "field": "area_ha",
+      "ledger_key": "area_ha",
+      "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)"
+    },
+    {
+      "field": "height",
+      "ledger_key": "height",
+      "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)"
+    },
+    {
+      "field": "wood_density",
+      "ledger_key": "wood_density",
+      "rule": "WD documentada ou lookup GWDB com rank/source"
+    },
+    {
+      "field": "period",
+      "ledger_key": "period",
+      "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+    },
+    {
+      "field": "license",
+      "ledger_key": "license",
+      "rule": "licenca e proveniencia documentadas"
+    },
+    {
+      "field": "independent",
+      "ledger_key": "independent",
+      "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+    }
+  ],
+  "n_sources": 10,
+  "n_packets": 10,
+  "source_ids": [
+    "I22",
+    "I20",
+    "I19",
+    "I23",
+    "I10",
+    "I07",
+    "I16",
+    "I17",
+    "I18",
+    "I21"
+  ],
+  "data_acquired_claimed": false,
+  "blocked_status": true,
+  "tracking_policy": "follow_up iniciado como not_sent (sent_at/response_at/response_hash nulos); nunca preencher com resposta simulada; somente envio/resposta reais com hash",
+  "packets": [
+    {
+      "source_id": "I22",
+      "source": "BeltranAleman2021 (PSM-01/02/03)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-31",
+      "license": "CC BY 4.0 (Mendeley Data doi:10.17632/x7nrbr98yt.1)",
+      "status": "blocked_aguardando_dados",
+      "data_acquired": false,
+      "follow_up": {
+        "status": "not_sent",
+        "sent_at": null,
+        "response_at": null,
+        "response_hash": null,
+        "note": "iniciado como not_sent; nunca preencher com resposta simulada; somente envio/resposta reais com hash"
+      },
+      "what_is_missing": "coordenadas oficiais PSM-01/02/03; 3 parcelas; PSM-03 0,192 ha <0,25 ha; altura 341/676",
+      "vacancies": "Amazônia; capacidade máxima 2 parcelas elegíveis (PSM-01/02) após coords; PSM-03 falha área",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "CC BY 4.0 (Mendeley Data doi:10.17632/x7nrbr98yt.1)",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "required_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "prefilled_value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "prefilled_value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "prefilled_value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "prefilled_value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "prefilled_value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "prefilled_value": "CC BY 4.0 (Mendeley Data doi:10.17632/x7nrbr98yt.1)"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "prefilled_value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "missing_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "value": "CC BY 4.0 (Mendeley Data doi:10.17632/x7nrbr98yt.1)"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "request_template": "Assunto: Solicitacao de coordenadas oficiais das parcelas PSM-01/02/03 (Serra da Mocidade, doi:10.17632/x7nrbr98yt.1)\nSolicitamos latitude/longitude oficiais (datum/precisao, >=4 casas) das parcelas PSM-01, PSM-02 e PSM-03 do deposito Mendeley CC BY 4.0, para validacao independente pos-2017 (D-T25). Confirmar area (0,530/0,334/0,192 ha) e termos de uso; responder ate 2027-01-31.\n",
+      "next_command": "solicitar coords via ForestPlots.net/autores; após resposta: registrar hash/licença, atualizar CSV/adaptador de coords, rodar python tools/ingest_beltran_aleman.py e python tools/run_g2_acceptance.py",
+      "ingestion_command": "python tools/r06_intake.py --source-id I22 --observations <observations.csv> --checklist <ceos_checklist.csv> --raw <arquivo_bruto> --map-year <ano_do_mapa> --ledger-v2 data/reference/validation/r06_block_ledger_v2.json --ledger-v3 data/reference/validation/r06_block_ledger_v3.json --out <r06_intake_I22_v1.json>",
+      "ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "real_data_confirmed_required_for_close": true
+    },
+    {
+      "source_id": "I20",
+      "source": "Cunha2021_AFEX (B1P1..B4P8)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-31",
+      "license": "OGL-UK-3.0 (Open Government Licence v3; NERC EIDC)",
+      "status": "blocked_aguardando_dados",
+      "data_acquired": false,
+      "follow_up": {
+        "status": "not_sent",
+        "sent_at": null,
+        "response_at": null,
+        "response_hash": null,
+        "note": "iniciado como not_sent; nunca preencher com resposta simulada; somente envio/resposta reais com hash"
+      },
+      "what_is_missing": "coordenadas lat/lon das 32 parcelas; sem altura total; decisão registrada sobre desenho de fertilização (4 blocos x 8 tratamentos, controle n=4)",
+      "vacancies": "Amazônia; até 32 parcelas 0,25 ha se coords + decisão de desenho aceita; não contabilizado hoje",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "OGL-UK-3.0 (Open Government Licence v3; NERC EIDC)",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "required_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "prefilled_value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "prefilled_value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "prefilled_value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "prefilled_value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "prefilled_value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "prefilled_value": "OGL-UK-3.0 (Open Government Licence v3; NERC EIDC)"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "prefilled_value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "missing_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "value": "OGL-UK-3.0 (Open Government Licence v3; NERC EIDC)"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "request_template": "Assunto: Solicitacao de coordenadas das 32 parcelas AFEX (doi:10.5285/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3, OGL v3)\nSolicitamos latitude/longitude oficiais (precisao >=4 casas) de B1P1..B4P8, e confirmacao de area (50x50 m), licenca OGL v3 e orientacao sobre uso das parcelas fertilizadas (tratamentos x controle) como referencia externa; responder ate 2027-01-31.\n",
+      "next_command": "solicitar coords B1P1..B4P8 aos autores/EIDC e registrar decisão de fertilização; após resposta: hash/licença, atualizar adaptador coords, rodar python tools/ingest_afex.py e python tools/run_g2_acceptance.py",
+      "ingestion_command": "python tools/r06_intake.py --source-id I20 --observations <observations.csv> --checklist <ceos_checklist.csv> --raw <arquivo_bruto> --map-year <ano_do_mapa> --ledger-v2 data/reference/validation/r06_block_ledger_v2.json --ledger-v3 data/reference/validation/r06_block_ledger_v3.json --out <r06_intake_I20_v1.json>",
+      "ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "real_data_confirmed_required_for_close": true
+    },
+    {
+      "source_id": "I19",
+      "source": "ForestPlots_network",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-31",
+      "license": "termos ForestPlots.net; pacotes CC-BY-SA (DOI por modulo)",
+      "status": "blocked_aguardando_dados",
+      "data_acquired": false,
+      "follow_up": {
+        "status": "not_sent",
+        "sent_at": null,
+        "response_at": null,
+        "response_hash": null,
+        "note": "iniciado como not_sent; nunca preencher com resposta simulada; somente envio/resposta reais com hash"
+      },
+      "what_is_missing": "registro/login e aceite de termos; pacotes/metadados (inclui PSM-01/02/03 e outras parcelas Amazonia/Cerrado)",
+      "vacancies": "Amazônia + Cerrado; nº elegível pós-2017 a confirmar após registro",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "termos ForestPlots.net; pacotes CC-BY-SA (DOI por modulo)",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "required_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "prefilled_value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "prefilled_value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "prefilled_value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "prefilled_value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "prefilled_value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "prefilled_value": "termos ForestPlots.net; pacotes CC-BY-SA (DOI por modulo)"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "prefilled_value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "missing_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "value": "termos ForestPlots.net; pacotes CC-BY-SA (DOI por modulo)"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "request_template": "Assunto: Solicitacao de registro/acesso ForestPlots.net\nSolicitamos acesso registrado a pacotes/metadados publicos (CC-BY-SA) com parcelas pos-2017, incluindo PSM-01/02/03; aceitamos termos e forneceremos coordenadas com precisao >=4 casas, area, altura/WD e datas para triagem CEOS; previsao 2027-01-31.\n",
+      "next_command": "criar/concluir registro ForestPlots.net; baixar metadados/pacote; rodar ceos_source_checklist_v1 + sha256 + ingestão + validation/source_eval.py + python tools/run_g2_acceptance.py",
+      "ingestion_command": "python tools/r06_intake.py --source-id I19 --observations <observations.csv> --checklist <ceos_checklist.csv> --raw <arquivo_bruto> --map-year <ano_do_mapa> --ledger-v2 data/reference/validation/r06_block_ledger_v2.json --ledger-v3 data/reference/validation/r06_block_ledger_v3.json --out <r06_intake_I19_v1.json>",
+      "ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "real_data_confirmed_required_for_close": true
+    },
+    {
+      "source_id": "I23",
+      "source": "ForestGEO_Manaus",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-31",
+      "license": "termos ForestGEO (Smithsonian; acesso mediante registro)",
+      "status": "blocked_aguardando_dados",
+      "data_acquired": false,
+      "follow_up": {
+        "status": "not_sent",
+        "sent_at": null,
+        "response_at": null,
+        "response_hash": null,
+        "note": "iniciado como not_sent; nunca preencher com resposta simulada; somente envio/resposta reais com hash"
+      },
+      "what_is_missing": "acesso/registro ForestGEO; dados nao baixados; 1 parcela = 1 sitio (limite de independencia)",
+      "vacancies": "Amazônia; limitada (1 parcela/1 sitio), não substitui >=30",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "termos ForestGEO (Smithsonian; acesso mediante registro)",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "required_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "prefilled_value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "prefilled_value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "prefilled_value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "prefilled_value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "prefilled_value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "prefilled_value": "termos ForestGEO (Smithsonian; acesso mediante registro)"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "prefilled_value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "missing_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "value": "termos ForestGEO (Smithsonian; acesso mediante registro)"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "request_template": "Assunto: Solicitacao de acesso aos dados ForestGEO Manaus\nSolicitamos termos de acesso e metadados/dados de censo pos-2017 (coords, area, altura/WD/documentacao), reconhecendo que 1 parcela conta como 1 sitio; responder ate 2027-01-31.\n",
+      "next_command": "solicitar acesso; após dados: ceos_source_checklist_v1 + sha256 + ingestão + LOSO + runner",
+      "ingestion_command": "python tools/r06_intake.py --source-id I23 --observations <observations.csv> --checklist <ceos_checklist.csv> --raw <arquivo_bruto> --map-year <ano_do_mapa> --ledger-v2 data/reference/validation/r06_block_ledger_v2.json --ledger-v3 data/reference/validation/r06_block_ledger_v3.json --out <r06_intake_I23_v1.json>",
+      "ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "real_data_confirmed_required_for_close": true
+    },
+    {
+      "source_id": "I10",
+      "source": "MARACA_CENSO_ARVORE",
+      "owner": "ciencia/modelagem",
+      "deadline": "2027-02-10",
+      "license": "CC BY 4.0",
+      "status": "blocked_aguardando_dados",
+      "data_acquired": false,
+      "follow_up": {
+        "status": "not_sent",
+        "sent_at": null,
+        "response_at": null,
+        "response_hash": null,
+        "note": "iniciado como not_sent; nunca preencher com resposta simulada; somente envio/resposta reais com hash"
+      },
+      "what_is_missing": "sem altura/especie/WD por arvore; mesmo sitio do holdout interno I08 MARACA_PPBIO (D-T25 proibe I08 como validacao externa)",
+      "vacancies": "nunca fecha vaga G2 (holdout interno proibido em D-T25)",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "CC BY 4.0",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "required_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "prefilled_value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "prefilled_value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "prefilled_value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "prefilled_value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "prefilled_value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "prefilled_value": "CC BY 4.0"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "prefilled_value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "missing_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "value": "CC BY 4.0"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "request_template": "Uso restrito: auditar alometria/sensibilidade local; nunca contar como validacao externa G2 (mesmo sitio do holdout I08, D-T25).\n",
+      "next_command": "nao usar para G2; manter apenas auditoria alometrica/sensibilidade (sem ingestao como validacao externa)",
+      "ingestion_command": "python tools/r06_intake.py --source-id I10 --observations <observations.csv> --checklist <ceos_checklist.csv> --raw <arquivo_bruto> --map-year <ano_do_mapa> --ledger-v2 data/reference/validation/r06_block_ledger_v2.json --ledger-v3 data/reference/validation/r06_block_ledger_v3.json --out <r06_intake_I10_v1.json>",
+      "ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "real_data_confirmed_required_for_close": true
+    },
+    {
+      "source_id": "I07",
+      "source": "RAINFOR",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "license": "OGL-UK-3.0",
+      "status": "blocked_aguardando_dados",
+      "data_acquired": false,
+      "follow_up": {
+        "status": "not_sent",
+        "sent_at": null,
+        "response_at": null,
+        "response_hash": null,
+        "note": "iniciado como not_sent; nunca preencher com resposta simulada; somente envio/resposta reais com hash"
+      },
+      "what_is_missing": "area, altura, WD, especie, condicao e data ausentes; coords ~556 m; sem AGB/ha (T3)",
+      "vacancies": "Amazônia/Cerrado (capacidade pós-2017 desconhecida)",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "OGL-UK-3.0",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "required_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "prefilled_value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "prefilled_value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "prefilled_value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "prefilled_value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "prefilled_value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "prefilled_value": "OGL-UK-3.0"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "prefilled_value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "missing_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "value": "OGL-UK-3.0"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "request_template": "Assunto: Solicitacao de metadados de area/altura/WD/data RAINFOR\nSolicitamos metadados por parcela (area, altura, densidade de madeira, especie/condicao, data, coordenadas >=4 casas) para triagem CEOS/D-T25; licenca OGL-UK-3.0; responder ate 2027-02-10.\n",
+      "next_command": "solicitar metadados completos; após dados: ceos_source_checklist_v1 + sha256 + ingestão + LOSO + runner",
+      "ingestion_command": "python tools/r06_intake.py --source-id I07 --observations <observations.csv> --checklist <ceos_checklist.csv> --raw <arquivo_bruto> --map-year <ano_do_mapa> --ledger-v2 data/reference/validation/r06_block_ledger_v2.json --ledger-v3 data/reference/validation/r06_block_ledger_v3.json --out <r06_intake_I07_v1.json>",
+      "ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "real_data_confirmed_required_for_close": true
+    },
+    {
+      "source_id": "I16",
+      "source": "Zimbres2021",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "license": "CC BY 4.0 (artigo Figshare; dados plot-level a confirmar)",
+      "status": "blocked_aguardando_dados",
+      "data_acquired": false,
+      "follow_up": {
+        "status": "not_sent",
+        "sent_at": null,
+        "response_at": null,
+        "response_hash": null,
+        "note": "iniciado como not_sent; nunca preencher com resposta simulada; somente envio/resposta reais com hash"
+      },
+      "what_is_missing": "dados plot-level nao publicos no Figshare (so PDF); 1.373 parcelas de campo 1995-2020 + LiDAR; necessario coords/area/data/H/WD/AGB por parcela",
+      "vacancies": "Cerrado; potencial >30 após filtro pós-2017/coords/area/H/WD/CEOS",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "CC BY 4.0 (artigo Figshare; dados plot-level a confirmar)",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "required_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "prefilled_value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "prefilled_value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "prefilled_value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "prefilled_value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "prefilled_value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "prefilled_value": "CC BY 4.0 (artigo Figshare; dados plot-level a confirmar)"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "prefilled_value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "missing_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "value": "CC BY 4.0 (artigo Figshare; dados plot-level a confirmar)"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "request_template": "Assunto: Solicitacao da base plot-level Zimbres et al. 2021 (Cerrado)\nSolicitamos a tabela de parcelas de campo (n=1.373; coords >=4 casas, area, data, equacao, AGB, H/WD e licenca) do estudo doi:10.1016/j.foreco.2021.119615 (Figshare 16616488 tem apenas o PDF) para triagem CEOS/D-T25; responder ate 2027-02-10.\n",
+      "next_command": "solicitar base plot-level aos autores/Figshare; após dados: ceos_source_checklist_v1 + sha256 + ingestão + LOSO + runner",
+      "ingestion_command": "python tools/r06_intake.py --source-id I16 --observations <observations.csv> --checklist <ceos_checklist.csv> --raw <arquivo_bruto> --map-year <ano_do_mapa> --ledger-v2 data/reference/validation/r06_block_ledger_v2.json --ledger-v3 data/reference/validation/r06_block_ledger_v3.json --out <r06_intake_I16_v1.json>",
+      "ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "real_data_confirmed_required_for_close": true
+    },
+    {
+      "source_id": "I17",
+      "source": "Costa2021",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "license": "a confirmar",
+      "status": "blocked_aguardando_dados",
+      "data_acquired": false,
+      "follow_up": {
+        "status": "not_sent",
+        "sent_at": null,
+        "response_at": null,
+        "response_hash": null,
+        "note": "iniciado como not_sent; nunca preencher com resposta simulada; somente envio/resposta reais com hash"
+      },
+      "what_is_missing": "dados plot-level nao baixados; coords/WD a verificar",
+      "vacancies": "Cerrado/Amazônia (capacidade a confirmar)",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "a confirmar",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "required_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "prefilled_value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "prefilled_value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "prefilled_value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "prefilled_value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "prefilled_value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "prefilled_value": "a confirmar"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "prefilled_value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "missing_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "value": "a confirmar"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "request_template": "Assunto: Solicitacao de dados plot-level Costa et al. 2021 (doi:10.1016/j.foreco.2021.119155)\nSolicitamos disponibilidade, licenca e metadados por parcela (coords, area, data, H/WD, equacao/AGB) para triagem CEOS/D-T25; responder ate 2027-02-10.\n",
+      "next_command": "localizar deposito/licenca e solicitar dados; após dados: ceos_source_checklist_v1 + sha256 + ingestão + LOSO + runner",
+      "ingestion_command": "python tools/r06_intake.py --source-id I17 --observations <observations.csv> --checklist <ceos_checklist.csv> --raw <arquivo_bruto> --map-year <ano_do_mapa> --ledger-v2 data/reference/validation/r06_block_ledger_v2.json --ledger-v3 data/reference/validation/r06_block_ledger_v3.json --out <r06_intake_I17_v1.json>",
+      "ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "real_data_confirmed_required_for_close": true
+    },
+    {
+      "source_id": "I18",
+      "source": "Sano2020/Bispo2020 (10.3390/rs12172685)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "license": "artigo open access MDPI; licenca de dados a confirmar",
+      "status": "blocked_aguardando_dados",
+      "data_acquired": false,
+      "follow_up": {
+        "status": "not_sent",
+        "sent_at": null,
+        "response_at": null,
+        "response_hash": null,
+        "note": "iniciado como not_sent; nunca preencher com resposta simulada; somente envio/resposta reais com hash"
+      },
+      "what_is_missing": "dados plot-level nao baixados; 15 parcelas 0,10 ha de 2014 (pre-2017) nao atendem D-T25 (area/periodo); n~15<30",
+      "vacancies": "não fecha vaga (0 elegível por area/periodo)",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "artigo open access MDPI; licenca de dados a confirmar",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "required_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "prefilled_value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "prefilled_value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "prefilled_value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "prefilled_value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "prefilled_value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "prefilled_value": "artigo open access MDPI; licenca de dados a confirmar"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "prefilled_value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "missing_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "value": "artigo open access MDPI; licenca de dados a confirmar"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "request_template": "Uso apenas como contexto/condicional: 15 parcelas 20x50 m (0,10 ha) de 2014 nao atendem area/periodo D-T25.\n",
+      "next_command": "usar apenas contexto/condicional; nao contar para D-T25",
+      "ingestion_command": "python tools/r06_intake.py --source-id I18 --observations <observations.csv> --checklist <ceos_checklist.csv> --raw <arquivo_bruto> --map-year <ano_do_mapa> --ledger-v2 data/reference/validation/r06_block_ledger_v2.json --ledger-v3 data/reference/validation/r06_block_ledger_v3.json --out <r06_intake_I18_v1.json>",
+      "ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "real_data_confirmed_required_for_close": true
+    },
+    {
+      "source_id": "I21",
+      "source": "GEO_TREES",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "license": "termos GEO-TREES (acesso por login)",
+      "status": "blocked_aguardando_dados",
+      "data_acquired": false,
+      "follow_up": {
+        "status": "not_sent",
+        "sent_at": null,
+        "response_at": null,
+        "response_hash": null,
+        "note": "iniciado como not_sent; nunca preencher com resposta simulada; somente envio/resposta reais com hash"
+      },
+      "what_is_missing": "acesso por login; dados nao baixados; sitios na regiao e licenca a confirmar",
+      "vacancies": "Amazônia/Cerrado (capacidade a confirmar)",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "termos GEO-TREES (acesso por login)",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "required_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "prefilled_value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "prefilled_value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "prefilled_value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "prefilled_value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "prefilled_value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "prefilled_value": "termos GEO-TREES (acesso por login)"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "prefilled_value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "missing_fields": [
+        {
+          "field": "coords",
+          "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos",
+          "value": "<=30 m ou >=4 casas decimais; lat/lon explicitos"
+        },
+        {
+          "field": "area_ha",
+          "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)",
+          "value": ">=0,25 ha por parcela (ou upscaled declarado)"
+        },
+        {
+          "field": "height",
+          "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)",
+          "value": "altura documentada ou metodo declarado (tree_source_v1)"
+        },
+        {
+          "field": "wood_density",
+          "rule": "WD documentada ou lookup GWDB com rank/source",
+          "value": "WD documentada ou lookup GWDB com rank/source"
+        },
+        {
+          "field": "period",
+          "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+          "value": "pos-2017 (>=2018); map_year avaliado no ceos-check"
+        },
+        {
+          "field": "license",
+          "rule": "licenca e proveniencia documentadas",
+          "value": "termos GEO-TREES (acesso por login)"
+        },
+        {
+          "field": "independent",
+          "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08",
+          "value": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+        }
+      ],
+      "request_template": "Assunto: Solicitacao de acesso GEO-TREES\nSolicitamos credenciais/termos e catalogo de sitios pos-2017 com metadados (coords >=4 casas, area, H/WD, datas, licenca) para triagem CEOS/D-T25; responder ate 2027-02-10.\n",
+      "next_command": "solicitar login/termos; após dados: ceos_source_checklist_v1 + sha256 + ingestão + LOSO + runner",
+      "ingestion_command": "python tools/r06_intake.py --source-id I21 --observations <observations.csv> --checklist <ceos_checklist.csv> --raw <arquivo_bruto> --map-year <ano_do_mapa> --ledger-v2 data/reference/validation/r06_block_ledger_v2.json --ledger-v3 data/reference/validation/r06_block_ledger_v3.json --out <r06_intake_I21_v1.json>",
+      "ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "real_data_confirmed_required_for_close": true
+    }
+  ],
+  "note": "Pacotes derivados do ledger v2: checklist CEOS pre-preenchido, campos exigidos/faltantes, dono, prazo, template e comando de ingestao; seguimento not_sent; nenhum acesso/login simulado; nenhum dado adquirido; intake segue bloqueio formal e G2 permanece draft/blocked"
+}

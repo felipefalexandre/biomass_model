@@ -246,3 +246,63 @@ def test_g7_audit_v2_legacy_and_excluded_self_is_ok_and_tamper_diverges(tmp_path
     assert report_normal["checks"]["hashes_match"] is False
     assert any(m["path"] == "data/reference/validation/a_v1.json"
                for m in report_normal["divergences"]["hash_mismatches"])
+
+def test_g7_audit_v3_schema_and_excluded_self_is_ok(tmp_path):
+    env = _setup_tmp(tmp_path)
+    val = tmp_path / "data/reference/validation"
+    for name in (
+        "g7_traceability_index_v1.json", "g7_traceability_index_v2.json",
+        "g7_traceability_v1.json", "g7_traceability_v2.json",
+        "g7_traceability_v3.json",
+    ):
+        (val / name).write_text("{}", encoding="utf-8")
+    excluded = [
+        "data/reference/validation/g7_traceability_index_v1.json",
+        "data/reference/validation/g7_traceability_index_v2.json",
+        "data/reference/validation/g7_traceability_index_v3.json",
+        "data/reference/validation/g7_traceability_v1.json",
+        "data/reference/validation/g7_traceability_v2.json",
+        "data/reference/validation/g7_traceability_v3.json",
+    ]
+    index = {
+        "schema_version": "g7_traceability_index_v3",
+        "date": "2026-12-18",
+        "excluded": excluded,
+        "legacy_policy": "legado congelado",
+        "n_legacy_artifacts": 1,
+        "artifacts": [
+            {"path": "data/reference/validation/a_v1.json",
+             "sha256": env["sha_a"], "documented_in": ["docs/999_teste.md"],
+             "legacy": False, "frozen": False, "legacy_category": None},
+            {"path": "data/reference/validation/card_v1.json",
+             "sha256": _sha(env["card"]), "documented_in": [],
+             "legacy": False, "frozen": False, "legacy_category": None},
+            {"path": "data/manifests/m_v1.json", "sha256": _sha(env["m"]),
+             "documented_in": [], "legacy": True, "frozen": True,
+             "legacy_category": "legacy_manifest_feature_store"},
+        ],
+        "canonical_artifacts": [
+            {"role": "environment_lock_v1",
+             "path": "data/reference/environment_lock_v1.json",
+             "sha256": "a" * 64, "documented_in": [], "legacy": False,
+             "frozen": False, "legacy_category": None},
+        ],
+        "required_documents": [{"path": "ADR/README.md", "kind": "adr_readme"}],
+        "model_cards": [{"path": "data/reference/validation/card_v1.json"}],
+    }
+    # environment_lock canonico precisa existir para o auditor v3
+    lock = tmp_path / "data/reference/environment_lock_v1.json"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    lock.write_text(json.dumps({"schema_version": "environment_lock_v1"}),
+                    encoding="utf-8")
+    index["canonical_artifacts"][0]["sha256"] = _sha(lock)
+    index_path = val / "g7_traceability_index_v3.json"
+    index_path.write_text(json.dumps(index), encoding="utf-8")
+    report = audit_g7_traceability(index_path, root=tmp_path, check_git=False)
+    assert report["schema_version"] == "g7_traceability_v3"
+    assert report["status"] == "ok"
+    assert report["g7_status"] == "parcial"
+    assert report["checks"]["no_unindexed_json"] is True
+    assert report["divergences"]["unindexed_files"] == []
+    assert report["legacy_undocumented_count"] == 1
+    assert report["checks"]["legacy_hashes_match"] is True

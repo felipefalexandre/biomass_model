@@ -18,7 +18,7 @@ from biomass_model.validation.r06_intake import build_contact_packets
 
 REF = Path("data/reference/validation")
 DEFAULT_LEDGER = REF / "r06_block_ledger_v2.json"
-DEFAULT_OUT = REF / "r06_contact_packets_v1.json"
+DEFAULT_OUT = REF / "r06_contact_packets_v2.json"
 
 
 def _sha256(path: Path) -> str:
@@ -37,6 +37,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     payload = build_contact_packets(args.ledger, date=args.date)
     out = Path(args.out)
+    if out.name == "r06_contact_packets_v1.json":
+        raise SystemExit("nunca sobrescrever r06_contact_packets_v1.json (496488dc…)")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
         json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"

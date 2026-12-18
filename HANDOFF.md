@@ -1709,3 +1709,72 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   artefatos em nova revisão do índice/auditoria G7; suíte verde (379+), baseline
   atualizada, data/ limpo, 0 champion; commit/push e HANDOFF atualizado.”
 
+## Lote Passos 28–32 concluído — ponto de retomada (2026-12-18)
+
+- **Decisões antes do código (`docs/135 §18`):** D-T50 (G5 — hash lógico/autoritativo +
+  trava de ambiente; `.joblib` não byte-reprodutível como exceção), D-T51 (assessores por
+  portão fail-closed), D-T52 (fechamento G1 com exceção legada), D-T53 (rotina de status
+  R-06 + acompanhamento `not_sent` nos pacotes), D-T54 (feasibility read-only do backlog)
+  e D-T7-passo28..32. Verificação: IDs/seções `§10`–`§18` únicos.
+- **Passo 28 — G5 (D-T50):** `src/biomass_model/environment_lock.py` +
+  `tools/build_environment_lock.py`/`check_environment_lock.py` → `environment_lock_v1.json`
+  (`374e369f…`, 930 B; python 3.12.10, platform Windows-11…, numpy 2.5.5 etc; checker
+  `status=ok`, 0 divergências; teste 2 passed). `tools/reproducibility_drill.py` v2 →
+  `reproducibility_drill_v2.json` (`1ef90134…`, 16.989 B): lock ok, `record_hash`
+  `910a5d91…` estável, alvos determinísticos/contratos 11/11, relatório exceto joblib ok,
+  `.joblib` 0/11 byte-idênticos (`not_byte_reproducible`, ticket
+  `G5-JOBLIB-BLOB-NAO-DETERMINISTICO`, dono `engenharia/QA`), `g5_policy_ok=true`;
+  `reproducibility_drill_v1.json` (`7c1bc458…`) preservado. **G5 → `fechado_com_excecoes`**
+  (`g5_assessment_v1.json` `6d558f44…`), fail-closed a drift/instabilidade; docs/154 +
+  adendo docs/149.
+- **Passo 29 — assessores e G7 v3 (D-T51/D-T52):** `src/biomass_model/assess_gates.py`
+  + `tools/build_gate_assessments.py` (+ `tests/test_gate_assessments.py` 2 passed) →
+  `g0_assessment_v1.json` (`28007fb8…`, parcial), `g1_assessment_v1.json` (`5f6bd5a6…`,
+  **fechado_com_excecoes** D-T52: ready_r04_v3/manifesto/plausibilidade 0 flags/
+  tree_source_v1/record_hash; exceções `G6-TABLE-READY-FAIXA`/`DOMINIO`, `ready.csv`
+  intocado), `g3_assessment_v1.json` (`cc2354ff…`, parcial; D-T17 + R-09/R-13 bloqueados),
+  `g4_assessment_v1.json` (`fa6ef959…`, parcial; AOA não calibrada + 13 classes sem
+  suporte), `g5_assessment_v1.json` (`6d558f44…`, fechado_com_excecoes), `g7_assessment_v1.json`
+  (`4f932709…`, parcial; G2/auditoria externa). G7 v3
+  (`g7_traceability_index_v3.json`/`g7_traceability_v3.json`): incorpora todos os
+  artefatos do lote 28–32, 1.390 legados congelados, exclui índices/relatórios v1–v3;
+  auditoria pós-commit com `git_state` limpo; hashes finais em `docs/155 §3`; G7
+  permanece parcial. `docs/130` reconciliado (388 passed) + adendo docs/149.
+- **Passo 30 — R-06 status (D-T53):** `src/biomass_model/validation/r06_status.py` +
+  `tools/r06_status_report.py` (+ teste 2 passed) → `r06_status_v1.json` (`27551cee…`,
+  6.819 B): `blocked_waiting_real_data`, `g2_closed=false`, `data_acquired_claimed=false`,
+  snapshot ledger `ef507376…`/retry `ffa16629…`/packets/runner `c07a49e1…`/dossier
+  `f7c3562c…`, marcos M1–M3 blocked/M4–M5 not_started, prazos 2027-01-31/2027-02-10;
+  mesma entrada → `no_change_no_new_status` (não regrava); `data_acquired_claimed=true`
+  sem hash de bruto → `ValueError`. Pacotes v2 `r06_contact_packets_v2.json`
+  (`eba6db5d…`, 59.009 B) com `follow_up=not_sent` (sent/response/response_hash null);
+  v1 `496488dc…` preservado. Nenhum `g2_closed=true`; docs/157.
+- **Passo 32 — backlog (D-T54):** `src/biomass_model/backlog_feasibility.py` +
+  `tools/explore_backlog_feasibility.py` (+ teste 2 passed) → `backlog_feasibility_v1.json`
+  (`363e352c…`, 6.079 B): `blocked`; R-18 blocked (SITS ausente/cubos unknown), R-19
+  blocked (embeddings ausentes/partições unknown), R-10 blocked_external_decision;
+  `any_ok_claimed=false`, `pilot_plan.executed=false`; 5 gates de piloto versionados;
+  `no_external_data_downloaded=true`, `no_training_executed=true`,
+  `registry_changed=false`; docs/156.
+- **Passo 31 — contingente BLOQUEADO por M1:** sem coordenadas/dados reais pós-2017;
+  não executado/simulado; dono `ciencia/dados`/`ciencia/modelagem`, prazos 2027-01-31/
+  2027-02-10; `g2_acceptance_current_v1.json` (`c07a49e1…`) segue blocked (`n_eligible=0`,
+  0/30 por bioma, `temporal_not_evaluated`); registry `99d8ce3c…` (11 challengers,
+  0 champion); docs/158. Quando M1 chegar: `tools/r06_intake.py` sem `--dry-run` com
+  `--real-data-confirmed` só com dados reais → ledger v3/v4 → LOSO/ceos-check →
+  `tools/run_g2_acceptance.py` → R-13/R-09 → M4/M5.
+- **Verificação do lote:** suíte **388 passed** (`junit_lote28_32_final.xml`,
+  `sha256=6ff7c761…`); +9 testes (environment_lock 2, gate_assessments 2, r06_status 2,
+  backlog_feasibility 2, g7 v3 1); 10 artefatos novos versionados (lock, drill v2, 6 assessments,
+  contact packets v2, r06 status, backlog feasibility, index/audit G7 v3) com hashes em
+  `docs/154`–`docs/158`; baseline em `docs/130`; `data/` rastreado limpo; nenhum
+  artefato histórico/bundle/registry/tabela/raster alterado; 0 champion. **Próximo
+  prompt sugerido:** aguardar M1 (dados reais pós-2017 com coords) e então executar o
+  Passo 31 (`tools/r06_intake.py` real → ledger v3/v4 sem sobrescrever v2 `ef507376…` →
+  LOSO/ceos-check → `tools/run_g2_acceptance.py` → `g2_final_v1.json` se D-T25
+  satisfeito → R-13/R-09 pelo protocolo/dossiê → M4/M5); enquanto não houver dado,
+  manter R-06/G2 blocked, backlog R-10/R-17/R-18/R-19 sem execução, reexecutar
+  `tools/r06_status_report.py` só em mudança real/nova data, e incorporar quaisquer
+  novos artefatos em nova revisão do índice/auditoria G7; suíte verde (388+), baseline
+  atualizada, data/ limpo, 0 champion; commit/push e HANDOFF atualizado.
+

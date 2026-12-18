@@ -689,6 +689,14 @@ def build_contact_packets(
             "license": block.get("license"),
             "status": "blocked_aguardando_dados",
             "data_acquired": False,
+            "follow_up": {
+                "status": "not_sent",
+                "sent_at": None,
+                "response_at": None,
+                "response_hash": None,
+                "note": "iniciado como not_sent; nunca preencher com resposta "
+                        "simulada; somente envio/resposta reais com hash",
+            },
             "what_is_missing": block.get("what_is_missing"),
             "vacancies": block.get("vacancies"),
             "prefilled_ceos_checklist": prefilled,
@@ -708,9 +716,13 @@ def build_contact_packets(
             "real_data_confirmed_required_for_close": True,
         })
     return {
-        "schema_version": "r06_contact_packets_v1",
+        "schema_version": "r06_contact_packets_v2",
         "date": date,
-        "ticket": "R-06/D-T45 (Passo 22)",
+        "ticket": "R-06/D-T45/D-T53 (Passos 22/30)",
+        "previous_version": {
+            "path": "data/reference/validation/r06_contact_packets_v1.json",
+            "note": "v1 preservado em 496488dc…; v2 adiciona follow_up not_sent",
+        },
         "source_ledger": {
             "path": ledger_path.as_posix(),
             "sha256": _sha256_file(ledger_path),
@@ -727,11 +739,15 @@ def build_contact_packets(
         "source_ids": [p["source_id"] for p in packets],
         "data_acquired_claimed": False,
         "blocked_status": True,
+        "tracking_policy": "follow_up iniciado como not_sent (sent_at/response_at/"
+                           "response_hash nulos); nunca preencher com resposta "
+                           "simulada; somente envio/resposta reais com hash",
         "packets": packets,
         "note": "Pacotes derivados do ledger v2: checklist CEOS pre-preenchido, "
                 "campos exigidos/faltantes, dono, prazo, template e comando de "
-                "ingestao; nenhum acesso/login simulado; nenhum dado adquirido; "
-                "intake segue bloqueio formal e G2 permanece draft/blocked",
+                "ingestao; seguimento not_sent; nenhum acesso/login simulado; "
+                "nenhum dado adquirido; intake segue bloqueio formal e G2 "
+                "permanece draft/blocked",
     }
 
 

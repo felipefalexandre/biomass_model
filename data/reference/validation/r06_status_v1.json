@@ -1,0 +1,167 @@
+{
+  "schema_version": "r06_status_v1",
+  "date": "2026-12-18",
+  "ticket": "R-06/D-T53 (Passo 30)",
+  "status": "blocked_waiting_real_data",
+  "g2_closed": false,
+  "data_acquired_claimed": false,
+  "inputs": {
+    "ledger_v2": {
+      "path": "data/reference/validation/r06_block_ledger_v2.json",
+      "sha256": "ef507376a608745e313332331e52fb2ab483fa510f425cfc552b6c62e416356e",
+      "bytes": 28628,
+      "schema_version": "r06_block_ledger_v2"
+    },
+    "retry": {
+      "path": "data/reference/validation/r06_retry_readonly_2026_12_18_v1.json",
+      "sha256": "ffa1662931debfd034127bcbce696e06d4813456d4383b63d6d22946512c14f6",
+      "bytes": 8924,
+      "schema_version": "r06_retry_readonly_v1"
+    },
+    "packets": {
+      "path": "data/reference/validation/r06_contact_packets_v2.json",
+      "sha256": "eba6db5d5ce7f782bd93936ee2f4086481fd27629455449572d6732ebced3f67",
+      "bytes": 59009,
+      "schema_version": "r06_contact_packets_v2"
+    },
+    "runner": {
+      "path": "data/reference/validation/g2_acceptance_current_v1.json",
+      "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+      "bytes": 3481,
+      "schema_version": "g2_acceptance_runner_v1"
+    },
+    "dossier": {
+      "path": "data/reference/validation/r13_r09_dossier_v1.json",
+      "sha256": "f7c3562c2f0f4a119f89bebb83645cdca6371f7a9b9747ea38106dbbb968cfb2",
+      "bytes": 3970,
+      "schema_version": "r13_r09_dossier_v1"
+    }
+  },
+  "state_snapshot": {
+    "ledger_sha256": "ef507376a608745e313332331e52fb2ab483fa510f425cfc552b6c62e416356e",
+    "ledger_schema_version": "r06_block_ledger_v2",
+    "n_blocks": 10,
+    "retry_sha256": "ffa1662931debfd034127bcbce696e06d4813456d4383b63d6d22946512c14f6",
+    "retry_date": "2026-12-18",
+    "new_coordinates_or_eligible_data": false,
+    "packets_sha256": "eba6db5d5ce7f782bd93936ee2f4086481fd27629455449572d6732ebced3f67",
+    "packets_schema_version": "r06_contact_packets_v2",
+    "n_packets": 10,
+    "data_acquired_claimed": false,
+    "runner_sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+    "runner_status": "blocked",
+    "g2_closed": false,
+    "n_eligible": 0,
+    "dossier_sha256": "f7c3562c2f0f4a119f89bebb83645cdca6371f7a9b9747ea38106dbbb968cfb2",
+    "dossier_status": "blocked_without_real_data",
+    "dossier_ready_for_signoff": false
+  },
+  "change_detection": {
+    "previous_status_provided": false,
+    "change_detected": null,
+    "owner_requested": false,
+    "should_write_new_version": true,
+    "status_action": "initial_status",
+    "note": "nova versao somente com mudanca real de estado ou refresh solicitado pelo dono; mesma entrada -> no_change_no_new_status"
+  },
+  "ledger": {
+    "path": "data/reference/validation/r06_block_ledger_v2.json",
+    "sha256": "ef507376a608745e313332331e52fb2ab483fa510f425cfc552b6c62e416356e",
+    "schema_version": "r06_block_ledger_v2",
+    "n_blocks": 10
+  },
+  "last_retry": {
+    "path": "data/reference/validation/r06_retry_readonly_2026_12_18_v1.json",
+    "sha256": "ffa1662931debfd034127bcbce696e06d4813456d4383b63d6d22946512c14f6",
+    "date": "2026-12-18",
+    "new_coordinates_or_eligible_data": false,
+    "note": "retry sem mudanca; nenhum ledger novo"
+  },
+  "contact_packets": {
+    "path": "data/reference/validation/r06_contact_packets_v2.json",
+    "sha256": "eba6db5d5ce7f782bd93936ee2f4086481fd27629455449572d6732ebced3f67",
+    "schema_version": "r06_contact_packets_v2",
+    "n_packets": 10,
+    "data_acquired_claimed": false,
+    "follow_up_default": "not_sent (sent_at/response_at/response_hash null)"
+  },
+  "g2_runner": {
+    "path": "data/reference/validation/g2_acceptance_current_v1.json",
+    "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+    "status": "blocked",
+    "g2_closed": false,
+    "n_eligible": 0,
+    "failures": [
+      "temporal_not_evaluated",
+      "stratum_Amazônia_count_0_lt_30",
+      "stratum_Cerrado_count_0_lt_30"
+    ]
+  },
+  "dossier": {
+    "path": "data/reference/validation/r13_r09_dossier_v1.json",
+    "sha256": "f7c3562c2f0f4a119f89bebb83645cdca6371f7a9b9747ea38106dbbb968cfb2",
+    "status": "blocked_without_real_data",
+    "ready_for_signoff": false
+  },
+  "milestones": {
+    "M1": {
+      "name": "coords/fonte reais pos-2017",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-31 / 2027-02-10 (por fonte no ledger)",
+      "status": "blocked",
+      "criteria": ">=30 parcelas independentes/bioma/estrato, coords <=30 m ou 4-6 casas, area >=0.25 ha, H/WD, periodo, sem I08",
+      "blocker": "sem coordenadas/dados reais pos-2017",
+      "next_step": "Passo 31 (tools/r06_intake.py sem dry-run; real_data_confirmed=true somente com dados reais)"
+    },
+    "M2": {
+      "name": "G2 final closed",
+      "owner": "ciencia/modelagem",
+      "deadline": "apos M1",
+      "status": "blocked",
+      "criteria": "g2_acceptance_runner closed + real_data_confirmed=true + temporal avaliado + >=30 elegiveis/bioma/estrato",
+      "blocker": "G2 blocked/draft (n_eligible=0)"
+    },
+    "M3": {
+      "name": "aceite R-13/R-09 (protocolo D-T34)",
+      "owner": "ciencia/modelagem",
+      "deadline": "apos M2",
+      "status": "blocked",
+      "criteria": "dossie ready_for_signoff com R-09 IC90 85-95% e R-13 Sigma densidade*area/componentes D-T10/n>=30/sem I08",
+      "blocker": "dossie blocked_without_real_data"
+    },
+    "M4": {
+      "name": "decisao do dono d_t7_acceptance_v1",
+      "owner": "dono do produto + ciencia",
+      "deadline": "apos M1-M3",
+      "status": "not_started",
+      "criteria": "d_t7_acceptance_v1 assinado com escopo/defeitos/prazo",
+      "blocker": "M1-M3 pendentes; nenhum aceite assinado"
+    },
+    "M5": {
+      "name": "retreino *_v2/challengers (se aprovado)",
+      "owner": "engenharia + ciencia",
+      "deadline": "apos M4",
+      "status": "not_started",
+      "criteria": "novos challengers versionados, 30 CSVs congelados preservados; promocao exige G2 final + gate R-02",
+      "blocker": "M4 pendente; retreino adiado"
+    },
+    "deadlines_by_date": {
+      "2027-01-31": [
+        "I19",
+        "I20",
+        "I22",
+        "I23"
+      ],
+      "2027-02-10": [
+        "I07",
+        "I10",
+        "I16",
+        "I17",
+        "I18",
+        "I21"
+      ]
+    }
+  },
+  "next_trigger": "data nova com new_coordinates_or_eligible_data=true -> Passo 31 (intake real/LOSO/G2); nao seguir aos demais passos; nenhum g2_closed=true sem dado real",
+  "note": "Status R-06 read-only D-T53: consolida ledger v2, retry, pacotes, runner e dossie por hash; nenhum dado adquirido afirmado sem hash; nenhum G2 fechado sem dado real."
+}

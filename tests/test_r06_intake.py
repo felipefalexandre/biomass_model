@@ -306,7 +306,7 @@ def test_r06_contact_packets_cover_all_ledger_blocks_without_claiming_data():
     assert before == after
     ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
     ledger_ids = [str(b["source_id"]) for b in ledger["blocks"]]
-    assert payload["schema_version"] == "r06_contact_packets_v1"
+    assert payload["schema_version"] == "r06_contact_packets_v2"
     assert payload["n_sources"] == 10
     assert payload["n_packets"] == 10
     assert payload["source_ids"] == ledger_ids
@@ -334,6 +334,11 @@ def test_r06_contact_packets_cover_all_ledger_blocks_without_claiming_data():
         assert f"--source-id {sid}" in packet["ingestion_command"]
         assert "--ledger-v3" in packet["ingestion_command"]
         assert packet["real_data_confirmed_required_for_close"] is True
+        assert packet["follow_up"]["status"] == "not_sent"
+        assert packet["follow_up"]["sent_at"] is None
+        assert packet["follow_up"]["response_at"] is None
+        assert packet["follow_up"]["response_hash"] is None
+    assert payload["tracking_policy"].startswith("follow_up iniciado como not_sent")
 
 def test_r06_monitoring_decision_rules_for_dates_and_new_data():
     from biomass_model.validation.r06_intake import r06_monitoring_decision

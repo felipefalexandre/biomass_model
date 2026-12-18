@@ -46,6 +46,19 @@ REQUIRED_DOCUMENTS_V2 = [
     ("doc", "docs/147_passo21_g6_triage_qa_tables_r06_intake_g7_audit.md"),
     ("doc", "docs/148_passo22_g6_findings_g7_legacy_r06_packets.md"),
 ]
+REQUIRED_DOCUMENTS_V3 = [
+    *REQUIRED_DOCUMENTS_V2,
+    ("doc", "docs/149_passo23_g6_assessment_gates_g0_g7.md"),
+    ("doc", "docs/150_passo24_r06_monitoring_retry.md"),
+    ("doc", "docs/151_passo25_produto_c_templates_decision.md"),
+    ("doc", "docs/152_passo26_r13_r09_dossier_d_t7_milestones.md"),
+    ("doc", "docs/153_passo27_bloqueio_lote23_27_verificacao.md"),
+    ("doc", "docs/154_passo28_g5_environment_lock_drill_v2.md"),
+    ("doc", "docs/155_passo29_gate_assessments_g7_v3.md"),
+    ("doc", "docs/156_passo32_backlog_feasibility_r18_r19_r10.md"),
+    ("doc", "docs/157_passo30_r06_status_report.md"),
+    ("doc", "docs/158_passo31_bloqueio_lote28_32_verificacao.md"),
+]
 
 MODEL_CARDS = [
     "data/reference/validation/model_card_produto_c_paragominas_2018_v1.json",
@@ -62,6 +75,14 @@ EXCLUDED_V2 = [
     "data/reference/validation/g7_traceability_index_v2.json",
     "data/reference/validation/g7_traceability_v1.json",
     "data/reference/validation/g7_traceability_v2.json",
+]
+EXCLUDED_V3 = [
+    "data/reference/validation/g7_traceability_index_v1.json",
+    "data/reference/validation/g7_traceability_index_v2.json",
+    "data/reference/validation/g7_traceability_index_v3.json",
+    "data/reference/validation/g7_traceability_v1.json",
+    "data/reference/validation/g7_traceability_v2.json",
+    "data/reference/validation/g7_traceability_v3.json",
 ]
 
 LEGACY_VALIDATION = {
@@ -86,7 +107,7 @@ def _sha256(path: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=".")
-    parser.add_argument("--version", type=int, choices=(1, 2), default=2)
+    parser.add_argument("--version", type=int, choices=(1, 2, 3), default=2)
     parser.add_argument("--out", default=None)
     parser.add_argument("--date", default="2026-12-18")
     parser.add_argument("--docs", default="docs")
@@ -96,10 +117,13 @@ def main(argv: list[str] | None = None) -> int:
     out_rel = args.out or (
         REF / f"g7_traceability_index_v{version}.json"
     ).as_posix()
-    excluded = EXCLUDED_V1 if version == 1 else EXCLUDED_V2
-    required_spec = (
-        REQUIRED_DOCUMENTS_V1 if version == 1 else REQUIRED_DOCUMENTS_V2
-    )
+    excluded = {
+        1: EXCLUDED_V1, 2: EXCLUDED_V2, 3: EXCLUDED_V3,
+    }[version]
+    required_spec = {
+        1: REQUIRED_DOCUMENTS_V1, 2: REQUIRED_DOCUMENTS_V2,
+        3: REQUIRED_DOCUMENTS_V3,
+    }[version]
     docs_texts = {
         p.relative_to(root).as_posix(): p.read_text(encoding="utf-8", errors="replace")
         for p in sorted((root / args.docs).glob("*.md"))
@@ -120,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
             doc_refs = documented_in(sha)
             legacy = False
             legacy_category = None
-            if version == 2:
+            if version >= 2:
                 if rel.startswith("data/manifests/") and not doc_refs:
                     legacy = True
                     legacy_category = "legacy_manifest_feature_store"
@@ -138,7 +162,12 @@ def main(argv: list[str] | None = None) -> int:
             }
             artifacts.append(entry)
     canonical = []
-    for role, rel in CANONICAL:
+    canonical_spec = list(CANONICAL)
+    if version >= 3:
+        canonical_spec.append(
+            ("environment_lock_v1", "data/reference/environment_lock_v1.json")
+        )
+    for role, rel in canonical_spec:
         p = root / rel
         if not p.exists():
             raise FileNotFoundError(f"canonical ausente: {rel}")
@@ -162,17 +191,24 @@ def main(argv: list[str] | None = None) -> int:
             "sha256": _sha256(p) if p.exists() else None,
         })
     n_legacy = int(sum(1 for a in artifacts if a.get("legacy")))
+    schema_by_version = {
+        1: "g7_traceability_index_v1",
+        2: "g7_traceability_index_v2",
+        3: "g7_traceability_index_v3",
+    }
+    ticket_by_version = {
+        1: "G7/D-T41 (Passo 21)",
+        2: "G7/D-T44 (Passo 22)",
+        3: "G7/D-T44/D-T51 (Passo 29)",
+    }
     index = {
-        "schema_version": (
-            "g7_traceability_index_v1" if version == 1
-            else "g7_traceability_index_v2"
-        ),
+        "schema_version": schema_by_version[version],
         "date": args.date,
-        "ticket": "G7/D-T41 (Passo 21)" if version == 1 else "G7/D-T44 (Passo 22)",
+        "ticket": ticket_by_version[version],
         "scope": "JSONs de data/reference/validation/ + data/manifests/; "
                  "hashes canonicos registry/reissue_v1/reissue_v2/ready_r04_v3; "
                  "ADRs/docs/model cards/changelog",
-        "exclude_self": bool(version == 2),
+        "exclude_self": bool(version >= 2),
         "documented_policy": "documented_in lista docs/*.md que contem o prefixo "
                              "de 8 hex do SHA-256; nao-legado sem mencao e "
                              "inventariado como undocumented (informativo)",
@@ -184,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
         "model_cards": model_cards,
         "excluded": excluded,
     }
-    if version == 2:
+    if version >= 2:
         index["legacy_policy"] = (
             "1.383 manifests de camadas do feature store e 7 validacoes antigas "
             "sao legado congelado: indexados com legacy=true/frozen=true e "

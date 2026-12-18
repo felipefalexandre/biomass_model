@@ -19,7 +19,12 @@ from typing import Any
 
 TRACEABILITY_SCHEMA_VERSION = "g7_traceability_v1"
 TRACEABILITY_V2_SCHEMA_VERSION = "g7_traceability_v2"
-VALID_INDEX_SCHEMAS = ("g7_traceability_index_v1", "g7_traceability_index_v2")
+TRACEABILITY_V3_SCHEMA_VERSION = "g7_traceability_v3"
+VALID_INDEX_SCHEMAS = (
+    "g7_traceability_index_v1",
+    "g7_traceability_index_v2",
+    "g7_traceability_index_v3",
+)
 
 
 def _sha256_file(path: Path) -> str | None:
@@ -99,8 +104,15 @@ def audit_g7_traceability(
         raise ValueError(
             f"indice G7 invalido: {index.get('schema_version')!r}"
         )
-    is_v2 = index.get("schema_version") == "g7_traceability_index_v2"
-    out_schema = TRACEABILITY_V2_SCHEMA_VERSION if is_v2 else TRACEABILITY_SCHEMA_VERSION
+    is_v2 = index.get("schema_version") in {
+        "g7_traceability_index_v2", "g7_traceability_index_v3",
+    }
+    is_v3 = index.get("schema_version") == "g7_traceability_index_v3"
+    out_schema = (
+        TRACEABILITY_V3_SCHEMA_VERSION if is_v3
+        else (TRACEABILITY_V2_SCHEMA_VERSION if is_v2
+              else TRACEABILITY_SCHEMA_VERSION)
+    )
 
     items: list[dict[str, Any]] = []
     mismatches: list[dict[str, Any]] = []
@@ -279,7 +291,11 @@ def audit_g7_traceability(
     return {
         "schema_version": out_schema,
         "date": date,
-        "ticket": "G7/D-T41 (Passo 21)" if not is_v2 else "G7/D-T44 (Passo 22)",
+        "ticket": (
+            "G7/D-T41 (Passo 21)" if not is_v2
+            else ("G7/D-T44 (Passo 22)" if not is_v3
+                  else "G7/D-T44/D-T51 (Passo 29)")
+        ),
         "status": status,
         "g7_status": "parcial",
         "partial_note": "G7 permanece parcial: rastreabilidade dos artefatos "
@@ -342,5 +358,6 @@ def audit_g7_traceability(
 __all__ = [
     "TRACEABILITY_SCHEMA_VERSION",
     "TRACEABILITY_V2_SCHEMA_VERSION",
+    "TRACEABILITY_V3_SCHEMA_VERSION",
     "audit_g7_traceability",
 ]

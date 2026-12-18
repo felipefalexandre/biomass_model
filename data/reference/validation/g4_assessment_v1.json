@@ -1,0 +1,73 @@
+{
+  "schema_version": "gate_assessment_v1",
+  "date": "2026-12-18",
+  "ticket": "Passo 29/D-T51",
+  "gate": "G4",
+  "requested_status": "parcial",
+  "status": "parcial",
+  "reverted_to_parcial_due_to_blockers": false,
+  "blockers": [
+    {
+      "blocker": "AOA apenas sinaliza (sem taxa de erro dentro/fora calibrada); validacao independente pendente",
+      "owner": "geoespacial + ciencia/modelagem"
+    },
+    {
+      "blocker": "13 classes de vegetacao sem suporte no treino (declaradas sem_calculo; D-T11/D-T24)",
+      "owner": "ciencia/modelagem"
+    }
+  ],
+  "exceptions": [],
+  "evidence": [
+    {
+      "ref": "data/reference/model_registry/reissue_v2.json",
+      "exists": true,
+      "sha256": "255f76215ed9d6e02cb318ac2d20f5d0009d1109414c2ae7218276c6e8d5e60c",
+      "bytes": 59356
+    },
+    {
+      "ref": "data/reference/validation/r24_ibge_fitofisionomia_v1.json",
+      "exists": true,
+      "sha256": "4ae02ab3cfe9a08b8493d9f408d2f39dd7a1e42a892ef83b23f853324b526568",
+      "bytes": 8934
+    },
+    {
+      "ref": "data/reference/validation/r24_ibge_par2018_map42_v1.json",
+      "exists": true,
+      "sha256": "fbfc05f774a625e728610f9da334d553fec505fd2999263a1abbdcc3d48efbe7",
+      "bytes": 6085
+    },
+    {
+      "ref": "data/reference/validation/produto_c_paragominas_2018_v2_ibge_fitofisionomia.json",
+      "exists": true,
+      "sha256": "2afde345a860edb6eccff867eeb25d07f3833a99c4faeac519802322f46aac4d",
+      "bytes": 17069
+    },
+    {
+      "ref": "data/reference/validation/r09_conformal_aoa_v1.json",
+      "exists": true,
+      "sha256": "2a49309c755416b65a82fcdc08dca0e1b4b4e99dffa2d5a7eab08b0de3bbc338",
+      "bytes": 11048
+    },
+    {
+      "ref": "data/reference/validation/g6_assessment_v1.json",
+      "exists": true,
+      "sha256": "f09b71ba21eec1f38a39413c9ff4b0c5b4652cf08fd3a894e17f13d6e0360b85",
+      "bytes": 5695
+    }
+  ],
+  "checks": {
+    "domain_canonical": true,
+    "support_policy": true,
+    "ibge_templates": true,
+    "aoa_calibrated": false,
+    "all_classes_supported": false,
+    "no_blockers": false,
+    "exceptions_owned": true,
+    "evidence_present": true
+  },
+  "revert_rule": "fail-closed: novo fail/anomalia nao classificada/sem dono ou lock drift/record_hash instavel reabre para parcial; status fechado com blocker e rebaixado a parcial",
+  "notes": [
+    "dominio canonico reissue_v2; IBGE 2 templates; D-T48 nao expandir nesta janela; AOA nao calibrada"
+  ],
+  "note": "Assessment de portao D-T51; nao declara MRV completo, nao assina aceite e nao promove modelo."
+}

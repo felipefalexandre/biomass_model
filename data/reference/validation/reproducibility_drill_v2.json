@@ -1,0 +1,266 @@
+{
+  "schema_version": "reproducibility_drill_v2",
+  "date": "2026-12-18",
+  "ticket": "D-T50/D-T37 (Passo 28)",
+  "workdir": "data/processed/reproducibility_drill/work",
+  "runs": {
+    "reissue_v2": {
+      "command": "python.exe C:\\Users\\FerreiraF1\\Documents\\biomass_model\\tools\\reissue_challenger_contracts.py --registry data/reference/model_registry/registry.json --out-dir data/processed/features/train_611_temporal/reissue_v2 --report data/reference/model_registry/reissue_v2.json --total-summary data/processed/features/train_611_temporal/total/summary.json --reissued-at 2026-12-15T17:42:12+00:00 --min-support-n 3 --version reissue_v2",
+      "returncode": 0,
+      "stdout_tail": "3105dc5e4f44229795328\"\n    },\n    {\n      \"model_id\": \"s2_landsat_cerrado\",\n      \"supported_classes\": [\n        3,\n        4,\n        11,\n        12,\n        15,\n        21,\n        39\n      ],\n      \"dropped_outside_domain\": 0,\n      \"contract_sha256\": \"5af0fad6f73d94f101f06384d432565786d875d8a7dadbbd62a9b5289be13f33\"\n    },\n    {\n      \"model_id\": \"landsat_ref_amazon_baseline\",\n      \"supported_classes\": [\n        3,\n        6,\n        11,\n        12,\n        15\n      ],\n      \"dropped_outside_domain\": 0,\n      \"contract_sha256\": \"aa7839ee60977e84a1e209d14e62f4b352293c6ae1d5c8df1353b0a484092b8d\"\n    },\n    {\n      \"model_id\": \"landsat_ref_amazon_maraca\",\n      \"supported_classes\": [\n        3,\n        6,\n        11,\n        12,\n        15\n      ],\n      \"dropped_outside_domain\": 0,\n      \"contract_sha256\": \"fdc9128e9563d09063ce385a2c140a585fd232ee7b89ca94fc963fb3b0dfcb1e\"\n    },\n    {\n      \"model_id\": \"landsat_ref_cerrado\",\n      \"supported_classes\": [\n        3,\n        4,\n        11,\n        12,\n        15,\n        21,\n        39\n      ],\n      \"dropped_outside_domain\": 0,\n      \"contract_sha256\": \"aaa505822d4001dffea5e296d1a92a4d5d76e543efc6cba423b94a6defd98197\"\n    }\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    "ready_r04_v3": {
+      "command": "python.exe C:\\Users\\FerreiraF1\\Documents\\biomass_model\\tools\\build_ready_r04_v2.py --ready data/processed/feature_store/biome/ready.csv --features data/processed/features/features_ready.csv --out data/processed/feature_store/biome/ready_r04_v3.csv --manifest data/processed/feature_store/biome/ready_r04_v3.manifest.json --inventory-root data/processed/features/train_611_temporal --generated-at 2026-12-15T00:00:00+00:00 --export-version ready_r04_v3 --class-layer data/processed/feature_store/biome/layers/static.csv",
+      "returncode": 0,
+      "stdout_tail": "{\n  \"output\": {\n    \"path\": \"data\\\\processed\\\\feature_store\\\\biome\\\\ready_r04_v3.csv\",\n    \"sha256\": \"29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460\",\n    \"rows\": 599,\n    \"columns\": 142\n  },\n  \"target\": {\n    \"total_v1\": 599\n  },\n  \"n_woody_fallback_excluded\": 6876,\n  \"plausibility\": {\n    \"n\": 599,\n    \"n_flagged\": 0,\n    \"by_reason\": {}\n  },\n  \"consistency\": {\n    \"total_eq_woody_plus_nonwoody\": true,\n    \"low_le_total_le_high\": true,\n    \"max_abs_residual_total_minus_parts\": 0.0\n  },\n  \"manifest\": \"data/processed/feature_store/biome/ready_r04_v3.manifest.json\"\n}\n",
+      "stderr_tail": ""
+    },
+    "model_cards": {
+      "command": "python.exe C:\\Users\\FerreiraF1\\Documents\\biomass_model\\tools\\build_model_card.py",
+      "returncode": 0,
+      "stdout_tail": "f\",\n    \"bytes\": 6443,\n    \"validation\": {\n      \"valid\": true,\n      \"card_id\": \"model_card_produto_c_paragominas_2018_v2\",\n      \"artifact_type\": \"product_c\",\n      \"artifact_version\": \"produto_c_paragominas_2018_v2\",\n      \"n_limitations\": 13,\n      \"n_hashes\": 11,\n      \"n_changelog\": 2,\n      \"status\": {\n        \"experimental\": true,\n        \"champion\": false,\n        \"mrv_ready\": false,\n        \"mrv_status\": \"not_MRV\",\n        \"model_status\": \"experimental_sem_champion\"\n      }\n    }\n  },\n  \"model_card_reissue_v2.json\": {\n    \"path\": \"data/reference/validation/model_card_reissue_v2.json\",\n    \"sha256\": \"d74ce9b7731d37a67f125ca6a409030fae227bb50f5453b1f9acfbdb3a03159a\",\n    \"bytes\": 10571,\n    \"validation\": {\n      \"valid\": true,\n      \"card_id\": \"model_card_reissue_v2\",\n      \"artifact_type\": \"bundle_set\",\n      \"artifact_version\": \"reissue_v2\",\n      \"n_limitations\": 13,\n      \"n_hashes\": 38,\n      \"n_changelog\": 2,\n      \"status\": {\n        \"experimental\": true,\n        \"champion\": false,\n        \"mrv_ready\": false,\n        \"mrv_status\": \"not_MRV\",\n        \"n_models\": 11,\n        \"statuses\": {\n          \"challenger\": 11\n        },\n        \"champions\": 0\n      }\n    }\n  }\n}\n",
+      "stderr_tail": ""
+    }
+  },
+  "expected_hashes": {
+    "reissue_v2_report_raw": "255f76215ed9d6e02cb318ac2d20f5d0009d1109414c2ae7218276c6e8d5e60c",
+    "ready_r04_v3_csv": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+    "ready_r04_v3_manifest": "b4ad7a34ea08187a6268e9f9a202b8828ea8aca90c981aaeb0cd06d56ec14154",
+    "model_card_v1": "84a477bae5983f9c5f1608f1a626ea072f7e8f92f125f66ebfe92d62c5cd0538",
+    "model_card_v2": "05f6dfe7fae728239449741c059dd4e04b3d85c72e122929d286aac881fea28f",
+    "model_card_reissue_v2": "d74ce9b7731d37a67f125ca6a409030fae227bb50f5453b1f9acfbdb3a03159a"
+  },
+  "actual_hashes": {
+    "reissue_v2_report_raw": "13088b3a14a1481c0337b997eada857a7d3c5c236795c0f70f1a8847f6cf9478",
+    "ready_r04_v3_csv": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+    "ready_r04_v3_manifest": "b4ad7a34ea08187a6268e9f9a202b8828ea8aca90c981aaeb0cd06d56ec14154",
+    "model_card_v1": "84a477bae5983f9c5f1608f1a626ea072f7e8f92f125f66ebfe92d62c5cd0538",
+    "model_card_v2": "05f6dfe7fae728239449741c059dd4e04b3d85c72e122929d286aac881fea28f",
+    "model_card_reissue_v2": "d74ce9b7731d37a67f125ca6a409030fae227bb50f5453b1f9acfbdb3a03159a"
+  },
+  "matches": {
+    "reissue_v2_report_raw": false,
+    "ready_r04_v3_csv": true,
+    "ready_r04_v3_manifest": true,
+    "model_card_v1": true,
+    "model_card_v2": true,
+    "model_card_reissue_v2": true
+  },
+  "fixed_timestamp_deterministic_targets": {
+    "ready_r04_v3_csv": true,
+    "ready_r04_v3_manifest": true,
+    "model_card_v1": true,
+    "model_card_v2": true,
+    "model_card_reissue_v2": true
+  },
+  "all_fixed_timestamp_deterministic_match": true,
+  "reissue_v2_report_matches_raw": false,
+  "reissue_v2_report_matches_except_joblib_hashes": true,
+  "contract_hashes": {
+    "s2_strict_amazon_baseline": {
+      "contract_sha256": "be9b17d23b5cf3e41a20cc57c715ed2f709940161f3eccd515b05ca2f6eef75e",
+      "contract_expected_sha256": "be9b17d23b5cf3e41a20cc57c715ed2f709940161f3eccd515b05ca2f6eef75e",
+      "contract_matches": true,
+      "new_bundle_sha256": "f49314d0d6894b95fbeaed7372ffcfe279a396f4f15e49aa9d9351d7f0b4ba19",
+      "expected_bundle_sha256": "6e1d974d2c0f164b58e8eee7c66b5188cb0e7dd3c9f049055d961f52b76f44cc"
+    },
+    "s2_strict_amazon_maraca": {
+      "contract_sha256": "62814504690cf3533dffe18e44a175b5c228e9bb06f0875380088050d7be0665",
+      "contract_expected_sha256": "62814504690cf3533dffe18e44a175b5c228e9bb06f0875380088050d7be0665",
+      "contract_matches": true,
+      "new_bundle_sha256": "93b0530f9b9b736c43b0a9ac5bf84c709e1ba98d652e24ec2d4e26b8e72d65c8",
+      "expected_bundle_sha256": "cf2ee3409df57f25827e0bfb5d64588f660b1cffb09a0121bbe2048409a96e2f"
+    },
+    "s2_strict_cerrado": {
+      "contract_sha256": "0c47bbdecf83384a94d317b8735736644d65e7cd34ca3b0b87904d7a669183ee",
+      "contract_expected_sha256": "0c47bbdecf83384a94d317b8735736644d65e7cd34ca3b0b87904d7a669183ee",
+      "contract_matches": true,
+      "new_bundle_sha256": "e65d9a3e263086e21602af01f440c30c88aaa9797d40cfbe0376e83cc2e40f86",
+      "expected_bundle_sha256": "056d5a33bc24bc3c46ed3977c9faaf0919db980a1a68c6ead73fe159ab708294"
+    },
+    "s2_strict_matched_amazon_baseline": {
+      "contract_sha256": "ffa1c6b5ba7a9b064ac6b86897e29d3743862eeae4855a35496eb279563d3109",
+      "contract_expected_sha256": "ffa1c6b5ba7a9b064ac6b86897e29d3743862eeae4855a35496eb279563d3109",
+      "contract_matches": true,
+      "new_bundle_sha256": "df5a19884e400b441b33563d331c5a4ee26c15c2022b3d328b26621bdc6a05ae",
+      "expected_bundle_sha256": "0b3bdb15f837d910a455ab76096e83f0823a1556dbcd53a065d79635af9e5761"
+    },
+    "s2_strict_matched_amazon_maraca": {
+      "contract_sha256": "89d8a89f62699337882ca01f4e42fdd3c32b8b90631b0f5aec0ce3a5b77d5809",
+      "contract_expected_sha256": "89d8a89f62699337882ca01f4e42fdd3c32b8b90631b0f5aec0ce3a5b77d5809",
+      "contract_matches": true,
+      "new_bundle_sha256": "2902a911bffd18af03ea7c62ba856b4de0741699c50b6652aee2d7785c1c9f88",
+      "expected_bundle_sha256": "9e90ad8f32ae1da5151f59954d4c1bcbfc8d8b66845d3b4bbc3bcd3f37c9342c"
+    },
+    "s2_landsat_amazon_baseline": {
+      "contract_sha256": "b5e03ade6b31a36de95c2d1eea37db5565e8f7daa531ae98a85f3e75adfd7d39",
+      "contract_expected_sha256": "b5e03ade6b31a36de95c2d1eea37db5565e8f7daa531ae98a85f3e75adfd7d39",
+      "contract_matches": true,
+      "new_bundle_sha256": "1cb4805f3d8d5366888b11bcdde7ccb53598d6f77bfad98fe15713eb93ebd3fb",
+      "expected_bundle_sha256": "1666c3aaea6dfd59d5d6fc1a2efbcf1445d718e184460cff5fbcbbd27772dc83"
+    },
+    "s2_landsat_amazon_maraca": {
+      "contract_sha256": "f5fe7f5e7a24e0b50950263985a8bbe68faff2eaf4e7453ba664eb0e69a58235",
+      "contract_expected_sha256": "f5fe7f5e7a24e0b50950263985a8bbe68faff2eaf4e7453ba664eb0e69a58235",
+      "contract_matches": true,
+      "new_bundle_sha256": "e76d7bdd9de80cf6923a6bec809e5a55ef61d557a0b269b80f9b5ce60873cee0",
+      "expected_bundle_sha256": "e7e193466a5864316be8c02f5028f24c01620ab70ce9bbdb087d92ac9dc608fc"
+    },
+    "s2_landsat_cerrado": {
+      "contract_sha256": "6b18df003f54b10f13f68a53216b06d89f04a5978017a3e3c96f3b3024eafc00",
+      "contract_expected_sha256": "6b18df003f54b10f13f68a53216b06d89f04a5978017a3e3c96f3b3024eafc00",
+      "contract_matches": true,
+      "new_bundle_sha256": "9027c7035354304b699a4407d238a1ea9ccde291a594d38632c3b84d01e89c4f",
+      "expected_bundle_sha256": "4e881a31fee32b7a8c1189ee255f9ac4cd68685f5ede8a55c5055925d3cdd601"
+    },
+    "landsat_ref_amazon_baseline": {
+      "contract_sha256": "ee32356158900c0ed40c88bc54ba556ab638f2bc384fcb3f9e87a37f8ee1cc9b",
+      "contract_expected_sha256": "ee32356158900c0ed40c88bc54ba556ab638f2bc384fcb3f9e87a37f8ee1cc9b",
+      "contract_matches": true,
+      "new_bundle_sha256": "2e5fac1e5966da8658c04202deafd1a9cdd66d9564c5b394b9e27a24ed604132",
+      "expected_bundle_sha256": "6fa9d4fe65b38d988f14e408949e10fb434004e229182ec14618d7e54a67cf8c"
+    },
+    "landsat_ref_amazon_maraca": {
+      "contract_sha256": "355895a7df6346eba5c399cad87a707b9e7f5737b8eef4ac28a2ae006199a906",
+      "contract_expected_sha256": "355895a7df6346eba5c399cad87a707b9e7f5737b8eef4ac28a2ae006199a906",
+      "contract_matches": true,
+      "new_bundle_sha256": "f7a89b684bef0fd45c7d67868ea19c137ec4d2b11be81625bd1052e5cb02917f",
+      "expected_bundle_sha256": "d9be76454d8d38443387e624582319e45b339912081756d8776a3b948d141c2a"
+    },
+    "landsat_ref_cerrado": {
+      "contract_sha256": "1fd1a8f7338ab1437198fa022230c3b311127b9677550959e2bd6d4fdce98caa",
+      "contract_expected_sha256": "1fd1a8f7338ab1437198fa022230c3b311127b9677550959e2bd6d4fdce98caa",
+      "contract_matches": true,
+      "new_bundle_sha256": "15830791952bd64f4b7fc2a2ef0046f57ea475b1840ecae91a4e03675df9449f",
+      "expected_bundle_sha256": "be73116bef11ce295506c41e347149c7381e8e9db124473b14e1c6a27a8f745f"
+    }
+  },
+  "all_contracts_match": true,
+  "bundle_hash_matches": {
+    "s2_strict_amazon_baseline": false,
+    "s2_strict_amazon_maraca": false,
+    "s2_strict_cerrado": false,
+    "s2_strict_matched_amazon_baseline": false,
+    "s2_strict_matched_amazon_maraca": false,
+    "s2_landsat_amazon_baseline": false,
+    "s2_landsat_amazon_maraca": false,
+    "s2_landsat_cerrado": false,
+    "landsat_ref_amazon_baseline": false,
+    "landsat_ref_amazon_maraca": false,
+    "landsat_ref_cerrado": false
+  },
+  "n_bundles_byte_identical": 0,
+  "n_bundles": 11,
+  "environment_lock": {
+    "schema_version": "environment_lock_check_v1",
+    "date": "2026-12-18",
+    "ticket": "G5/D-T50 (Passo 28)",
+    "status": "ok",
+    "n_divergences": 0,
+    "divergences": [],
+    "lock_schema_version": "environment_lock_v1",
+    "current_environment": {
+      "python": "3.12.10",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.9.1",
+        "rasterio": "1.5.2",
+        "scipy": "1.18.1",
+        "joblib": "1.6.0"
+      }
+    },
+    "note": "Drift exige atualizacao do lock por decisao explicita e nova versao; nunca silenciar divergencia.",
+    "lock": {
+      "path": "data/reference/environment_lock_v1.json",
+      "sha256": "374e369f69c11455b6055842d689de523d97f5a76c886177bd1cfee931b79a15",
+      "schema_version": "environment_lock_v1"
+    }
+  },
+  "record_hash_stability": {
+    "record_hash": "910a5d919507edcbb757ddbe26bbcc383c172cf2016287c958596d7768a0ab6d",
+    "record_hash_second": "910a5d919507edcbb757ddbe26bbcc383c172cf2016287c958596d7768a0ab6d",
+    "stable": true,
+    "data_sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+    "data_sha256_matches_expected": true,
+    "features_sha256": "66e780723d15ddab7f55418371b46243f8c9d2d1adcdd72ae0b0a84e81e908fb",
+    "seed": 42,
+    "commit": "989eb45ff9030dd75b8a6fddc6e10630178a76e3",
+    "environment_matches_lock": true,
+    "note": "record_hash canonico de reproducibility_record deve ser estavel entre duas chamadas com as mesmas entradas; blobs .joblib nao entram no record_hash"
+  },
+  "artifact_hash_report": [
+    {
+      "artifact": "reissue_v2_report_raw",
+      "status": "not_byte_reproducible",
+      "reason": "difere somente em reissued_bundle.sha256 (.joblib); matches_except_joblib_hashes=True",
+      "matches_except_joblib_hashes": true
+    },
+    {
+      "artifact": "reissue_v2_contracts",
+      "status": "deterministic",
+      "n": 11,
+      "n_match": 11
+    },
+    {
+      "artifact": "ready_r04_v3_csv",
+      "status": "deterministic"
+    },
+    {
+      "artifact": "ready_r04_v3_manifest",
+      "status": "deterministic"
+    },
+    {
+      "artifact": "model_card_v1",
+      "status": "deterministic"
+    },
+    {
+      "artifact": "model_card_v2",
+      "status": "deterministic"
+    },
+    {
+      "artifact": "model_card_reissue_v2",
+      "status": "deterministic"
+    },
+    {
+      "artifact": "joblib_bundles",
+      "ticket": "G5-JOBLIB-BLOB-NAO-DETERMINISTICO",
+      "owner": "engenharia/QA",
+      "policy": "D-T50",
+      "status": "not_byte_reproducible",
+      "reason": "bundles .joblib reemitidos (joblib/sklearn) nao sao byte-identicos; record_hash/contratos/hashes logicos/lock sao autoritativos (opcao a da D-T50)",
+      "n_bundles": 11,
+      "n_byte_identical": 0
+    }
+  ],
+  "joblib_blob_exception": {
+    "ticket": "G5-JOBLIB-BLOB-NAO-DETERMINISTICO",
+    "owner": "engenharia/QA",
+    "policy": "D-T50",
+    "status": "not_byte_reproducible",
+    "reason": "bundles .joblib reemitidos (joblib/sklearn) nao sao byte-identicos; record_hash/contratos/hashes logicos/lock sao autoritativos (opcao a da D-T50)",
+    "n_bundles": 11,
+    "n_byte_identical": 0
+  },
+  "g5_policy_checks": {
+    "environment_lock_ok": true,
+    "record_hash_stable": true,
+    "record_data_hash_matches": true,
+    "fixed_timestamp_targets_match": true,
+    "contracts_match": true,
+    "report_matches_except_joblib": true,
+    "joblib_blob_exception_documented": true
+  },
+  "g5_policy_ok": true,
+  "interpretation": {
+    "deterministic": [
+      "contratos JSON (reissue_v2) com --reissued-at fixo: 11/11 conferem",
+      "ready_r04_v3.csv + manifesto com --generated-at e entradas fixas: byte-idênticos",
+      "model cards model_card_v1 com created_date/base_commit fixos e relatório/hashes lógicos estáveis: byte-idênticos (após restaurar o relatório reissue_v2 versionado; hashes de joblib isolados)"
+    ],
+    "non_deterministic": "bundles .joblib reemitidos (11/11) não são byte-idênticos (joblib/sklearn) e o relatório reissue_v2 carrega esses hashes (difere só em reissued_bundle.sha256); política D-T50: record_hash/hashes lógicos/contratos/lock são autoritativos e o blob é not_byte_reproducible",
+    "no_historical_write": "toda saída ficou em data/processed/reproducibility_drill/work (ignorado); nenhum artefato histórico sobrescrito"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": "environment_lock_v1",
+  "date": "2026-12-18",
+  "ticket": "G5/D-T50 (Passo 28)",
+  "policy": {
+    "decision": "D-T50",
+    "selected": "hash_logico_autoritativo_e_trava_de_ambiente",
+    "blob_joblib_byte_reproducible": false,
+    "note": "reproducibilidade = mesmo record_hash + mesmos hashes de dados/features + mesmas versoes de ambiente; .joblib e reportado como not_byte_reproducible (joblib/sklearn)"
+  },
+  "origin": "biomass_model.reproducibility.environment_versions()",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit-learn": "1.9.1",
+      "rasterio": "1.5.2",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0"
+    }
+  },
+  "checker": "tools/check_environment_lock.py",
+  "fields_compared": [
+    "python",
+    "platform",
+    "packages.*"
+  ]
+}

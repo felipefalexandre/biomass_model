@@ -1,0 +1,60 @@
+{
+  "schema_version": "gate_assessment_v1",
+  "date": "2026-12-18",
+  "ticket": "Passo 29/D-T51",
+  "gate": "G3",
+  "requested_status": "parcial",
+  "status": "parcial",
+  "reverted_to_parcial_due_to_blockers": false,
+  "blockers": [
+    {
+      "blocker": "D-T17 ativo: IC90 Maraca 0.333 em biomassa alta sem correcao validada em sitios independentes",
+      "owner": "ciencia/modelagem"
+    },
+    {
+      "blocker": "aceite R-09/R-13 bloqueado (dossie blocked_without_real_data; sem sitios independentes pos-2017)",
+      "owner": "ciencia/modelagem"
+    }
+  ],
+  "exceptions": [],
+  "evidence": [
+    {
+      "ref": "data/reference/validation/r09_conformal_aoa_v1.json",
+      "exists": true,
+      "sha256": "2a49309c755416b65a82fcdc08dca0e1b4b4e99dffa2d5a7eab08b0de3bbc338",
+      "bytes": 11048
+    },
+    {
+      "ref": "data/reference/validation/r13_r09_acceptance_protocol_v1.json",
+      "exists": true,
+      "sha256": "dbbf022a9dc6a5c28970d8e0b19d81008ca1615ca80e524bb28e3e085eb049cb",
+      "bytes": 2302
+    },
+    {
+      "ref": "data/reference/validation/r13_r09_dossier_v1.json",
+      "exists": true,
+      "sha256": "f7c3562c2f0f4a119f89bebb83645cdca6371f7a9b9747ea38106dbbb968cfb2",
+      "bytes": 3970
+    },
+    {
+      "ref": "data/reference/validation/g2_acceptance_current_v1.json",
+      "exists": true,
+      "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+      "bytes": 3481
+    }
+  ],
+  "checks": {
+    "conformal_present": true,
+    "d_t17_resolved": false,
+    "dossier_ready": false,
+    "acceptance_metrics_complete": false,
+    "no_blockers": false,
+    "exceptions_owned": true,
+    "evidence_present": true
+  },
+  "revert_rule": "fail-closed: novo fail/anomalia nao classificada/sem dono ou lock drift/record_hash instavel reabre para parcial; status fechado com blocker e rebaixado a parcial",
+  "notes": [
+    "G3 parcial com D-T17 ativo; IC de produto nao pode ser apresentado como calibrado em biomassa alta"
+  ],
+  "note": "Assessment de portao D-T51; nao declara MRV completo, nao assina aceite e nao promove modelo."
+}

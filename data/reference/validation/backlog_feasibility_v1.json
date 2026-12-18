@@ -1,0 +1,169 @@
+{
+  "schema_version": "backlog_feasibility_v1",
+  "date": "2026-12-18",
+  "ticket": "Backlog/D-T54 (Passo 32)",
+  "status": "blocked",
+  "environment_probe": {
+    "checked_offline_only": true,
+    "network_not_used": true,
+    "credentials_not_read": true,
+    "sits_python_available": false,
+    "rscript_available": true,
+    "r_sits_available": false,
+    "torch_available": false,
+    "tensorflow_available": false,
+    "sklearn_available": true,
+    "cubes_accessible_without_account": "unknown",
+    "embedding_packages_available": false
+  },
+  "dependencies": {
+    "g2_closed": false,
+    "owner_decision_registered": false,
+    "met": false
+  },
+  "items": {
+    "R-18": {
+      "name": "SITS/series temporais e fenologia",
+      "status": "blocked",
+      "viability": {
+        "sits_runtime": "absent",
+        "cubes_accessible_without_account": "unknown",
+        "offline_only": true
+      },
+      "dependencies": [
+        {
+          "dependency": "R-06/G2 (M2)",
+          "satisfied": false
+        },
+        {
+          "dependency": "decisao do dono",
+          "satisfied": false
+        }
+      ],
+      "dependencies_met": false,
+      "owner": "ciencia/dados + engenharia",
+      "pilot_allowed": false,
+      "reason": "exploratorio; sem SITS/cubos verificados sem conta e sem M2/decisao do dono; nao executar nesta rodada"
+    },
+    "R-19": {
+      "name": "embeddings/modelos profundos e active learning",
+      "status": "blocked",
+      "viability": {
+        "torch": "absent",
+        "tensorflow": "absent",
+        "sklearn": "available",
+        "embedding_packages": "absent",
+        "external_partitions": "unknown"
+      },
+      "dependencies": [
+        {
+          "dependency": "R-06/G2 (M2)",
+          "satisfied": false
+        },
+        {
+          "dependency": "decisao do dono",
+          "satisfied": false
+        },
+        {
+          "dependency": "particoes externas",
+          "satisfied": false
+        }
+      ],
+      "dependencies_met": false,
+      "owner": "ciencia/modelagem",
+      "pilot_allowed": false,
+      "reason": "exploratorio; depende de M2/particoes externas/decisao; active learning so para priorizar rotulos reais"
+    },
+    "R-10": {
+      "name": "componente nao lenhoso",
+      "status": "blocked_external_decision",
+      "viability": {
+        "external_herbaceous_source": "unknown"
+      },
+      "dependencies": [
+        {
+          "dependency": "fonte externa de herbaceo",
+          "satisfied": false
+        },
+        {
+          "dependency": "decisao do dono",
+          "satisfied": false
+        }
+      ],
+      "dependencies_met": false,
+      "owner": "dono do produto + ciencia/dados",
+      "pilot_allowed": false,
+      "reason": "fonte externa + decisao; defaults nao lenhosos nao calibrados localmente; nao executar"
+    }
+  },
+  "summary": {
+    "n_items": 3,
+    "by_status": {
+      "blocked": 2,
+      "blocked_external_decision": 1
+    },
+    "n_blocked_or_pending": 3,
+    "any_ok_claimed": false,
+    "any_pilot_allowed": false
+  },
+  "pilot_plan": {
+    "executed": false,
+    "gates": [
+      "paridade amostra x cubo (mesma timeline/resolucao/CRS)",
+      "sem vazamento temporal (janela anual so com dados ate o ano de referencia)",
+      "baseline pareado (mesmo split/seed/features/baseline)",
+      "decisao registrada em docs/135 antes de qualquer execucao",
+      "avaliacao em blocos espaciais/validacao externa antes de promover"
+    ],
+    "items": {
+      "R-18": {
+        "pilot_allowed": false,
+        "status": "blocked",
+        "planned_gates": [
+          "paridade amostra x cubo (mesma timeline/resolucao/CRS)",
+          "sem vazamento temporal (janela anual so com dados ate o ano de referencia)",
+          "baseline pareado (mesmo split/seed/features/baseline)",
+          "decisao registrada em docs/135 antes de qualquer execucao",
+          "avaliacao em blocos espaciais/validacao externa antes de promover"
+        ],
+        "note": "nenhum cubo baixado, nenhum treino, nenhum registro no registry; executar somente apos gates e decisao registrada"
+      },
+      "R-19": {
+        "pilot_allowed": false,
+        "status": "blocked",
+        "planned_gates": [
+          "paridade amostra x cubo (mesma timeline/resolucao/CRS)",
+          "sem vazamento temporal (janela anual so com dados ate o ano de referencia)",
+          "baseline pareado (mesmo split/seed/features/baseline)",
+          "decisao registrada em docs/135 antes de qualquer execucao",
+          "avaliacao em blocos espaciais/validacao externa antes de promover"
+        ],
+        "note": "nenhum cubo baixado, nenhum treino, nenhum registro no registry; executar somente apos gates e decisao registrada"
+      },
+      "R-10": {
+        "pilot_allowed": false,
+        "status": "blocked_external_decision",
+        "planned_gates": [
+          "paridade amostra x cubo (mesma timeline/resolucao/CRS)",
+          "sem vazamento temporal (janela anual so com dados ate o ano de referencia)",
+          "baseline pareado (mesmo split/seed/features/baseline)",
+          "decisao registrada em docs/135 antes de qualquer execucao",
+          "avaliacao em blocos espaciais/validacao externa antes de promover"
+        ],
+        "note": "nenhum cubo baixado, nenhum treino, nenhum registro no registry; executar somente apos gates e decisao registrada"
+      }
+    }
+  },
+  "no_external_data_downloaded": true,
+  "no_training_executed": true,
+  "registry_changed": false,
+  "note": "Feasibility read-only D-T54: viabilidade ausente e unknown, itens bloqueados permanecem blocked, nunca ok por padrao; somente preparacao de plano de piloto.",
+  "inputs": {
+    "data/reference/validation/g2_acceptance_current_v1.json": {
+      "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+      "bytes": 3481,
+      "g2_closed": false,
+      "status": "blocked"
+    }
+  }
+}

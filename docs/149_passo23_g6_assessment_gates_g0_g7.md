@@ -50,3 +50,11 @@ Base: `docs/44 §7`, `docs/129`, `docs/130`, model cards `model_card_v1` e evid�
 - `python tools/build_g6_assessment.py --date 2026-12-18` → `g6_assessment_v1.json` (`f09b71ba…`; `status=fechado_com_excecoes_conhecidas`; `blockers=[]`; 2 exceções com ticket).
 - Nenhum dado histórico alterado: `ready.csv` `912ae59b…`, `ready_r04_v3.csv` `29ed02f2…`, `ready_r04_v3.manifest.json` `b4ad7a34…`, `g2_acceptance_current_v1.json` `c07a49e1…`, `registry.json` `99d8ce3c…` (11 challengers/0 champion).
 - Suíte completa e baseline atualizadas na entrega do lote (`docs/130`/`HANDOFF.md`).
+
+---
+
+## Adendo — Passos 28–29 (2026-12-18): revisão de G1 e G5
+
+- **G5 → `fechado_com_excecoes` (D-T50):** `environment_lock_v1.json` (`374e369f…`, 930 B) + checker `ok` (0 divergências); `reproducibility_drill_v2.json` (`1ef90134…`, 16.989 B): lock ok, `record_hash` `910a5d91…` estável, alvos determinísticos/contratos 11/11/relatório exceto joblib ok, `.joblib` 0/11 byte-idênticos reportado `not_byte_reproducible` (exceção `G5-JOBLIB-BLOB-NAO-DETERMINISTICO`, dono `engenharia/QA`); `g5_assessment_v1.json` (`6d558f44…`) `fechado_com_excecoes`, 0 blockers, 1 exceção; drift/instabilidade reverte para `parcial`. Ver `docs/154`.
+- **G1 → `fechado_com_excecoes` (D-T52):** `g1_assessment_v1.json` (`5f6bd5a6…`): `ready_r04_v3.csv` 599 linhas `29ed02f2…` + manifesto `b4ad7a34…`, metadados/licenças reais, plausibilidade `n_flagged=0` (`agb_total` min 2,119/max 458,208 em [0,1; 500]), `tree_source_v1` + `record_hash_stable`, G6 fechado com exceções legadas; exceções únicas = `G6-TABLE-READY-FAIXA`/`G6-TABLE-READY-DOMINIO` (dono `ciencia/dados`, `ready.csv` intocado); qualquer outlier/flag/hash ausente reverte para `parcial`. Ver `docs/155`.
+- **Demais portões:** G0 (`28007fb8…`), G3 (`cc2354ff…`), G4 (`fa6ef959…`), G7 (`4f932709…`) seguem **parciais**; G2 `blocked` (`c07a49e1…`); G6 `fechado_com_excecoes_conhecidas` (`f09b71ba…`). **Nenhum portão completo para MRV**; produto experimental; 0 champion.

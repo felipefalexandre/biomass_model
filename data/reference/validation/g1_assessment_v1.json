@@ -1,0 +1,77 @@
+{
+  "schema_version": "gate_assessment_v1",
+  "date": "2026-12-18",
+  "ticket": "Passo 29/D-T51",
+  "gate": "G1",
+  "requested_status": "fechado_com_excecoes",
+  "status": "fechado_com_excecoes",
+  "reverted_to_parcial_due_to_blockers": false,
+  "blockers": [],
+  "exceptions": [
+    {
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "flag": "fora_dominio",
+      "n": 11,
+      "table": "data/processed/feature_store/biome/ready.csv",
+      "reason": "ready.csv legado lenhoso (tabela intocada)"
+    },
+    {
+      "ticket": "G6-TABLE-READY-FAIXA",
+      "owner": "ciencia/dados",
+      "flag": "acima_faixa",
+      "n": 10,
+      "table": "data/processed/feature_store/biome/ready.csv",
+      "reason": "ready.csv legado lenhoso (tabela intocada)"
+    }
+  ],
+  "evidence": [
+    {
+      "ref": "data/processed/feature_store/biome/ready_r04_v3.csv",
+      "exists": true,
+      "sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+      "bytes": 1073077
+    },
+    {
+      "ref": "data/reference/validation/ready_r04_v3.manifest.json",
+      "exists": true,
+      "sha256": "b4ad7a34ea08187a6268e9f9a202b8828ea8aca90c981aaeb0cd06d56ec14154",
+      "bytes": 1490366
+    },
+    {
+      "ref": "data/reference/validation/g6_assessment_v1.json",
+      "exists": true,
+      "sha256": "f09b71ba21eec1f38a39413c9ff4b0c5b4652cf08fd3a894e17f13d6e0360b85",
+      "bytes": 5695
+    },
+    {
+      "ref": "data/reference/validation/reproducibility_drill_v2.json",
+      "exists": true,
+      "sha256": "1ef90134efce812a86a439219a142b0bd2896f75022848d8dd9277bd684bf70c",
+      "bytes": 16989
+    },
+    {
+      "ref": "data/processed/feature_store/biome/ready.csv",
+      "exists": true,
+      "sha256": "912ae59b172a3c72917bbc5636a14f730f33af3c538e7287552516384250b763",
+      "bytes": 6759456
+    }
+  ],
+  "checks": {
+    "export_versioned": true,
+    "metadata_real": true,
+    "plausibility_no_flags": true,
+    "plausibility_bounds": true,
+    "traceability": true,
+    "g6_closed_with_exceptions": true,
+    "legacy_exception_registered": true,
+    "no_blockers": true,
+    "exceptions_owned": true,
+    "evidence_present": true
+  },
+  "revert_rule": "fail-closed: novo fail/anomalia nao classificada/sem dono ou lock drift/record_hash instavel reabre para parcial; status fechado com blocker e rebaixado a parcial",
+  "notes": [
+    "D-T52: export canonico + metadados reais + QA de plausibilidade + rastreabilidade; excecao unica = ready.csv legado lenhoso"
+  ],
+  "note": "Assessment de portao D-T51; nao declara MRV completo, nao assina aceite e nao promove modelo."
+}

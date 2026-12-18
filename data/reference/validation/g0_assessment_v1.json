@@ -1,0 +1,94 @@
+{
+  "schema_version": "gate_assessment_v1",
+  "date": "2026-12-18",
+  "ticket": "Passo 29/D-T51",
+  "gate": "G0",
+  "requested_status": "parcial",
+  "status": "parcial",
+  "reverted_to_parcial_due_to_blockers": false,
+  "blockers": [
+    {
+      "blocker": "G0 cobre status experimental; liberacao MRV exige G2/G3/G4 completos e model cards de novas versoes",
+      "owner": "dono do produto + ciencia"
+    }
+  ],
+  "exceptions": [],
+  "evidence": [
+    {
+      "ref": "data/reference/validation/model_card_produto_c_paragominas_2018_v1.json",
+      "exists": true,
+      "sha256": "84a477bae5983f9c5f1608f1a626ea072f7e8f92f125f66ebfe92d62c5cd0538",
+      "bytes": 6161
+    },
+    {
+      "ref": "data/reference/validation/model_card_produto_c_paragominas_2018_v2.json",
+      "exists": true,
+      "sha256": "05f6dfe7fae728239449741c059dd4e04b3d85c72e122929d286aac881fea28f",
+      "bytes": 6443
+    },
+    {
+      "ref": "data/reference/validation/model_card_reissue_v2.json",
+      "exists": true,
+      "sha256": "d74ce9b7731d37a67f125ca6a409030fae227bb50f5453b1f9acfbdb3a03159a",
+      "bytes": 10571
+    },
+    {
+      "ref": "ADR/README.md",
+      "exists": true,
+      "sha256": "974f257b750ab05144031585ebd3edad04c99f678c6682fff61ef8b84551d8e7",
+      "bytes": 4255
+    },
+    {
+      "ref": "ADR/0027-hierarquia-referencia.md",
+      "exists": true,
+      "sha256": "21f92742c99f4fcb4348e33bf884330e4a8ff9aeb80da08702f603cf22357fe6",
+      "bytes": 2007
+    },
+    {
+      "ref": "ADR/0028-produto-poligono.md",
+      "exists": true,
+      "sha256": "baeca0825a422ae82517be54e0b4a23db01fb40d6eed299d089e3c378fc60fb3",
+      "bytes": 1988
+    },
+    {
+      "ref": "ADR/0030-resolucao-30m-oficial.md",
+      "exists": true,
+      "sha256": "8d83ece830c111586963eac5c9c5417a559172b9454606cc411216cca0c9dbb4",
+      "bytes": 1579
+    },
+    {
+      "ref": "ADR/0032-ingestao-canonica-inventarios.md",
+      "exists": true,
+      "sha256": "9860138819b0fc0c3668808b0a3a12b7ea498e72f33e019c0b1637422344797c",
+      "bytes": 1916
+    },
+    {
+      "ref": "ADR/0033-champion-challenger.md",
+      "exists": true,
+      "sha256": "c496fad2e8af839fd1e12ee1f4d247a38804ce1e76d31c01989c8b28acb85ea3",
+      "bytes": 1894
+    },
+    {
+      "ref": "ADR/0038-regra-temporal-vegetacao-agb-total.md",
+      "exists": true,
+      "sha256": "a402ecc5b8ea529e0ad683d8064c95c806cee7714e99356ae6bc374e9c1f9c82",
+      "bytes": 6113
+    }
+  ],
+  "checks": {
+    "cards_ge_3": true,
+    "all_experimental": true,
+    "none_champion": true,
+    "none_mrv_ready": true,
+    "all_changelog": true,
+    "all_limitations": true,
+    "no_blockers": false,
+    "exceptions_owned": true,
+    "evidence_present": true
+  },
+  "revert_rule": "fail-closed: novo fail/anomalia nao classificada/sem dono ou lock drift/record_hash instavel reabre para parcial; status fechado com blocker e rebaixado a parcial",
+  "notes": [
+    "cards experimentais, nao MRV completo (D-T51/D-T7)"
+  ],
+  "note": "Assessment de portao D-T51; nao declara MRV completo, nao assina aceite e nao promove modelo."
+}
