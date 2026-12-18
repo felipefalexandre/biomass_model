@@ -23759,33 +23759,11 @@
       "diff": 0,
       "diff_cached": 0
     },
-    "status_porcelain_data": [
-      "?? data/reference/validation/alometric_sensitivity_field_v1.json",
-      "?? data/reference/validation/g3_assessment_v2.json",
-      "?? data/reference/validation/g3_g4_diagnostics_v1.json",
-      "?? data/reference/validation/g4_assessment_v2.json",
-      "?? data/reference/validation/g7_assessment_v2.json",
-      "?? data/reference/validation/g7_traceability_index_v4.json",
-      "?? data/reference/validation/g7_traceability_v4.json",
-      "?? data/reference/validation/master_traceability_index_v1.json",
-      "?? data/reference/validation/operational_runbook_v1.json",
-      "?? data/reference/validation/r24_divergence_v1.json"
-    ],
+    "status_porcelain_data": [],
     "tracked_modified": [],
     "diff_names": [],
-    "untracked_new_files": [
-      "data/reference/validation/alometric_sensitivity_field_v1.json",
-      "data/reference/validation/g3_assessment_v2.json",
-      "data/reference/validation/g3_g4_diagnostics_v1.json",
-      "data/reference/validation/g4_assessment_v2.json",
-      "data/reference/validation/g7_assessment_v2.json",
-      "data/reference/validation/g7_traceability_index_v4.json",
-      "data/reference/validation/g7_traceability_v4.json",
-      "data/reference/validation/master_traceability_index_v1.json",
-      "data/reference/validation/operational_runbook_v1.json",
-      "data/reference/validation/r24_divergence_v1.json"
-    ],
-    "untracked_count": 10,
+    "untracked_new_files": [],
+    "untracked_count": 0,
     "historical_artifacts_altered": false,
     "note": "novos arquivos '??' em data/ sao evidencia nova, nao alteracao de artefato historico; qualquer modificacao rastreada e divergencia"
   },

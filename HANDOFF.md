@@ -1,11 +1,17 @@
 # HANDOFF — estado do projeto e como retomar
 
-**Atualizado:** 2026-12-15 - **Ultimo commit:** consulte git log -1 - **Branch:** main
+**Atualizado:** 2026-12-18 - **Ultimo commit:** consulte git log -1 - **Branch:** main
 **Repo:** https://github.com/felipefalexandre/biomass_model · **Clone local:** ajuste ao seu caminho
-**Testes:** `python -m pytest` → 203 passed (2026-12-15).
+**Testes:** `python -m pytest` → 405 passed (2026-12-18; `junit_lote33_39_final.xml`).
 
 Leia este arquivo antes de qualquer ação. Ele resume o que foi feito, onde estão os dados, o
 que está validado e qual é o próximo passo. Não reinicie o projeto nem sobrescreva resultados.
+
+> **Runbook operacional de retomada (D-T60, Passo 38):** `data/reference/validation/operational_runbook_v1.json`
+> (`sha256=3e51c4f1…`; docs/163). Execute `python tools/build_runbook.py --verify` antes de retomar;
+> comandos condicionados a estado/data, marcos M1–M5, prazos 2027-01-31/2027-02-10 e proibições
+> (sem `g2_closed=true` sem dado real, sem retreino sem `d_t7_acceptance_v1` assinado, sem promoção
+> sem G2 final + gate R-02).
 
 > **Atualização 2026-11-24 — revisão de escopo e reimplementação:** auditoria de aderência em
 > [`docs/46_auditoria_aderencia_escopo.md`](docs/46_auditoria_aderencia_escopo.md). Decisões
@@ -1779,4 +1785,66 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   `tools/r06_status_report.py` só em mudança real/nova data, e incorporar quaisquer
   novos artefatos em nova revisão do índice/auditoria G7; suíte verde (388+), baseline
   atualizada, data/ limpo, 0 champion; commit/push e HANDOFF atualizado.
+
+## Lote Passos 33–39 concluído — ponto de retomada (2026-12-18)
+
+- **Decisões e evidências:** D-T55–D-T60 e D-T7-passo33..39 registradas em `docs/135 §19` antes do
+  código; evidências em `docs/159` (guardas Passo 33), `docs/160` (R-16 Passo 34 / R-24 Passo 35),
+  `docs/161` (G3/G4 Passo 36), `docs/162` (índice mestre + G7 v4 Passo 37), `docs/163` (runbook
+  Passo 38), `docs/164` (Passo 39 contingente bloqueado) e `docs/165` (verificação/baseline do lote).
+- **Passo 33 — guardas de processo (D-T55):** `src/biomass_model/process_guards.py` +
+  `tests/test_process_guards.py` (4 passed): unicidade `D-T*`/`§10`–`§19` em `docs/135`, baseline
+  `docs/130` × junit mais recente, cobertura G7 de todo JSON em `data/reference/`/`data/manifests/`,
+  hashes completos em `docs/140+`. A guarda de cobertura detectou 55 JSONs legados de
+  `data/reference/` fora do índice v3; corrigido no índice v4 (marcados `legacy/frozen`, sem alterar
+  conteúdo).
+- **Passo 34 — R-16 sensibilidade alométrica (D-T56):** `src/biomass_model/allometry/sensitivity.py`,
+  `tools/run_alometric_sensitivity.py`, `tests/test_allometric_sensitivity.py` (2 passed) →
+  `data/reference/validation/alometric_sensitivity_field_v1.json` (`7d3fb8ab…`, 79.247 B): AFEX
+  2021 4.809 válidas/83 palmeiras e Maracá C4 2.937/209; Δ primário vs todas-Chave-2005-moist
+  0,27%/5,81%; `strong_dependency=false`; 3-var/Chave 2014 bloqueadas sem altura total/WD; IFN fora;
+  não é validação/acurácia; R-16 → `executado_com_limitacoes`.
+- **Passo 35 — R-24 divergência (D-T57):** `src/biomass_model/r24_divergence.py`,
+  `tools/r24_divergence.py`, `tests/test_r24_divergence.py` (3 passed) →
+  `r24_divergence_v1.json` (`fc7f2652…`, 14.301 B): 5 km TV área/estoque 0,316/0,311
+  (`divergence_high=true`); map42 TV 0/false; IBGE oficial mantido, substituto
+  `mapbiomas_groups_temporary_v1` apenas fallback com aviso; R-24 permanece parcial.
+- **Passo 36 — G3/G4 diagnóstico sem aceite (D-T58):** `src/biomass_model/g3_g4_diagnostics.py`,
+  `tools/g3_g4_diagnostics.py`, `tests/test_g3_g4_diagnostics.py` (3 passed) →
+  `g3_g4_diagnostics_v1.json` (`5dbc7c04…`, 34.116 B): AOA OOF 0,811 (erro 46,34/62,98); IC cv_plus
+  ≥150 n=58 cobertura 0,224/largura ~205,6 (confirma/dimensiona D-T17); classes sem suporte
+  21/39/41 = 799,20 ha; 13 classes sem observação; sem número de aceitação. `g3_assessment_v2.json`
+  (`107daa3a…`) e `g4_assessment_v2.json` (`fe2abd2f…`) com nota; status parcial.
+- **Passo 37 — índice mestre + G7 v4 (D-T59):** `src/biomass_model/master_index.py`,
+  `tools/build_master_index.py`, `tests/test_master_index.py` (2 passed) →
+  `master_traceability_index_v1.json` (`3a558061…`, 20.851 B, 24 entradas) + `g7_assessment_v2.json`
+  (`59c7d184…`, parcial). G7 v4: `g7_traceability_index_v4.json`
+  (`0843db8490003c2b4e331d62147ca46eced8712a6f7dafcdf07791704e1c2f8c`, 508.811 B; 1.502 JSONs,
+  1.445 legados = 1.390 + 55 novos, 6 canônicos, 30 docs) e `g7_traceability_v4.json`
+  (`258d09e24d5bd981f3ae09d6cbda4574cfd508169535bd947c6c83a3d2d87395`, 928.837 B; pós-commit com
+  `git_state` limpo, 1.508 arquivos/1.445 legados conferidos, checks true, reexecução idempotente);
+  G7 permanece parcial.
+- **Passo 38 — runbook (D-T60):** `src/biomass_model/runbook.py`, `tools/build_runbook.py`,
+  `tests/test_operational_runbook.py` (3 passed) → `operational_runbook_v1.json` (`3e51c4f1…`,
+  13.361 B; 24 key artifacts, `--verify` status ok/0 issues); docs/163; este HANDOFF aponta para o
+  runbook. Nenhum artefato histórico alterado.
+- **Passo 39 — contingente BLOQUEADO por M1:** sem coordenadas/dados reais pós-2017; nada
+  executado/simulado; dono `ciencia/dados`/`ciencia/modelagem`, prazos 2027-01-31/2027-02-10;
+  `g2_acceptance_current_v1.json` (`c07a49e1…`) blocked, 0 elegível/0–30 por bioma/temporal não
+  avaliado; registry `99d8ce3c…` 11 challengers/0 champion; docs/164.
+- **Verificação do lote:** suíte **405 passed** (`junit_lote33_39_final.xml`,
+  `sha256=d783cc4f…`); +17 testes; 10 artefatos novos versionados (sensibilidade, divergência,
+  diagnóstico G3/G4, g3/g4/g7 assessments v2, índice mestre, runbook, índice/auditoria G7 v4) com
+  hashes em docs/159–165; baseline em `docs/130`; `data/` rastreado limpo; nenhum artefato
+  histórico/bundle/registry/tabela/raster/bruto alterado; 0 champion. Preservados: `ready.csv`
+  (`912ae59b…`), `ready_r04_v3.csv` (`29ed02f2…`)/manifesto (`b4ad7a34…`), `r06_block_ledger_v2`
+  (`ef507376…`), `r06_status_v1` (`27551cee…`), `r13_r09_dossier_v1` (`f7c3562c…`),
+  `backlog_feasibility_v1` (`363e352c…`), `g6_assessment_v1` (`f09b71ba…`), `g2` (`c07a49e1…`),
+  registry (`99d8ce3c…`). **Próximo prompt sugerido:** aguardar M1 e então, após
+  `python tools/build_runbook.py --verify`, executar os Passos 31/39 usando o runbook
+  (`tools/r06_intake.py` real com `--real-data-confirmed` e ledger v3/v4 sem sobrescrever v2
+  `ef507376…` → LOSO/ceos-check → `tools/run_g2_acceptance.py` → `g2_final_v1.json` se D-T25
+  satisfeito → R-13/R-09 pelo protocolo/dossiê → M4/M5); sem dado novo, manter bloqueio, não
+  retreinar/promover, reexecutar auditoria G7 só em nova revisão idempotente e manter suíte verde
+  (405+), baseline atualizada, `data/` limpo, 0 champion; commit/push e HANDOFF atualizado.
 
