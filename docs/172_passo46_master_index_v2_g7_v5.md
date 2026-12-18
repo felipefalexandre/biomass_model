@@ -13,5 +13,5 @@
 ## 2. G7 v5 (pós-commit, último passo do lote)
 
 - `tools/build_g7_traceability_index.py --version 5 --date 2026-12-18` → `g7_traceability_index_v5.json` (`sha256=ce2873ae77c699109d1a8d2ac0468b286e9310ff789392aab85c5356dba1cb4c`, 515.955 bytes; `n_artifacts=1.513`, `n_legacy=1.445`, `n_canonical=6`, `n_required_documents=39`); inclui todos os JSONs de `data/reference/**/*.json` + `data/manifests/*.json`, marcando novos artefatos como não legados (dataset card em `data/reference/dataset_card_ready_r04_v3_v1.json` não é legado), mantendo 1.445 legados congelados; exclui índices/relatórios G7 v1–v5.
-- `g7_traceability_v5.json` (`sha256=__AUDIT_V5_SHA__`, __AUDIT_V5_BYTES__ bytes; pós-commit com `git_state` limpo; `status=ok`, `g7_status=parcial`, todos os checks true; reexecução idempotente com o mesmo SHA-256 e `git status` vazio).
+- `g7_traceability_v5.json` (`sha256=0cffcc34fc372c8ab8ac1abf8f09e45f2c7966d28d4acffc43bbd86c8c398d1e`, 944.603 bytes; pós-commit com `git_state` limpo; `status=ok`, `g7_status=parcial`, todos os checks true; reexecução idempotente com o mesmo SHA-256 e `git status` vazio).
 - `g7_assessment_v3.json` ganha `result_note` do índice mestre v2/G7 v5 e permanece `parcial` (hash final em §1/§2 e docs/173).
