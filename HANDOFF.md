@@ -1610,8 +1610,8 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   `g7_traceability_index_v2.json` (`d2b56396…`): 1.427 JSONs + 5 canônicos + 13 docs
   obrigatórios + 3 model cards; **1.390 legados** `legacy=true/frozen=true` (1.383
   manifests de camadas + 7 validações antigas), excluindo a si próprio, índice v1 e
-  relatórios de auditoria v1/v2. `g7_traceability_v2.json` (hash pós-commit em
-  `docs/148 §6`): `schema_version=g7_traceability_v2`, `status=ok`, **`g7_status=parcial`**,
+  relatórios de auditoria v1/v2. `g7_traceability_v2.json` (`4cddfb13…`, pós-commit com
+  estado limpo): `schema_version=g7_traceability_v2`, `status=ok`, **`g7_status=parcial`**,
   1.432 arquivos/1.390 legados conferidos, todos os checks true
   (`legacy_hashes_match=true`), `undocumented_artifacts=[]` (não-legado) e
   `legacy_undocumented_count=1.390`; auditoria reexecutada pós-commit registra

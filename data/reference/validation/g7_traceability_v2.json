@@ -19890,8 +19890,8 @@
       "path": "docs/130_development_unblock_roadmap.md",
       "kind": "doc",
       "exists": true,
-      "sha256": "8a8bf2b2b4410232f1f0e351ed2ddeeef2dd386a136309832e5268c4018ff086",
-      "bytes": 37404
+      "sha256": "6de2109c2a6a2a890b432f5bc207868a6c447c7fb038a3d5816609ef93b12d7f",
+      "bytes": 38214
     },
     {
       "path": "docs/135_decisions_p_passo10.md",
@@ -19918,8 +19918,8 @@
       "path": "docs/148_passo22_g6_findings_g7_legacy_r06_packets.md",
       "kind": "doc",
       "exists": true,
-      "sha256": "c2ba0d0a67e52cfd3a31aaf49f0c0f4e52d8eaeccd467fc23b4aa0768b6342d3",
-      "bytes": 14705
+      "sha256": "8e500947fff10f400beaddc691e3bba596cb3fc9949bb11b7f605ced558fbee4",
+      "bytes": 15020
     }
   ],
   "model_cards": [
@@ -21358,21 +21358,11 @@
       "diff": 0,
       "diff_cached": 0
     },
-    "status_porcelain_data": [
-      "?? data/reference/validation/g6_ready_table_findings_v1.json",
-      "?? data/reference/validation/g7_traceability_index_v2.json",
-      "?? data/reference/validation/g7_traceability_v2.json",
-      "?? data/reference/validation/r06_contact_packets_v1.json"
-    ],
+    "status_porcelain_data": [],
     "tracked_modified": [],
     "diff_names": [],
-    "untracked_new_files": [
-      "data/reference/validation/g6_ready_table_findings_v1.json",
-      "data/reference/validation/g7_traceability_index_v2.json",
-      "data/reference/validation/g7_traceability_v2.json",
-      "data/reference/validation/r06_contact_packets_v1.json"
-    ],
-    "untracked_count": 4,
+    "untracked_new_files": [],
+    "untracked_count": 0,
     "historical_artifacts_altered": false,
     "note": "novos arquivos '??' em data/ sao evidencia nova, nao alteracao de artefato historico; qualquer modificacao rastreada e divergencia"
   },

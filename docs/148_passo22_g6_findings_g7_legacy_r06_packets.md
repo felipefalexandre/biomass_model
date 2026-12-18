@@ -37,7 +37,7 @@
 
 **Implementação:** `build_g7_traceability_index.py --version 2` (legacy/exclude_self; default v2) e `audit_g7.py`/`audit_g7_traceability.py` com suporte a índice v2 e saída `g7_traceability_v2.json`; testes em `tests/test_g7_traceability.py` (v1 preservado + v2: índice íntegro ok, legado marcado `legacy` não vira divergência, arquivo legado alterado → `legacy_hashes_match=false`/divergente, arquivo normal alterado → divergente, arquivos excluídos não aparecem como não indexados).
 
-**Saída versionada:** `g7_traceability_index_v2.json` (`sha256=d2b5639628d6c3659459f68f5c4a673d5f47a82f4eca1bc6ada9594c3030fbab`, `n_artifacts=1.427`, `n_legacy_artifacts=1.390`) e `g7_traceability_v2.json` (`sha256=8ab9fb27cca3a8ff85b25a58445d877cef790d9b4a50d0c6073cc6331dd7f672` pré-commit; hash pós-commit atualizado na tabela §6), gerados com `python tools/build_g7_traceability_index.py --version 2 --date 2026-12-18` e `python tools/audit_g7_traceability.py --date 2026-12-18 --out data/reference/validation/g7_traceability_v2.json`.
+**Saída versionada:** `g7_traceability_index_v2.json` (`sha256=d2b5639628d6c3659459f68f5c4a673d5f47a82f4eca1bc6ada9594c3030fbab`, `n_artifacts=1.427`, `n_legacy_artifacts=1.390`) e `g7_traceability_v2.json` (`sha256=4cddfb131136852f2e68069ed4367d9bd8968da22cce8a99fef26ea6a098154b` pós-commit; pré-commit era `8ab9fb27…`), gerados com `python tools/build_g7_traceability_index.py --version 2 --date 2026-12-18` e `python tools/audit_g7_traceability.py --date 2026-12-18 --out data/reference/validation/g7_traceability_v2.json`.
 
 - `status=ok`, **`g7_status=parcial`**; `schema_version=g7_traceability_v2`; `n_files_checked` cobre os JSONs indexados + 5 canônicos + legado; `checks.hashes_match=true`, `checks.legacy_hashes_match=true`, `checks.documented_hashes_match=true`, `checks.required_documents_exist=true` (inclui `docs/147` e `docs/148`), `checks.model_cards_changelog_present=true`, `checks.no_unindexed_json=true`, `checks.no_historical_artifact_altered=true`.
 - `legacy_undocumented_count` = 1.390 (1.383 manifests + 7 validações antigas), reportado separadamente de `undocumented_artifacts` (não-legado) — legado congelado não é divergência.
@@ -90,7 +90,7 @@
 - `python -m pytest --junitxml=data/processed/junit_p22_final.xml -q --disable-warnings` → **373 passed, 0 failed, 0 errors, 0 skipped** (`sha256=9440d6c0…`).
 - `python tools/diagnose_g6_ready_findings.py --date 2026-12-18` → `g6_ready_table_findings_v1.json` (`04e92dea…`: 21 achados; v3 max 456,21; v3 0 >600/0 fora do domínio; `unknown_class` 11, `mapbiomas_class_missing` 10; `tables_unchanged=true`).
 - `python tools/build_r06_contact_packets.py --date 2026-12-18` → `r06_contact_packets_v1.json` (`496488dc…`: 10 pacotes; ledger `ef507376…`; `data_acquired_claimed=false`).
-- `python tools/build_g7_traceability_index.py --version 2 --date 2026-12-18` → `g7_traceability_index_v2.json` (`d2b56396…`); `python tools/audit_g7_traceability.py --date 2026-12-18 --out data/reference/validation/g7_traceability_v2.json` → `g7_traceability_v2.json` (`8ab9fb27…` pré-commit; hash pós-commit com estado limpo em §3 e na tabela abaixo).
+- `python tools/build_g7_traceability_index.py --version 2 --date 2026-12-18` → `g7_traceability_index_v2.json` (`d2b56396…`); `python tools/audit_g7_traceability.py --date 2026-12-18 --out data/reference/validation/g7_traceability_v2.json` → `g7_traceability_v2.json` (`4cddfb13…` pós-commit com estado limpo; pré-commit `8ab9fb27…`).
 
 **Artefatos novos versionados em `data/reference/validation/`:**
 
@@ -99,7 +99,7 @@
 | `g6_ready_table_findings_v1.json` | 18.050 | `04e92deafa6bdb9dce844454949c4330ef8fcc73a182e35842183ba49963566e` |
 | `r06_contact_packets_v1.json` | 55.913 | `496488dc2735b6c1cf355e45ca5d7651221dad34566ce3a4ba353c9f30e327b5` |
 | `g7_traceability_index_v2.json` | 468.419 | `d2b5639628d6c3659459f68f5c4a673d5f47a82f4eca1bc6ada9594c3030fbab` |
-| `g7_traceability_v2.json` | 842.514 | `8ab9fb27cca3a8ff85b25a58445d877cef790d9b4a50d0c6073cc6331dd7f672` |
+| `g7_traceability_v2.json` | 841.976 | `4cddfb131136852f2e68069ed4367d9bd8968da22cce8a99fef26ea6a098154b` |
 
 **Código/ferramentas novos/alterados:** `src/biomass_model/qa.py` (`qa_table_finding_rows`), `src/biomass_model/audit_g7.py` (v2/legado), `src/biomass_model/validation/r06_intake.py` (`build_contact_packets`); `tools/diagnose_g6_ready_findings.py`, `tools/build_r06_contact_packets.py`, `tools/build_g7_traceability_index.py` (v2/legado/exclude_self), `tools/audit_g7_traceability.py`; testes `tests/test_qa.py`, `tests/test_g7_traceability.py`, `tests/test_r06_intake.py`.
 
