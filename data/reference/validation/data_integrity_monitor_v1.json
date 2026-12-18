@@ -1,0 +1,112 @@
+{
+  "schema_version": "data_integrity_monitor_v1",
+  "date": "2026-12-18",
+  "ticket": "D-T72 (Passo 52)",
+  "mode": "read_only_integrity_monitor",
+  "status": "ok",
+  "checks": {
+    "ready_csv_hash": true,
+    "manifest_hash": true,
+    "dataset_card_hash": true,
+    "card_counts_match": true,
+    "manifest_output_matches_csv": true,
+    "reference_vs_master_v2": true,
+    "product_rasters": true,
+    "registry_ok": true
+  },
+  "divergences": [],
+  "observed": {
+    "ready_csv_sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+    "manifest_sha256": "b4ad7a34ea08187a6268e9f9a202b8828ea8aca90c981aaeb0cd06d56ec14154",
+    "dataset_card_sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2",
+    "registry_sha256": "99d8ce3c4315a78dc4f9efd26c302b98846209c0d71b6349287637c8e1b7231d",
+    "master_v2_sha256": "f4a7e0a09453ab6a13fd771506af1155c423b9623d62e9d39d46374b35cf9f98",
+    "artifact_hashes": {
+      "data/reference/validation/g0_assessment_v3.json": "5b49e03fbf720e361bbef967e8038704585b1196dd6ede41f26ada497e65e6a6",
+      "data/reference/validation/g0_assessment_v1.json": "28007fb848059a7b0d0629c40787887aa86176c7afeeef63770fc4d8540ad9be",
+      "data/reference/validation/model_card_produto_c_paragominas_2018_v2.json": "05f6dfe7fae728239449741c059dd4e04b3d85c72e122929d286aac881fea28f",
+      "data/reference/validation/model_card_reissue_v2.json": "d74ce9b7731d37a67f125ca6a409030fae227bb50f5453b1f9acfbdb3a03159a",
+      "data/reference/dataset_card_ready_r04_v3_v1.json": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2",
+      "data/reference/validation/coords_preflight_v1.json": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3",
+      "data/reference/validation/g1_assessment_v3.json": "ad13b34d70d54d7b198fe5478248112907787006db747c763d137ce51389a962",
+      "data/reference/validation/g1_assessment_v1.json": "5f6bd5a6e41fe38131615c1921ff268a00844b4f968bc2f2f1dda2bc2d4d2bea",
+      "data/reference/validation/g6_ready_table_findings_v1.json": "04e92deafa6bdb9dce844454949c4330ef8fcc73a182e35842183ba49963566e",
+      "data/reference/validation/g2_acceptance_current_v1.json": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+      "data/reference/validation/r13_r09_dossier_v1.json": "f7c3562c2f0f4a119f89bebb83645cdca6371f7a9b9747ea38106dbbb968cfb2",
+      "data/reference/validation/g3_assessment_v3.json": "5dccb62d3f933d8f317878adac8b57b74c3009b48e107c2556618ba175ce0163",
+      "data/reference/validation/g3_assessment_v2.json": "107daa3a60d08a45deebfa2e1791a717ffc612e4da68ddfc022050069ce80666",
+      "data/reference/validation/g3_g4_diagnostics_v1.json": "5dbc7c0455dc8c09bb5daeb08f43f95bd75e2f10477d2386b8815cf0a8593c64",
+      "data/reference/validation/r09_conformal_aoa_v1.json": "2a49309c755416b65a82fcdc08dca0e1b4b4e99dffa2d5a7eab08b0de3bbc338",
+      "data/reference/validation/g4_assessment_v3.json": "32eb3301300e91e34d4d80c2a51a2ea23e0bd244b55f9822a852eae1b7016243",
+      "data/reference/validation/g4_assessment_v2.json": "fe2abd2f3ae0b5d2e216bce632eb7a5080344a575ebd6d5c0e5f9c3538cd74be",
+      "data/reference/validation/r24_divergence_v1.json": "fc7f26526859d4a3ebd7abc1fc4f2702031768ac63c02c0de9c11322ba4eff8d",
+      "data/reference/validation/g5_assessment_v3.json": "a635382b8627deb5eee5d7ede0a631786ddd952be55c3b0c15b2355aff5ebb41",
+      "data/reference/validation/g5_assessment_v1.json": "6d558f44bf232555c278dd35c31b395532b418a73b41694c0f797f51d1c14c6c",
+      "data/reference/validation/reproducibility_drill_v2.json": "1ef90134efce812a86a439219a142b0bd2896f75022848d8dd9277bd684bf70c",
+      "data/reference/environment_lock_v1.json": "374e369f69c11455b6055842d689de523d97f5a76c886177bd1cfee931b79a15",
+      "data/reference/validation/g6_assessment_v3.json": "9e1ebdd325b1d129b322b8a8c51243a8206e59ab5c45ed49aa389091f7ec879c",
+      "data/reference/validation/g6_assessment_v1.json": "f09b71ba21eec1f38a39413c9ff4b0c5b4652cf08fd3a894e17f13d6e0360b85",
+      "data/reference/validation/qa_raster_sweep_v1.json": "6809541874ff646ccd2456eb9e62e3efb7f380cc2d07fa80cd51db513ed8a207",
+      "data/reference/validation/qa_table_sweep_v1.json": "e7062a328b11fdcf098145a4a1a4ed1482be71375b5536d1df3e2a6902445782",
+      "data/reference/validation/g7_assessment_v3.json": "8a184ce6188b3feee086e42853743ebd9f272c0e6e73aab1fe0f6e2dfda4df2f",
+      "data/reference/validation/g7_assessment_v2.json": "59c7d1840dd761dde3c4344714858f8cd495211952e15d901f2d11c8925d4de1",
+      "data/reference/validation/g7_traceability_index_v3.json": "317e10e5c7a3ce578bb031e8836bd77f3f8cb019369a66bad5eaf5128e93825a",
+      "data/reference/validation/g7_traceability_v3.json": "1929f81b30d3e3c7565815f3f87549bc2e30d30cdef2faaaeda210c1cfc1be73",
+      "data/reference/validation/alometric_sensitivity_field_v1.json": "7d3fb8abc123853e6749997c95f01fd3b049e65e8b2523920a9b51c32237c513",
+      "data/reference/equacoes_alometricas.csv": "590ad572983cfaf5e2305c1e31761bf6182ba2c8efb46a9a77c0c8e45e31e7ea",
+      "data/reference/validation/r24_ibge_fitofisionomia_v1.json": "4ae02ab3cfe9a08b8493d9f408d2f39dd7a1e42a892ef83b23f853324b526568",
+      "data/reference/validation/r24_ibge_par2018_map42_v1.json": "fbfc05f774a625e728610f9da334d553fec505fd2999263a1abbdcc3d48efbe7",
+      "data/reference/validation/produto_c_paragominas_2018_v2_ibge_fitofisionomia.json": "2afde345a860edb6eccff867eeb25d07f3833a99c4faeac519802322f46aac4d",
+      "data/reference/validation/r06_status_v1.json": "27551cee0330614af18521b711efecba05936a1db482e767adf84b5bffe58614",
+      "data/reference/validation/r06_block_ledger_v2.json": "ef507376a608745e313332331e52fb2ab483fa510f425cfc552b6c62e416356e",
+      "data/reference/validation/r06_contact_packets_v2.json": "eba6db5d5ce7f782bd93936ee2f4086481fd27629455449572d6732ebced3f67",
+      "data/reference/validation/r13_r09_acceptance_protocol_v1.json": "dbbf022a9dc6a5c28970d8e0b19d81008ca1615ca80e524bb28e3e085eb049cb",
+      "data/reference/validation/backlog_feasibility_v1.json": "363e352c447fead8149136eca79fcff2cba5f3890fd4e1f9c1d7ec645ee6bc32",
+      "data/reference/validation/architecture_benchmark_v1.json": "3b0dba0152bbc0fe78afc32bd4ea841389300e46ea0854d3a1ec2117dfeb0f0d",
+      "data/reference/validation/ready_r04_v3.manifest.json": "b4ad7a34ea08187a6268e9f9a202b8828ea8aca90c981aaeb0cd06d56ec14154",
+      "data/reference/validation/open_decisions_v1.json": "50ed89b1e48a00536aba448ac734a7d3138b43d47834d62968b12b3a9352b5cc"
+    },
+    "product_rasters": {
+      "data/processed/validation_base/par2018_agb_5km_30m_degrad.tif": "4c03cebd5a96a5a0a7e297766cf88670c265810ecef1edd5ea8ff7e89df86e15",
+      "data/processed/validation_base/par2018_agb_map.tif": "df2f4056c0427c052466bf80d01d6038f508de933427810130f49b1a65bb44f2",
+      "data/processed/fitofisionomia/par2018_5km_ibge_legenda2.tif": "8aa0082b9bb93a815cba5c1369beb04975b60c7eeb859458d128ab1b1decd8fc",
+      "data/processed/fitofisionomia/par2018_map42_ibge_legenda2.tif": "3ef46d42fb2a8fcdfea882353190478caf293058619ffcb61c4c323b0489ac2a"
+    },
+    "registry": {
+      "n_models": 11,
+      "statuses": {
+        "challenger": 11
+      },
+      "n_champion": 0
+    },
+    "counts": {
+      "n_rows": 599,
+      "n_columns": 142,
+      "source_counts": {
+        "IFN_SFB": 590,
+        "MARACA_PPBIO": 9
+      },
+      "card_n_rows": 599,
+      "card_n_columns": 142,
+      "card_source_counts": {
+        "IFN_SFB": 590,
+        "MARACA_PPBIO": 9
+      },
+      "lat_min": -23.4,
+      "lat_max": 3.96,
+      "lon_min": -72.0,
+      "lon_max": -41.76
+    }
+  },
+  "state_fingerprint": "07a14454eee3c9baec6f210aff9b5d13bb828e09bfaf5cee83a66fcebcfac2ef",
+  "no_change_rule": "mesmo state_fingerprint e status -> no_change_no_new_status (nao regrava)",
+  "inputs": {
+    "ready_csv": "data/processed/feature_store/biome/ready_r04_v3.csv",
+    "manifest": "data/reference/validation/ready_r04_v3.manifest.json",
+    "dataset_card": "data/reference/dataset_card_ready_r04_v3_v1.json",
+    "registry": "data/reference/model_registry/registry.json",
+    "master_v2": "data/reference/validation/master_traceability_index_v2.json"
+  },
+  "note": "D-T72 monitor read-only; nenhum dado alterado; drift exige acao humana/dono; nenhum aceite/champion.",
+  "status_action": "initial_status"
+}

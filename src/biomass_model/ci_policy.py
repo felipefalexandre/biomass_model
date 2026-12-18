@@ -83,7 +83,11 @@ def validate_ci_plan(stages: list[dict[str, Any]]) -> None:
         raise ValueError("plano de CI sem etapa geradora de junit")
 
 
-def build_ci_plan(junit_target: str = DEFAULT_JUNIT_TARGET) -> list[dict[str, Any]]:
+def build_ci_plan(
+    junit_target: str = DEFAULT_JUNIT_TARGET,
+    *,
+    with_integrity: bool = False,
+) -> list[dict[str, Any]]:
     """Monta o plano de stages do CI somente leitura."""
     target = str(junit_target).replace("\\", "/")
     stages: list[dict[str, Any]] = [
@@ -174,6 +178,18 @@ def build_ci_plan(junit_target: str = DEFAULT_JUNIT_TARGET) -> list[dict[str, An
             "junit_target": None,
         },
     ]
+    if with_integrity:
+        stages.append({
+            "name": "integrity_monitor",
+            "kind": "subprocess",
+            "command": "python tools/integrity_monitor.py --check-only",
+            "writes": [],
+            "writes_reference": False,
+            "network": False,
+            "git_push": False,
+            "produces_junit": False,
+            "junit_target": None,
+        })
     validate_ci_plan(stages)
     return stages
 

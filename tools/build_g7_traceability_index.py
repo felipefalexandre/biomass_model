@@ -81,6 +81,18 @@ REQUIRED_DOCUMENTS_V5 = [
     ("doc", "docs/173_lote40_47_verificacao.md"),
     ("doc", "docs/174_passo47_bloqueio_contingente.md"),
 ]
+REQUIRED_DOCUMENTS_V6 = [
+    *REQUIRED_DOCUMENTS_V5,
+    ("doc", "docs/175_passo48_triagem_open_decisions_v2.md"),
+    ("doc", "docs/176_passo49_hook_pre_commit.md"),
+    ("doc", "docs/177_passo50_drill_m1_fixture.md"),
+    ("doc", "docs/178_passo51_gate_closure_gaps.md"),
+    ("doc", "docs/179_passo52_integridade_monitor.md"),
+    ("doc", "docs/180_passo53_dependency_audit.md"),
+    ("doc", "docs/181_passo54_master_index_v3_g7_v6.md"),
+    ("doc", "docs/182_lote48_55_verificacao.md"),
+    ("doc", "docs/183_passo55_bloqueio_contingente.md"),
+]
 
 MODEL_CARDS = [
     "data/reference/validation/model_card_produto_c_paragominas_2018_v1.json",
@@ -128,6 +140,11 @@ EXCLUDED_V5 = [
     "data/reference/validation/g7_traceability_v4.json",
     "data/reference/validation/g7_traceability_v5.json",
 ]
+EXCLUDED_V6 = [
+    *EXCLUDED_V5,
+    "data/reference/validation/g7_traceability_index_v6.json",
+    "data/reference/validation/g7_traceability_v6.json",
+]
 
 NON_LEGACY_REFERENCE_V5 = {
     "data/reference/dataset_card_ready_r04_v3_v1.json",
@@ -155,7 +172,8 @@ def _sha256(path: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=".")
-    parser.add_argument("--version", type=int, choices=(1, 2, 3, 4, 5), default=2)
+    parser.add_argument("--version", type=int, choices=(1, 2, 3, 4, 5, 6),
+                        default=2)
     parser.add_argument("--out", default=None)
     parser.add_argument("--date", default="2026-12-18")
     parser.add_argument("--docs", default="docs")
@@ -167,12 +185,12 @@ def main(argv: list[str] | None = None) -> int:
     ).as_posix()
     excluded = {
         1: EXCLUDED_V1, 2: EXCLUDED_V2, 3: EXCLUDED_V3, 4: EXCLUDED_V4,
-        5: EXCLUDED_V5,
+        5: EXCLUDED_V5, 6: EXCLUDED_V6,
     }[version]
     required_spec = {
         1: REQUIRED_DOCUMENTS_V1, 2: REQUIRED_DOCUMENTS_V2,
         3: REQUIRED_DOCUMENTS_V3, 4: REQUIRED_DOCUMENTS_V4,
-        5: REQUIRED_DOCUMENTS_V5,
+        5: REQUIRED_DOCUMENTS_V5, 6: REQUIRED_DOCUMENTS_V6,
     }[version]
     docs_texts = {
         p.relative_to(root).as_posix(): p.read_text(encoding="utf-8", errors="replace")
@@ -266,6 +284,7 @@ def main(argv: list[str] | None = None) -> int:
         3: "g7_traceability_index_v3",
         4: "g7_traceability_index_v4",
         5: "g7_traceability_index_v5",
+        6: "g7_traceability_index_v6",
     }
     ticket_by_version = {
         1: "G7/D-T41 (Passo 21)",
@@ -273,6 +292,7 @@ def main(argv: list[str] | None = None) -> int:
         3: "G7/D-T44/D-T51 (Passo 29)",
         4: "G7/D-T44/D-T59 (Passo 37)",
         5: "G7/D-T44/D-T67 (Passo 46)",
+        6: "G7/D-T44/D-T74 (Passo 54)",
     }
     index = {
         "schema_version": schema_by_version[version],

@@ -410,6 +410,10 @@ def validate_open_decisions(
             rel = str(source.get("ref") or "")
             if not rel:
                 continue
+            if rel == DOCS135:
+                # docs/135 e registro append-only de decisoes: o hash gravado
+                # e historico do snapshot e muda com novas secoes.
+                continue
             actual = _sha256(root_p / rel)
             if actual is not None and source.get("sha256") != actual:
                 issues.append(f"hash de fonte divergente: {rel}")

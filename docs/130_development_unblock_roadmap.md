@@ -4,15 +4,16 @@
 
 **Regra de precedência:** P0 = bloqueio de correção do produto/rastreabilidade ou risco de promoção indevida; P1 = bloqueio científico de G2/G3 e decisões de alvo/estratificação; P2 = robustez, QA e arquitetura; P3 = exploração com validação externa obrigatória. Nenhuma promoção de modelo ocorre antes de P0 + G2 (`docs/44:113-124`; ADR-0033).
 
-**Baseline única de testes (atualizada 2026-12-18):** **420 passed, 0 failed, 0 errors,
-0 skipped** (`junit_ci_local.xml`, `sha256=1268f93f…`; 259→278 nos Passos 6–9,
+**Baseline única de testes (atualizada 2026-12-18):** **435 passed, 0 failed, 0 errors,
+0 skipped** (`junit_ci_local.xml`, `sha256=c642727d…`; 259→278 nos Passos 6–9,
 278→284 no Passo 10a, 284→299 no Passo 11, 299→314 no Passo 12, 314→324 no Passo 13,
 324→330 no Passo 14, 330→334 no Passo 15, 334→337 no Passo 16, 337→342 no Passo 17,
 342→342 no Passo 18, 342→361 no Passo 19, 361→362 no Passo 20, 362→370 no Passo 21,
 370→373 no Passo 22, 373→379 no lote 23–27, 379→388 no lote 28–32, 388→405 no lote
-33–39 e 405→420 no lote 40–47; ver `docs/134 §6`, `docs/137`–`docs/174`). O número 203
-citado no plano original estava desatualizado. Execução e decisões recentes:
-`docs/154`–`docs/174`; evidências anteriores em `docs/132`–`docs/153`.
+33–39, 405→420 no lote 40–47 e 420→435 no lote 48–55; ver `docs/134 §6`,
+`docs/137`–`docs/183`). O número 203 citado no plano original estava desatualizado.
+Execução e decisões recentes: `docs/154`–`docs/183`; evidências anteriores em
+`docs/132`–`docs/153`.
 
 ## Status de execução (após lote 40–47; histórico preservado)
 
@@ -115,3 +116,4 @@ As linhas e o histórico acima são preservados sem exclusão nem renumeração;
 - **M1–M5:** M1–M3 bloqueados (sem coordenadas/dados reais pós-2017; Passos 27/31/39/47); M4–M5 não iniciados; prazos 2027-01-31/2027-02-10 vigentes; proibições mantidas (sem `g2_closed=true` sem dado real, sem retreino sem `d_t7_acceptance_v1`, sem promoção sem G2 final + R-02).
 - **Dados/artefatos:** preservados `ready.csv` (`912ae59b…`), `ready_r04_v3.csv` (`29ed02f2…`) + manifesto `b4ad7a34…`, `r06_block_ledger_v2.json` (`ef507376…`), `r13_r09_dossier_v1.json` (`f7c3562c…`), `backlog_feasibility_v1.json` (`363e352c…`), `registry.json` (`99d8ce3c…`) e `g2_acceptance_current_v1.json` (`c07a49e1…`).
 - **Lote 40–47 (D-T61–D-T67):** CI somente leitura + runner local (`docs/166`; CI local verde, suíte **420 passed**, `junit_ci_local.xml` `1268f93f…`); dataset card (`docs/167`), preflight de coordenadas fixture-only (`docs/168`), índice de docs/169, 7 assessments v3 com status mantidos (`docs/170`), `open_decisions_v1.json` (docs/171), índice mestre v2 + G7 v5 (hashes do índice/auditoria registrados em `docs/172`/`docs/173`), Passo 47 bloqueado por M1 (`docs/174`); G2 blocked, D-T17 ativo, 0 champion.
+- **Lote 48–55 (D-T68–D-T74):** `open_decisions_v2.json` (14 documentais fechadas com evidência; 10 científicas e 40 externas pendentes + CVE-SCAN; docs/175), hook local opcional (`pre_commit_check.py`, docs/176), drill M1 em fixture (`m1_playbook_drill.py`, docs/177; nenhum artefato em data/reference nem g2_closed persistido), `gate_closure_gaps_v1.json` (8 gaps; nenhum status alterado; docs/178), `data_integrity_monitor_v1.json` (ok/`no_change_no_new_status`; docs/179), `dependency_audit_v1.json` (lock `374e369f…` íntegro; CVE externo; docs/180), índice mestre v3 + `g7_assessment_v4` + G7 v6 (docs/181/182; G7 parcial) e Passo 55 bloqueado por M1 (docs/183); suíte **435 passed** (`junit_ci_local.xml` `c642727d…`); G0/G3/G4/G7 parciais, G1/G5 fechados com exceções, G6 fechado com exceções conhecidas, G2 blocked; D-T17 ativo; 0 champion.

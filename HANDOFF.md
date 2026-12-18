@@ -2,7 +2,7 @@
 
 **Atualizado:** 2026-12-18 - **Ultimo commit:** consulte git log -1 - **Branch:** main
 **Repo:** https://github.com/felipefalexandre/biomass_model · **Clone local:** ajuste ao seu caminho
-**Testes:** `python -m pytest` → 420 passed (2026-12-18; `junit_ci_local.xml` via CI local somente leitura).
+**Testes:** `python -m pytest` → 435 passed (2026-12-18; `junit_ci_local.xml` via CI local somente leitura com `--with-integrity`).
 
 Leia este arquivo antes de qualquer ação. Ele resume o que foi feito, onde estão os dados, o
 que está validado e qual é o próximo passo. Não reinicie o projeto nem sobrescreva resultados.
@@ -1909,4 +1909,56 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   manter R-06/G2 blocked, R-10/R-17/R-18/R-19 no backlog, nenhum `g2_closed=true`, nenhum
   retreino/promoção, reexecutar CI/verificadores e nova revisão idempotente do índice G7; suíte
   verde (420+), baseline em docs/130 atualizada, `data/` limpo, 0 champion.
+
+## Lote Passos 48–55 concluído — ponto de retomada (2026-12-18)
+
+- **Decisões e evidências:** D-T68–D-T74 e D-T7-passo48..55 registradas em `docs/135 §21` antes do
+  código; docs/175–183 publicados (Passo 55 bloqueado por M1 em docs/183); baseline em `docs/130`
+  **435 passed** (`junit_ci_local.xml` `c642727d…`).
+- **Passo 48 — triagem documental (D-T68):** `decision_triage.py` + `tools/triage_open_decisions.py`
+  → `open_decisions_v2.json` (`4e322311…`, 58.421 B): das 63 decisões de `open_decisions_v1.json`
+  (`50ed89b1…`), 14 documentais fechadas como `closed_documented` com `closed_by`+`evidence_sha256`;
+  10 científicas (inclui D-T17) e 40 externas pendentes com dono/prazo + item externo `CVE-SCAN`;
+  `pending_total=50 < 63`; D-T17 não fechado; 2 testes.
+- **Passo 49 — hook opcional (D-T69):** `pre_commit_hook.py` + `tools/pre_commit_check.py`;
+  guardas rápidas (<1 min) fail-closed: docs135/G7 coverage/hashes docs/índice docs/baseline +
+  verificadores (`test_process_guards.py`, docs index, lock, master index, runbook, G7
+  `--check-only`); não roda suíte completa; instalação nunca sobrescreve hook existente; execução
+  local `status=ok`, 4,11 s, 11 checks; 3 testes; `ci_local.py` não alterado no Passo 49.
+- **Passo 50 — drill M1 em fixture (D-T70):** `m1_playbook_drill.py` + `tools/m1_playbook_drill.py`
+  → drill em tmp `drill_*` (preflight→intake→ledger v3 fixture→LOSO/runner G2→dossiê fixture→
+  status R-06 fixture), limpeza automática, `assert_drill_target` recusa `data/reference/`;
+  ledger real `ef507376…` e G2 `c07a49e1…` byte-idênticos; nenhum `g2_closed=true` persistido fora
+  do fixture; 2 testes; execução `summary_sha256=704e23b0…`.
+- **Passo 51 — gap analysis (D-T71):** `gate_gaps.py` + `tools/gate_closure_gaps.py` →
+  `gate_closure_gaps_v1.json` (`7fbf3a21…`, 15.923 B; 8 gaps para G0/G2/G3/G4/G7; G1/G5/G6
+  manutenção das exceções; `status_changes=[]`; assessments v3 intocados); 2 testes.
+- **Passo 52 — monitor de integridade (D-T72):** `integrity_monitor.py` + `tools/integrity_monitor.py`
+  → `data_integrity_monitor_v1.json` (`ddc022e1…`, 8.429 B; status ok, 0 divergências; card/hashes/
+  rasters/registry/`reference_vs_master_v2`; mesmo estado → `no_change_no_new_status`; stage
+  opcional `--with-integrity` sem alterar os 7 stages default); 3 testes.
+- **Passo 53 — dependências (D-T73):** `dependency_audit.py` + `tools/dependency_audit.py` →
+  `dependency_audit_v1.json` (`0201bffa…`, 7.572 B; lock `374e369f…` íntegro; 17 imports
+  instalados; 11 fora do lock; 0 ausentes/0 mismatches; sem rede/instalação; CVE-SCAN externo);
+  3 testes.
+- **Passo 54 — índice mestre v3 + G7 v6 (D-T74):** `master_traceability_index_v3.json`
+  (`6e178a20…`, 118.461 B, 55 entradas; v1 `3a558061…` e v2 `f4a7e0a0…` preservados, v2 snapshot
+  histórico); `g7_assessment_v4.json` (`eb20bce9…`, 8.007 B, parcial, nota D-T74);
+  `g7_traceability_index_v6.json` (`0f6a6f9c…`, 521.924 B; 1.519 JSONs, 1.445 legados, 6
+  canônicos, 48 docs) e `g7_traceability_v6.json` (auditoria pós-commit `git_state` limpo,
+  reexecução idempotente; hash em docs/181/182); G7 permanece parcial.
+- **Passo 55 — contingente BLOQUEADO por M1:** sem coordenadas/dados reais pós-2017; nada
+  simulado; dono/prazos em docs/183 (2027-01-31/2027-02-10); `g2_acceptance_current_v1.json`
+  (`c07a49e1…`) blocked; registry `99d8ce3c…` 11 challengers/0 champion.
+- **Verificação do lote:** CI local com 8 stages (`--with-integrity`) `status=ok`; suíte **435
+  passed** (`junit_ci_local.xml` `c642727d…`, 51.177 B; summary `8cdacb08…`); baseline em
+  `docs/130`; targeted 36 passed após ajustes finais; `data/` rastreado limpo; nenhum artefato
+  histórico/bundle/registry/tabela/raster/bruto alterado; 0 champion. **Próximo prompt sugerido:**
+  aguardar M1 e então executar o Passo 55 pelo runbook (`tools/coords_preflight.py
+  --real-data-confirmed` exigindo `ready_for_intake=true` → intake real/ledger v3/v4 sem
+  sobrescrever `ef507376…` → LOSO/ceos-check `map_year≠None` → runner G2 → `g2_final_v1.json` se
+  D-T25 satisfeito → R-13/R-09 → M4/M5); manter classes científicas/externas de
+  `open_decisions_v2` pendentes (D-T17, CVE-SCAN), R-10/R-17/R-18/R-19 no backlog, nenhum
+  `g2_closed=true` sem dado real, nenhum retreino/promoção, G7 parcial; suíte verde (435+),
+  baseline atualizada, `data/` limpo; commit/push e HANDOFF atualizado.
 

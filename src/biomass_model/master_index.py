@@ -19,6 +19,7 @@ from .process_guards import check_g7_coverage, latest_g7_index_path
 
 MASTER_INDEX_SCHEMA_VERSION = "master_traceability_index_v1"
 MASTER_INDEX_V2_SCHEMA_VERSION = "master_traceability_index_v2"
+MASTER_INDEX_V3_SCHEMA_VERSION = "master_traceability_index_v3"
 
 
 def _sha256(path: Path) -> str | None:
@@ -363,19 +364,139 @@ def build_master_index(
                  [doc, "docs/135"], owner="dono do produto + ciencia",
                  blocker="retreino adiado/sem dado real; G2 blocked; "
                          "0 champion")
+        if version == 2:
+            return {
+                "schema_version": MASTER_INDEX_V2_SCHEMA_VERSION,
+                "date": date,
+                "ticket": "D-T67 (Passo 46)",
+                "rule": "hashes calculados dos arquivos versionados; sem "
+                        "digitacao manual; status honestos; nenhum champion/MRV "
+                        "completo",
+                "n_entries": len(entries),
+                "entries": entries,
+                "note": "Indice mestre v2 inclui CI, dataset card, preflight, "
+                        "docs/169, assessments v3, open_decisions e D-T61..D-T67; "
+                        "preserva v1 3a558061; G7 v5 cobre este arquivo; G7 "
+                        "permanece parcial.",
+            }
+        # ---- versao 3 (D-T74, Passo 54) ----
+        new_v3_files = [
+            "data/reference/validation/open_decisions_v2.json",
+            "data/reference/validation/g7_assessment_v4.json",
+            "data/reference/validation/gate_closure_gaps_v1.json",
+            "data/reference/validation/data_integrity_monitor_v1.json",
+            "data/reference/validation/dependency_audit_v1.json",
+            "src/biomass_model/decision_triage.py",
+            "tools/triage_open_decisions.py",
+            "src/biomass_model/pre_commit_hook.py",
+            "tools/pre_commit_check.py",
+            "src/biomass_model/m1_playbook_drill.py",
+            "tools/m1_playbook_drill.py",
+            "src/biomass_model/gate_gaps.py",
+            "tools/gate_closure_gaps.py",
+            "src/biomass_model/integrity_monitor.py",
+            "tools/integrity_monitor.py",
+            "src/biomass_model/dependency_audit.py",
+            "tools/dependency_audit.py",
+        ]
+        for entry in entries:
+            if entry.get("id") in {"G0", "G1", "G2", "G3", "G4", "G5", "G6",
+                                   "G7", "R-16", "R-24", "R-06", "R-13/R-09",
+                                   "D-T7", "D-T17", "R-17"}:
+                entry["evidence"] = list(entry.get("evidence") or []) + [
+                    evidence(root_p, rel) for rel in new_v3_files
+                ]
+                entry["docs"] = sorted(set(
+                    list(entry.get("docs") or [])
+                    + [f"docs/{n}" for n in range(175, 183)]
+                ))
+        _add("D-T68", "decision", "executed",
+             ["data/reference/validation/open_decisions_v2.json",
+              "src/biomass_model/decision_triage.py",
+              "tools/triage_open_decisions.py",
+              "tests/test_open_decisions_v2.py"],
+             ["docs/175", "docs/181"], owner="ciencia/dados + QA",
+             notes="triagem das 63 decisoes de open_decisions_v1: 14 "
+                   "documentais fechadas com closed_by+evidence_sha256; "
+                   "cientificas/externas mantidas com dono/prazo; CVE-SCAN "
+                   "externo; D-T17 nao fechado")
+        _add("D-T69", "decision", "executed",
+             ["tools/pre_commit_check.py", "src/biomass_model/pre_commit_hook.py",
+              "tests/test_pre_commit_hook.py"],
+             ["docs/176", "docs/181"], owner="engenharia + QA",
+             notes="hook local opcional rapido (<1 min) fail-closed; instalacao "
+                   "nunca sobrescreve hook existente; ci_local nao alterado no "
+                   "Passo 49")
+        _add("D-T70", "decision", "executed_fixture_only",
+             ["src/biomass_model/m1_playbook_drill.py",
+              "tools/m1_playbook_drill.py",
+              "tests/test_m1_playbook_drill.py"],
+             ["docs/177", "docs/181"], owner="engenharia + ciencia/modelagem",
+             blocker="M1 real continua bloqueado; drill apenas em tmp_path "
+                     "com prefixo drill_ e limpeza automatica",
+             notes="preflight fixture -> intake -> ledger v3 fixture -> LOSO/"
+                   "runner G2 -> dossie fixture -> status R-06 fixture; nada "
+                   "em data/reference; ledger real intocado")
+        _add("D-T71", "decision", "executed_planning_only",
+             ["data/reference/validation/gate_closure_gaps_v1.json",
+              "src/biomass_model/gate_gaps.py",
+              "tools/gate_closure_gaps.py",
+              "tests/test_gate_closure_gaps.py"],
+             ["docs/178", "docs/181"], owner="QA + ciencia",
+             notes="8 gaps para G0/G2/G3/G4/G7 com criterio/evidence_required/"
+                   "dono/dependencia/prazo; G1/G5/G6 manutencao; nenhum status "
+                   "alterado; assessments v3 intocados")
+        _add("D-T72", "decision", "executed",
+             ["data/reference/validation/data_integrity_monitor_v1.json",
+              "src/biomass_model/integrity_monitor.py",
+              "tools/integrity_monitor.py",
+              "tests/test_integrity_monitor.py"],
+             ["docs/179", "docs/181"], owner="engenharia + QA",
+             notes="monitor read-only de hashes/card/rasters/registry; "
+                   "no_change_no_new_status; stage opcional --with-integrity "
+                   "sem alterar os 7 stages existentes")
+        _add("D-T73", "decision", "executed",
+             ["data/reference/validation/dependency_audit_v1.json",
+              "src/biomass_model/dependency_audit.py",
+              "tools/dependency_audit.py",
+              "tests/test_dependency_audit.py"],
+             ["docs/180", "docs/181"], owner="engenharia + QA",
+             notes="auditoria offline de imports/lock; lock 374e369f intocado; "
+                   "sem rede/instalacao; CVE-SCAN permanece externo")
+        _add("D-T74", "decision", "executed",
+             ["tools/build_master_index.py",
+              "tools/build_g7_traceability_index.py"],
+             ["docs/181", "docs/182"], owner="QA + engenharia + ciencia",
+             notes="indice mestre v3 + G7 v6 pos-commit idempotentes; "
+                   "g7_assessment_v4 com nota e G7 parcial; v1/v2 preservados")
+        for dt_id, status, doc in (
+            ("D-T7-passo48", "deferred", "docs/175"),
+            ("D-T7-passo49", "deferred", "docs/176"),
+            ("D-T7-passo50", "deferred", "docs/177"),
+            ("D-T7-passo51", "deferred", "docs/178"),
+            ("D-T7-passo52", "deferred", "docs/179"),
+            ("D-T7-passo53", "deferred", "docs/180"),
+            ("D-T7-passo54", "deferred", "docs/181"),
+            ("D-T7-passo55", "blocked_by_M1", "docs/183"),
+        ):
+            _add(dt_id, "decision", status, [],
+                 [doc, "docs/135"], owner="dono do produto + ciencia",
+                 blocker="retreino adiado/sem dado real; G2 blocked; "
+                         "0 champion")
         return {
-            "schema_version": MASTER_INDEX_V2_SCHEMA_VERSION,
+            "schema_version": MASTER_INDEX_V3_SCHEMA_VERSION,
             "date": date,
-            "ticket": "D-T67 (Passo 46)",
+            "ticket": "D-T74 (Passo 54)",
             "rule": "hashes calculados dos arquivos versionados; sem "
                     "digitacao manual; status honestos; nenhum champion/MRV "
                     "completo",
             "n_entries": len(entries),
             "entries": entries,
-            "note": "Indice mestre v2 inclui CI, dataset card, preflight, "
-                    "docs/169, assessments v3, open_decisions e D-T61..D-T67; "
-                    "preserva v1 3a558061; G7 v5 cobre este arquivo; G7 "
-                    "permanece parcial.",
+            "note": "Indice mestre v3 inclui open_decisions_v2, hook, drill, "
+                    "gaps, monitor de integridade, auditoria de dependencias, "
+                    "g7_assessment_v4 e D-T68..D-T74; preserva v1 3a558061 e "
+                    "v2 f4a7e0a0 (snapshot historico); G7 v6 cobre este "
+                    "arquivo; G7 permanece parcial.",
         }
     return {
         "schema_version": MASTER_INDEX_SCHEMA_VERSION,
@@ -394,6 +515,7 @@ def build_master_index(
 __all__ = [
     "MASTER_INDEX_SCHEMA_VERSION",
     "MASTER_INDEX_V2_SCHEMA_VERSION",
+    "MASTER_INDEX_V3_SCHEMA_VERSION",
     "build_master_index",
     "evidence",
     "latest_master_index_path",

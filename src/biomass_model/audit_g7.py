@@ -22,12 +22,14 @@ TRACEABILITY_V2_SCHEMA_VERSION = "g7_traceability_v2"
 TRACEABILITY_V3_SCHEMA_VERSION = "g7_traceability_v3"
 TRACEABILITY_V4_SCHEMA_VERSION = "g7_traceability_v4"
 TRACEABILITY_V5_SCHEMA_VERSION = "g7_traceability_v5"
+TRACEABILITY_V6_SCHEMA_VERSION = "g7_traceability_v6"
 VALID_INDEX_SCHEMAS = (
     "g7_traceability_index_v1",
     "g7_traceability_index_v2",
     "g7_traceability_index_v3",
     "g7_traceability_index_v4",
     "g7_traceability_index_v5",
+    "g7_traceability_index_v6",
 )
 
 
@@ -111,21 +113,27 @@ def audit_g7_traceability(
     is_v2 = index.get("schema_version") in {
         "g7_traceability_index_v2", "g7_traceability_index_v3",
         "g7_traceability_index_v4", "g7_traceability_index_v5",
+        "g7_traceability_index_v6",
     }
     is_v3 = index.get("schema_version") in {
         "g7_traceability_index_v3", "g7_traceability_index_v4",
-        "g7_traceability_index_v5",
+        "g7_traceability_index_v5", "g7_traceability_index_v6",
     }
     is_v4 = index.get("schema_version") in {
         "g7_traceability_index_v4", "g7_traceability_index_v5",
+        "g7_traceability_index_v6",
     }
-    is_v5 = index.get("schema_version") == "g7_traceability_index_v5"
+    is_v5 = index.get("schema_version") in {
+        "g7_traceability_index_v5", "g7_traceability_index_v6",
+    }
+    is_v6 = index.get("schema_version") == "g7_traceability_index_v6"
     out_schema = (
-        TRACEABILITY_V5_SCHEMA_VERSION if is_v5
-        else (TRACEABILITY_V4_SCHEMA_VERSION if is_v4
-              else (TRACEABILITY_V3_SCHEMA_VERSION if is_v3
-                    else (TRACEABILITY_V2_SCHEMA_VERSION if is_v2
-                          else TRACEABILITY_SCHEMA_VERSION)))
+        TRACEABILITY_V6_SCHEMA_VERSION if is_v6
+        else (TRACEABILITY_V5_SCHEMA_VERSION if is_v5
+              else (TRACEABILITY_V4_SCHEMA_VERSION if is_v4
+                    else (TRACEABILITY_V3_SCHEMA_VERSION if is_v3
+                          else (TRACEABILITY_V2_SCHEMA_VERSION if is_v2
+                                else TRACEABILITY_SCHEMA_VERSION))))
     )
 
     items: list[dict[str, Any]] = []
@@ -307,10 +315,11 @@ def audit_g7_traceability(
         "date": date,
         "ticket": (
             "G7/D-T41 (Passo 21)" if not is_v2
-            else ("G7/D-T44/D-T67 (Passo 46)" if is_v5
-                  else ("G7/D-T44/D-T59 (Passo 37)" if is_v4
-                        else ("G7/D-T44/D-T51 (Passo 29)" if is_v3
-                              else "G7/D-T44 (Passo 22)")))
+            else ("G7/D-T44/D-T74 (Passo 54)" if is_v6
+                  else ("G7/D-T44/D-T67 (Passo 46)" if is_v5
+                        else ("G7/D-T44/D-T59 (Passo 37)" if is_v4
+                              else ("G7/D-T44/D-T51 (Passo 29)" if is_v3
+                                    else "G7/D-T44 (Passo 22)"))))
         ),
         "status": status,
         "g7_status": "parcial",
@@ -377,5 +386,6 @@ __all__ = [
     "TRACEABILITY_V3_SCHEMA_VERSION",
     "TRACEABILITY_V4_SCHEMA_VERSION",
     "TRACEABILITY_V5_SCHEMA_VERSION",
+    "TRACEABILITY_V6_SCHEMA_VERSION",
     "audit_g7_traceability",
 ]

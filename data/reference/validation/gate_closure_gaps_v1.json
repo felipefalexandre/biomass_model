@@ -1,0 +1,327 @@
+{
+  "schema_version": "gate_closure_gaps_v1",
+  "date": "2026-12-18",
+  "ticket": "D-T71 (Passo 51)",
+  "mode": "planning_only_read_only",
+  "status_changes": [],
+  "statuses_applied": false,
+  "assessments_v3": {
+    "G0": {
+      "path": "data/reference/validation/g0_assessment_v3.json",
+      "sha256": "5b49e03fbf720e361bbef967e8038704585b1196dd6ede41f26ada497e65e6a6",
+      "status": "parcial"
+    },
+    "G1": {
+      "path": "data/reference/validation/g1_assessment_v3.json",
+      "sha256": "ad13b34d70d54d7b198fe5478248112907787006db747c763d137ce51389a962",
+      "status": "fechado_com_excecoes"
+    },
+    "G2": {
+      "path": "data/reference/validation/g2_acceptance_current_v1.json",
+      "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+      "status": "blocked"
+    },
+    "G3": {
+      "path": "data/reference/validation/g3_assessment_v3.json",
+      "sha256": "5dccb62d3f933d8f317878adac8b57b74c3009b48e107c2556618ba175ce0163",
+      "status": "parcial"
+    },
+    "G4": {
+      "path": "data/reference/validation/g4_assessment_v3.json",
+      "sha256": "32eb3301300e91e34d4d80c2a51a2ea23e0bd244b55f9822a852eae1b7016243",
+      "status": "parcial"
+    },
+    "G5": {
+      "path": "data/reference/validation/g5_assessment_v3.json",
+      "sha256": "a635382b8627deb5eee5d7ede0a631786ddd952be55c3b0c15b2355aff5ebb41",
+      "status": "fechado_com_excecoes"
+    },
+    "G6": {
+      "path": "data/reference/validation/g6_assessment_v3.json",
+      "sha256": "9e1ebdd325b1d129b322b8a8c51243a8206e59ab5c45ed49aa389091f7ec879c",
+      "status": "fechado_com_excecoes_conhecidas"
+    },
+    "G7": {
+      "path": "data/reference/validation/g7_assessment_v3.json",
+      "sha256": "8a184ce6188b3feee086e42853743ebd9f272c0e6e73aab1fe0f6e2dfda4df2f",
+      "status": "parcial"
+    }
+  },
+  "gates": {
+    "G0": {
+      "gate": "G0",
+      "current_status": "parcial",
+      "next_status_proposed": "fechado_com_excecoes",
+      "criteria_objective": "model cards versionados para a versao corrente do produto (nao experimentais) com dominio/suporte/limitacoes/changelog e G2/G3/G4 compativeis; MRV completo exige todos os portoes",
+      "gaps": [
+        {
+          "gap_id": "G0-CARDS",
+          "description": "model cards atuais sao experimentais (v1/v2/reissue_v2)",
+          "objective_criterion": ">=3 model cards da versao corrente nao experimentais, champion=false, com changelog e limitacoes e validacao fail-closed",
+          "new_status_proposed": "fechado_com_excecoes",
+          "owner": "dono do produto + ciencia",
+          "dependency": "G2 final + G3/G4 + retreino aprovado (M5) e nova versao de model card",
+          "deadline": "2027-01-31",
+          "evidence_required": {
+            "required_artifact": "data/reference/validation/model_card_v3_exp_*.json (novas versoes)",
+            "hash_policy": "sha256 do novo artefato registrado no indice mestre/G7 e em docs/NNN ao ser produzido",
+            "current_blocking_evidence": {
+              "path": "data/reference/validation/model_card_reissue_v2.json",
+              "sha256": "d74ce9b7731d37a67f125ca6a409030fae227bb50f5453b1f9acfbdb3a03159a",
+              "bytes": 10571,
+              "exists": true
+            }
+          }
+        }
+      ]
+    },
+    "G2": {
+      "gate": "G2",
+      "current_status": "blocked",
+      "next_status_proposed": "closed",
+      "criteria_objective": "D-T25 satisfeito com dados reais: >=30 parcelas independentes por bioma/estrato, coords<=30 m/4 casas, area>=0.25 ha, H/WD ou tree_source_v1, ano>=2018, sem I08, used_for_fit=false, temporal avaliado (map_year!=None), real_data_confirmed=true",
+      "gaps": [
+        {
+          "gap_id": "G2-M1-DATA",
+          "description": "0 elegiveis pos-2017 por bioma/estrato; M1 bloqueado sem coordenadas/dados reais",
+          "objective_criterion": ">=30 parcelas independentes e elegiveis por bioma/estrato recebidas e confirmadas (real_data_confirmed=true) via preflight ready_for_intake=true",
+          "new_status_proposed": "closed",
+          "owner": "ciencia/dados",
+          "dependency": "M1 (dado real pos-2017 com coordenadas); Passos 47/55",
+          "deadline": "2027-01-31 / 2027-02-10 (M1)",
+          "evidence_required": {
+            "required_artifact": "data/reference/validation/g2_acceptance_runner_v1.json + r06_block_ledger_v3.json",
+            "hash_policy": "sha256 do novo artefato registrado no indice mestre/G7 e em docs/NNN ao ser produzido",
+            "current_blocking_evidence": {
+              "path": "data/reference/validation/g2_acceptance_current_v1.json",
+              "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+              "bytes": 3481,
+              "exists": true
+            }
+          }
+        },
+        {
+          "gap_id": "G2-LOSO-TEMPORAL",
+          "description": "LOSO real e ceos-check com map_year!=None ainda nao executados sobre dado real",
+          "objective_criterion": "LOSO real sem vazamento (sources_disjoint, preprocess_fit_on_train_only) + ceos-check temporal_checked=true/map_year!=None + real_data_confirmed=true => g2_final_v1.json closed=true",
+          "new_status_proposed": "closed",
+          "owner": "ciencia/modelagem",
+          "dependency": "M1/M2; intake real (ledger v3/v4 sem sobrescrever v2)",
+          "deadline": "2027-02-10",
+          "evidence_required": {
+            "required_artifact": "data/reference/validation/g2_final_v1.json (closed=true)",
+            "hash_policy": "sha256 do novo artefato registrado no indice mestre/G7 e em docs/NNN ao ser produzido",
+            "current_blocking_evidence": {
+              "path": "data/reference/validation/r06_status_v1.json",
+              "sha256": "27551cee0330614af18521b711efecba05936a1db482e767adf84b5bffe58614",
+              "bytes": 6819,
+              "exists": true
+            }
+          }
+        }
+      ]
+    },
+    "G3": {
+      "gate": "G3",
+      "current_status": "parcial",
+      "next_status_proposed": "fechado_com_excecoes",
+      "criteria_objective": "D-T17 resolvido com correcao validada em sitios independentes; R-09 com cobertura IC90 85-95% por bioma/estrato e R-13 estoque/IC conferindo (protocolo dbbf022a)",
+      "gaps": [
+        {
+          "gap_id": "G3-DT17",
+          "description": "D-T17 ativo: IC90 0.224 (cv_plus) em >=150 Mg/ha; sem correcao validada",
+          "objective_criterion": "cobertura IC90 85-95% em todas as faixas (incluindo >=150 Mg/ha) por bioma/estrato em sitios independentes; correcao validada e registrada; sem numero de aceite ate M3",
+          "new_status_proposed": "fechado_com_excecoes",
+          "owner": "ciencia/modelagem",
+          "dependency": "M2 (G2 final) + M3 e decisao do dono",
+          "deadline": "2027-01-31",
+          "evidence_required": {
+            "required_artifact": "data/reference/validation/r13_r09_acceptance_v2.json",
+            "hash_policy": "sha256 do novo artefato registrado no indice mestre/G7 e em docs/NNN ao ser produzido",
+            "current_blocking_evidence": {
+              "path": "data/reference/validation/g3_g4_diagnostics_v1.json",
+              "sha256": "5dbc7c0455dc8c09bb5daeb08f43f95bd75e2f10477d2386b8815cf0a8593c64",
+              "bytes": 34116,
+              "exists": true
+            }
+          }
+        },
+        {
+          "gap_id": "G3-DOSSIER",
+          "description": "dossie R-13/R-09 blocked_without_real_data; sem aceite",
+          "objective_criterion": "dossie com g2_final closed + R-09/R-13 completos (n>=30/sem I08/componentes D-T10), assinatura explicita do dono fora do artefato",
+          "new_status_proposed": "fechado_com_excecoes",
+          "owner": "ciencia/modelagem",
+          "dependency": "M2/M3",
+          "deadline": "2027-01-31",
+          "evidence_required": {
+            "required_artifact": "data/reference/validation/r13_r09_acceptance_v2.json",
+            "hash_policy": "sha256 do novo artefato registrado no indice mestre/G7 e em docs/NNN ao ser produzido",
+            "current_blocking_evidence": {
+              "path": "data/reference/validation/r13_r09_dossier_v1.json",
+              "sha256": "f7c3562c2f0f4a119f89bebb83645cdca6371f7a9b9747ea38106dbbb968cfb2",
+              "bytes": 3970,
+              "exists": true
+            }
+          }
+        }
+      ]
+    },
+    "G4": {
+      "gate": "G4",
+      "current_status": "parcial",
+      "next_status_proposed": "fechado_com_excecoes",
+      "criteria_objective": "AOA com taxas de erro calibradas em sitios independentes; classes sem suporte declaradas com decisao; 2 templates IBGE mantidos e reconciliacao documentada",
+      "gaps": [
+        {
+          "gap_id": "G4-AOA",
+          "description": "AOA apenas sinaliza; sem taxa de erro calibrada fora/dentro",
+          "objective_criterion": "AOA/IC com taxas de erro calibradas em validacao independente por bioma/faixa; nenhum numero de aceite sem M3",
+          "new_status_proposed": "fechado_com_excecoes",
+          "owner": "geoespacial + ciencia/modelagem",
+          "dependency": "M2/M3 e dados independentes",
+          "deadline": "2027-01-31",
+          "evidence_required": {
+            "required_artifact": "data/reference/validation/g4_aoa_calibrated_evidence.json",
+            "hash_policy": "sha256 do novo artefato registrado no indice mestre/G7 e em docs/NNN ao ser produzido",
+            "current_blocking_evidence": {
+              "path": "data/reference/validation/g3_g4_diagnostics_v1.json",
+              "sha256": "5dbc7c0455dc8c09bb5daeb08f43f95bd75e2f10477d2386b8815cf0a8593c64",
+              "bytes": 34116,
+              "exists": true
+            }
+          }
+        },
+        {
+          "gap_id": "G4-CLASSES",
+          "description": "13 classes sem observacao no treino e 3 classes sem suporte com area nos templates",
+          "objective_criterion": "decisao documentada para classes sem suporte (sem_calculo mantido ou suporte real) e reconciliacao IBGE x substituto x MapBiomas mantida com aviso (D-T57)",
+          "new_status_proposed": "fechado_com_excecoes",
+          "owner": "ciencia/modelagem + geoespacial",
+          "dependency": "decisao do dono (D-T48/D-T26) e dados",
+          "deadline": "2027-01-31",
+          "evidence_required": {
+            "required_artifact": "data/reference/validation/g4_classes_support_decision_v1.json",
+            "hash_policy": "sha256 do novo artefato registrado no indice mestre/G7 e em docs/NNN ao ser produzido",
+            "current_blocking_evidence": {
+              "path": "data/reference/validation/r24_divergence_v1.json",
+              "sha256": "fc7f26526859d4a3ebd7abc1fc4f2702031768ac63c02c0de9c11322ba4eff8d",
+              "bytes": 14301,
+              "exists": true
+            }
+          }
+        }
+      ]
+    },
+    "G7": {
+      "gate": "G7",
+      "current_status": "parcial",
+      "next_status_proposed": "fechado_com_excecoes",
+      "criteria_objective": "G2 final fechado e auditoria externa independente; indice/auditoria G7 cobrindo todos os artefatos com hashes e idempotencia pos-commit",
+      "gaps": [
+        {
+          "gap_id": "G7-G2-FINAL",
+          "description": "G2 blocked impede fechamento de G7/promocao",
+          "objective_criterion": "g2_final_v1.json closed=true com real_data_confirmed=true e auditoria externa documentada; indice mestre/G7 v6 cobrindo todos os JSONs sem divergencias",
+          "new_status_proposed": "fechado_com_excecoes",
+          "owner": "QA + ciencia",
+          "dependency": "M1/M2 e auditoria externa",
+          "deadline": "2027-01-31",
+          "evidence_required": {
+            "required_artifact": "data/reference/validation/g2_final_v1.json + auditoria externa versionada",
+            "hash_policy": "sha256 do novo artefato registrado no indice mestre/G7 e em docs/NNN ao ser produzido",
+            "current_blocking_evidence": {
+              "path": "data/reference/validation/g7_traceability_index_v5.json",
+              "sha256": "ce2873ae77c699109d1a8d2ac0468b286e9310ff789392aab85c5356dba1cb4c",
+              "bytes": 515955,
+              "exists": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "maintenance_gates": {
+    "G1": {
+      "gate": "G1",
+      "current_status": "fechado_com_excecoes",
+      "maintenance_rule": "manter status e excecoes com dono/ticket; qualquer anomalia nao classificada/sem dono reabre para parcial (fail-closed)",
+      "exceptions": [
+        {
+          "ticket": "G6-TABLE-READY-DOMINIO",
+          "owner": "ciencia/dados",
+          "flag": "fora_dominio",
+          "n": 11,
+          "table": "data/processed/feature_store/biome/ready.csv",
+          "reason": "ready.csv legado lenhoso (tabela intocada)"
+        },
+        {
+          "ticket": "G6-TABLE-READY-FAIXA",
+          "owner": "ciencia/dados",
+          "flag": "acima_faixa",
+          "n": 10,
+          "table": "data/processed/feature_store/biome/ready.csv",
+          "reason": "ready.csv legado lenhoso (tabela intocada)"
+        }
+      ],
+      "owner": "ciencia/dados + QA",
+      "status_changed": false
+    },
+    "G5": {
+      "gate": "G5",
+      "current_status": "fechado_com_excecoes",
+      "maintenance_rule": "manter status e excecoes com dono/ticket; qualquer anomalia nao classificada/sem dono reabre para parcial (fail-closed)",
+      "exceptions": [
+        {
+          "ticket": "G5-JOBLIB-BLOB-NAO-DETERMINISTICO",
+          "owner": "engenharia/QA",
+          "status": "not_byte_reproducible",
+          "reason": "bundles .joblib reemitidos (joblib/sklearn) nao sao byte-identicos; record_hash/contratos/hashes logicos/lock sao autoritativos (opcao a da D-T50)",
+          "n_bundles": 11,
+          "n_byte_identical": 0,
+          "policy": "D-T50"
+        }
+      ],
+      "owner": "ciencia/dados + QA",
+      "status_changed": false
+    },
+    "G6": {
+      "gate": "G6",
+      "current_status": "fechado_com_excecoes_conhecidas",
+      "maintenance_rule": "manter status e excecoes com dono/ticket; qualquer anomalia nao classificada/sem dono reabre para parcial (fail-closed)",
+      "exceptions": [
+        {
+          "ticket": "G6-TABLE-READY-DOMINIO",
+          "flag": "fora_dominio",
+          "table": "data/processed/feature_store/biome/ready.csv",
+          "table_label": "ready.csv",
+          "n": 11,
+          "owner": "ciencia/dados",
+          "next_command": "revisar as 11 linhas com mapbiomas_class 25/29/33 fora do dominio canonico em ready.csv (store legado); decidir filtro/reingestao D-T13; reexecutar python tools/qa_table_sweep.py",
+          "known_legacy_exception": true,
+          "source_finding": "qa_table_sweep_v1/ready.csv"
+        },
+        {
+          "ticket": "G6-TABLE-READY-FAIXA",
+          "flag": "acima_faixa",
+          "table": "data/processed/feature_store/biome/ready.csv",
+          "table_label": "ready.csv",
+          "n": 10,
+          "owner": "ciencia/dados",
+          "next_command": "revisar as 10 linhas >600 Mg/ha (R-04/docs/124) e o filtro de plausibilidade; nao mascarar; reexecutar python tools/qa_table_sweep.py",
+          "known_legacy_exception": true,
+          "source_finding": "qa_table_sweep_v1/ready.csv"
+        }
+      ],
+      "owner": "ciencia/dados + QA",
+      "status_changed": false
+    }
+  },
+  "summary": {
+    "n_plan_gates": 5,
+    "n_maintenance_gates": 3,
+    "n_gaps": 8,
+    "gates_complete_for_mrv": []
+  },
+  "note": "D-T71: plano de fechamento; nenhum status alterado; assessments v3 intocados; G2 blocked; D-T17 ativo; 0 champion."
+}

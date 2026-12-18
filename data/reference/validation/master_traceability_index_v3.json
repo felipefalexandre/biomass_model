@@ -1,0 +1,3474 @@
+{
+  "schema_version": "master_traceability_index_v3",
+  "date": "2026-12-18",
+  "ticket": "D-T74 (Passo 54)",
+  "rule": "hashes calculados dos arquivos versionados; sem digitacao manual; status honestos; nenhum champion/MRV completo",
+  "n_entries": 55,
+  "entries": [
+    {
+      "id": "G0",
+      "kind": "gate",
+      "status": "parcial",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "cards experimentais; MRV completo exige G2/G3/G4",
+      "docs": [
+        "docs/145",
+        "docs/149",
+        "docs/155",
+        "docs/162",
+        "docs/166",
+        "docs/167",
+        "docs/168",
+        "docs/169",
+        "docs/170",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/g0_assessment_v3.json",
+          "exists": true,
+          "bytes": 4529,
+          "sha256": "5b49e03fbf720e361bbef967e8038704585b1196dd6ede41f26ada497e65e6a6"
+        },
+        {
+          "path": "data/reference/validation/g0_assessment_v1.json",
+          "exists": true,
+          "bytes": 3161,
+          "sha256": "28007fb848059a7b0d0629c40787887aa86176c7afeeef63770fc4d8540ad9be"
+        },
+        {
+          "path": "data/reference/validation/model_card_produto_c_paragominas_2018_v2.json",
+          "exists": true,
+          "bytes": 6443,
+          "sha256": "05f6dfe7fae728239449741c059dd4e04b3d85c72e122929d286aac881fea28f"
+        },
+        {
+          "path": "data/reference/validation/model_card_reissue_v2.json",
+          "exists": true,
+          "bytes": 10571,
+          "sha256": "d74ce9b7731d37a67f125ca6a409030fae227bb50f5453b1f9acfbdb3a03159a"
+        },
+        {
+          "path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+          "exists": true,
+          "bytes": 12552,
+          "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2"
+        },
+        {
+          "path": "data/reference/validation/coords_preflight_v1.json",
+          "exists": true,
+          "bytes": 3645,
+          "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3"
+        },
+        {
+          "path": "tools/ci_local.py",
+          "exists": true,
+          "bytes": 8762,
+          "sha256": "55f05903321ef860939b99e2b136d47ea94c2b38cb0e9baa19d76f09614e7ba8"
+        },
+        {
+          "path": "src/biomass_model/ci_policy.py",
+          "exists": true,
+          "bytes": 6980,
+          "sha256": "e2ae41ec68fe3289ace98d5804d8ba555db3465a6705d5386723458f2cc079ff"
+        },
+        {
+          "path": "tests/test_ci_local.py",
+          "exists": true,
+          "bytes": 5551,
+          "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a"
+        },
+        {
+          "path": "docs/169_docs_index_consolidation.md",
+          "exists": true,
+          "bytes": 62040,
+          "sha256": "c3a4343fa1fb8ebdeb6909e40ed4e00ec4c17ceddbfcc353ee9d0a3f7afa9682"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "G1",
+      "kind": "gate",
+      "status": "fechado_com_excecoes",
+      "owner": "ciencia/dados",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/155",
+        "docs/162",
+        "docs/166",
+        "docs/167",
+        "docs/168",
+        "docs/169",
+        "docs/170",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/g1_assessment_v3.json",
+          "exists": true,
+          "bytes": 4068,
+          "sha256": "ad13b34d70d54d7b198fe5478248112907787006db747c763d137ce51389a962"
+        },
+        {
+          "path": "data/reference/validation/g1_assessment_v1.json",
+          "exists": true,
+          "bytes": 2700,
+          "sha256": "5f6bd5a6e41fe38131615c1921ff268a00844b4f968bc2f2f1dda2bc2d4d2bea"
+        },
+        {
+          "path": "data/reference/validation/g6_ready_table_findings_v1.json",
+          "exists": true,
+          "bytes": 18050,
+          "sha256": "04e92deafa6bdb9dce844454949c4330ef8fcc73a182e35842183ba49963566e"
+        },
+        {
+          "path": "data/processed/feature_store/biome/ready_r04_v3.csv",
+          "exists": true,
+          "bytes": 1073077,
+          "sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460"
+        },
+        {
+          "path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+          "exists": true,
+          "bytes": 12552,
+          "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2"
+        },
+        {
+          "path": "data/reference/validation/coords_preflight_v1.json",
+          "exists": true,
+          "bytes": 3645,
+          "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3"
+        },
+        {
+          "path": "tools/ci_local.py",
+          "exists": true,
+          "bytes": 8762,
+          "sha256": "55f05903321ef860939b99e2b136d47ea94c2b38cb0e9baa19d76f09614e7ba8"
+        },
+        {
+          "path": "src/biomass_model/ci_policy.py",
+          "exists": true,
+          "bytes": 6980,
+          "sha256": "e2ae41ec68fe3289ace98d5804d8ba555db3465a6705d5386723458f2cc079ff"
+        },
+        {
+          "path": "tests/test_ci_local.py",
+          "exists": true,
+          "bytes": 5551,
+          "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a"
+        },
+        {
+          "path": "docs/169_docs_index_consolidation.md",
+          "exists": true,
+          "bytes": 62040,
+          "sha256": "c3a4343fa1fb8ebdeb6909e40ed4e00ec4c17ceddbfcc353ee9d0a3f7afa9682"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": "fechado com excecoes legadas (ready.csv lenhoso intocado)"
+    },
+    {
+      "id": "G2",
+      "kind": "gate",
+      "status": "blocked",
+      "owner": "ciencia/modelagem",
+      "deadline": "2027-01-31/2027-02-10 (M1)",
+      "blocker": "0 elegivel pos-2017 por bioma/estrato; temporal_not_evaluated; promocao exige G2 final",
+      "docs": [
+        "docs/145",
+        "docs/149",
+        "docs/152",
+        "docs/162",
+        "docs/166",
+        "docs/167",
+        "docs/168",
+        "docs/169",
+        "docs/170",
+        "docs/171",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/g2_acceptance_current_v1.json",
+          "exists": true,
+          "bytes": 3481,
+          "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe"
+        },
+        {
+          "path": "data/reference/validation/r13_r09_dossier_v1.json",
+          "exists": true,
+          "bytes": 3970,
+          "sha256": "f7c3562c2f0f4a119f89bebb83645cdca6371f7a9b9747ea38106dbbb968cfb2"
+        },
+        {
+          "path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+          "exists": true,
+          "bytes": 12552,
+          "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2"
+        },
+        {
+          "path": "data/reference/validation/coords_preflight_v1.json",
+          "exists": true,
+          "bytes": 3645,
+          "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3"
+        },
+        {
+          "path": "tools/ci_local.py",
+          "exists": true,
+          "bytes": 8762,
+          "sha256": "55f05903321ef860939b99e2b136d47ea94c2b38cb0e9baa19d76f09614e7ba8"
+        },
+        {
+          "path": "src/biomass_model/ci_policy.py",
+          "exists": true,
+          "bytes": 6980,
+          "sha256": "e2ae41ec68fe3289ace98d5804d8ba555db3465a6705d5386723458f2cc079ff"
+        },
+        {
+          "path": "tests/test_ci_local.py",
+          "exists": true,
+          "bytes": 5551,
+          "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a"
+        },
+        {
+          "path": "docs/169_docs_index_consolidation.md",
+          "exists": true,
+          "bytes": 62040,
+          "sha256": "c3a4343fa1fb8ebdeb6909e40ed4e00ec4c17ceddbfcc353ee9d0a3f7afa9682"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "G3",
+      "kind": "gate",
+      "status": "parcial",
+      "owner": "ciencia/modelagem",
+      "deadline": null,
+      "blocker": "D-T17 ativo; R-09/R-13 bloqueados",
+      "docs": [
+        "docs/155",
+        "docs/161",
+        "docs/162",
+        "docs/166",
+        "docs/167",
+        "docs/168",
+        "docs/169",
+        "docs/170",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/g3_assessment_v3.json",
+          "exists": true,
+          "bytes": 3520,
+          "sha256": "5dccb62d3f933d8f317878adac8b57b74c3009b48e107c2556618ba175ce0163"
+        },
+        {
+          "path": "data/reference/validation/g3_assessment_v2.json",
+          "exists": true,
+          "bytes": 2855,
+          "sha256": "107daa3a60d08a45deebfa2e1791a717ffc612e4da68ddfc022050069ce80666"
+        },
+        {
+          "path": "data/reference/validation/g3_g4_diagnostics_v1.json",
+          "exists": true,
+          "bytes": 34116,
+          "sha256": "5dbc7c0455dc8c09bb5daeb08f43f95bd75e2f10477d2386b8815cf0a8593c64"
+        },
+        {
+          "path": "data/reference/validation/r09_conformal_aoa_v1.json",
+          "exists": true,
+          "bytes": 11048,
+          "sha256": "2a49309c755416b65a82fcdc08dca0e1b4b4e99dffa2d5a7eab08b0de3bbc338"
+        },
+        {
+          "path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+          "exists": true,
+          "bytes": 12552,
+          "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2"
+        },
+        {
+          "path": "data/reference/validation/coords_preflight_v1.json",
+          "exists": true,
+          "bytes": 3645,
+          "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3"
+        },
+        {
+          "path": "tools/ci_local.py",
+          "exists": true,
+          "bytes": 8762,
+          "sha256": "55f05903321ef860939b99e2b136d47ea94c2b38cb0e9baa19d76f09614e7ba8"
+        },
+        {
+          "path": "src/biomass_model/ci_policy.py",
+          "exists": true,
+          "bytes": 6980,
+          "sha256": "e2ae41ec68fe3289ace98d5804d8ba555db3465a6705d5386723458f2cc079ff"
+        },
+        {
+          "path": "tests/test_ci_local.py",
+          "exists": true,
+          "bytes": 5551,
+          "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a"
+        },
+        {
+          "path": "docs/169_docs_index_consolidation.md",
+          "exists": true,
+          "bytes": 62040,
+          "sha256": "c3a4343fa1fb8ebdeb6909e40ed4e00ec4c17ceddbfcc353ee9d0a3f7afa9682"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "G4",
+      "kind": "gate",
+      "status": "parcial",
+      "owner": "geoespacial + ciencia/modelagem",
+      "deadline": null,
+      "blocker": "AOA nao calibrada; 13 classes sem suporte/observacao; 2 templates IBGE",
+      "docs": [
+        "docs/155",
+        "docs/160",
+        "docs/161",
+        "docs/162",
+        "docs/166",
+        "docs/167",
+        "docs/168",
+        "docs/169",
+        "docs/170",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/g4_assessment_v3.json",
+          "exists": true,
+          "bytes": 3988,
+          "sha256": "32eb3301300e91e34d4d80c2a51a2ea23e0bd244b55f9822a852eae1b7016243"
+        },
+        {
+          "path": "data/reference/validation/g4_assessment_v2.json",
+          "exists": true,
+          "bytes": 3323,
+          "sha256": "fe2abd2f3ae0b5d2e216bce632eb7a5080344a575ebd6d5c0e5f9c3538cd74be"
+        },
+        {
+          "path": "data/reference/validation/g3_g4_diagnostics_v1.json",
+          "exists": true,
+          "bytes": 34116,
+          "sha256": "5dbc7c0455dc8c09bb5daeb08f43f95bd75e2f10477d2386b8815cf0a8593c64"
+        },
+        {
+          "path": "data/reference/validation/r24_divergence_v1.json",
+          "exists": true,
+          "bytes": 14301,
+          "sha256": "fc7f26526859d4a3ebd7abc1fc4f2702031768ac63c02c0de9c11322ba4eff8d"
+        },
+        {
+          "path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+          "exists": true,
+          "bytes": 12552,
+          "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2"
+        },
+        {
+          "path": "data/reference/validation/coords_preflight_v1.json",
+          "exists": true,
+          "bytes": 3645,
+          "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3"
+        },
+        {
+          "path": "tools/ci_local.py",
+          "exists": true,
+          "bytes": 8762,
+          "sha256": "55f05903321ef860939b99e2b136d47ea94c2b38cb0e9baa19d76f09614e7ba8"
+        },
+        {
+          "path": "src/biomass_model/ci_policy.py",
+          "exists": true,
+          "bytes": 6980,
+          "sha256": "e2ae41ec68fe3289ace98d5804d8ba555db3465a6705d5386723458f2cc079ff"
+        },
+        {
+          "path": "tests/test_ci_local.py",
+          "exists": true,
+          "bytes": 5551,
+          "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a"
+        },
+        {
+          "path": "docs/169_docs_index_consolidation.md",
+          "exists": true,
+          "bytes": 62040,
+          "sha256": "c3a4343fa1fb8ebdeb6909e40ed4e00ec4c17ceddbfcc353ee9d0a3f7afa9682"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "G5",
+      "kind": "gate",
+      "status": "fechado_com_excecoes",
+      "owner": "engenharia/QA",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/154",
+        "docs/155",
+        "docs/162",
+        "docs/166",
+        "docs/167",
+        "docs/168",
+        "docs/169",
+        "docs/170",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/g5_assessment_v3.json",
+          "exists": true,
+          "bytes": 4171,
+          "sha256": "a635382b8627deb5eee5d7ede0a631786ddd952be55c3b0c15b2355aff5ebb41"
+        },
+        {
+          "path": "data/reference/validation/g5_assessment_v1.json",
+          "exists": true,
+          "bytes": 2803,
+          "sha256": "6d558f44bf232555c278dd35c31b395532b418a73b41694c0f797f51d1c14c6c"
+        },
+        {
+          "path": "data/reference/validation/reproducibility_drill_v2.json",
+          "exists": true,
+          "bytes": 16989,
+          "sha256": "1ef90134efce812a86a439219a142b0bd2896f75022848d8dd9277bd684bf70c"
+        },
+        {
+          "path": "data/reference/environment_lock_v1.json",
+          "exists": true,
+          "bytes": 930,
+          "sha256": "374e369f69c11455b6055842d689de523d97f5a76c886177bd1cfee931b79a15"
+        },
+        {
+          "path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+          "exists": true,
+          "bytes": 12552,
+          "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2"
+        },
+        {
+          "path": "data/reference/validation/coords_preflight_v1.json",
+          "exists": true,
+          "bytes": 3645,
+          "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3"
+        },
+        {
+          "path": "tools/ci_local.py",
+          "exists": true,
+          "bytes": 8762,
+          "sha256": "55f05903321ef860939b99e2b136d47ea94c2b38cb0e9baa19d76f09614e7ba8"
+        },
+        {
+          "path": "src/biomass_model/ci_policy.py",
+          "exists": true,
+          "bytes": 6980,
+          "sha256": "e2ae41ec68fe3289ace98d5804d8ba555db3465a6705d5386723458f2cc079ff"
+        },
+        {
+          "path": "tests/test_ci_local.py",
+          "exists": true,
+          "bytes": 5551,
+          "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a"
+        },
+        {
+          "path": "docs/169_docs_index_consolidation.md",
+          "exists": true,
+          "bytes": 62040,
+          "sha256": "c3a4343fa1fb8ebdeb6909e40ed4e00ec4c17ceddbfcc353ee9d0a3f7afa9682"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": "fechado com excecao documentada .joblib not_byte_reproducible"
+    },
+    {
+      "id": "G6",
+      "kind": "gate",
+      "status": "fechado_com_excecoes_conhecidas",
+      "owner": "QA + ciencia/dados",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/147",
+        "docs/148",
+        "docs/149",
+        "docs/162",
+        "docs/166",
+        "docs/167",
+        "docs/168",
+        "docs/169",
+        "docs/170",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/g6_assessment_v3.json",
+          "exists": true,
+          "bytes": 7136,
+          "sha256": "9e1ebdd325b1d129b322b8a8c51243a8206e59ab5c45ed49aa389091f7ec879c"
+        },
+        {
+          "path": "data/reference/validation/g6_assessment_v1.json",
+          "exists": true,
+          "bytes": 5695,
+          "sha256": "f09b71ba21eec1f38a39413c9ff4b0c5b4652cf08fd3a894e17f13d6e0360b85"
+        },
+        {
+          "path": "data/reference/validation/g6_ready_table_findings_v1.json",
+          "exists": true,
+          "bytes": 18050,
+          "sha256": "04e92deafa6bdb9dce844454949c4330ef8fcc73a182e35842183ba49963566e"
+        },
+        {
+          "path": "data/reference/validation/qa_raster_sweep_v1.json",
+          "exists": true,
+          "bytes": 38091,
+          "sha256": "6809541874ff646ccd2456eb9e62e3efb7f380cc2d07fa80cd51db513ed8a207"
+        },
+        {
+          "path": "data/reference/validation/qa_table_sweep_v1.json",
+          "exists": true,
+          "bytes": 29319,
+          "sha256": "e7062a328b11fdcf098145a4a1a4ed1482be71375b5536d1df3e2a6902445782"
+        },
+        {
+          "path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+          "exists": true,
+          "bytes": 12552,
+          "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2"
+        },
+        {
+          "path": "data/reference/validation/coords_preflight_v1.json",
+          "exists": true,
+          "bytes": 3645,
+          "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3"
+        },
+        {
+          "path": "tools/ci_local.py",
+          "exists": true,
+          "bytes": 8762,
+          "sha256": "55f05903321ef860939b99e2b136d47ea94c2b38cb0e9baa19d76f09614e7ba8"
+        },
+        {
+          "path": "src/biomass_model/ci_policy.py",
+          "exists": true,
+          "bytes": 6980,
+          "sha256": "e2ae41ec68fe3289ace98d5804d8ba555db3465a6705d5386723458f2cc079ff"
+        },
+        {
+          "path": "tests/test_ci_local.py",
+          "exists": true,
+          "bytes": 5551,
+          "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a"
+        },
+        {
+          "path": "docs/169_docs_index_consolidation.md",
+          "exists": true,
+          "bytes": 62040,
+          "sha256": "c3a4343fa1fb8ebdeb6909e40ed4e00ec4c17ceddbfcc353ee9d0a3f7afa9682"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": "excecoes legadas com dono/ticket; ready.csv intocado"
+    },
+    {
+      "id": "G7",
+      "kind": "gate",
+      "status": "parcial",
+      "owner": "QA + ciencia",
+      "deadline": null,
+      "blocker": "G7 parcial: promocao/auditoria justificada so com G2 final; auditoria externa pendente",
+      "docs": [
+        "docs/155",
+        "docs/162",
+        "docs/166",
+        "docs/167",
+        "docs/168",
+        "docs/169",
+        "docs/170",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/g7_assessment_v3.json",
+          "exists": true,
+          "bytes": 4769,
+          "sha256": "8a184ce6188b3feee086e42853743ebd9f272c0e6e73aab1fe0f6e2dfda4df2f"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v2.json",
+          "exists": true,
+          "bytes": 3146,
+          "sha256": "59c7d1840dd761dde3c4344714858f8cd495211952e15d901f2d11c8925d4de1"
+        },
+        {
+          "path": "data/reference/validation/g7_traceability_index_v3.json",
+          "exists": true,
+          "bytes": 483990,
+          "sha256": "317e10e5c7a3ce578bb031e8836bd77f3f8cb019369a66bad5eaf5128e93825a"
+        },
+        {
+          "path": "data/reference/validation/g7_traceability_v3.json",
+          "exists": true,
+          "bytes": 881328,
+          "sha256": "1929f81b30d3e3c7565815f3f87549bc2e30d30cdef2faaaeda210c1cfc1be73"
+        },
+        {
+          "path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+          "exists": true,
+          "bytes": 12552,
+          "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2"
+        },
+        {
+          "path": "data/reference/validation/coords_preflight_v1.json",
+          "exists": true,
+          "bytes": 3645,
+          "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3"
+        },
+        {
+          "path": "tools/ci_local.py",
+          "exists": true,
+          "bytes": 8762,
+          "sha256": "55f05903321ef860939b99e2b136d47ea94c2b38cb0e9baa19d76f09614e7ba8"
+        },
+        {
+          "path": "src/biomass_model/ci_policy.py",
+          "exists": true,
+          "bytes": 6980,
+          "sha256": "e2ae41ec68fe3289ace98d5804d8ba555db3465a6705d5386723458f2cc079ff"
+        },
+        {
+          "path": "tests/test_ci_local.py",
+          "exists": true,
+          "bytes": 5551,
+          "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a"
+        },
+        {
+          "path": "docs/169_docs_index_consolidation.md",
+          "exists": true,
+          "bytes": 62040,
+          "sha256": "c3a4343fa1fb8ebdeb6909e40ed4e00ec4c17ceddbfcc353ee9d0a3f7afa9682"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "R-16",
+      "kind": "item",
+      "status": "executado_com_limitacoes",
+      "owner": "ciencia/modelagem + dados",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/160",
+        "docs/162",
+        "docs/170",
+        "docs/171",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/alometric_sensitivity_field_v1.json",
+          "exists": true,
+          "bytes": 79247,
+          "sha256": "7d3fb8abc123853e6749997c95f01fd3b049e65e8b2523920a9b51c32237c513"
+        },
+        {
+          "path": "data/reference/equacoes_alometricas.csv",
+          "exists": true,
+          "bytes": 75541,
+          "sha256": "590ad572983cfaf5e2305c1e31761bf6182ba2c8efb46a9a77c0c8e45e31e7ea"
+        },
+        {
+          "path": "src/biomass_model/allometry/protocol.py",
+          "exists": true,
+          "bytes": 6473,
+          "sha256": "742b871d4e18fce97919b996eb4eb7111331217b22a457aee726f483615a3442"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": "sensibilidade diagnostica AFEX/Maraca; nao e validacao/acuracia; 3var/Chave2014 bloqueadas sem altura total"
+    },
+    {
+      "id": "R-24",
+      "kind": "item",
+      "status": "parcial",
+      "owner": "QA + geoespacial + ciencia",
+      "deadline": null,
+      "blocker": "IBGE oficial mantido; substituto fallback com aviso; R-24 parcial (licenca/cobertura por template; nao fechar por decreto)",
+      "docs": [
+        "docs/160",
+        "docs/162",
+        "docs/170",
+        "docs/171",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/r24_divergence_v1.json",
+          "exists": true,
+          "bytes": 14301,
+          "sha256": "fc7f26526859d4a3ebd7abc1fc4f2702031768ac63c02c0de9c11322ba4eff8d"
+        },
+        {
+          "path": "data/reference/validation/r24_ibge_fitofisionomia_v1.json",
+          "exists": true,
+          "bytes": 8934,
+          "sha256": "4ae02ab3cfe9a08b8493d9f408d2f39dd7a1e42a892ef83b23f853324b526568"
+        },
+        {
+          "path": "data/reference/validation/r24_ibge_par2018_map42_v1.json",
+          "exists": true,
+          "bytes": 6085,
+          "sha256": "fbfc05f774a625e728610f9da334d553fec505fd2999263a1abbdcc3d48efbe7"
+        },
+        {
+          "path": "data/reference/validation/produto_c_paragominas_2018_v2_ibge_fitofisionomia.json",
+          "exists": true,
+          "bytes": 17069,
+          "sha256": "2afde345a860edb6eccff867eeb25d07f3833a99c4faeac519802322f46aac4d"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "R-06",
+      "kind": "item",
+      "status": "blocked_waiting_real_data",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-31/2027-02-10 (M1)",
+      "blocker": "sem coordenadas/dados reais pos-2017; retry so em data nova",
+      "docs": [
+        "docs/157",
+        "docs/162",
+        "docs/164",
+        "docs/170",
+        "docs/171",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/r06_status_v1.json",
+          "exists": true,
+          "bytes": 6819,
+          "sha256": "27551cee0330614af18521b711efecba05936a1db482e767adf84b5bffe58614"
+        },
+        {
+          "path": "data/reference/validation/r06_block_ledger_v2.json",
+          "exists": true,
+          "bytes": 28628,
+          "sha256": "ef507376a608745e313332331e52fb2ab483fa510f425cfc552b6c62e416356e"
+        },
+        {
+          "path": "data/reference/validation/r06_contact_packets_v2.json",
+          "exists": true,
+          "bytes": 59009,
+          "sha256": "eba6db5d5ce7f782bd93936ee2f4086481fd27629455449572d6732ebced3f67"
+        },
+        {
+          "path": "data/reference/validation/g2_acceptance_current_v1.json",
+          "exists": true,
+          "bytes": 3481,
+          "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "R-13/R-09",
+      "kind": "item",
+      "status": "blocked_without_real_data",
+      "owner": "ciencia/modelagem",
+      "deadline": null,
+      "blocker": "M2/M3 bloqueados; nenhum numero de aceitacao; D-T17 ativo",
+      "docs": [
+        "docs/152",
+        "docs/161",
+        "docs/162",
+        "docs/170",
+        "docs/171",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/r13_r09_dossier_v1.json",
+          "exists": true,
+          "bytes": 3970,
+          "sha256": "f7c3562c2f0f4a119f89bebb83645cdca6371f7a9b9747ea38106dbbb968cfb2"
+        },
+        {
+          "path": "data/reference/validation/r13_r09_acceptance_protocol_v1.json",
+          "exists": true,
+          "bytes": 2302,
+          "sha256": "dbbf022a9dc6a5c28970d8e0b19d81008ca1615ca80e524bb28e3e085eb049cb"
+        },
+        {
+          "path": "data/reference/validation/g2_acceptance_current_v1.json",
+          "exists": true,
+          "bytes": 3481,
+          "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "R-10",
+      "kind": "item",
+      "status": "blocked_external_decision",
+      "owner": "dono do produto + ciencia/dados",
+      "deadline": null,
+      "blocker": "fonte externa + decisao; defaults nao lenhosos nao calibrados localmente; nao executar",
+      "docs": [
+        "docs/156",
+        "docs/162",
+        "docs/170",
+        "docs/171"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/backlog_feasibility_v1.json",
+          "exists": true,
+          "bytes": 6079,
+          "sha256": "363e352c447fead8149136eca79fcff2cba5f3890fd4e1f9c1d7ec645ee6bc32"
+        }
+      ],
+      "notes": "backlog exploratorio; nenhum piloto/treino/registry"
+    },
+    {
+      "id": "R-18",
+      "kind": "item",
+      "status": "blocked",
+      "owner": "ciencia/dados + engenharia",
+      "deadline": null,
+      "blocker": "exploratorio; sem SITS/cubos verificados sem conta e sem M2/decisao do dono; nao executar nesta rodada",
+      "docs": [
+        "docs/156",
+        "docs/162",
+        "docs/170",
+        "docs/171"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/backlog_feasibility_v1.json",
+          "exists": true,
+          "bytes": 6079,
+          "sha256": "363e352c447fead8149136eca79fcff2cba5f3890fd4e1f9c1d7ec645ee6bc32"
+        }
+      ],
+      "notes": "backlog exploratorio; nenhum piloto/treino/registry"
+    },
+    {
+      "id": "R-19",
+      "kind": "item",
+      "status": "blocked",
+      "owner": "ciencia/modelagem",
+      "deadline": null,
+      "blocker": "exploratorio; depende de M2/particoes externas/decisao; active learning so para priorizar rotulos reais",
+      "docs": [
+        "docs/156",
+        "docs/162",
+        "docs/170",
+        "docs/171"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/backlog_feasibility_v1.json",
+          "exists": true,
+          "bytes": 6079,
+          "sha256": "363e352c447fead8149136eca79fcff2cba5f3890fd4e1f9c1d7ec645ee6bc32"
+        }
+      ],
+      "notes": "backlog exploratorio; nenhum piloto/treino/registry"
+    },
+    {
+      "id": "D-T7",
+      "kind": "decision",
+      "status": "deferred_blocked_milestones",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "M1-M3 bloqueados; M4/M5 nao iniciados; sem d_t7_acceptance_v1",
+      "docs": [
+        "docs/152",
+        "docs/162",
+        "docs/164",
+        "docs/170",
+        "docs/171",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/r13_r09_dossier_v1.json",
+          "exists": true,
+          "bytes": 3970,
+          "sha256": "f7c3562c2f0f4a119f89bebb83645cdca6371f7a9b9747ea38106dbbb968cfb2"
+        },
+        {
+          "path": "data/reference/validation/g2_acceptance_current_v1.json",
+          "exists": true,
+          "bytes": 3481,
+          "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe"
+        },
+        {
+          "path": "data/reference/validation/r06_status_v1.json",
+          "exists": true,
+          "bytes": 6819,
+          "sha256": "27551cee0330614af18521b711efecba05936a1db482e767adf84b5bffe58614"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "D-T17",
+      "kind": "decision",
+      "status": "active",
+      "owner": "ciencia/modelagem",
+      "deadline": null,
+      "blocker": "IC90 Maraca 0.333 em biomassa alta sem correcao validada",
+      "docs": [
+        "docs/155",
+        "docs/161",
+        "docs/162",
+        "docs/170",
+        "docs/171",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/r09_conformal_aoa_v1.json",
+          "exists": true,
+          "bytes": 11048,
+          "sha256": "2a49309c755416b65a82fcdc08dca0e1b4b4e99dffa2d5a7eab08b0de3bbc338"
+        },
+        {
+          "path": "data/reference/validation/g3_g4_diagnostics_v1.json",
+          "exists": true,
+          "bytes": 34116,
+          "sha256": "5dbc7c0455dc8c09bb5daeb08f43f95bd75e2f10477d2386b8815cf0a8593c64"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "R-17",
+      "kind": "item",
+      "status": "blocked_until_M2",
+      "owner": "ciencia/modelagem",
+      "deadline": null,
+      "blocker": "reavaliacao de arquiteturas somente apos M2/G2 final",
+      "docs": [
+        "docs/140",
+        "docs/152",
+        "docs/162",
+        "docs/170",
+        "docs/171",
+        "docs/175",
+        "docs/176",
+        "docs/177",
+        "docs/178",
+        "docs/179",
+        "docs/180",
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/architecture_benchmark_v1.json",
+          "exists": true,
+          "bytes": 181707,
+          "sha256": "3b0dba0152bbc0fe78afc32bd4ea841389300e46ea0854d3a1ec2117dfeb0f0d"
+        },
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v4.json",
+          "exists": true,
+          "bytes": 8007,
+          "sha256": "eb20bce9884d9b0cc5b1bf76d29d6d84eabbda84f3f3c1e3e8aa087759ea217a"
+        },
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "D-T55",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "QA + ciencia + engenharia",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/159",
+        "docs/135",
+        "docs/162"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T56",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "QA + ciencia + engenharia",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/160",
+        "docs/135",
+        "docs/162"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T57",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "QA + ciencia + engenharia",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/160",
+        "docs/135",
+        "docs/162"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T58",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "QA + ciencia + engenharia",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/161",
+        "docs/135",
+        "docs/162"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T59",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "QA + ciencia + engenharia",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/162",
+        "docs/135",
+        "docs/162"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T60",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "QA + ciencia + engenharia",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/163",
+        "docs/135",
+        "docs/162"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T61",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "QA + engenharia",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/166",
+        "docs/170"
+      ],
+      "evidence": [
+        {
+          "path": "tools/ci_local.py",
+          "exists": true,
+          "bytes": 8762,
+          "sha256": "55f05903321ef860939b99e2b136d47ea94c2b38cb0e9baa19d76f09614e7ba8"
+        },
+        {
+          "path": "src/biomass_model/ci_policy.py",
+          "exists": true,
+          "bytes": 6980,
+          "sha256": "e2ae41ec68fe3289ace98d5804d8ba555db3465a6705d5386723458f2cc079ff"
+        },
+        {
+          "path": "tests/test_ci_local.py",
+          "exists": true,
+          "bytes": 5551,
+          "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a"
+        }
+      ],
+      "notes": "CI somente leitura via runner local (fallback D-T61b sem GHA/workflow); sem escrita em data/reference, sem rede, sem git push; junit em data/processed"
+    },
+    {
+      "id": "ready_r04_v3",
+      "kind": "dataset",
+      "status": "experimental_not_mrv",
+      "owner": "ciencia/dados + QA",
+      "deadline": null,
+      "blocker": "dataset experimental de treino; nao e produto MRV; G2 blocked; D-T17 ativo; 0 champion",
+      "docs": [
+        "docs/167",
+        "docs/170"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+          "exists": true,
+          "bytes": 12552,
+          "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2"
+        },
+        {
+          "path": "data/processed/feature_store/biome/ready_r04_v3.csv",
+          "exists": true,
+          "bytes": 1073077,
+          "sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460"
+        },
+        {
+          "path": "data/reference/validation/ready_r04_v3.manifest.json",
+          "exists": true,
+          "bytes": 1490366,
+          "sha256": "b4ad7a34ea08187a6268e9f9a202b8828ea8aca90c981aaeb0cd06d56ec14154"
+        }
+      ],
+      "notes": "599 linhas/142 colunas; 590 IFN_SFB + 9 MARACA_PPBIO"
+    },
+    {
+      "id": "D-T62",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "ciencia/dados + QA",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/167",
+        "docs/170"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+          "exists": true,
+          "bytes": 12552,
+          "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2"
+        },
+        {
+          "path": "src/biomass_model/dataset_card.py",
+          "exists": true,
+          "bytes": 11812,
+          "sha256": "5a8ef7903b94e01aba58a69eb374fdd0b1ecb5f14c01b0e09ea07a39d8379f48"
+        },
+        {
+          "path": "tools/build_dataset_card.py",
+          "exists": true,
+          "bytes": 2577,
+          "sha256": "a7c6174891d7a182a8c84d1a5639f9c906295870f3e5ceb799161b34e01e7ce5"
+        },
+        {
+          "path": "tests/test_dataset_card.py",
+          "exists": true,
+          "bytes": 3337,
+          "sha256": "4bb74a4208fbd60908f4fb54060e33c06382c38a431c62a9f8c83ba08dadbeb1"
+        }
+      ],
+      "notes": "dataset card experimental de ready_r04_v3; 599 linhas/142 colunas; verify_dataset_card falha em hash divergente"
+    },
+    {
+      "id": "D-T63",
+      "kind": "validator",
+      "status": "read_only_fixture_not_real_data",
+      "owner": "geoespacial + ciencia/dados",
+      "deadline": null,
+      "blocker": "M1 pendente: nenhum dado real pos-2017; preflight executado apenas com fixture (ready_for_intake=false); nunca grava ledger nem g2_closed=true",
+      "docs": [
+        "docs/168",
+        "docs/170"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/coords_preflight_v1.json",
+          "exists": true,
+          "bytes": 3645,
+          "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3"
+        },
+        {
+          "path": "src/biomass_model/validation/coordinates_preflight.py",
+          "exists": true,
+          "bytes": 9540,
+          "sha256": "9401d1cfbe3c6528909162264f68374b86537d8edcd83edab633c9dff9e7ebab"
+        },
+        {
+          "path": "tools/coords_preflight.py",
+          "exists": true,
+          "bytes": 2357,
+          "sha256": "44699c524f865c677abd7a89bba5a49707f45a17bb44f4907ba58a0594e8e931"
+        }
+      ],
+      "notes": null
+    },
+    {
+      "id": "D-T64",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "engenharia + documentacao",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/169",
+        "docs/170"
+      ],
+      "evidence": [
+        {
+          "path": "docs/169_docs_index_consolidation.md",
+          "exists": true,
+          "bytes": 62040,
+          "sha256": "c3a4343fa1fb8ebdeb6909e40ed4e00ec4c17ceddbfcc353ee9d0a3f7afa9682"
+        },
+        {
+          "path": "src/biomass_model/docs_index.py",
+          "exists": true,
+          "bytes": 8786,
+          "sha256": "a7f608c55a7bde5e79d54328e95b60913ff3ac4e145b53b5795dc44ae3c43711"
+        },
+        {
+          "path": "tools/build_docs_index.py",
+          "exists": true,
+          "bytes": 2222,
+          "sha256": "d02660aaa2ba8a22c98aebe96110c6e4caaa455845858351e3cad36fb4d02545"
+        },
+        {
+          "path": "README.md",
+          "exists": true,
+          "bytes": 15847,
+          "sha256": "965078af8fa3c0e51c57c0d95c8b075cfb7409b19da34144ac12a433735fe6f2"
+        }
+      ],
+      "notes": "indice de navegacao cobre todos os docs/NNN; historico preservado sem renumeracao; docs/130 com adendo"
+    },
+    {
+      "id": "D-T65",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "QA + ciencia",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/170"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/g0_assessment_v3.json",
+          "exists": true,
+          "bytes": 4529,
+          "sha256": "5b49e03fbf720e361bbef967e8038704585b1196dd6ede41f26ada497e65e6a6"
+        },
+        {
+          "path": "data/reference/validation/g1_assessment_v3.json",
+          "exists": true,
+          "bytes": 4068,
+          "sha256": "ad13b34d70d54d7b198fe5478248112907787006db747c763d137ce51389a962"
+        },
+        {
+          "path": "data/reference/validation/g3_assessment_v3.json",
+          "exists": true,
+          "bytes": 3520,
+          "sha256": "5dccb62d3f933d8f317878adac8b57b74c3009b48e107c2556618ba175ce0163"
+        },
+        {
+          "path": "data/reference/validation/g4_assessment_v3.json",
+          "exists": true,
+          "bytes": 3988,
+          "sha256": "32eb3301300e91e34d4d80c2a51a2ea23e0bd244b55f9822a852eae1b7016243"
+        },
+        {
+          "path": "data/reference/validation/g5_assessment_v3.json",
+          "exists": true,
+          "bytes": 4171,
+          "sha256": "a635382b8627deb5eee5d7ede0a631786ddd952be55c3b0c15b2355aff5ebb41"
+        },
+        {
+          "path": "data/reference/validation/g6_assessment_v3.json",
+          "exists": true,
+          "bytes": 7136,
+          "sha256": "9e1ebdd325b1d129b322b8a8c51243a8206e59ab5c45ed49aa389091f7ec879c"
+        },
+        {
+          "path": "data/reference/validation/g7_assessment_v3.json",
+          "exists": true,
+          "bytes": 4769,
+          "sha256": "8a184ce6188b3feee086e42853743ebd9f272c0e6e73aab1fe0f6e2dfda4df2f"
+        }
+      ],
+      "notes": "7 assessments v3; status mantidos; evidencia nova CI/dataset card/preflight/docs index com sha256; nenhuma mudanca de status sem evidencia passa no validator"
+    },
+    {
+      "id": "D-T66",
+      "kind": "decision",
+      "status": "reviewed_open_items",
+      "owner": "QA + ciencia",
+      "deadline": null,
+      "blocker": "R-10/R-17/R-18/R-19 permanecem no backlog com motivo; tickets G5-JOBLIB e G6-TABLE-READY-* abertos; D-T17 ativo",
+      "docs": [
+        "docs/171",
+        "docs/170"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/open_decisions_v1.json",
+          "exists": true,
+          "bytes": 54844,
+          "sha256": "50ed89b1e48a00536aba448ac734a7d3138b43d47834d62968b12b3a9352b5cc"
+        },
+        {
+          "path": "src/biomass_model/open_decisions.py",
+          "exists": true,
+          "bytes": 17156,
+          "sha256": "4d4aa90b519dd9f39306a3084af437279766073445d91ceebd74cf45dfb0dfed"
+        },
+        {
+          "path": "tools/open_decisions_review.py",
+          "exists": true,
+          "bytes": 2535,
+          "sha256": "d240ecef53d71b975813c7143534ca94dcc687301fa67ea5a950605b3ab06173"
+        }
+      ],
+      "notes": "63 decisoes P pendentes, 11 itens R sem dono/prazo no docs/130 com dono indicado, 3 tickets, 4 backlog; nenhum item fechado por decreto"
+    },
+    {
+      "id": "D-T67",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "QA + engenharia + ciencia",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/172",
+        "docs/170"
+      ],
+      "evidence": [
+        {
+          "path": "tools/build_master_index.py",
+          "exists": true,
+          "bytes": 3918,
+          "sha256": "c901050bf8ba7accfbe3ba74209799796e88f82b397fcf13afa2bfa8088db2cd"
+        },
+        {
+          "path": "tools/build_g7_traceability_index.py",
+          "exists": true,
+          "bytes": 14386,
+          "sha256": "1b413546f3917f657183b58fef9c9726353ad36d1c977104e5824e03775a0e70"
+        }
+      ],
+      "notes": "indice mestre v2 e G7 v5 pos-commit idempotente; G7 permanece parcial; auditoria externa e G2 final pendentes"
+    },
+    {
+      "id": "D-T7-passo40",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/166",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo41",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/167",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo42",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/168",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo43",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/169",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo44",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/170",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo45",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/171",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo46",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/172",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo47",
+      "kind": "decision",
+      "status": "blocked_by_M1",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/174",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T68",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "ciencia/dados + QA",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/175",
+        "docs/181"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/open_decisions_v2.json",
+          "exists": true,
+          "bytes": 58421,
+          "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05"
+        },
+        {
+          "path": "src/biomass_model/decision_triage.py",
+          "exists": true,
+          "bytes": 13016,
+          "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06"
+        },
+        {
+          "path": "tools/triage_open_decisions.py",
+          "exists": true,
+          "bytes": 2323,
+          "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e"
+        },
+        {
+          "path": "tests/test_open_decisions_v2.py",
+          "exists": true,
+          "bytes": 3276,
+          "sha256": "c14f69650a85e789fcf137571502e7c38131188edc1771a73df59355d0c0df38"
+        }
+      ],
+      "notes": "triagem das 63 decisoes de open_decisions_v1: 14 documentais fechadas com closed_by+evidence_sha256; cientificas/externas mantidas com dono/prazo; CVE-SCAN externo; D-T17 nao fechado"
+    },
+    {
+      "id": "D-T69",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "engenharia + QA",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/176",
+        "docs/181"
+      ],
+      "evidence": [
+        {
+          "path": "tools/pre_commit_check.py",
+          "exists": true,
+          "bytes": 1283,
+          "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de"
+        },
+        {
+          "path": "src/biomass_model/pre_commit_hook.py",
+          "exists": true,
+          "bytes": 7239,
+          "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c"
+        },
+        {
+          "path": "tests/test_pre_commit_hook.py",
+          "exists": true,
+          "bytes": 5091,
+          "sha256": "21d3a0af2ae5763c32bba545dd0e59e653f6e2b54625465cdb376dfceff3efc7"
+        }
+      ],
+      "notes": "hook local opcional rapido (<1 min) fail-closed; instalacao nunca sobrescreve hook existente; ci_local nao alterado no Passo 49"
+    },
+    {
+      "id": "D-T70",
+      "kind": "decision",
+      "status": "executed_fixture_only",
+      "owner": "engenharia + ciencia/modelagem",
+      "deadline": null,
+      "blocker": "M1 real continua bloqueado; drill apenas em tmp_path com prefixo drill_ e limpeza automatica",
+      "docs": [
+        "docs/177",
+        "docs/181"
+      ],
+      "evidence": [
+        {
+          "path": "src/biomass_model/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 15472,
+          "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+        },
+        {
+          "path": "tools/m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 1246,
+          "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b"
+        },
+        {
+          "path": "tests/test_m1_playbook_drill.py",
+          "exists": true,
+          "bytes": 3005,
+          "sha256": "67eb3b3b26ebd06b958f7f5d5156e1c494ae8ff74e94b3d45f86ff1f8c8c79a0"
+        }
+      ],
+      "notes": "preflight fixture -> intake -> ledger v3 fixture -> LOSO/runner G2 -> dossie fixture -> status R-06 fixture; nada em data/reference; ledger real intocado"
+    },
+    {
+      "id": "D-T71",
+      "kind": "decision",
+      "status": "executed_planning_only",
+      "owner": "QA + ciencia",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/178",
+        "docs/181"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/gate_closure_gaps_v1.json",
+          "exists": true,
+          "bytes": 15923,
+          "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2"
+        },
+        {
+          "path": "src/biomass_model/gate_gaps.py",
+          "exists": true,
+          "bytes": 19442,
+          "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3"
+        },
+        {
+          "path": "tools/gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2136,
+          "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1"
+        },
+        {
+          "path": "tests/test_gate_closure_gaps.py",
+          "exists": true,
+          "bytes": 2660,
+          "sha256": "14c0519ff99abc6a0105c91423f9e1b95be4e18aa93aecb38b88be97609c71b5"
+        }
+      ],
+      "notes": "8 gaps para G0/G2/G3/G4/G7 com criterio/evidence_required/dono/dependencia/prazo; G1/G5/G6 manutencao; nenhum status alterado; assessments v3 intocados"
+    },
+    {
+      "id": "D-T72",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "engenharia + QA",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/179",
+        "docs/181"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/data_integrity_monitor_v1.json",
+          "exists": true,
+          "bytes": 8429,
+          "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486"
+        },
+        {
+          "path": "src/biomass_model/integrity_monitor.py",
+          "exists": true,
+          "bytes": 13676,
+          "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c"
+        },
+        {
+          "path": "tools/integrity_monitor.py",
+          "exists": true,
+          "bytes": 1569,
+          "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5"
+        },
+        {
+          "path": "tests/test_integrity_monitor.py",
+          "exists": true,
+          "bytes": 4774,
+          "sha256": "ce4a5bf91c51ad5f42e32208cb70d3ab4ba027b700da1fff55a730e47d2fd000"
+        }
+      ],
+      "notes": "monitor read-only de hashes/card/rasters/registry; no_change_no_new_status; stage opcional --with-integrity sem alterar os 7 stages existentes"
+    },
+    {
+      "id": "D-T73",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "engenharia + QA",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/180",
+        "docs/181"
+      ],
+      "evidence": [
+        {
+          "path": "data/reference/validation/dependency_audit_v1.json",
+          "exists": true,
+          "bytes": 7572,
+          "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1"
+        },
+        {
+          "path": "src/biomass_model/dependency_audit.py",
+          "exists": true,
+          "bytes": 13938,
+          "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4"
+        },
+        {
+          "path": "tools/dependency_audit.py",
+          "exists": true,
+          "bytes": 2466,
+          "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8"
+        },
+        {
+          "path": "tests/test_dependency_audit.py",
+          "exists": true,
+          "bytes": 3370,
+          "sha256": "26d7164efd89479267ebb08b9d342cbb6cf0dc6f89ff712864c60794f77fd6ec"
+        }
+      ],
+      "notes": "auditoria offline de imports/lock; lock 374e369f intocado; sem rede/instalacao; CVE-SCAN permanece externo"
+    },
+    {
+      "id": "D-T74",
+      "kind": "decision",
+      "status": "executed",
+      "owner": "QA + engenharia + ciencia",
+      "deadline": null,
+      "blocker": null,
+      "docs": [
+        "docs/181",
+        "docs/182"
+      ],
+      "evidence": [
+        {
+          "path": "tools/build_master_index.py",
+          "exists": true,
+          "bytes": 3918,
+          "sha256": "c901050bf8ba7accfbe3ba74209799796e88f82b397fcf13afa2bfa8088db2cd"
+        },
+        {
+          "path": "tools/build_g7_traceability_index.py",
+          "exists": true,
+          "bytes": 14386,
+          "sha256": "1b413546f3917f657183b58fef9c9726353ad36d1c977104e5824e03775a0e70"
+        }
+      ],
+      "notes": "indice mestre v3 + G7 v6 pos-commit idempotentes; g7_assessment_v4 com nota e G7 parcial; v1/v2 preservados"
+    },
+    {
+      "id": "D-T7-passo48",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/175",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo49",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/176",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo50",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/177",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo51",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/178",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo52",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/179",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo53",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/180",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo54",
+      "kind": "decision",
+      "status": "deferred",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/181",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    },
+    {
+      "id": "D-T7-passo55",
+      "kind": "decision",
+      "status": "blocked_by_M1",
+      "owner": "dono do produto + ciencia",
+      "deadline": null,
+      "blocker": "retreino adiado/sem dado real; G2 blocked; 0 champion",
+      "docs": [
+        "docs/183",
+        "docs/135"
+      ],
+      "evidence": [],
+      "notes": null
+    }
+  ],
+  "note": "Indice mestre v3 inclui open_decisions_v2, hook, drill, gaps, monitor de integridade, auditoria de dependencias, g7_assessment_v4 e D-T68..D-T74; preserva v1 3a558061 e v2 f4a7e0a0 (snapshot historico); G7 v6 cobre este arquivo; G7 permanece parcial."
+}

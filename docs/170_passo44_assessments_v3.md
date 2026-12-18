@@ -9,7 +9,7 @@
 - `src/biomass_model/assess_gates.py`: `validate_status_transition(previous, current, new_evidence, justification)` — status igual é permitido com nota; mudança de status exige evidência nova com `sha256` válido e justificativa (fail-closed).
 - `tools/build_gate_assessments.py --version 3`: gera `g0/g1/g3/g4/g5/g7_assessment_v3.json` (não sobrescreve v1/v2) com as evidências novas (Passos 40–43) e `g6_assessment_v3.json` derivado de `g6_assessment_v1.json`; `tools/build_g6_assessment.py` não é alterado.
 - Evidências novas citadas com SHA-256 em cada assessment v3: `tools/ci_local.py`, `src/biomass_model/ci_policy.py`, `tests/test_ci_local.py`, `data/reference/dataset_card_ready_r04_v3_v1.json` (`ef8d18f4…`), `data/reference/validation/coords_preflight_v1.json` (`6ad43c56…`).
-- Índice de docs citado nos assessments: `docs/169_docs_index_consolidation.md` (`f6d4517d0d69eae37c8b6d004d54a24ee6461dd00672c986a6fa3602e598b459`).
+- Índice de docs citado nos assessments: `docs/169_docs_index_consolidation.md` (`c3a4343fa1fb8ebdeb6909e40ed4e00ec4c17ceddbfcc353ee9d0a3f7afa9682`).
 - **Status mantidos:** G0 parcial, G1 fechado_com_excecoes, G3 parcial, G4 parcial, G5 fechado_com_excecoes, G6 fechado_com_excecoes_conhecidas, G7 parcial; G2 segue `blocked` em `g2_acceptance_current_v1.json` (`c07a49e1…`); nenhum portão fecha para MRV; 0 champion.
 
 ## 2. Arquivos v3 versionados
