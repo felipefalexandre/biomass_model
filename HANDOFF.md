@@ -1736,10 +1736,12 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   `g4_assessment_v1.json` (`fa6ef959…`, parcial; AOA não calibrada + 13 classes sem
   suporte), `g5_assessment_v1.json` (`6d558f44…`, fechado_com_excecoes), `g7_assessment_v1.json`
   (`4f932709…`, parcial; G2/auditoria externa). G7 v3
-  (`g7_traceability_index_v3.json`/`g7_traceability_v3.json`): incorpora todos os
-  artefatos do lote 28–32, 1.390 legados congelados, exclui índices/relatórios v1–v3;
-  auditoria pós-commit com `git_state` limpo; hashes finais em `docs/155 §3`; G7
-  permanece parcial. `docs/130` reconciliado (388 passed) + adendo docs/149.
+  (`g7_traceability_index_v3.json` `317e10e5…` / `g7_traceability_v3.json` `1929f81b…`):
+  incorpora todos os artefatos do lote 28–32 (1.439 JSONs + 6 canônicos + 23 docs;
+  1.390 legados congelados; exclui índices/relatórios v1–v3); auditoria pós-commit
+  com `git_state` limpo (`status=ok`, `g7_status=parcial`, 1.445 arquivos conferidos;
+  reexecução idempotente); G7 permanece parcial. `docs/130` reconciliado (388 passed)
+  + adendo docs/149.
 - **Passo 30 — R-06 status (D-T53):** `src/biomass_model/validation/r06_status.py` +
   `tools/r06_status_report.py` (+ teste 2 passed) → `r06_status_v1.json` (`27551cee…`,
   6.819 B): `blocked_waiting_real_data`, `g2_closed=false`, `data_acquired_claimed=false`,
