@@ -2,13 +2,13 @@
 
 **Atualizado:** 2026-12-18 - **Ultimo commit:** consulte git log -1 - **Branch:** main
 **Repo:** https://github.com/felipefalexandre/biomass_model · **Clone local:** ajuste ao seu caminho
-**Testes:** `python -m pytest` → 435 passed (2026-12-18; `junit_ci_local.xml` via CI local somente leitura com `--with-integrity`).
+**Testes:** `python -m pytest` → 451 passed (2026-12-18; `junit_ci_local.xml` `3c3d7795…` via CI local somente leitura com `--with-integrity --with-coverage`).
 
 Leia este arquivo antes de qualquer ação. Ele resume o que foi feito, onde estão os dados, o
 que está validado e qual é o próximo passo. Não reinicie o projeto nem sobrescreva resultados.
 
-> **Runbook operacional de retomada (D-T60, Passo 38):** `data/reference/validation/operational_runbook_v1.json`
-> (`sha256=3e51c4f1…`; docs/163). Execute `python tools/build_runbook.py --verify` antes de retomar;
+> **Runbook operacional de retomada (D-T78, Passo 59; base D-T60):** `data/reference/validation/operational_runbook_v2.json`
+> (`sha256=1d351f40…`; docs/187; v1 `3e51c4f1…` preservado). Execute `python tools/build_runbook.py --verify` antes de retomar;
 > comandos condicionados a estado/data, marcos M1–M5, prazos 2027-01-31/2027-02-10 e proibições
 > (sem `g2_closed=true` sem dado real, sem retreino sem `d_t7_acceptance_v1` assinado, sem promoção
 > sem G2 final + gate R-02).
@@ -1962,3 +1962,17 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   `g2_closed=true` sem dado real, nenhum retreino/promoção, G7 parcial; suíte verde (435+),
   baseline atualizada, `data/` limpo; commit/push e HANDOFF atualizado.
 
+
+## Lote Passos 56–64 concluído — ponto de retomada (2026-12-18)
+
+- **Decisões e evidências:** D-T75–D-T82 e D-T7-passo56..64 registradas em `docs/135 §22` antes do código; docs/184–193 publicados; Passo 64 bloqueado por M1 (docs/193); baseline em `docs/130` **451 passed** (`junit_ci_local.xml` `3c3d7795…`, 53.341 B; summary `2cbab08a…`); CI local 9 stages (`--with-integrity --with-coverage`) `status=ok`; health check `health_check_v1.json` (`4caeba0b…`, 2.448 B; 11 checks ok, default sem pytest completo; `no_change_no_new_status`; elapsed 16.968 s sem `--full`).
+- **Passo 56 — rebuild drill em tmp (D-T75):** `rebuild_drill.py` + `rebuild_drill_v1.json` (`294e0825…`, 10.481 B): 4 identical (open_decisions_v2, gate_closure_gaps_v1, data_integrity_monitor_v1, dataset card), 1 not_available (`ready_r04_v3`: 30 CSVs congelados são exports por modelo; não fingido), 8 divergent (7 assessments v3 + master index v3 por evolução de ci_local/ci_policy/build_master_index/build_g7/docs169; hash_diff registrado, históricos não sobrescritos); ledger/G2/registry/versionados intactos; 2 testes.
+- **Passo 57 — cobertura e guarda (D-T76):** `coverage_baseline_v1.json` (`4edcef3c…`, 15.772 B; `coverage.py` ausente → `coverage=unavailable`/fallback estático declarado; guarda de não-regressão em módulos críticos; `--with-coverage` opcional sem alterar default/integrity); 3 testes.
+- **Passo 58 — viabilidade local R-18/R-19 (D-T77):** `backlog_feasibility_deep.py` → `backlog_feasibility_v2.json` (`e44a624d…`, 5.720 B; offline sem download/conta/treino: R/Rscript available, sits absent, credenciais MapBiomas/SITS absent, cubos unknown, embeddings absent; R-18/R-19 blocked, open_decisions_v3 não criado; v1 `363e352c…` preservado); 2 testes.
+- **Passo 59 — health check único + runbook v2 (D-T78):** `health_check.py`/`tools/health_check.py` (11 checks), `operational_runbook_v2.json` (`1d351f40…`, 18.058 B; cadência; v1 `3e51c4f1…` preservado; `--verify` ok); 3 testes.
+- **Passo 60 — snapshots históricos (D-T79):** `master_traceability_snapshots_v1.json` (`c7d9d131…`; v1/v2 historical, v3 current) e v2 (`ef61118c…`, 2.320 B; v1–v3 historical, v4 current; v1–v3 preservados; guarda 33c aceita históricos declarados); 2 testes.
+- **Passo 61 — model card experimental v2 (D-T80):** `model_card_experimental_v2.json` (`bbc28350…`, 12.049 B; 9 limitações/13 evidências por hash; experimental=true, champion=false, mrv_ready=false, sem approved_by; cards anteriores preservados); 2 testes.
+- **Passo 62 — pacote M1 draft (D-T81):** `m1_data_request_packet_v1.json` (`545a972e…`, 7.101 B; draft_not_sent, sent_at=null, g2_closed=false; campos/faixa/prazos ≥30 por bioma/estrato; `r06_contact_packets_v2.json` `eba6db5d…` preservado com follow_up.not_sent); 2 testes.
+- **Passo 63 — índice mestre v4 + G7 v7 (D-T82):** `master_traceability_index_v4.json` (`968e06a7…`, 225.881 B, 72 entradas; v1–v3 preservados), `g7_assessment_v5.json` (`7f72e7c0…`, 11.793 B, parcial), `g7_traceability_index_v7.json` (`97c394d5…`, 531.298 B; 1.530 JSONs, 1.445 legados, 6 canônicos, 58 docs) e `g7_traceability_v7.json` (`373423b5…`, 981.543 B; pós-commit código `233cb17`, `git_state` limpo, checks true, reexecução idempotente).
+- **Preservados:** `registry.json` (`99d8ce3c…`; 11 challengers/0 champion), `g2_acceptance_current_v1.json` (`c07a49e1…`, blocked), `ready.csv` (`912ae59b…`), `ready_r04_v3.csv` (`29ed02f2…`)/manifesto (`b4ad7a34…`), dataset card (`ef8d18f4…`), `r06_block_ledger_v2.json` (`ef507376…`), `r06_status_v1.json` (`27551cee…`), dossiê (`f7c3562c…`), backlog v1 (`363e352c…`), assessments v1–v3, runbook v1 (`3e51c4f1…`), lock (`374e369f…`), drill v2 (`1ef90134…`), model cards v1/reissue e brutos/rasters/bundles históricos.
+- **Estado:** G0/G3/G4/G7 parciais; G1/G5 fechados com exceções; G6 fechado com exceções conhecidas; G2 blocked; D-T17 ativo; 0 champion; `data/` rastreado limpo. **Próximo prompt sugerido:** aguardar M1 (dados reais pós-2017 com coordenadas) e então executar o Passo 64 pelo pacote M1/runbook: preflight real (`ready_for_intake=true`) → drill → intake real/ledger v3/v4 sem sobrescrever `ef507376…` → LOSO/ceos-check com `map_year≠None` → `run_g2_acceptance.py`/`g2_final_v1.json` se D-T25 satisfeito → R-13/R-09 (M3) → `d_t7_acceptance_v1` (M4) → retreino challenger sem promoção automática (M5; promoção exige G2 final + gate R-02). Sem dado novo, manter R-06/G2 blocked, nenhum `g2_closed=true`, nenhum retreino/promoção, reexecutar CI/health check e nova revisão idempotente do G7; suíte verde 451+, baseline em docs/130 atualizada, `data/` limpo, 0 champion.

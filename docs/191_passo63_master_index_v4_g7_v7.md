@@ -15,5 +15,5 @@
 ## 2. G7 v7 (pós-commit, último passo do lote)
 
 - `tools/build_g7_traceability_index.py --version 7 --date 2026-12-18` → `g7_traceability_index_v7.json` (`sha256=97c394d53a806e7fca48832937dedc108fd651df62ef53956d83dcf295b851c2`, 531.298 B; `n_artifacts=1.530`, `n_legacy=1.445`, `n_canonical=6`, `n_required_documents=58`); inclui todos os JSONs de `data/reference/**/*.json` + `data/manifests/*.json`; dataset card não-legado; 1.445 legados congelados mantidos; exclui índices/auditorias G7 v1–v7.
-- `g7_traceability_v7.json` (`sha256=__AUDIT_V7_SHA__`, __AUDIT_V7_BYTES__ B; pós-commit com `git_state` limpo; `status=ok`, `g7_status=parcial`, todos os checks true; reexecução idempotente com o mesmo SHA-256 e `git status` vazio).
+- `g7_traceability_v7.json` (`sha256=373423b5bb64fd3d774b04a8bd4b2c0b1fc4df8cc27652870e97e1a769c39a41`, 981.543 B; pós-commit com `git_state` limpo; `status=ok`, `g7_status=parcial`, todos os checks true; reexecução idempotente com o mesmo SHA-256 e `git status` vazio).
 - **G7 permanece parcial:** G2 blocked; auditoria externa e G2 final pendentes; g7_assessment_v5 com nota e status parcial; nenhum aceite/champion; nenhum portão fechado para MRV.
