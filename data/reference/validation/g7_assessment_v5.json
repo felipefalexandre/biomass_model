@@ -1,0 +1,324 @@
+{
+  "schema_version": "gate_assessment_v5",
+  "date": "2026-12-18",
+  "ticket": "Passo 63/D-T82 (v5; G7 permanece parcial)",
+  "gate": "G7",
+  "requested_status": "parcial",
+  "status": "parcial",
+  "reverted_to_parcial_due_to_blockers": false,
+  "blockers": [
+    {
+      "blocker": "G7 parcial: promocao/auditoria justificada so com G2 final (G2 blocked)",
+      "owner": "dono do produto + ciencia"
+    },
+    {
+      "blocker": "auditoria externa independente pendente",
+      "owner": "dono do produto + ciencia"
+    }
+  ],
+  "exceptions": [],
+  "evidence": [
+    {
+      "ref": "data/reference/validation/g7_traceability_index_v4.json",
+      "exists": true,
+      "sha256": "0843db8490003c2b4e331d62147ca46eced8712a6f7dafcdf07791704e1c2f8c",
+      "bytes": 508811
+    },
+    {
+      "ref": "data/reference/validation/g7_traceability_v4.json",
+      "exists": true,
+      "sha256": "258d09e24d5bd981f3ae09d6cbda4574cfd508169535bd947c6c83a3d2d87395",
+      "bytes": 928837
+    },
+    {
+      "ref": "data/reference/model_registry/registry.json",
+      "exists": true,
+      "sha256": "99d8ce3c4315a78dc4f9efd26c302b98846209c0d71b6349287637c8e1b7231d",
+      "bytes": 20028
+    },
+    {
+      "ref": "data/reference/validation/model_card_produto_c_paragominas_2018_v1.json",
+      "exists": true,
+      "sha256": "84a477bae5983f9c5f1608f1a626ea072f7e8f92f125f66ebfe92d62c5cd0538",
+      "bytes": 6161
+    },
+    {
+      "ref": "data/reference/validation/model_card_produto_c_paragominas_2018_v2.json",
+      "exists": true,
+      "sha256": "05f6dfe7fae728239449741c059dd4e04b3d85c72e122929d286aac881fea28f",
+      "bytes": 6443
+    },
+    {
+      "ref": "data/reference/validation/model_card_reissue_v2.json",
+      "exists": true,
+      "sha256": "d74ce9b7731d37a67f125ca6a409030fae227bb50f5453b1f9acfbdb3a03159a",
+      "bytes": 10571
+    },
+    {
+      "ref": "tools/ci_local.py",
+      "exists": true,
+      "sha256": "d336bcbe099f3fcb49bb6b549f2f4120addf6cecf5ec193a3a1c8f8a7a42c604",
+      "bytes": 8334
+    },
+    {
+      "ref": "src/biomass_model/ci_policy.py",
+      "exists": true,
+      "sha256": "da31958549d8b02aa1e85fb07842f3b9fd2b037e51be2e32ab2d5b2d11189910",
+      "bytes": 6529
+    },
+    {
+      "ref": "tests/test_ci_local.py",
+      "exists": true,
+      "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a",
+      "bytes": 5551
+    },
+    {
+      "ref": "data/reference/dataset_card_ready_r04_v3_v1.json",
+      "exists": true,
+      "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2",
+      "bytes": 12552
+    },
+    {
+      "ref": "data/reference/validation/coords_preflight_v1.json",
+      "exists": true,
+      "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3",
+      "bytes": 3645
+    },
+    {
+      "ref": "docs/169_docs_index_consolidation.md",
+      "exists": true,
+      "sha256": "f6d4517d0d69eae37c8b6d004d54a24ee6461dd00672c986a6fa3602e598b459",
+      "bytes": 58587
+    },
+    {
+      "ref": "data/reference/validation/open_decisions_v2.json",
+      "exists": true,
+      "sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05",
+      "bytes": 58421
+    },
+    {
+      "ref": "data/reference/validation/gate_closure_gaps_v1.json",
+      "exists": true,
+      "sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2",
+      "bytes": 15923
+    },
+    {
+      "ref": "data/reference/validation/data_integrity_monitor_v1.json",
+      "exists": true,
+      "sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486",
+      "bytes": 8429
+    },
+    {
+      "ref": "data/reference/validation/dependency_audit_v1.json",
+      "exists": true,
+      "sha256": "0201bffa5f0382013cb8b3b8bc55e15af9352da95eb08b380c00bb8f286ac2c1",
+      "bytes": 7572
+    },
+    {
+      "ref": "src/biomass_model/decision_triage.py",
+      "exists": true,
+      "sha256": "72ec81b27fe3210a0f191a3c60dafcd8113cc32d7138d2f9e67ea9f9169bab06",
+      "bytes": 13016
+    },
+    {
+      "ref": "tools/triage_open_decisions.py",
+      "exists": true,
+      "sha256": "004beeaafc865635aa004247b3171b4c68b01535bf5ed3a7687197ff9b54a37e",
+      "bytes": 2323
+    },
+    {
+      "ref": "src/biomass_model/pre_commit_hook.py",
+      "exists": true,
+      "sha256": "e14cbeef6ecb556844e092ef53d81d67640b732c34d4211c7cb77db608121b3c",
+      "bytes": 7239
+    },
+    {
+      "ref": "tools/pre_commit_check.py",
+      "exists": true,
+      "sha256": "5aeaf1f6614ce1d23bf465d138170f33bce3b620f111786d1e0cb594a3bf69de",
+      "bytes": 1283
+    },
+    {
+      "ref": "src/biomass_model/m1_playbook_drill.py",
+      "exists": true,
+      "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d",
+      "bytes": 15472
+    },
+    {
+      "ref": "tools/m1_playbook_drill.py",
+      "exists": true,
+      "sha256": "5971729c1e6f2da197ee94283b21a587b36b1deeb76f0883e1a9a705914ada9b",
+      "bytes": 1246
+    },
+    {
+      "ref": "src/biomass_model/gate_gaps.py",
+      "exists": true,
+      "sha256": "4988bec38fadf9e819ca732ab12c3e6f906975b5e9a84ab50e7fbcf0736354e3",
+      "bytes": 19442
+    },
+    {
+      "ref": "tools/gate_closure_gaps.py",
+      "exists": true,
+      "sha256": "d6aaed4eabae2f10cf236d4015cc46f5af3c7b3f01fa92f7e37b7767942936d1",
+      "bytes": 2136
+    },
+    {
+      "ref": "src/biomass_model/integrity_monitor.py",
+      "exists": true,
+      "sha256": "50b7a6c59ac5cf97ac1868406d854d620a90e3e30d2cab3a73f2bb5152b0c76c",
+      "bytes": 13676
+    },
+    {
+      "ref": "tools/integrity_monitor.py",
+      "exists": true,
+      "sha256": "e9b404cb2671327a33b5f4e640184579186b1ef37c497dd0edf280a3323f6bd5",
+      "bytes": 1569
+    },
+    {
+      "ref": "src/biomass_model/dependency_audit.py",
+      "exists": true,
+      "sha256": "5bc8cac4be677c902233e6f46b5726383f7a7ef0fd968719847d986b90dbabd4",
+      "bytes": 13938
+    },
+    {
+      "ref": "tools/dependency_audit.py",
+      "exists": true,
+      "sha256": "9bc35972f2e8045b9df1f537a9a0b3bf082064b6845c03adeb09b09075593ba8",
+      "bytes": 2466
+    },
+    {
+      "ref": "data/reference/validation/rebuild_drill_v1.json",
+      "exists": true,
+      "sha256": "294e0825f40bc282a0773df874c4643932681dc60c1a48359e2416fcdca53622",
+      "bytes": 10481
+    },
+    {
+      "ref": "data/reference/validation/coverage_baseline_v1.json",
+      "exists": true,
+      "sha256": "4edcef3c048b44a78c37045dad7b79ce86b641b06f32780c75c484c4f623c29d",
+      "bytes": 15772
+    },
+    {
+      "ref": "data/reference/validation/backlog_feasibility_v2.json",
+      "exists": true,
+      "sha256": "e44a624d64ee7a556e6128b1ccd8b02a0769215c22b672df765934b371f96a22",
+      "bytes": 5720
+    },
+    {
+      "ref": "data/reference/validation/health_check_v1.json",
+      "exists": true,
+      "sha256": "4caeba0b57530d1bc28cbb99f9e417e2d727f92cf68f0b02255e30e2335ac793",
+      "bytes": 2448
+    },
+    {
+      "ref": "data/reference/validation/master_traceability_snapshots_v1.json",
+      "exists": true,
+      "sha256": "c7d9d131f2a059d0dda855b0884b4b33b0321c87d3e841ef3629c974bb86a111",
+      "bytes": 1849
+    },
+    {
+      "ref": "data/reference/validation/master_traceability_snapshots_v2.json",
+      "exists": true,
+      "sha256": "ef61118c16f8cf3f8bf37fb7c8762207ac8697c4e139bcb45204b8d41abfb73d",
+      "bytes": 2320
+    },
+    {
+      "ref": "data/reference/model_card_experimental_v2.json",
+      "exists": true,
+      "sha256": "bbc28350a34a592b8b78fc22cc21eb7bd8949d3e72feaa874a51a7c518932efb",
+      "bytes": 12049
+    },
+    {
+      "ref": "data/reference/validation/m1_data_request_packet_v1.json",
+      "exists": true,
+      "sha256": "545a972e1d1ecafda97f9daa9a5d430a05619d185221be420ae385ccdf17447b",
+      "bytes": 7101
+    },
+    {
+      "ref": "data/reference/validation/operational_runbook_v2.json",
+      "exists": true,
+      "sha256": "1d351f40f61a0222d17114a0c83e35b7190a25553a84188437684cb647cfbe23",
+      "bytes": 18058
+    },
+    {
+      "ref": "data/reference/validation/master_traceability_index_v4.json",
+      "exists": true,
+      "sha256": "968e06a74c7fb1261f976552c6eba5f198341828f198984adc58bce7c6a11e08",
+      "bytes": 225881
+    },
+    {
+      "ref": "src/biomass_model/rebuild_drill.py",
+      "exists": true,
+      "sha256": "8e8b4ab5d7d2928f02d4bb834e37a4a13d51f0cd0cf5e0ee9d7a851e4f7b24d5",
+      "bytes": 13890
+    },
+    {
+      "ref": "src/biomass_model/coverage_baseline.py",
+      "exists": true,
+      "sha256": "838ff43f170e531276a3a622054692856fd9715d209223100830da1408c145ac",
+      "bytes": 11230
+    },
+    {
+      "ref": "src/biomass_model/backlog_feasibility_deep.py",
+      "exists": true,
+      "sha256": "18d1cb5b4128b248afe10f19ad21de21bc8651bb92335b9a6530a4440f9a0602",
+      "bytes": 14150
+    },
+    {
+      "ref": "src/biomass_model/health_check.py",
+      "exists": true,
+      "sha256": "0168af64bc1bdb65b92ad267ae9393f152e61c0b1e388d92decd8bf88aeb5cf8",
+      "bytes": 10154
+    },
+    {
+      "ref": "src/biomass_model/master_snapshots.py",
+      "exists": true,
+      "sha256": "fda3fffa72c891d6a25a1ba7df7e79cae623224bcd117ed4c710e9e015c56dda",
+      "bytes": 7961
+    },
+    {
+      "ref": "src/biomass_model/model_card_v2.py",
+      "exists": true,
+      "sha256": "b4ab3dbc48addae55aa506f9b86071d8a1b792dba13729f7cfc186f13223bd0e",
+      "bytes": 12409
+    },
+    {
+      "ref": "src/biomass_model/m1_request_packet.py",
+      "exists": true,
+      "sha256": "f0c1d8c8b62bd62f1b2f74d13fef9ec351377c7a035b7ff9720e7be71cec5207",
+      "bytes": 11097
+    }
+  ],
+  "checks": {
+    "index_valid": true,
+    "audit_ok": true,
+    "audit_honest_partial": true,
+    "audit_hashes_match": true,
+    "audit_no_unindexed": true,
+    "cards_changelog": true,
+    "g2_closed_for_promotion": false,
+    "external_audit_done": false,
+    "no_blockers": false,
+    "exceptions_owned": true,
+    "evidence_present": true
+  },
+  "revert_rule": "fail-closed: novo fail/anomalia nao classificada/sem dono ou lock drift/record_hash instavel reabre para parcial; status fechado com blocker e rebaixado a parcial",
+  "notes": [
+    "D-T44: G7 permanece parcial; indice/auditoria v2 snapshot; indice v3 em preparacao no Passo 29.3",
+    "D-T65 v3: status mantido com nota nova; evidencias novas (CI, dataset card, preflight, docs/169) com sha256 anexadas; nenhum portao fecha para MRV.",
+    "D-T74 v4: G7 permanece parcial; indice mestre v3 e G7 v6 (index/auditoria versionados em docs/181/182) incorporam artefatos dos Passos 48-53; auditoria externa e G2 final pendentes; nenhum aceite/champion.",
+    "D-T82 v5: G7 permanece parcial; indice mestre v4 + snapshots v2 + G7 v7 (index/auditoria em docs/191/192) incorporam artefatos dos Passos 56-62; auditoria externa e G2 final pendentes; nenhum aceite/champion."
+  ],
+  "note": "Assessment de portao D-T51; nao declara MRV completo, nao assina aceite e nao promove modelo.",
+  "status_maintained": true,
+  "result_note": {
+    "passo": 63,
+    "decision": "D-T82",
+    "status_effect": "nenhum; G7 permanece parcial",
+    "summary": "Indice mestre v4 e G7 v7 pos-commit idempotentes incorporam rebuild drill, coverage baseline, backlog feasibility v2, health check, snapshots historicos, model card v2 e pacote M1; v1-v3 seguem preservados; G2 blocked; auditoria externa/G2 final pendentes.",
+    "previous_v4_preserved": true,
+    "g7_v7": {
+      "note": "index/audit G7 v7 versionados em docs/191/192 com reexecucao idempotente; G7 permanece parcial."
+    }
+  }
+}

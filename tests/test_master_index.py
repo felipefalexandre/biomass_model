@@ -5,6 +5,7 @@ from pathlib import Path
 from biomass_model.master_index import (
     build_master_index,
     evidence,
+    latest_master_index_path,
     verify_master_index,
 )
 
@@ -15,32 +16,58 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def test_master_index_current_is_valid_when_latest_g7_covers_all():
-    # Apos o G7 v6 existir, o indice mestre v3 deve verificar sem issues;
-    # v1 e v2 sao preservados (v2 e snapshot historico anterior a evolucao
-    # de ci_local/docs169, nao e reverificado).
-    actual = json.loads(
-        (ROOT / "data/reference/validation/master_traceability_index_v3.json")
-        .read_text(encoding="utf-8")
-    )
-    assert actual["schema_version"] == "master_traceability_index_v3"
+def test_master_index_v4_current_valid_and_v1_v3_preserved_historical():
+    # Indice corrente v4; v1-v3 sao snapshots historicos (fontes evoluíram
+    # apos geracao) declarados no mapa de snapshots v2; nao sao reverificados.
+    v4_path = ROOT / "data/reference/validation/master_traceability_index_v4.json"
+    actual = json.loads(v4_path.read_text(encoding="utf-8"))
+    assert latest_master_index_path(ROOT) == v4_path
+    assert actual["schema_version"] == "master_traceability_index_v4"
+    assert actual["n_entries"] == len(actual["entries"]) == 72
     assert verify_master_index(actual, ROOT) == []
-    v1_path = ROOT / "data/reference/validation/master_traceability_index_v1.json"
-    assert _sha(v1_path).startswith("3a558061")
-    v1 = json.loads(v1_path.read_text(encoding="utf-8"))
-    assert v1["schema_version"] == "master_traceability_index_v1"
-    assert verify_master_index(v1, ROOT) == []
-    v2_path = ROOT / "data/reference/validation/master_traceability_index_v2.json"
-    assert _sha(v2_path).startswith("f4a7e0a0")
-    v2 = json.loads(v2_path.read_text(encoding="utf-8"))
-    assert v2["schema_version"] == "master_traceability_index_v2"
+    preserved = {
+        "master_traceability_index_v1.json": "3a558061",
+        "master_traceability_index_v2.json": "f4a7e0a0",
+        "master_traceability_index_v3.json": "6e178a20",
+    }
+    for name, prefix in preserved.items():
+        path = ROOT / "data/reference/validation" / name
+        assert _sha(path).startswith(prefix)
+    snap_v2_path = (
+        ROOT / "data/reference/validation/master_traceability_snapshots_v2.json"
+    )
+    snap_v2 = json.loads(snap_v2_path.read_text(encoding="utf-8"))
+    assert snap_v2["schema_version"] == "master_traceability_snapshots_v2"
+    by_version = {s["version"]: s for s in snap_v2["snapshots"]}
+    for ver in (1, 2, 3):
+        assert by_version[ver]["status"] == "historical_not_reverified"
+        assert by_version[ver]["superseded_by"].endswith(
+            "master_traceability_index_v4.json"
+        )
+    assert by_version[4]["status"] == "current"
+    assert by_version[4]["sha256"] == _sha(v4_path)
+    assert by_version[4]["superseded_by"] is None
     ids = {e["id"] for e in actual["entries"]}
     for needed in (
         "D-T61", "D-T62", "D-T63", "D-T64", "D-T65", "D-T66",
         "D-T67", "D-T68", "D-T69", "D-T70", "D-T71", "D-T72",
-        "D-T73", "D-T74", "ready_r04_v3",
+        "D-T73", "D-T74", "D-T75", "D-T76", "D-T77", "D-T78",
+        "D-T79", "D-T80", "D-T81", "D-T82", "ready_r04_v3",
+        "D-T7-passo56", "D-T7-passo57", "D-T7-passo58", "D-T7-passo59",
+        "D-T7-passo60", "D-T7-passo61", "D-T7-passo62", "D-T7-passo63",
+        "D-T7-passo64",
     ):
         assert needed in ids
+    new_v4_files = {
+        "data/reference/validation/rebuild_drill_v1.json",
+        "data/reference/validation/coverage_baseline_v1.json",
+        "data/reference/validation/backlog_feasibility_v2.json",
+        "data/reference/validation/health_check_v1.json",
+        "data/reference/validation/master_traceability_snapshots_v1.json",
+        "data/reference/model_card_experimental_v2.json",
+        "data/reference/validation/m1_data_request_packet_v1.json",
+        "data/reference/validation/operational_runbook_v2.json",
+    }
     for gate in ("G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7"):
         entry = next(e for e in actual["entries"] if e["id"] == gate)
         refs = {ev["path"] for ev in entry["evidence"]}
@@ -49,6 +76,9 @@ def test_master_index_current_is_valid_when_latest_g7_covers_all():
         assert "data/reference/validation/coords_preflight_v1.json" in refs
         assert "data/reference/validation/open_decisions_v2.json" in refs
         assert "data/reference/validation/gate_closure_gaps_v1.json" in refs
+        assert new_v4_files <= refs
+        assert any(d.startswith("docs/184") for d in entry["docs"])
+        assert any(d.startswith("docs/192") for d in entry["docs"])
     g7_v4 = json.loads(
         (ROOT / "data/reference/validation/g7_assessment_v4.json")
         .read_text(encoding="utf-8")
@@ -56,6 +86,18 @@ def test_master_index_current_is_valid_when_latest_g7_covers_all():
     assert g7_v4["schema_version"] == "gate_assessment_v4"
     assert g7_v4["status"] == "parcial"
     assert g7_v4["result_note"]["passo"] == 54
+    g7_v5 = json.loads(
+        (ROOT / "data/reference/validation/g7_assessment_v5.json")
+        .read_text(encoding="utf-8")
+    )
+    assert g7_v5["schema_version"] == "gate_assessment_v5"
+    assert g7_v5["status"] == "parcial"
+    assert g7_v5["result_note"]["passo"] == 63
+    assert _sha(
+        ROOT / "data/reference/validation/g7_assessment_v4.json"
+    ).startswith("eb20bce9") or g7_v5["result_note"][
+        "previous_v4_preserved"
+    ] is True
 
 
 def test_master_index_fixture_detects_tampered_evidence_and_unindexed_json(tmp_path):

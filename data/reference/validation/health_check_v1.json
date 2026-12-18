@@ -1,0 +1,101 @@
+{
+  "schema_version": "health_check_v1",
+  "date": "2026-12-18",
+  "ticket": "D-T78 (Passo 59)",
+  "mode": "health_check_single_command",
+  "status": "ok",
+  "full": false,
+  "n_checks": 11,
+  "checks": [
+    {
+      "name": "ci_local_plan",
+      "status": "ok",
+      "full_suite_executed": false,
+      "n_default_stages": 7,
+      "stages": [
+        "lint_ast",
+        "pytest_junit",
+        "process_guards",
+        "verify_environment_lock",
+        "verify_master_index",
+        "verify_runbook",
+        "audit_g7_check_only"
+      ]
+    },
+    {
+      "name": "pre_commit_hook",
+      "status": "ok",
+      "n_checks": 11,
+      "issues": []
+    },
+    {
+      "name": "integrity_monitor",
+      "status": "ok",
+      "returncode": 0,
+      "reported_status": "ok",
+      "issues": []
+    },
+    {
+      "name": "environment_lock",
+      "status": "ok",
+      "returncode": 0,
+      "reported_status": "ok",
+      "issues": []
+    },
+    {
+      "name": "dependency_audit",
+      "status": "ok",
+      "returncode": 0,
+      "reported_status": "ok",
+      "issues": []
+    },
+    {
+      "name": "master_index",
+      "status": "ok",
+      "returncode": 0,
+      "reported_status": "ok",
+      "issues": []
+    },
+    {
+      "name": "runbook",
+      "status": "ok",
+      "returncode": 0,
+      "reported_status": "ok",
+      "issues": []
+    },
+    {
+      "name": "g7_audit",
+      "status": "ok",
+      "returncode": 0,
+      "reported_status": "ok",
+      "issues": []
+    },
+    {
+      "name": "dataset_card",
+      "status": "ok",
+      "returncode": 0,
+      "reported_status": "ok",
+      "issues": []
+    },
+    {
+      "name": "open_decisions",
+      "status": "ok",
+      "returncode": 0,
+      "reported_status": "ok",
+      "issues": []
+    },
+    {
+      "name": "gate_closure_gaps",
+      "status": "ok",
+      "returncode": 0,
+      "reported_status": "ok",
+      "issues": []
+    }
+  ],
+  "failed_checks": [],
+  "state_fingerprint": "5856dd853ed2f4987fae07ea5a1ec2763445205a98e2f6d5473362487365ec88",
+  "no_change_rule": "mesmo state_fingerprint e status -> no_change_no_new_status (nao regrava)",
+  "default_full_suite": false,
+  "note": "D-T78: health check consolidado; default sem pytest completo (<2 min); --full inclui CI local; nenhum dado/portao alterado; 0 champion.",
+  "status_action": "initial_status"
+}

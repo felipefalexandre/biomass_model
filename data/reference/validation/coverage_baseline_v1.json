@@ -1,0 +1,694 @@
+{
+  "schema_version": "coverage_baseline_v1",
+  "date": "2026-12-18",
+  "ticket": "D-T76 (Passo 57)",
+  "coverage_available": false,
+  "coverage_status": "unavailable",
+  "backend": "declared_static_fallback",
+  "fallback_declared": true,
+  "fallback_note": "coverage.py ausente neste ambiente; fallback declarado e honesto: contagem de modulos/linhas e funcoes de teste por arquivo; NAO e cobertura de linha executada",
+  "guard_policy": {
+    "drop_threshold_pp": 0.0,
+    "rule": "queda > 0 p.p. em cobertura medida de modulo critico (coverage.py) ou queda nas contagens fallback dos alvos criticos falha o teste; sem meta absoluta",
+    "critical_targets": [
+      "validation",
+      "ci_policy",
+      "process_guards",
+      "master_index",
+      "audit_g7"
+    ],
+    "coverage_metric": "statement coverage % (coverage.py) when available; fallback counts otherwise"
+  },
+  "critical_modules": {
+    "validation": {
+      "path": "src/biomass_model/validation",
+      "kind": "directory",
+      "coverage_pct": null,
+      "coverage_status": "unavailable",
+      "fallback": {
+        "n_modules": 10,
+        "n_code_lines": 2690,
+        "n_test_files_referencing": 10,
+        "n_tests_referencing": 44,
+        "files": [
+          {
+            "path": "src/biomass_model/validation/__init__.py",
+            "code_lines": 13
+          },
+          {
+            "path": "src/biomass_model/validation/ceos.py",
+            "code_lines": 375
+          },
+          {
+            "path": "src/biomass_model/validation/coordinates_preflight.py",
+            "code_lines": 233
+          },
+          {
+            "path": "src/biomass_model/validation/g2_acceptance.py",
+            "code_lines": 271
+          },
+          {
+            "path": "src/biomass_model/validation/g2_draft.py",
+            "code_lines": 228
+          },
+          {
+            "path": "src/biomass_model/validation/r06_intake.py",
+            "code_lines": 779
+          },
+          {
+            "path": "src/biomass_model/validation/r06_status.py",
+            "code_lines": 224
+          },
+          {
+            "path": "src/biomass_model/validation/r13_r09_dossier.py",
+            "code_lines": 223
+          },
+          {
+            "path": "src/biomass_model/validation/source_eval.py",
+            "code_lines": 131
+          },
+          {
+            "path": "src/biomass_model/validation/spatial.py",
+            "code_lines": 213
+          }
+        ]
+      }
+    },
+    "ci_policy": {
+      "path": "src/biomass_model/ci_policy.py",
+      "kind": "file",
+      "coverage_pct": null,
+      "coverage_status": "unavailable",
+      "fallback": {
+        "n_modules": 1,
+        "n_code_lines": 204,
+        "n_test_files_referencing": 5,
+        "n_tests_referencing": 16,
+        "files": [
+          {
+            "path": "src/biomass_model/ci_policy.py",
+            "code_lines": 204
+          }
+        ]
+      }
+    },
+    "process_guards": {
+      "path": "src/biomass_model/process_guards.py",
+      "kind": "file",
+      "coverage_pct": null,
+      "coverage_status": "unavailable",
+      "fallback": {
+        "n_modules": 1,
+        "n_code_lines": 229,
+        "n_test_files_referencing": 5,
+        "n_tests_referencing": 17,
+        "files": [
+          {
+            "path": "src/biomass_model/process_guards.py",
+            "code_lines": 229
+          }
+        ]
+      }
+    },
+    "master_index": {
+      "path": "src/biomass_model/master_index.py",
+      "kind": "file",
+      "coverage_pct": null,
+      "coverage_status": "unavailable",
+      "fallback": {
+        "n_modules": 1,
+        "n_code_lines": 495,
+        "n_test_files_referencing": 4,
+        "n_tests_referencing": 11,
+        "files": [
+          {
+            "path": "src/biomass_model/master_index.py",
+            "code_lines": 495
+          }
+        ]
+      }
+    },
+    "audit_g7": {
+      "path": "src/biomass_model/audit_g7.py",
+      "kind": "file",
+      "coverage_pct": null,
+      "coverage_status": "unavailable",
+      "fallback": {
+        "n_modules": 1,
+        "n_code_lines": 369,
+        "n_test_files_referencing": 3,
+        "n_tests_referencing": 11,
+        "files": [
+          {
+            "path": "src/biomass_model/audit_g7.py",
+            "code_lines": 369
+          }
+        ]
+      }
+    }
+  },
+  "overall": {
+    "n_test_files": 107,
+    "n_test_functions": 434,
+    "n_source_modules": 123,
+    "n_source_code_lines": 30150
+  },
+  "test_files": [
+    {
+      "path": "tests/test_afex.py",
+      "n_tests": 2,
+      "bytes": 3191
+    },
+    {
+      "path": "tests/test_agb_total.py",
+      "n_tests": 4,
+      "bytes": 2856
+    },
+    {
+      "path": "tests/test_allometric_sensitivity.py",
+      "n_tests": 2,
+      "bytes": 4168
+    },
+    {
+      "path": "tests/test_allometry_protocol.py",
+      "n_tests": 4,
+      "bytes": 2507
+    },
+    {
+      "path": "tests/test_allometry_stratification.py",
+      "n_tests": 7,
+      "bytes": 3906
+    },
+    {
+      "path": "tests/test_aoa.py",
+      "n_tests": 1,
+      "bytes": 562
+    },
+    {
+      "path": "tests/test_architecture_benchmark.py",
+      "n_tests": 2,
+      "bytes": 2923
+    },
+    {
+      "path": "tests/test_backlog_feasibility.py",
+      "n_tests": 2,
+      "bytes": 3536
+    },
+    {
+      "path": "tests/test_backlog_feasibility_deep.py",
+      "n_tests": 2,
+      "bytes": 3642
+    },
+    {
+      "path": "tests/test_beltran_aleman.py",
+      "n_tests": 2,
+      "bytes": 4094
+    },
+    {
+      "path": "tests/test_calibration_study.py",
+      "n_tests": 2,
+      "bytes": 3157
+    },
+    {
+      "path": "tests/test_catalog.py",
+      "n_tests": 3,
+      "bytes": 553
+    },
+    {
+      "path": "tests/test_ceos.py",
+      "n_tests": 9,
+      "bytes": 6831
+    },
+    {
+      "path": "tests/test_ci_local.py",
+      "n_tests": 4,
+      "bytes": 5551
+    },
+    {
+      "path": "tests/test_cli_domain.py",
+      "n_tests": 5,
+      "bytes": 10282
+    },
+    {
+      "path": "tests/test_climate_layer.py",
+      "n_tests": 2,
+      "bytes": 2824
+    },
+    {
+      "path": "tests/test_conformal.py",
+      "n_tests": 2,
+      "bytes": 879
+    },
+    {
+      "path": "tests/test_conformal_extended.py",
+      "n_tests": 3,
+      "bytes": 3069
+    },
+    {
+      "path": "tests/test_contract.py",
+      "n_tests": 12,
+      "bytes": 8011
+    },
+    {
+      "path": "tests/test_contract_sidecar.py",
+      "n_tests": 7,
+      "bytes": 6132
+    },
+    {
+      "path": "tests/test_coords_preflight.py",
+      "n_tests": 3,
+      "bytes": 4619
+    },
+    {
+      "path": "tests/test_coverage_baseline.py",
+      "n_tests": 3,
+      "bytes": 3461
+    },
+    {
+      "path": "tests/test_dataset_card.py",
+      "n_tests": 2,
+      "bytes": 3337
+    },
+    {
+      "path": "tests/test_datasets.py",
+      "n_tests": 4,
+      "bytes": 1079
+    },
+    {
+      "path": "tests/test_degradation.py",
+      "n_tests": 6,
+      "bytes": 2319
+    },
+    {
+      "path": "tests/test_dependency_audit.py",
+      "n_tests": 3,
+      "bytes": 3370
+    },
+    {
+      "path": "tests/test_docs_index.py",
+      "n_tests": 2,
+      "bytes": 2640
+    },
+    {
+      "path": "tests/test_enrich_ifn.py",
+      "n_tests": 8,
+      "bytes": 14225
+    },
+    {
+      "path": "tests/test_environment_lock.py",
+      "n_tests": 2,
+      "bytes": 1869
+    },
+    {
+      "path": "tests/test_era5.py",
+      "n_tests": 6,
+      "bytes": 6080
+    },
+    {
+      "path": "tests/test_evidence.py",
+      "n_tests": 4,
+      "bytes": 1370
+    },
+    {
+      "path": "tests/test_evidence_schema.py",
+      "n_tests": 2,
+      "bytes": 2137
+    },
+    {
+      "path": "tests/test_feature_catalog.py",
+      "n_tests": 8,
+      "bytes": 5052
+    },
+    {
+      "path": "tests/test_feature_prep.py",
+      "n_tests": 5,
+      "bytes": 3768
+    },
+    {
+      "path": "tests/test_feature_store.py",
+      "n_tests": 9,
+      "bytes": 6990
+    },
+    {
+      "path": "tests/test_features.py",
+      "n_tests": 5,
+      "bytes": 2744
+    },
+    {
+      "path": "tests/test_field_validation.py",
+      "n_tests": 4,
+      "bytes": 3833
+    },
+    {
+      "path": "tests/test_fitofisionomia_paired.py",
+      "n_tests": 3,
+      "bytes": 3791
+    },
+    {
+      "path": "tests/test_frozen_validation.py",
+      "n_tests": 2,
+      "bytes": 2171
+    },
+    {
+      "path": "tests/test_g2_acceptance.py",
+      "n_tests": 3,
+      "bytes": 4752
+    },
+    {
+      "path": "tests/test_g2_draft.py",
+      "n_tests": 4,
+      "bytes": 4988
+    },
+    {
+      "path": "tests/test_g3_g4_diagnostics.py",
+      "n_tests": 3,
+      "bytes": 2507
+    },
+    {
+      "path": "tests/test_g6_assessment.py",
+      "n_tests": 2,
+      "bytes": 6070
+    },
+    {
+      "path": "tests/test_g7_traceability.py",
+      "n_tests": 4,
+      "bytes": 14150
+    },
+    {
+      "path": "tests/test_gate_assessments.py",
+      "n_tests": 4,
+      "bytes": 10912
+    },
+    {
+      "path": "tests/test_gate_closure_gaps.py",
+      "n_tests": 2,
+      "bytes": 2660
+    },
+    {
+      "path": "tests/test_grid.py",
+      "n_tests": 5,
+      "bytes": 2280
+    },
+    {
+      "path": "tests/test_harmonization.py",
+      "n_tests": 2,
+      "bytes": 1936
+    },
+    {
+      "path": "tests/test_health_check.py",
+      "n_tests": 3,
+      "bytes": 3502
+    },
+    {
+      "path": "tests/test_history_window_parity.py",
+      "n_tests": 1,
+      "bytes": 1878
+    },
+    {
+      "path": "tests/test_ibge.py",
+      "n_tests": 1,
+      "bytes": 526
+    },
+    {
+      "path": "tests/test_integrity_monitor.py",
+      "n_tests": 3,
+      "bytes": 4774
+    },
+    {
+      "path": "tests/test_inventory.py",
+      "n_tests": 7,
+      "bytes": 6070
+    },
+    {
+      "path": "tests/test_inventory_store.py",
+      "n_tests": 1,
+      "bytes": 2231
+    },
+    {
+      "path": "tests/test_land_context.py",
+      "n_tests": 7,
+      "bytes": 6215
+    },
+    {
+      "path": "tests/test_landsat.py",
+      "n_tests": 2,
+      "bytes": 969
+    },
+    {
+      "path": "tests/test_landsat_map_parity.py",
+      "n_tests": 3,
+      "bytes": 4557
+    },
+    {
+      "path": "tests/test_loso_evaluation.py",
+      "n_tests": 3,
+      "bytes": 3779
+    },
+    {
+      "path": "tests/test_m1_playbook_drill.py",
+      "n_tests": 2,
+      "bytes": 3005
+    },
+    {
+      "path": "tests/test_m1_request_packet.py",
+      "n_tests": 2,
+      "bytes": 2871
+    },
+    {
+      "path": "tests/test_manifest.py",
+      "n_tests": 1,
+      "bytes": 751
+    },
+    {
+      "path": "tests/test_map.py",
+      "n_tests": 8,
+      "bytes": 15726
+    },
+    {
+      "path": "tests/test_map_inference.py",
+      "n_tests": 4,
+      "bytes": 2224
+    },
+    {
+      "path": "tests/test_master_index.py",
+      "n_tests": 2,
+      "bytes": 4089
+    },
+    {
+      "path": "tests/test_master_snapshots.py",
+      "n_tests": 2,
+      "bytes": 3585
+    },
+    {
+      "path": "tests/test_merge_features.py",
+      "n_tests": 4,
+      "bytes": 2945
+    },
+    {
+      "path": "tests/test_model_card.py",
+      "n_tests": 2,
+      "bytes": 3728
+    },
+    {
+      "path": "tests/test_model_card_experimental_v2.py",
+      "n_tests": 2,
+      "bytes": 2352
+    },
+    {
+      "path": "tests/test_model_registry.py",
+      "n_tests": 8,
+      "bytes": 13585
+    },
+    {
+      "path": "tests/test_mrv.py",
+      "n_tests": 7,
+      "bytes": 6045
+    },
+    {
+      "path": "tests/test_ndfi.py",
+      "n_tests": 6,
+      "bytes": 2397
+    },
+    {
+      "path": "tests/test_ndfi_calibration.py",
+      "n_tests": 2,
+      "bytes": 810
+    },
+    {
+      "path": "tests/test_observation_features.py",
+      "n_tests": 2,
+      "bytes": 4777
+    },
+    {
+      "path": "tests/test_open_decisions.py",
+      "n_tests": 2,
+      "bytes": 2548
+    },
+    {
+      "path": "tests/test_open_decisions_v2.py",
+      "n_tests": 2,
+      "bytes": 3276
+    },
+    {
+      "path": "tests/test_operational_runbook.py",
+      "n_tests": 3,
+      "bytes": 3206
+    },
+    {
+      "path": "tests/test_ornl.py",
+      "n_tests": 2,
+      "bytes": 1038
+    },
+    {
+      "path": "tests/test_polygon.py",
+      "n_tests": 2,
+      "bytes": 1380
+    },
+    {
+      "path": "tests/test_polygon_raster.py",
+      "n_tests": 22,
+      "bytes": 27346
+    },
+    {
+      "path": "tests/test_pre_commit_hook.py",
+      "n_tests": 3,
+      "bytes": 5091
+    },
+    {
+      "path": "tests/test_process_guards.py",
+      "n_tests": 4,
+      "bytes": 4767
+    },
+    {
+      "path": "tests/test_produto_c_flow.py",
+      "n_tests": 1,
+      "bytes": 3521
+    },
+    {
+      "path": "tests/test_qa.py",
+      "n_tests": 7,
+      "bytes": 14401
+    },
+    {
+      "path": "tests/test_r06_intake.py",
+      "n_tests": 6,
+      "bytes": 16374
+    },
+    {
+      "path": "tests/test_r06_status.py",
+      "n_tests": 2,
+      "bytes": 5078
+    },
+    {
+      "path": "tests/test_r13_r09_dossier.py",
+      "n_tests": 3,
+      "bytes": 5590
+    },
+    {
+      "path": "tests/test_r24_divergence.py",
+      "n_tests": 3,
+      "bytes": 2497
+    },
+    {
+      "path": "tests/test_rasterize.py",
+      "n_tests": 1,
+      "bytes": 1102
+    },
+    {
+      "path": "tests/test_ready_r04_v2.py",
+      "n_tests": 3,
+      "bytes": 5204
+    },
+    {
+      "path": "tests/test_rebuild_drill.py",
+      "n_tests": 2,
+      "bytes": 3664
+    },
+    {
+      "path": "tests/test_reissue_contracts.py",
+      "n_tests": 13,
+      "bytes": 14248
+    },
+    {
+      "path": "tests/test_reproducibility_features.py",
+      "n_tests": 3,
+      "bytes": 4119
+    },
+    {
+      "path": "tests/test_spectral_indices.py",
+      "n_tests": 5,
+      "bytes": 2544
+    },
+    {
+      "path": "tests/test_structure.py",
+      "n_tests": 5,
+      "bytes": 1878
+    },
+    {
+      "path": "tests/test_support.py",
+      "n_tests": 4,
+      "bytes": 1563
+    },
+    {
+      "path": "tests/test_support_policy.py",
+      "n_tests": 2,
+      "bytes": 1455
+    },
+    {
+      "path": "tests/test_target_observations.py",
+      "n_tests": 5,
+      "bytes": 8190
+    },
+    {
+      "path": "tests/test_targets.py",
+      "n_tests": 5,
+      "bytes": 7183
+    },
+    {
+      "path": "tests/test_texture.py",
+      "n_tests": 3,
+      "bytes": 949
+    },
+    {
+      "path": "tests/test_train_biome_target.py",
+      "n_tests": 2,
+      "bytes": 882
+    },
+    {
+      "path": "tests/test_train_field.py",
+      "n_tests": 16,
+      "bytes": 15512
+    },
+    {
+      "path": "tests/test_tree_sources.py",
+      "n_tests": 2,
+      "bytes": 1992
+    },
+    {
+      "path": "tests/test_validation_base.py",
+      "n_tests": 5,
+      "bytes": 4212
+    },
+    {
+      "path": "tests/test_validation_spatial.py",
+      "n_tests": 6,
+      "bytes": 3452
+    },
+    {
+      "path": "tests/test_vegetation.py",
+      "n_tests": 6,
+      "bytes": 2137
+    },
+    {
+      "path": "tests/test_vegetation_mask.py",
+      "n_tests": 10,
+      "bytes": 4691
+    },
+    {
+      "path": "tests/test_wood_density.py",
+      "n_tests": 2,
+      "bytes": 1619
+    }
+  ],
+  "note": "D-T76: baseline congelada; sem rede; nao exige meta absoluta; regressao em modulo critico falha."
+}

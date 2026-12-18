@@ -87,6 +87,7 @@ def build_ci_plan(
     junit_target: str = DEFAULT_JUNIT_TARGET,
     *,
     with_integrity: bool = False,
+    with_coverage: bool = False,
 ) -> list[dict[str, Any]]:
     """Monta o plano de stages do CI somente leitura."""
     target = str(junit_target).replace("\\", "/")
@@ -183,6 +184,18 @@ def build_ci_plan(
             "name": "integrity_monitor",
             "kind": "subprocess",
             "command": "python tools/integrity_monitor.py --check-only",
+            "writes": [],
+            "writes_reference": False,
+            "network": False,
+            "git_push": False,
+            "produces_junit": False,
+            "junit_target": None,
+        })
+    if with_coverage:
+        stages.append({
+            "name": "coverage_baseline",
+            "kind": "subprocess",
+            "command": "python tools/coverage_baseline.py --verify",
             "writes": [],
             "writes_reference": False,
             "network": False,

@@ -182,10 +182,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--summary-json", default=DEFAULT_SUMMARY_TARGET)
     parser.add_argument("--enforce-clean-data", action="store_true")
     parser.add_argument("--with-integrity", action="store_true")
+    parser.add_argument("--with-coverage", action="store_true")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
     rel_junit = validate_junit_target(args.junitxml, root=root)
-    plan = build_ci_plan(rel_junit, with_integrity=bool(args.with_integrity))
+    plan = build_ci_plan(
+        rel_junit, with_integrity=bool(args.with_integrity),
+        with_coverage=bool(args.with_coverage),
+    )
     results: list[dict] = []
 
     lint = run_lint_ast(root)
@@ -219,6 +223,12 @@ def main(argv: list[str] | None = None) -> int:
                 ["tools/integrity_monitor.py", "--check-only"],
                 require_status_key="status", expected_status="ok",
             ))
+        if args.with_coverage:
+            results.append(_run_json_verifier(
+                root, "coverage_baseline",
+                ["tools/coverage_baseline.py", "--verify"],
+                require_status_key="status", expected_status="ok",
+            ))
         if args.enforce_clean_data:
             results.append(_check_clean_data(root))
     ok = all(r.get("status") == "ok" for r in results)
@@ -229,6 +239,7 @@ def main(argv: list[str] | None = None) -> int:
         "plan": plan,
         "enforce_clean_data": bool(args.enforce_clean_data),
         "with_integrity": bool(args.with_integrity),
+        "with_coverage": bool(args.with_coverage),
         "stages": results,
         "n_stages": len(results),
         "status": "ok" if ok else "failed",

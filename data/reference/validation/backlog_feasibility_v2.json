@@ -1,0 +1,178 @@
+{
+  "schema_version": "backlog_feasibility_v2",
+  "date": "2026-12-18",
+  "ticket": "D-T77 (Passo 58)",
+  "status": "blocked",
+  "mode": "offline_read_only_feasibility_probe",
+  "source_v1": {
+    "path": "data/reference/validation/backlog_feasibility_v1.json",
+    "sha256": "363e352c447fead8149136eca79fcff2cba5f3890fd4e1f9c1d7ec645ee6bc32",
+    "bytes": 6079,
+    "n_items": 3
+  },
+  "environment_probe": {
+    "checked_offline_only": true,
+    "network_not_used": true,
+    "download_not_executed": true,
+    "values_secret_never_read": true,
+    "credentials_only_presence_checked": true,
+    "checks": {
+      "R": {
+        "status": "available",
+        "path": "C:\\Users\\FerreiraF1\\AppData\\Local\\Programs\\R\\R-4.6.2\\bin\\x64\\R.EXE",
+        "evidence_commands": [
+          "shutil.which('R')"
+        ]
+      },
+      "Rscript": {
+        "status": "available",
+        "path": "C:\\Users\\FerreiraF1\\AppData\\Local\\Programs\\R\\R-4.6.2\\bin\\x64\\Rscript.EXE",
+        "evidence_commands": [
+          "shutil.which('Rscript')"
+        ]
+      },
+      "sits_package": {
+        "status": "absent",
+        "evidence_commands": [
+          "Rscript -e \"cat(requireNamespace('sits', quietly=TRUE))\""
+        ],
+        "returncode": 0,
+        "stdout": "FALSE",
+        "stderr": ""
+      },
+      "cube_credentials_config": {
+        "status": "absent",
+        "env_key_names_present": [],
+        "config_paths_existing": [],
+        "values_read": false,
+        "evidence_commands": [
+          "env key-name presence check (valores nunca lidos)",
+          "config path existence check (conteudo nao lido)"
+        ],
+        "reason": "nenhuma credencial/config de cubos declarada no ambiente/config legivel"
+      },
+      "cubes_accessible_without_account": {
+        "status": "unknown",
+        "evidence_commands": [],
+        "reason": "acesso a cubos sem conta nao e testavel offline/sem rede; nunca ok por padrao"
+      },
+      "embedding_torch": {
+        "status": "absent",
+        "evidence_commands": [
+          "importlib.util.find_spec('torch') is not None"
+        ],
+        "module": "torch"
+      },
+      "embedding_transformers": {
+        "status": "absent",
+        "evidence_commands": [
+          "importlib.util.find_spec('transformers') is not None"
+        ],
+        "module": "transformers"
+      },
+      "embedding_sentence_transformers": {
+        "status": "absent",
+        "evidence_commands": [
+          "importlib.util.find_spec('sentence_transformers') is not None"
+        ],
+        "module": "sentence_transformers"
+      }
+    },
+    "commands_used": [
+      "Rscript -e \"cat(requireNamespace('sits', quietly=TRUE))\"",
+      "importlib.util.find_spec('sentence_transformers') is not None",
+      "importlib.util.find_spec('torch') is not None",
+      "importlib.util.find_spec('transformers') is not None",
+      "shutil.which('R')",
+      "shutil.which('Rscript')"
+    ]
+  },
+  "items": {
+    "R-18": {
+      "name": "SITS/series temporais e fenologia",
+      "status": "blocked",
+      "owner": "ciencia/dados + engenharia",
+      "reasons": [
+        "sits_package=absent (Rscript=available)",
+        "cubes_accessible_without_account=unknown",
+        "R-06/G2 (M2) e decisao do dono nao satisfeitos"
+      ],
+      "dependencies_met": false,
+      "pilot_allowed": false,
+      "pilot_executed": false,
+      "evidence_refs": [
+        "Rscript",
+        "sits_package",
+        "cube_credentials_config",
+        "cubes_accessible_without_account"
+      ]
+    },
+    "R-19": {
+      "name": "embeddings/modelos profundos e active learning",
+      "status": "blocked",
+      "owner": "ciencia/modelagem",
+      "reasons": [
+        "embedding_torch=absent",
+        "embedding_transformers=absent",
+        "embedding_sentence_transformers=absent",
+        "particoes externas unknown; R-06/G2 (M2) e decisao do dono nao satisfeitos"
+      ],
+      "dependencies_met": false,
+      "pilot_allowed": false,
+      "pilot_executed": false,
+      "evidence_refs": [
+        "embedding_torch",
+        "embedding_transformers",
+        "embedding_sentence_transformers"
+      ]
+    }
+  },
+  "class_updates": [
+    {
+      "id": "R-18",
+      "class_before": "external",
+      "class_after": "external",
+      "changed": false
+    },
+    {
+      "id": "R-19",
+      "class_before": "external",
+      "class_after": "external",
+      "changed": false
+    }
+  ],
+  "open_decisions_v3": {
+    "created": false,
+    "checked_items": [
+      {
+        "id": "R-18",
+        "class_before": "external",
+        "class_after": "external",
+        "changed": false
+      },
+      {
+        "id": "R-19",
+        "class_before": "external",
+        "class_after": "external",
+        "changed": false
+      }
+    ],
+    "reason": "viabilidade local nao mudou a classe: R-18/R-19 continuam bloqueados (sits/embeddings/cubos ausentes/unknown, M2 e decisao do dono pendentes); open_decisions_v3 nao e criado"
+  },
+  "summary": {
+    "n_items": 2,
+    "by_status": {
+      "blocked": 2
+    },
+    "any_ok_claimed": false,
+    "any_pilot_allowed": false,
+    "pilot_executed": false,
+    "class_changes_count": 0,
+    "open_decisions_v3_created": false
+  },
+  "no_network_used": true,
+  "no_download_executed": true,
+  "no_training_executed": true,
+  "registry_changed": false,
+  "note": "D-T77: probe local offline; R-18/R-19 permanecem blocked; nenhum piloto/download/treino; classes externas nao mudaram; open_decisions_v2 permanece (v3 nao criado); G2 blocked; 0 champion."
+}

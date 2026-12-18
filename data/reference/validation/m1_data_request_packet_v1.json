@@ -1,0 +1,196 @@
+{
+  "schema_version": "m1_data_request_packet_v1",
+  "date": "2026-12-18",
+  "ticket": "D-T81 (Passo 62)",
+  "purpose": "especificacao de dados M1 (pos-2017 com coordenadas) para ciencia/dados enviar ao provedor; nenhum contato disparado por este artefato",
+  "request_status": "draft_not_sent",
+  "sent": false,
+  "sent_at": null,
+  "follow_up_status": "not_sent",
+  "no_contact_triggered": true,
+  "g2_closed": false,
+  "contact_packets_preserved": {
+    "path": "data/reference/validation/r06_contact_packets_v2.json",
+    "sha256": "eba6db5d5ce7f782bd93936ee2f4086481fd27629455449572d6732ebced3f67",
+    "all_follow_up_not_sent": true,
+    "n_packets": 10
+  },
+  "required_fields": [
+    {
+      "name": "record_id/parcel_id",
+      "type": "string",
+      "rule": "identificador unico da parcela/registro"
+    },
+    {
+      "name": "lat",
+      "type": "float",
+      "rule": "graus decimais; dentro da faixa Amazonia Legal"
+    },
+    {
+      "name": "lon",
+      "type": "float",
+      "rule": "graus decimais; dentro da faixa Amazonia Legal"
+    },
+    {
+      "name": "crs",
+      "type": "string",
+      "rule": "EPSG:4326 (ou declarar e converter antes do preflight)"
+    },
+    {
+      "name": "area_ha",
+      "type": "float",
+      "rule": ">= 0,25 ha"
+    },
+    {
+      "name": "year",
+      "type": "integer",
+      "rule": ">= 2018 (pos-2017)"
+    },
+    {
+      "name": "height_m",
+      "type": "float",
+      "rule": "> 0 (altura total presente)"
+    },
+    {
+      "name": "wd_g_cm3",
+      "type": "float",
+      "rule": "> 0 (densidade da madeira presente)"
+    }
+  ],
+  "optional_fields": [
+    {
+      "name": "source/source_id",
+      "rule": "id da fonte/provedor"
+    },
+    {
+      "name": "biome/estrato",
+      "rule": "Amazônia/Cerrado e estrato declarado"
+    },
+    {
+      "name": "observation_date",
+      "rule": "data da medicao/coleta"
+    },
+    {
+      "name": "allometric_equation",
+      "rule": "equacao/versao usada"
+    },
+    {
+      "name": "license/citation",
+      "rule": "licenca e atribuicao"
+    },
+    {
+      "name": "notes",
+      "rule": "observacoes e limitacoes"
+    }
+  ],
+  "accepted_formats": [
+    "csv",
+    "json",
+    "geojson",
+    "gpkg"
+  ],
+  "geographic_bounds": {
+    "lat_min": -18.5,
+    "lat_max": 5.5,
+    "lon_min": -74.5,
+    "lon_max": -43.0,
+    "note": "caixa envolvente aproximada da Amazonia Legal (D-T63); plausibilidade geografica, nao valida bioma/limite oficial"
+  },
+  "minimum_delivery": {
+    "min_parcels_per_biome_stratum": 30,
+    "strata": [
+      "Amazônia",
+      "Cerrado"
+    ],
+    "d_t25_criteria": ">=30 parcelas independentes pos-2017 por bioma/estrato; coords <=30 m ou >=4 casas; area >=0,25 ha; H/WD presentes; ano >=2018; sem I08; used_for_fit=false",
+    "note": "D-T25; criterio permanece bloqueado ate dado real"
+  },
+  "checklist_real_data_confirmed": [
+    "enviar arquivos brutos com SHA-256 registrado",
+    "preencher checklist CEOS por parcela/fonte",
+    "somente usar --real-data-confirmed com dado real recebido",
+    "nunca simular acesso/login/coordenadas/resposta",
+    "nao sobrescrever ledger v2 ef507376; criar versao v3/v4"
+  ],
+  "deadlines": {
+    "2027-01-31": [
+      "I22",
+      "I20",
+      "I19",
+      "I23"
+    ],
+    "2027-02-10": [
+      "I07",
+      "I10",
+      "I16",
+      "I17",
+      "I18",
+      "I21"
+    ]
+  },
+  "after_receipt": [
+    "python tools/coords_preflight.py --input <lote_real.json> --real-data-confirmed --date <data> (exigir ready_for_intake=true)",
+    "python tools/m1_playbook_drill.py --root . (caminho em fixture para conferir o fluxo, sem dado real)",
+    "python tools/r06_intake.py --source-id <Ixx> --observations <csv> --checklist <csv> --raw <bruto> --map-year <ano> --ledger-v2 data/reference/validation/r06_block_ledger_v2.json --ledger-v3 <nova_versao_ledger_v3> --real-data-confirmed",
+    "LOSO real + ceos-check map_year!=None -> tools/run_g2_acceptance.py -> g2_final_v1.json se D-T25 satisfeito",
+    "R-13/R-09 pelo protocolo dbbf022a/dossie f7c3562c (M3); M4 d_t7_acceptance_v1 assinado; M5 retreino sem promocao automatica"
+  ],
+  "sources": {
+    "preflight_report": {
+      "path": "data/reference/validation/coords_preflight_v1.json",
+      "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3",
+      "bytes": 3645
+    },
+    "preflight_module": {
+      "path": "src/biomass_model/validation/coordinates_preflight.py",
+      "sha256": "9401d1cfbe3c6528909162264f68374b86537d8edcd83edab633c9dff9e7ebab",
+      "bytes": 9540
+    },
+    "environment_lock": {
+      "path": "data/reference/environment_lock_v1.json",
+      "sha256": "374e369f69c11455b6055842d689de523d97f5a76c886177bd1cfee931b79a15",
+      "bytes": 930
+    },
+    "g2_d_t25": {
+      "path": "data/reference/validation/g2_acceptance_current_v1.json",
+      "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+      "bytes": 3481
+    },
+    "decisions_d_t25_d_t63_d_t70": {
+      "path": "docs/135_decisions_p_passo10.md",
+      "sha256": "4a9879ae853f69667184300dd904f6b53e4e5d2e5a7810153aa69005f029ce01",
+      "bytes": 100482
+    },
+    "r06_contact_packets_v2": {
+      "path": "data/reference/validation/r06_contact_packets_v2.json",
+      "sha256": "eba6db5d5ce7f782bd93936ee2f4086481fd27629455449572d6732ebced3f67",
+      "bytes": 59009
+    },
+    "r06_ledger_v2": {
+      "path": "data/reference/validation/r06_block_ledger_v2.json",
+      "sha256": "ef507376a608745e313332331e52fb2ab483fa510f425cfc552b6c62e416356e",
+      "bytes": 28628
+    },
+    "drill": {
+      "path": "src/biomass_model/m1_playbook_drill.py",
+      "sha256": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d",
+      "bytes": 15472
+    }
+  },
+  "source_hashes": {
+    "preflight_report": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3",
+    "preflight_module": "9401d1cfbe3c6528909162264f68374b86537d8edcd83edab633c9dff9e7ebab",
+    "environment_lock": "374e369f69c11455b6055842d689de523d97f5a76c886177bd1cfee931b79a15",
+    "g2_d_t25": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+    "decisions_d_t25_d_t63_d_t70": "4a9879ae853f69667184300dd904f6b53e4e5d2e5a7810153aa69005f029ce01",
+    "r06_contact_packets_v2": "eba6db5d5ce7f782bd93936ee2f4086481fd27629455449572d6732ebced3f67",
+    "r06_ledger_v2": "ef507376a608745e313332331e52fb2ab483fa510f425cfc552b6c62e416356e",
+    "drill": "0375e6cf5b130547c7fbd3ba89a47cb8ea87aaf5da062e3f94d7c610508aac8d"
+  },
+  "limitations": [
+    "Pacote e especificacao draft; nenhum contato/enviou/follow_up alterado; pacotes R-06 seguem not_sent.",
+    "Nao substitui licenca/contrato do provedor; CVE/compliance fora.",
+    "G2 permanece blocked; D-T25 nao satisfeito; D-T17 ativo; 0 champion."
+  ],
+  "note": "D-T81: derivado do preflight D-T63 e drill D-T70; sem g2_closed=true; sem contato; follow_up.not_sent preservado."
+}

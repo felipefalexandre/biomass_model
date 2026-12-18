@@ -14,6 +14,21 @@ from pathlib import Path
 from typing import Any
 
 RUNBOOK_SCHEMA_VERSION = "operational_runbook_v1"
+RUNBOOK_V2_SCHEMA_VERSION = "operational_runbook_v2"
+
+KEY_ARTIFACTS_V2: list[dict[str, str]] = [
+    {"path": "data/reference/validation/rebuild_drill_v1.json", "role": "rebuild_drill"},
+    {"path": "data/reference/validation/coverage_baseline_v1.json", "role": "coverage_baseline"},
+    {"path": "data/reference/validation/backlog_feasibility_v2.json", "role": "backlog_feasibility_v2"},
+    {"path": "data/reference/validation/open_decisions_v2.json", "role": "open_decisions_v2"},
+    {"path": "data/reference/validation/gate_closure_gaps_v1.json", "role": "gate_closure_gaps"},
+    {"path": "data/reference/validation/data_integrity_monitor_v1.json", "role": "integrity_monitor"},
+    {"path": "data/reference/validation/dependency_audit_v1.json", "role": "dependency_audit"},
+    {"path": "data/reference/validation/master_traceability_index_v3.json", "role": "master_index_v3"},
+    {"path": "data/reference/validation/g7_assessment_v4.json", "role": "g7_assessment_v4"},
+    {"path": "data/reference/validation/g7_traceability_index_v6.json", "role": "g7_index_v6"},
+    {"path": "data/reference/validation/g7_traceability_v6.json", "role": "g7_audit_v6"},
+]
 
 
 def _sha256(path: Path) -> str | None:
@@ -72,7 +87,9 @@ def verify_runbook(runbook: dict[str, Any], root: str | Path = ".") -> list[str]
     return issues
 
 
-def build_operational_runbook(root: str | Path = ".", *, date: str = "2026-12-18") -> dict[str, Any]:
+def build_operational_runbook(
+    root: str | Path = ".", *, date: str = "2026-12-18", version: int = 1,
+) -> dict[str, Any]:
     root_p = Path(root)
 
     def _load(rel: str) -> dict:
@@ -91,7 +108,10 @@ def build_operational_runbook(root: str | Path = ".", *, date: str = "2026-12-18
     r06 = _load("data/reference/validation/r06_status_v1.json")
     milestones = r06.get("milestones", {})
     key_artifacts = []
-    for spec in KEY_ARTIFACTS:
+    specs = list(KEY_ARTIFACTS)
+    if version >= 2:
+        specs.extend(KEY_ARTIFACTS_V2)
+    for spec in specs:
         path = root_p / spec["path"]
         key_artifacts.append({
             "path": spec["path"],
@@ -167,22 +187,87 @@ def build_operational_runbook(root: str | Path = ".", *, date: str = "2026-12-18
             "command": "python tools/r06_status_report.py --date <data> --previous-status <ultimo_status> --out <nova_versao_ou_nao_escrita>",
         },
     ]
-    return {
-        "schema_version": RUNBOOK_SCHEMA_VERSION,
+    cadence_v2 = None
+    if version >= 2:
+        commands.extend([
+            {
+                "step": "health_check",
+                "when": "cadencia operacional: antes/depois de cada lote e em "
+                        "toda retomada; default sem pytest completo (<2 min)",
+                "command": "python tools/health_check.py",
+            },
+            {
+                "step": "health_check_full",
+                "when": "opcional: inclui CI local completo (suite) no health check",
+                "command": "python tools/health_check.py --full",
+            },
+            {
+                "step": "ci_local_optional",
+                "when": "verificacao local read-only com monitor de integridade "
+                        "e coverage baseline",
+                "command": "python tools/ci_local.py --with-integrity --with-coverage",
+            },
+            {
+                "step": "coverage_baseline_verify",
+                "when": "apos mudancas em testes ou modulos criticos",
+                "command": "python tools/coverage_baseline.py --verify",
+            },
+            {
+                "step": "rebuild_drill",
+                "when": "apos mudancas em geradores/fontes de artefatos",
+                "command": "python tools/rebuild_drill.py",
+            },
+        ])
+        cadence_v2 = {
+            "health_check": {
+                "command": "python tools/health_check.py",
+                "default_excludes_full_pytest_suite": True,
+                "full_flag": "python tools/health_check.py --full",
+                "target_seconds_default": 120,
+            },
+            "before_retake": "python tools/health_check.py && "
+                             "python tools/build_runbook.py --verify",
+            "after_artifact_change": "python tools/ci_local.py --with-integrity "
+                                     "--with-coverage",
+            "periodicity": "cada lote/retomada e antes de commit; sem "
+                           "frequencia automatica agendada (execucao explicita)",
+            "reproducibility": "change-snapshot: health_check_v1.json so "
+                               "regrava em mudanca real (no_change_no_new_status)",
+        }
+    gates_v2 = {
+        "G0": _status("data/reference/validation/g0_assessment_v3.json"),
+        "G1": _status("data/reference/validation/g1_assessment_v3.json"),
+        "G2": _status("data/reference/validation/g2_acceptance_current_v1.json"),
+        "G3": _status("data/reference/validation/g3_assessment_v3.json"),
+        "G4": _status("data/reference/validation/g4_assessment_v3.json"),
+        "G5": _status("data/reference/validation/g5_assessment_v3.json"),
+        "G6": _status("data/reference/validation/g6_assessment_v3.json"),
+        "G7": _status("data/reference/validation/g7_assessment_v4.json")
+              or _status("data/reference/validation/g7_assessment_v3.json"),
+    }
+    gates = gates_v2 if version >= 2 else {
+        "G0": _status("data/reference/validation/g0_assessment_v1.json"),
+        "G1": _status("data/reference/validation/g1_assessment_v1.json"),
+        "G2": _status("data/reference/validation/g2_acceptance_current_v1.json"),
+        "G3": _status("data/reference/validation/g3_assessment_v2.json"),
+        "G4": _status("data/reference/validation/g4_assessment_v2.json"),
+        "G5": _status("data/reference/validation/g5_assessment_v1.json"),
+        "G6": _status("data/reference/validation/g6_assessment_v1.json"),
+        "G7": _status("data/reference/validation/g7_assessment_v2.json"),
+    }
+    previous_v1 = root_p / "data/reference/validation/operational_runbook_v1.json"
+    result = {
+        "schema_version": (
+            RUNBOOK_V2_SCHEMA_VERSION if version >= 2 else RUNBOOK_SCHEMA_VERSION
+        ),
         "date": date,
-        "ticket": "D-T60 (Passo 38)",
+        "ticket": (
+            "D-T78 (Passo 59; base D-T60)" if version >= 2
+            else "D-T60 (Passo 38)"
+        ),
         "purpose": "runbook unico para qualquer retomada humana ou agente",
         "state": {
-            "gates": {
-                "G0": _status("data/reference/validation/g0_assessment_v1.json"),
-                "G1": _status("data/reference/validation/g1_assessment_v1.json"),
-                "G2": _status("data/reference/validation/g2_acceptance_current_v1.json"),
-                "G3": _status("data/reference/validation/g3_assessment_v2.json"),
-                "G4": _status("data/reference/validation/g4_assessment_v2.json"),
-                "G5": _status("data/reference/validation/g5_assessment_v1.json"),
-                "G6": _status("data/reference/validation/g6_assessment_v1.json"),
-                "G7": _status("data/reference/validation/g7_assessment_v2.json"),
-            },
+            "gates": gates,
             "registry": {
                 "path": "data/reference/model_registry/registry.json",
                 "sha256": _sha256(root_p / "data/reference/model_registry/registry.json"),
@@ -215,14 +300,31 @@ def build_operational_runbook(root: str | Path = ".", *, date: str = "2026-12-18
             "rule": "verify_runbook confere SHA-256 de todos os key_artifacts; "
                     "qualquer mudanca/ausencia falha.",
         },
-        "note": "Runbook D-T60 read-only; hashes calculados; aponta para marcos "
-                "M1-M5 e prazos; G7 v4 posterior cobre este arquivo.",
+        "note": (
+            "Runbook v2 D-T78 (base D-T60) read-only; hashes calculados; "
+            "cadencia operacional e health_check incluidos; G7 v7 posterior "
+            "cobre este arquivo."
+            if version >= 2 else
+            "Runbook D-T60 read-only; hashes calculados; aponta para marcos "
+            "M1-M5 e prazos; G7 v4 posterior cobre este arquivo."
+        ),
     }
+    if version >= 2:
+        result["cadence"] = cadence_v2
+        result["previous_version"] = {
+            "path": "data/reference/validation/operational_runbook_v1.json",
+            "sha256": _sha256(previous_v1),
+            "preserved": True,
+        }
+        result["supersedes"] = ["operational_runbook_v1.json"]
+    return result
 
 
 __all__ = [
     "KEY_ARTIFACTS",
+    "KEY_ARTIFACTS_V2",
     "RUNBOOK_SCHEMA_VERSION",
+    "RUNBOOK_V2_SCHEMA_VERSION",
     "build_operational_runbook",
     "verify_runbook",
 ]

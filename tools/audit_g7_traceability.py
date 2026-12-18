@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     root = Path(args.root)
     index_arg = args.index
     if index_arg is None:
-        for version in (6, 5, 4, 3, 2):
+        for version in (7, 6, 5, 4, 3, 2):
             candidate = root / (REF / f"g7_traceability_index_v{version}.json")
             if candidate.exists():
                 index_arg = (REF / f"g7_traceability_index_v{version}.json").as_posix()
@@ -56,29 +56,35 @@ def main(argv: list[str] | None = None) -> int:
     is_v2 = schema in {
         "g7_traceability_index_v2", "g7_traceability_index_v3",
         "g7_traceability_index_v4", "g7_traceability_index_v5",
-        "g7_traceability_index_v6",
+        "g7_traceability_index_v6", "g7_traceability_index_v7",
     }
     is_v3 = schema in {
         "g7_traceability_index_v3", "g7_traceability_index_v4",
         "g7_traceability_index_v5", "g7_traceability_index_v6",
+        "g7_traceability_index_v7",
     }
     is_v4 = schema in {
         "g7_traceability_index_v4", "g7_traceability_index_v5",
-        "g7_traceability_index_v6",
+        "g7_traceability_index_v6", "g7_traceability_index_v7",
     }
     is_v5 = schema in {
         "g7_traceability_index_v5", "g7_traceability_index_v6",
+        "g7_traceability_index_v7",
     }
-    is_v6 = schema == "g7_traceability_index_v6"
+    is_v6 = schema in {
+        "g7_traceability_index_v6", "g7_traceability_index_v7",
+    }
+    is_v7 = schema == "g7_traceability_index_v7"
     out_arg = args.out
     if out_arg is None:
         out_arg = (
-            (REF / "g7_traceability_v6.json").as_posix() if is_v6
-            else ((REF / "g7_traceability_v5.json").as_posix() if is_v5
-                  else ((REF / "g7_traceability_v4.json").as_posix() if is_v4
-                        else ((REF / "g7_traceability_v3.json").as_posix() if is_v3
-                              else ((REF / "g7_traceability_v2.json").as_posix() if is_v2
-                                    else (REF / "g7_traceability_v1.json").as_posix()))))
+            (REF / "g7_traceability_v7.json").as_posix() if is_v7
+            else ((REF / "g7_traceability_v6.json").as_posix() if is_v6
+                  else ((REF / "g7_traceability_v5.json").as_posix() if is_v5
+                        else ((REF / "g7_traceability_v4.json").as_posix() if is_v4
+                              else ((REF / "g7_traceability_v3.json").as_posix() if is_v3
+                                    else ((REF / "g7_traceability_v2.json").as_posix() if is_v2
+                                          else (REF / "g7_traceability_v1.json").as_posix())))))
         )
     report = audit_g7_traceability(
         index_arg, root=root, check_git=not args.no_git, date=args.date,

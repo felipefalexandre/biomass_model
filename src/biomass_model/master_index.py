@@ -20,6 +20,7 @@ from .process_guards import check_g7_coverage, latest_g7_index_path
 MASTER_INDEX_SCHEMA_VERSION = "master_traceability_index_v1"
 MASTER_INDEX_V2_SCHEMA_VERSION = "master_traceability_index_v2"
 MASTER_INDEX_V3_SCHEMA_VERSION = "master_traceability_index_v3"
+MASTER_INDEX_V4_SCHEMA_VERSION = "master_traceability_index_v4"
 
 
 def _sha256(path: Path) -> str | None:
@@ -483,19 +484,166 @@ def build_master_index(
                  [doc, "docs/135"], owner="dono do produto + ciencia",
                  blocker="retreino adiado/sem dado real; G2 blocked; "
                          "0 champion")
+        if version == 3:
+            return {
+                "schema_version": MASTER_INDEX_V3_SCHEMA_VERSION,
+                "date": date,
+                "ticket": "D-T74 (Passo 54)",
+                "rule": "hashes calculados dos arquivos versionados; sem "
+                        "digitacao manual; status honestos; nenhum champion/MRV "
+                        "completo",
+                "n_entries": len(entries),
+                "entries": entries,
+                "note": "Indice mestre v3 inclui open_decisions_v2, hook, drill, "
+                        "gaps, monitor de integridade, auditoria de dependencias, "
+                        "g7_assessment_v4 e D-T68..D-T74; preserva v1 3a558061 e "
+                        "v2 f4a7e0a0 (snapshot historico); G7 v6 cobre este "
+                        "arquivo; G7 permanece parcial.",
+            }
+        # ---- versao 4 (D-T82, Passo 63) ----
+        new_v4_files = [
+            "data/reference/validation/rebuild_drill_v1.json",
+            "data/reference/validation/coverage_baseline_v1.json",
+            "data/reference/validation/backlog_feasibility_v2.json",
+            "data/reference/validation/health_check_v1.json",
+            "data/reference/validation/master_traceability_snapshots_v1.json",
+            "data/reference/model_card_experimental_v2.json",
+            "data/reference/validation/m1_data_request_packet_v1.json",
+            "data/reference/validation/operational_runbook_v2.json",
+            "src/biomass_model/rebuild_drill.py",
+            "tools/rebuild_drill.py",
+            "src/biomass_model/coverage_baseline.py",
+            "tools/coverage_baseline.py",
+            "src/biomass_model/backlog_feasibility_deep.py",
+            "tools/backlog_feasibility_deep.py",
+            "src/biomass_model/health_check.py",
+            "tools/health_check.py",
+            "src/biomass_model/master_snapshots.py",
+            "tools/build_master_snapshots.py",
+            "src/biomass_model/model_card_v2.py",
+            "tools/build_model_card_v2.py",
+            "src/biomass_model/m1_request_packet.py",
+            "tools/build_m1_request_packet.py",
+        ]
+        for entry in entries:
+            if entry.get("id") in {
+                "G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "R-16",
+                "R-24", "R-06", "R-13/R-09", "D-T7", "D-T17", "R-17",
+                "R-10", "R-18", "R-19",
+            }:
+                entry["evidence"] = list(entry.get("evidence") or []) + [
+                    evidence(root_p, rel) for rel in new_v4_files
+                ]
+                entry["docs"] = sorted(set(
+                    list(entry.get("docs") or [])
+                    + [f"docs/{n}" for n in range(184, 193)]
+                ))
+        _add("D-T75", "decision", "executed_with_documented_divergence",
+             ["data/reference/validation/rebuild_drill_v1.json",
+              "src/biomass_model/rebuild_drill.py",
+              "tools/rebuild_drill.py", "tests/test_rebuild_drill.py"],
+             ["docs/184", "docs/191"], owner="engenharia + QA",
+             notes="rebuild em tmp: 5 derivados byte-identicos, ready_r04_v3 "
+                   "rebuild_not_available (30 CSVs sao exports congelados), "
+                   "7 assessments v3 divergentes por evolucao de fontes apos "
+                   "o commit (hash_diff registrado; historicos nao sobrescritos)")
+        _add("D-T76", "decision", "executed",
+             ["data/reference/validation/coverage_baseline_v1.json",
+              "src/biomass_model/coverage_baseline.py",
+              "tools/coverage_baseline.py",
+              "tests/test_coverage_baseline.py"],
+             ["docs/185", "docs/191"], owner="engenharia + QA",
+             notes="coverage.py ausente: fallback declarado honesto "
+                   "(modulos/linhas/testes por arquivo); guarda de nao-"
+                   "regressao em modulos criticos; stage opcional "
+                   "--with-coverage sem alterar stages default")
+        _add("D-T77", "decision", "executed",
+             ["data/reference/validation/backlog_feasibility_v2.json",
+              "src/biomass_model/backlog_feasibility_deep.py",
+              "tools/backlog_feasibility_deep.py",
+              "tests/test_backlog_feasibility_deep.py"],
+             ["docs/186", "docs/191"], owner="ciencia/dados + engenharia",
+             blocker="R-18/R-19 permanecem blocked (sits/embeddings/cubos "
+                     "ausentes/unknown; M2/decisao do dono); nenhum piloto",
+             notes="probe offline R/Rscript disponiveis; sits ausente; sem "
+                   "credenciais MapBiomas/SITS; torch/transformers ausentes; "
+                   "open_decisions_v3 nao criado (classe externa nao mudou)")
+        _add("D-T78", "decision", "executed",
+             ["data/reference/validation/health_check_v1.json",
+              "data/reference/validation/operational_runbook_v2.json",
+              "src/biomass_model/health_check.py",
+              "tools/health_check.py",
+              "tests/test_health_check.py"],
+             ["docs/187", "docs/191"], owner="engenharia + QA",
+             notes="health_check unico (11 checks, default sem pytest "
+                   "completo, --full opcional, sem rede); runbook v2 com "
+                   "cadencia e previous_version v1 3e51c4f1 preservado; "
+                   "--verify verde")
+        _add("D-T79", "decision", "executed",
+             ["data/reference/validation/master_traceability_snapshots_v1.json",
+              "src/biomass_model/master_snapshots.py",
+              "tools/build_master_snapshots.py",
+              "tests/test_master_snapshots.py"],
+             ["docs/188", "docs/191"], owner="QA + engenharia",
+             notes="mapa de snapshots marca v1 3a558061/v2 f4a7e0a0 como "
+                   "historical_not_reverified superseded_by v3; nenhum "
+                   "versionado regravado; guarda aceita historico declarado "
+                   "e falha para JSON novo fora de ambos")
+        _add("D-T80", "decision", "executed",
+             ["data/reference/model_card_experimental_v2.json",
+              "src/biomass_model/model_card_v2.py",
+              "tools/build_model_card_v2.py",
+              "tests/test_model_card_experimental_v2.py"],
+             ["docs/189", "docs/191"], owner="ciencia/modelagem + QA",
+             notes="model card experimental v2 com limitacoes R-16/R-24/"
+                   "D-T17/G2/G4/AOA/G5 joblib/dataset/G7; experimental, "
+                   "champion=false, sem approved_by, mrv_ready=false; cards "
+                   "anteriores preservados; nenhum status de portao alterado")
+        _add("D-T81", "decision", "executed",
+             ["data/reference/validation/m1_data_request_packet_v1.json",
+              "src/biomass_model/m1_request_packet.py",
+              "tools/build_m1_request_packet.py",
+              "tests/test_m1_request_packet.py"],
+             ["docs/190", "docs/191"], owner="ciencia/dados + engenharia",
+             notes="pacote M1 draft_not_sent; sent_at=null; g2_closed=false; "
+                   "follow_up.not_sent preservado em r06_contact_packets_v2 "
+                   "(eba6db5d); sem contato disparado")
+        _add("D-T82", "decision", "executed",
+             ["tools/build_master_index.py",
+              "tools/build_g7_traceability_index.py"],
+             ["docs/191", "docs/192"], owner="QA + engenharia + ciencia",
+             notes="indice mestre v4 + snapshots v2 + G7 v7 pos-commit "
+                   "idempotentes; g7_assessment_v5 com nota e G7 parcial; "
+                   "v1-v3 preservados")
+        for dt_id, status, doc in (
+            ("D-T7-passo56", "deferred", "docs/184"),
+            ("D-T7-passo57", "deferred", "docs/185"),
+            ("D-T7-passo58", "deferred", "docs/186"),
+            ("D-T7-passo59", "deferred", "docs/187"),
+            ("D-T7-passo60", "deferred", "docs/188"),
+            ("D-T7-passo61", "deferred", "docs/189"),
+            ("D-T7-passo62", "deferred", "docs/190"),
+            ("D-T7-passo63", "deferred", "docs/191"),
+            ("D-T7-passo64", "blocked_by_M1", "docs/193"),
+        ):
+            _add(dt_id, "decision", status, [],
+                 [doc, "docs/135"], owner="dono do produto + ciencia",
+                 blocker="retreino adiado/sem dado real; G2 blocked; "
+                         "0 champion")
         return {
-            "schema_version": MASTER_INDEX_V3_SCHEMA_VERSION,
+            "schema_version": MASTER_INDEX_V4_SCHEMA_VERSION,
             "date": date,
-            "ticket": "D-T74 (Passo 54)",
+            "ticket": "D-T82 (Passo 63)",
             "rule": "hashes calculados dos arquivos versionados; sem "
                     "digitacao manual; status honestos; nenhum champion/MRV "
                     "completo",
             "n_entries": len(entries),
             "entries": entries,
-            "note": "Indice mestre v3 inclui open_decisions_v2, hook, drill, "
-                    "gaps, monitor de integridade, auditoria de dependencias, "
-                    "g7_assessment_v4 e D-T68..D-T74; preserva v1 3a558061 e "
-                    "v2 f4a7e0a0 (snapshot historico); G7 v6 cobre este "
+            "note": "Indice mestre v4 inclui rebuild drill, coverage baseline, "
+                    "backlog feasibility v2, health check, snapshots v1, model "
+                    "card experimental v2, pacote M1, runbook v2 e "
+                    "D-T75..D-T82; preserva v1-v3 (snapshots historicos em "
+                    "master_traceability_snapshots_v2); G7 v7 cobre este "
                     "arquivo; G7 permanece parcial.",
         }
     return {
@@ -516,6 +664,7 @@ __all__ = [
     "MASTER_INDEX_SCHEMA_VERSION",
     "MASTER_INDEX_V2_SCHEMA_VERSION",
     "MASTER_INDEX_V3_SCHEMA_VERSION",
+    "MASTER_INDEX_V4_SCHEMA_VERSION",
     "build_master_index",
     "evidence",
     "latest_master_index_path",

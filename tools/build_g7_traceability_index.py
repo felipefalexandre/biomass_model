@@ -93,6 +93,19 @@ REQUIRED_DOCUMENTS_V6 = [
     ("doc", "docs/182_lote48_55_verificacao.md"),
     ("doc", "docs/183_passo55_bloqueio_contingente.md"),
 ]
+REQUIRED_DOCUMENTS_V7 = [
+    *REQUIRED_DOCUMENTS_V6,
+    ("doc", "docs/184_passo56_rebuild_drill.md"),
+    ("doc", "docs/185_passo57_coverage_baseline.md"),
+    ("doc", "docs/186_passo58_backlog_feasibility_v2.md"),
+    ("doc", "docs/187_passo59_health_check_runbook_v2.md"),
+    ("doc", "docs/188_passo60_master_snapshots.md"),
+    ("doc", "docs/189_passo61_model_card_experimental_v2.md"),
+    ("doc", "docs/190_passo62_m1_request_packet.md"),
+    ("doc", "docs/191_passo63_master_index_v4_g7_v7.md"),
+    ("doc", "docs/192_lote56_64_verificacao.md"),
+    ("doc", "docs/193_passo64_bloqueio_contingente.md"),
+]
 
 MODEL_CARDS = [
     "data/reference/validation/model_card_produto_c_paragominas_2018_v1.json",
@@ -145,9 +158,17 @@ EXCLUDED_V6 = [
     "data/reference/validation/g7_traceability_index_v6.json",
     "data/reference/validation/g7_traceability_v6.json",
 ]
+EXCLUDED_V7 = [
+    *EXCLUDED_V6,
+    "data/reference/validation/g7_traceability_index_v7.json",
+    "data/reference/validation/g7_traceability_v7.json",
+]
 
 NON_LEGACY_REFERENCE_V5 = {
     "data/reference/dataset_card_ready_r04_v3_v1.json",
+}
+NON_LEGACY_REFERENCE_V7 = NON_LEGACY_REFERENCE_V5 | {
+    "data/reference/model_card_experimental_v2.json",
 }
 
 LEGACY_VALIDATION = {
@@ -172,7 +193,7 @@ def _sha256(path: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=".")
-    parser.add_argument("--version", type=int, choices=(1, 2, 3, 4, 5, 6),
+    parser.add_argument("--version", type=int, choices=(1, 2, 3, 4, 5, 6, 7),
                         default=2)
     parser.add_argument("--out", default=None)
     parser.add_argument("--date", default="2026-12-18")
@@ -185,12 +206,13 @@ def main(argv: list[str] | None = None) -> int:
     ).as_posix()
     excluded = {
         1: EXCLUDED_V1, 2: EXCLUDED_V2, 3: EXCLUDED_V3, 4: EXCLUDED_V4,
-        5: EXCLUDED_V5, 6: EXCLUDED_V6,
+        5: EXCLUDED_V5, 6: EXCLUDED_V6, 7: EXCLUDED_V7,
     }[version]
     required_spec = {
         1: REQUIRED_DOCUMENTS_V1, 2: REQUIRED_DOCUMENTS_V2,
         3: REQUIRED_DOCUMENTS_V3, 4: REQUIRED_DOCUMENTS_V4,
         5: REQUIRED_DOCUMENTS_V5, 6: REQUIRED_DOCUMENTS_V6,
+        7: REQUIRED_DOCUMENTS_V7,
     }[version]
     docs_texts = {
         p.relative_to(root).as_posix(): p.read_text(encoding="utf-8", errors="replace")
@@ -238,7 +260,12 @@ def main(argv: list[str] | None = None) -> int:
                     version >= 4
                     and rel.startswith("data/reference/")
                     and not rel.startswith("data/reference/validation/")
-                    and not (version >= 5 and rel in NON_LEGACY_REFERENCE_V5)
+                    and not (
+                        version >= 5 and rel in (
+                            NON_LEGACY_REFERENCE_V7 if version >= 7
+                            else NON_LEGACY_REFERENCE_V5
+                        )
+                    )
                 ):
                     legacy = True
                     parent = Path(rel).parent.name or "reference"
@@ -285,6 +312,7 @@ def main(argv: list[str] | None = None) -> int:
         4: "g7_traceability_index_v4",
         5: "g7_traceability_index_v5",
         6: "g7_traceability_index_v6",
+        7: "g7_traceability_index_v7",
     }
     ticket_by_version = {
         1: "G7/D-T41 (Passo 21)",
@@ -293,6 +321,7 @@ def main(argv: list[str] | None = None) -> int:
         4: "G7/D-T44/D-T59 (Passo 37)",
         5: "G7/D-T44/D-T67 (Passo 46)",
         6: "G7/D-T44/D-T74 (Passo 54)",
+        7: "G7/D-T44/D-T82 (Passo 63)",
     }
     index = {
         "schema_version": schema_by_version[version],

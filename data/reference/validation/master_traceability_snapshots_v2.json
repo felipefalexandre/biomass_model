@@ -1,0 +1,49 @@
+{
+  "schema_version": "master_traceability_snapshots_v2",
+  "date": "2026-12-18",
+  "ticket": "D-T79 (Passo 60)",
+  "mode": "historical_snapshot_map",
+  "current_version": 4,
+  "current": "data/reference/validation/master_traceability_index_v4.json",
+  "n_snapshots": 4,
+  "snapshots": [
+    {
+      "version": 1,
+      "path": "data/reference/validation/master_traceability_index_v1.json",
+      "sha256": "3a558061a7afe681790a5b5749aa2fa82d15f1c547ee8eb8e77e2d48c80dd3b5",
+      "bytes": 20851,
+      "status": "historical_not_reverified",
+      "superseded_by": "data/reference/validation/master_traceability_index_v4.json",
+      "reason": "snapshot historico: fontes evoluíram (ex.: ci_local/docs169); nao regravado e nao reverificado"
+    },
+    {
+      "version": 2,
+      "path": "data/reference/validation/master_traceability_index_v2.json",
+      "sha256": "f4a7e0a09453ab6a13fd771506af1155c423b9623d62e9d39d46374b35cf9f98",
+      "bytes": 47356,
+      "status": "historical_not_reverified",
+      "superseded_by": "data/reference/validation/master_traceability_index_v4.json",
+      "reason": "snapshot historico: fontes evoluíram (ex.: ci_local/docs169); nao regravado e nao reverificado"
+    },
+    {
+      "version": 3,
+      "path": "data/reference/validation/master_traceability_index_v3.json",
+      "sha256": "6e178a20465cbe74ab590fbef975233e4f5acb8dbed2fc36397527d1b6002559",
+      "bytes": 118461,
+      "status": "historical_not_reverified",
+      "superseded_by": "data/reference/validation/master_traceability_index_v4.json",
+      "reason": "snapshot historico: fontes evoluíram (ex.: ci_local/docs169); nao regravado e nao reverificado"
+    },
+    {
+      "version": 4,
+      "path": "data/reference/validation/master_traceability_index_v4.json",
+      "sha256": "968e06a74c7fb1261f976552c6eba5f198341828f198984adc58bce7c6a11e08",
+      "bytes": 225881,
+      "status": "current",
+      "superseded_by": null,
+      "reason": "indice mestre corrente"
+    }
+  ],
+  "rule": "versionados preservados; snapshots historicos marcados historical_not_reverified com superseded_by; current unico",
+  "note": "D-T79: nenhum indice mestre historico regravado; JSON novo fora do indice corrente/G7 e sem declaracao historica falha a guarda de cobertura."
+}

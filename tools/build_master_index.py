@@ -35,7 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", default=None)
     parser.add_argument("--date", default="2026-12-18")
-    parser.add_argument("--version", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--version", type=int, choices=(1, 2, 3, 4), default=4)
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--index", default=None)
     args = parser.parse_args(argv)

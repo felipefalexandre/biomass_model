@@ -1,0 +1,201 @@
+{
+  "schema_version": "rebuild_drill_v1",
+  "date": "2026-12-18",
+  "ticket": "D-T75 (Passo 56)",
+  "status": "divergent",
+  "mode": "tmp_rebuild_comparison",
+  "workdir_prefix": "rebuild_",
+  "artifacts": [
+    {
+      "id": "ready_r04_v3_csv",
+      "expected_path": "data/processed/feature_store/biome/ready_r04_v3.csv",
+      "status": "not_available",
+      "expected_sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+      "rebuilt_sha256": null,
+      "reason": "Os 30 CSVs historicos congelados sao exports por modelo (targets/features), nao insumo canonico de observacoes; nao existe pipeline encapsulado que regenere ready_r04_v3.csv byte-a-byte a partir deles (manifesto D-T13 documenta congelamento, nao rebuild). Nao foi simulado."
+    },
+    {
+      "id": "g0_assessment_v3",
+      "expected_path": "data/reference/validation/g0_assessment_v3.json",
+      "status": "divergent",
+      "expected_sha256": "5b49e03fbf720e361bbef967e8038704585b1196dd6ede41f26ada497e65e6a6",
+      "rebuilt_sha256": "fd85e8347afd2431a01240660b1d16d7d63d3a15c3af89f91cb3029fde65cb72",
+      "expected_bytes": 4529,
+      "rebuilt_bytes": 4529,
+      "hash_diff": {
+        "expected": "5b49e03fbf720e361bbef967e8038704585b1196dd6ede41f26ada497e65e6a6",
+        "rebuilt": "fd85e8347afd2431a01240660b1d16d7d63d3a15c3af89f91cb3029fde65cb72"
+      },
+      "reason": "conteudo regenerado difere do artefato commitado (fontes de evidencia evoluíram depois da geracao: ci_local/ci_policy/docs169); hash_diff registrado; artefato historico nao e sobrescrito"
+    },
+    {
+      "id": "g1_assessment_v3",
+      "expected_path": "data/reference/validation/g1_assessment_v3.json",
+      "status": "divergent",
+      "expected_sha256": "ad13b34d70d54d7b198fe5478248112907787006db747c763d137ce51389a962",
+      "rebuilt_sha256": "20bfd3b7bff2135ef8fbd12bbb90ec0e41b5fe7a1455edf86507f4a54531dcd4",
+      "expected_bytes": 4068,
+      "rebuilt_bytes": 4068,
+      "hash_diff": {
+        "expected": "ad13b34d70d54d7b198fe5478248112907787006db747c763d137ce51389a962",
+        "rebuilt": "20bfd3b7bff2135ef8fbd12bbb90ec0e41b5fe7a1455edf86507f4a54531dcd4"
+      },
+      "reason": "conteudo regenerado difere do artefato commitado (fontes de evidencia evoluíram depois da geracao: ci_local/ci_policy/docs169); hash_diff registrado; artefato historico nao e sobrescrito"
+    },
+    {
+      "id": "g3_assessment_v3",
+      "expected_path": "data/reference/validation/g3_assessment_v3.json",
+      "status": "divergent",
+      "expected_sha256": "5dccb62d3f933d8f317878adac8b57b74c3009b48e107c2556618ba175ce0163",
+      "rebuilt_sha256": "338b38cea61122fed4e307f2102e6d068c7693d985fee269ab1470182dfb8827",
+      "expected_bytes": 3520,
+      "rebuilt_bytes": 3520,
+      "hash_diff": {
+        "expected": "5dccb62d3f933d8f317878adac8b57b74c3009b48e107c2556618ba175ce0163",
+        "rebuilt": "338b38cea61122fed4e307f2102e6d068c7693d985fee269ab1470182dfb8827"
+      },
+      "reason": "conteudo regenerado difere do artefato commitado (fontes de evidencia evoluíram depois da geracao: ci_local/ci_policy/docs169); hash_diff registrado; artefato historico nao e sobrescrito"
+    },
+    {
+      "id": "g4_assessment_v3",
+      "expected_path": "data/reference/validation/g4_assessment_v3.json",
+      "status": "divergent",
+      "expected_sha256": "32eb3301300e91e34d4d80c2a51a2ea23e0bd244b55f9822a852eae1b7016243",
+      "rebuilt_sha256": "fe76474e7ebdfaa3680f4fa83e1dbd62cf458eac4fe7efacdf594fe65b27a8fd",
+      "expected_bytes": 3988,
+      "rebuilt_bytes": 3988,
+      "hash_diff": {
+        "expected": "32eb3301300e91e34d4d80c2a51a2ea23e0bd244b55f9822a852eae1b7016243",
+        "rebuilt": "fe76474e7ebdfaa3680f4fa83e1dbd62cf458eac4fe7efacdf594fe65b27a8fd"
+      },
+      "reason": "conteudo regenerado difere do artefato commitado (fontes de evidencia evoluíram depois da geracao: ci_local/ci_policy/docs169); hash_diff registrado; artefato historico nao e sobrescrito"
+    },
+    {
+      "id": "g5_assessment_v3",
+      "expected_path": "data/reference/validation/g5_assessment_v3.json",
+      "status": "divergent",
+      "expected_sha256": "a635382b8627deb5eee5d7ede0a631786ddd952be55c3b0c15b2355aff5ebb41",
+      "rebuilt_sha256": "216fe8476b4a2d33e184349ad025f79b9114e1197edb1e43c97ed385be82e55f",
+      "expected_bytes": 4171,
+      "rebuilt_bytes": 4171,
+      "hash_diff": {
+        "expected": "a635382b8627deb5eee5d7ede0a631786ddd952be55c3b0c15b2355aff5ebb41",
+        "rebuilt": "216fe8476b4a2d33e184349ad025f79b9114e1197edb1e43c97ed385be82e55f"
+      },
+      "reason": "conteudo regenerado difere do artefato commitado (fontes de evidencia evoluíram depois da geracao: ci_local/ci_policy/docs169); hash_diff registrado; artefato historico nao e sobrescrito"
+    },
+    {
+      "id": "g6_assessment_v3",
+      "expected_path": "data/reference/validation/g6_assessment_v3.json",
+      "status": "divergent",
+      "expected_sha256": "9e1ebdd325b1d129b322b8a8c51243a8206e59ab5c45ed49aa389091f7ec879c",
+      "rebuilt_sha256": "45642edc4378396df45dd66c6d083c63ba583c075a059e91d79130169c00d583",
+      "expected_bytes": 7136,
+      "rebuilt_bytes": 7136,
+      "hash_diff": {
+        "expected": "9e1ebdd325b1d129b322b8a8c51243a8206e59ab5c45ed49aa389091f7ec879c",
+        "rebuilt": "45642edc4378396df45dd66c6d083c63ba583c075a059e91d79130169c00d583"
+      },
+      "reason": "conteudo regenerado difere do artefato commitado (fontes de evidencia evoluíram depois da geracao: ci_local/ci_policy/docs169); hash_diff registrado; artefato historico nao e sobrescrito"
+    },
+    {
+      "id": "g7_assessment_v3",
+      "expected_path": "data/reference/validation/g7_assessment_v3.json",
+      "status": "divergent",
+      "expected_sha256": "8a184ce6188b3feee086e42853743ebd9f272c0e6e73aab1fe0f6e2dfda4df2f",
+      "rebuilt_sha256": "26aadeb4259fb3191e360a9058b0caee58efdeb021c4b5aac00e4df5025467b9",
+      "expected_bytes": 4769,
+      "rebuilt_bytes": 4769,
+      "hash_diff": {
+        "expected": "8a184ce6188b3feee086e42853743ebd9f272c0e6e73aab1fe0f6e2dfda4df2f",
+        "rebuilt": "26aadeb4259fb3191e360a9058b0caee58efdeb021c4b5aac00e4df5025467b9"
+      },
+      "reason": "conteudo regenerado difere do artefato commitado (fontes de evidencia evoluíram depois da geracao: ci_local/ci_policy/docs169); hash_diff registrado; artefato historico nao e sobrescrito"
+    },
+    {
+      "id": "open_decisions_v2",
+      "expected_path": "data/reference/validation/open_decisions_v2.json",
+      "status": "identical",
+      "expected_sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05",
+      "rebuilt_sha256": "4e32231173976ea49ba06d8c50dbaae29e78b77dc0a1d2ec76226207b7620f05",
+      "expected_bytes": 58421,
+      "rebuilt_bytes": 58421,
+      "hash_diff": null
+    },
+    {
+      "id": "gate_closure_gaps_v1",
+      "expected_path": "data/reference/validation/gate_closure_gaps_v1.json",
+      "status": "identical",
+      "expected_sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2",
+      "rebuilt_sha256": "7fbf3a212c69c3ffdda7268536b7b4821e11f01638eb56b36a34565ce20b55c2",
+      "expected_bytes": 15923,
+      "rebuilt_bytes": 15923,
+      "hash_diff": null
+    },
+    {
+      "id": "data_integrity_monitor_v1",
+      "expected_path": "data/reference/validation/data_integrity_monitor_v1.json",
+      "status": "identical",
+      "expected_sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486",
+      "rebuilt_sha256": "ddc022e158e73879853f95843780b90a52270fbb9bdfa94a007d6c907d99c486",
+      "expected_bytes": 8429,
+      "rebuilt_bytes": 8429,
+      "hash_diff": null
+    },
+    {
+      "id": "dataset_card_ready_r04_v3_v1",
+      "expected_path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+      "status": "identical",
+      "expected_sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2",
+      "rebuilt_sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2",
+      "expected_bytes": 12552,
+      "rebuilt_bytes": 12552,
+      "hash_diff": null
+    },
+    {
+      "id": "master_traceability_index_v3",
+      "expected_path": "data/reference/validation/master_traceability_index_v3.json",
+      "status": "divergent",
+      "expected_sha256": "6e178a20465cbe74ab590fbef975233e4f5acb8dbed2fc36397527d1b6002559",
+      "rebuilt_sha256": "2cfae9eeafbc3c9f7836b803670dc2f21822b1cd9ab361b2233a342d6490385a",
+      "expected_bytes": 118461,
+      "rebuilt_bytes": 118461,
+      "hash_diff": {
+        "expected": "6e178a20465cbe74ab590fbef975233e4f5acb8dbed2fc36397527d1b6002559",
+        "rebuilt": "2cfae9eeafbc3c9f7836b803670dc2f21822b1cd9ab361b2233a342d6490385a"
+      },
+      "reason": "conteudo regenerado difere do artefato commitado (fontes de evidencia evoluíram depois da geracao: ci_local/ci_policy/docs169); hash_diff registrado; artefato historico nao e sobrescrito"
+    }
+  ],
+  "summary": {
+    "n_artifacts": 13,
+    "n_identical": 4,
+    "n_divergent": 8,
+    "n_not_available": 1,
+    "ready_r04_v3_rebuild": "not_available"
+  },
+  "preserved": {
+    "ledger_v2": {
+      "path": "data/reference/validation/r06_block_ledger_v2.json",
+      "before_sha256": "ef507376a608745e313332331e52fb2ab483fa510f425cfc552b6c62e416356e",
+      "after_sha256": "ef507376a608745e313332331e52fb2ab483fa510f425cfc552b6c62e416356e",
+      "unchanged": true
+    },
+    "g2_current": {
+      "path": "data/reference/validation/g2_acceptance_current_v1.json",
+      "before_sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+      "after_sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+      "unchanged": true
+    },
+    "registry": {
+      "path": "data/reference/model_registry/registry.json",
+      "before_sha256": "99d8ce3c4315a78dc4f9efd26c302b98846209c0d71b6349287637c8e1b7231d",
+      "after_sha256": "99d8ce3c4315a78dc4f9efd26c302b98846209c0d71b6349287637c8e1b7231d",
+      "unchanged": true
+    }
+  },
+  "versioned_artifacts_unchanged": true,
+  "wrote_data_reference": false,
+  "cleanup_done": true,
+  "note": "D-T75: rebuild em tmp comparado por SHA-256; ready_r04_v3 rebuild_not_available documentado; nenhum versionado sobrescrito; ledger real/G2/registry intocados."
+}

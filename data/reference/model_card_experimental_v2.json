@@ -1,0 +1,253 @@
+{
+  "schema_version": "model_card_experimental_v2",
+  "date": "2026-12-18",
+  "ticket": "D-T80 (Passo 61)",
+  "model_status": "experimental_sem_champion",
+  "experimental": true,
+  "champion": false,
+  "mrv_ready": false,
+  "product_mrv": false,
+  "g2_closed": false,
+  "supersedes_note": "novo card experimental v2; model_card_v1/model_card_v2/reissue_v2 preservados sem alteracao",
+  "scope": {
+    "target": "AGB acima do solo (Mg/ha e Mg)",
+    "domain": "classes de vegetacao MapBiomas Colecao 11 (ADR-0038); nao vegetacao fora",
+    "resolution": "30 m oficial; 1 km experimental/diagnostico"
+  },
+  "limitations": [
+    {
+      "id": "R-16",
+      "status": "executado_com_limitacoes",
+      "statement": "Sensibilidade alometrica em AFEX 2021 e Maraca C4 e diagnostica (nao validacao/acuracia); Chave 2014 e Chave 2005 3-var bloqueadas sem altura total/WD; IFN fora do escopo.",
+      "evidence": [
+        {
+          "path": "data/reference/validation/alometric_sensitivity_field_v1.json",
+          "sha256": "7d3fb8abc123853e6749997c95f01fd3b049e65e8b2523920a9b51c32237c513",
+          "bytes": 79247
+        }
+      ]
+    },
+    {
+      "id": "R-24",
+      "status": "parcial",
+      "statement": "Divergencia IBGE x substituto x MapBiomas no template 5 km: TV area=0.3158386253268585, TV estoque=0.3110652294509193, divergence_high=True; IBGE oficial mantido, substituto apenas fallback com aviso.",
+      "evidence": [
+        {
+          "path": "data/reference/validation/r24_divergence_v1.json",
+          "sha256": "fc7f26526859d4a3ebd7abc1fc4f2702031768ac63c02c0de9c11322ba4eff8d",
+          "bytes": 14301
+        }
+      ]
+    },
+    {
+      "id": "D-T17",
+      "status": "ativo",
+      "statement": "D-T17 ativo: IC em biomassa alta sem cobertura validada (cv_plus >=150 Mg/ha cobertura ~0,224, largura ~205,6); nenhum IC de produto deve ser apresentado como calibrado em biomassa alta.",
+      "evidence": [
+        {
+          "path": "data/reference/validation/g3_g4_diagnostics_v1.json",
+          "sha256": "5dbc7c0455dc8c09bb5daeb08f43f95bd75e2f10477d2386b8815cf0a8593c64",
+          "bytes": 34116
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "status": "blocked",
+      "statement": "G2 blocked: 0 elegivel pos-2017; 0/30 por bioma/estrato; temporal_not_evaluated; sem G2 final/aceite.",
+      "evidence": [
+        {
+          "path": "data/reference/validation/g2_acceptance_current_v1.json",
+          "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+          "bytes": 3481
+        },
+        {
+          "path": "data/reference/validation/r06_status_v1.json",
+          "sha256": "27551cee0330614af18521b711efecba05936a1db482e767adf84b5bffe58614",
+          "bytes": 6819
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "status": "parcial",
+      "statement": "G4 parcial: 799.20 ha sem suporte/sem calculo nos templates e 13 classes de vegetacao sem observacao no treino; AOA apenas sinaliza.",
+      "evidence": [
+        {
+          "path": "data/reference/validation/g3_g4_diagnostics_v1.json",
+          "sha256": "5dbc7c0455dc8c09bb5daeb08f43f95bd75e2f10477d2386b8815cf0a8593c64",
+          "bytes": 34116
+        },
+        {
+          "path": "data/reference/validation/produto_c_paragominas_2018_v2_ibge_fitofisionomia.json",
+          "sha256": "2afde345a860edb6eccff867eeb25d07f3833a99c4faeac519802322f46aac4d",
+          "bytes": 17069
+        }
+      ]
+    },
+    {
+      "id": "AOA",
+      "status": "signal_only",
+      "statement": "AOA OOF real = 0.811 (cobertura de features; nao e taxa de erro calibrada nem garantia de acuracia).",
+      "evidence": [
+        {
+          "path": "data/reference/validation/g3_g4_diagnostics_v1.json",
+          "sha256": "5dbc7c0455dc8c09bb5daeb08f43f95bd75e2f10477d2386b8815cf0a8593c64",
+          "bytes": 34116
+        }
+      ]
+    },
+    {
+      "id": "G5-JOBLIB",
+      "status": "not_byte_reproducible",
+      "statement": "Blob .joblib nao e byte-reproducible (0/11); excecao documentada com ticket G5-JOBLIB-BLOB-NAO-DETERMINISTICO (dono engenharia/QA); reprodutibilidade = record_hash + hashes de dados/features + lock.",
+      "evidence": [
+        {
+          "path": "data/reference/validation/reproducibility_drill_v2.json",
+          "sha256": "1ef90134efce812a86a439219a142b0bd2896f75022848d8dd9277bd684bf70c",
+          "bytes": 16989
+        },
+        {
+          "path": "data/reference/validation/g5_assessment_v3.json",
+          "sha256": "a635382b8627deb5eee5d7ede0a631786ddd952be55c3b0c15b2355aff5ebb41",
+          "bytes": 4171
+        }
+      ]
+    },
+    {
+      "id": "DATASET",
+      "status": "experimental_not_mrv",
+      "statement": "Dataset ready_r04_v3 e experimental (599 linhas, 142 colunas; 590 IFN_SFB + 9 MARACA_PPBIO), de treino interno sob gates; nao e produto MRV.",
+      "evidence": [
+        {
+          "path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+          "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2",
+          "bytes": 12552
+        },
+        {
+          "path": "data/processed/feature_store/biome/ready_r04_v3.csv",
+          "sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+          "bytes": 1073077
+        },
+        {
+          "path": "data/reference/validation/ready_r04_v3.manifest.json",
+          "sha256": "b4ad7a34ea08187a6268e9f9a202b8828ea8aca90c981aaeb0cd06d56ec14154",
+          "bytes": 1490366
+        }
+      ]
+    },
+    {
+      "id": "G7",
+      "status": "parcial",
+      "statement": "G7 parcial (indice mestre v3 e G7 v6; auditoria externa/G2 final pendentes); G2 blocked bloqueia promocao/MRV.",
+      "evidence": [
+        {
+          "path": "data/reference/validation/master_traceability_index_v3.json",
+          "sha256": "6e178a20465cbe74ab590fbef975233e4f5acb8dbed2fc36397527d1b6002559",
+          "bytes": 118461
+        },
+        {
+          "path": "data/reference/validation/g7_traceability_index_v6.json",
+          "sha256": "0f6a6f9cc4c81ed4f54441ece0c7e96231b4e10b8f30ce88afc701c99da84013",
+          "bytes": 521924
+        }
+      ]
+    }
+  ],
+  "uses_permitted": [
+    "pesquisa/diagnostico experimental read-only sob gates",
+    "verificacao interna e comparacao com baseline em protocolo"
+  ],
+  "uses_prohibited": [
+    "produto MRV / REDD+ / carbono",
+    "aceite G2/G3/G4 ou publicacao como mapa validado",
+    "promocao sem G2 final + gate R-02 + decisao do dono",
+    "retreino sem d_t7_acceptance_v1 assinado (M4)",
+    "uso de GEDI/LiDAR como feature ou prior em inferencia"
+  ],
+  "evidence": {
+    "data/reference/validation/alometric_sensitivity_field_v1.json": {
+      "path": "data/reference/validation/alometric_sensitivity_field_v1.json",
+      "sha256": "7d3fb8abc123853e6749997c95f01fd3b049e65e8b2523920a9b51c32237c513",
+      "bytes": 79247
+    },
+    "data/reference/validation/r24_divergence_v1.json": {
+      "path": "data/reference/validation/r24_divergence_v1.json",
+      "sha256": "fc7f26526859d4a3ebd7abc1fc4f2702031768ac63c02c0de9c11322ba4eff8d",
+      "bytes": 14301
+    },
+    "data/reference/validation/g3_g4_diagnostics_v1.json": {
+      "path": "data/reference/validation/g3_g4_diagnostics_v1.json",
+      "sha256": "5dbc7c0455dc8c09bb5daeb08f43f95bd75e2f10477d2386b8815cf0a8593c64",
+      "bytes": 34116
+    },
+    "data/reference/validation/g2_acceptance_current_v1.json": {
+      "path": "data/reference/validation/g2_acceptance_current_v1.json",
+      "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+      "bytes": 3481
+    },
+    "data/reference/validation/r06_status_v1.json": {
+      "path": "data/reference/validation/r06_status_v1.json",
+      "sha256": "27551cee0330614af18521b711efecba05936a1db482e767adf84b5bffe58614",
+      "bytes": 6819
+    },
+    "data/reference/validation/produto_c_paragominas_2018_v2_ibge_fitofisionomia.json": {
+      "path": "data/reference/validation/produto_c_paragominas_2018_v2_ibge_fitofisionomia.json",
+      "sha256": "2afde345a860edb6eccff867eeb25d07f3833a99c4faeac519802322f46aac4d",
+      "bytes": 17069
+    },
+    "data/reference/validation/reproducibility_drill_v2.json": {
+      "path": "data/reference/validation/reproducibility_drill_v2.json",
+      "sha256": "1ef90134efce812a86a439219a142b0bd2896f75022848d8dd9277bd684bf70c",
+      "bytes": 16989
+    },
+    "data/reference/validation/g5_assessment_v3.json": {
+      "path": "data/reference/validation/g5_assessment_v3.json",
+      "sha256": "a635382b8627deb5eee5d7ede0a631786ddd952be55c3b0c15b2355aff5ebb41",
+      "bytes": 4171
+    },
+    "data/reference/dataset_card_ready_r04_v3_v1.json": {
+      "path": "data/reference/dataset_card_ready_r04_v3_v1.json",
+      "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2",
+      "bytes": 12552
+    },
+    "data/processed/feature_store/biome/ready_r04_v3.csv": {
+      "path": "data/processed/feature_store/biome/ready_r04_v3.csv",
+      "sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+      "bytes": 1073077
+    },
+    "data/reference/validation/ready_r04_v3.manifest.json": {
+      "path": "data/reference/validation/ready_r04_v3.manifest.json",
+      "sha256": "b4ad7a34ea08187a6268e9f9a202b8828ea8aca90c981aaeb0cd06d56ec14154",
+      "bytes": 1490366
+    },
+    "data/reference/validation/master_traceability_index_v3.json": {
+      "path": "data/reference/validation/master_traceability_index_v3.json",
+      "sha256": "6e178a20465cbe74ab590fbef975233e4f5acb8dbed2fc36397527d1b6002559",
+      "bytes": 118461
+    },
+    "data/reference/validation/g7_traceability_index_v6.json": {
+      "path": "data/reference/validation/g7_traceability_index_v6.json",
+      "sha256": "0f6a6f9cc4c81ed4f54441ece0c7e96231b4e10b8f30ce88afc701c99da84013",
+      "bytes": 521924
+    }
+  },
+  "evidence_hashes": {
+    "data/reference/validation/alometric_sensitivity_field_v1.json": "7d3fb8abc123853e6749997c95f01fd3b049e65e8b2523920a9b51c32237c513",
+    "data/reference/validation/r24_divergence_v1.json": "fc7f26526859d4a3ebd7abc1fc4f2702031768ac63c02c0de9c11322ba4eff8d",
+    "data/reference/validation/g3_g4_diagnostics_v1.json": "5dbc7c0455dc8c09bb5daeb08f43f95bd75e2f10477d2386b8815cf0a8593c64",
+    "data/reference/validation/g2_acceptance_current_v1.json": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+    "data/reference/validation/r06_status_v1.json": "27551cee0330614af18521b711efecba05936a1db482e767adf84b5bffe58614",
+    "data/reference/validation/produto_c_paragominas_2018_v2_ibge_fitofisionomia.json": "2afde345a860edb6eccff867eeb25d07f3833a99c4faeac519802322f46aac4d",
+    "data/reference/validation/reproducibility_drill_v2.json": "1ef90134efce812a86a439219a142b0bd2896f75022848d8dd9277bd684bf70c",
+    "data/reference/validation/g5_assessment_v3.json": "a635382b8627deb5eee5d7ede0a631786ddd952be55c3b0c15b2355aff5ebb41",
+    "data/reference/dataset_card_ready_r04_v3_v1.json": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2",
+    "data/processed/feature_store/biome/ready_r04_v3.csv": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+    "data/reference/validation/ready_r04_v3.manifest.json": "b4ad7a34ea08187a6268e9f9a202b8828ea8aca90c981aaeb0cd06d56ec14154",
+    "data/reference/validation/master_traceability_index_v3.json": "6e178a20465cbe74ab590fbef975233e4f5acb8dbed2fc36397527d1b6002559",
+    "data/reference/validation/g7_traceability_index_v6.json": "0f6a6f9cc4c81ed4f54441ece0c7e96231b4e10b8f30ce88afc701c99da84013"
+  },
+  "no_approval": true,
+  "no_acceptance_number": true,
+  "note": "D-T80: card experimental v2 com limitacoes acumuladas; approved_by ausente e mrv_ready=false por politica; nenhum status de portao alterado; 0 champion."
+}
