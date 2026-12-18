@@ -1,0 +1,114 @@
+{
+  "schema_version": "r13_r09_dossier_v1",
+  "date": "2026-12-18",
+  "ticket": "R-13/R-09/D-T49 (Passo 26)",
+  "status": "blocked_without_real_data",
+  "ready_for_signoff": false,
+  "signed": false,
+  "acceptance_decision_taken": false,
+  "no_acceptance_number_produced": true,
+  "d_t17_active": true,
+  "inputs": {
+    "data/reference/validation/g2_acceptance_current_v1.json": {
+      "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+      "bytes": 3481,
+      "schema_version": "g2_acceptance_runner_v1",
+      "role": "g2_acceptance_runner_current"
+    },
+    "data/reference/validation/r13_r09_acceptance_protocol_v1.json": {
+      "sha256": "dbbf022a9dc6a5c28970d8e0b19d81008ca1615ca80e524bb28e3e085eb049cb",
+      "bytes": 2302,
+      "role": "r13_r09_acceptance_protocol"
+    },
+    "data/reference/validation/r09_conformal_aoa_v1.json": {
+      "sha256": "2a49309c755416b65a82fcdc08dca0e1b4b4e99dffa2d5a7eab08b0de3bbc338",
+      "bytes": 11048,
+      "role": "reference_only_not_acceptance"
+    },
+    "data/reference/validation/produto_c_paragominas_2018_v2_ibge_fitofisionomia.json": {
+      "sha256": "2afde345a860edb6eccff867eeb25d07f3833a99c4faeac519802322f46aac4d",
+      "bytes": 17069,
+      "role": "reference_only_not_acceptance"
+    },
+    "data/reference/validation/produto_c_paragominas_2018_v1.json": {
+      "sha256": "66bb9d0d73a5575963ec89efe92df0bff347976a25f95c9756650f55901ba8c2",
+      "bytes": 16427,
+      "role": "reference_only_not_acceptance"
+    },
+    "data/reference/validation/g2_loso_v1.json": {
+      "sha256": "5e4d68ff16c4e3044853ea17be38ab76c975251db32efe14e82e0f542da58719",
+      "bytes": 46831,
+      "role": "reference_only_not_acceptance"
+    }
+  },
+  "pending_fields": [
+    "g2_closed_false",
+    "g2_final_closed_real_data",
+    "g2_has_failures",
+    "g2_real_data_not_confirmed",
+    "g2_stratum_Amazônia_lt_30",
+    "g2_stratum_Cerrado_lt_30",
+    "g2_temporal_not_evaluated",
+    "r09_metrics_missing",
+    "r13_product_validation_missing"
+  ],
+  "checks": {
+    "g2_ready": false,
+    "r09_ready": false,
+    "r13_ready": false,
+    "d_t7_acceptance_provided": false,
+    "acceptance_metrics_complete": false
+  },
+  "g2": {
+    "status": "blocked",
+    "g2_closed": false,
+    "real_data_confirmed": false,
+    "temporal_evaluated": false,
+    "n_eligible": 0,
+    "by_stratum": {
+      "Amazônia": {
+        "n_total": 89,
+        "n_eligible": 0,
+        "n_missing": 30,
+        "required": 30
+      },
+      "Cerrado": {
+        "n_total": 50,
+        "n_eligible": 0,
+        "n_missing": 30,
+        "required": 30
+      }
+    },
+    "failures": [
+      "temporal_not_evaluated",
+      "stratum_Amazônia_count_0_lt_30",
+      "stratum_Cerrado_count_0_lt_30"
+    ]
+  },
+  "r09": {
+    "ready": false,
+    "criterion": "cobertura IC90 85-95% por bioma/estrato em sitios independentes com n/largura; cv_plus/grouped_conformal",
+    "provided": false,
+    "metrics": null,
+    "pending": [
+      "r09_metrics_missing"
+    ]
+  },
+  "r13": {
+    "ready": false,
+    "criterion": "estoque/IC do Produto C em sitios independentes (Sigma densidade x area conferindo; componentes D-T10; n>=30; sem I08)",
+    "provided": false,
+    "product_validation": null,
+    "pending": [
+      "r13_product_validation_missing"
+    ]
+  },
+  "d_t7_acceptance_optional": null,
+  "gates": {
+    "retrain_allowed": false,
+    "promotion_possible": false,
+    "r17_reevaluation_allowed": false,
+    "note": "retreino/promocao exigem G2 final + aceite R-13/R-09 + decisao do dono d_t7_acceptance_v1 (marcos M1-M4); R-17 reavaliacao so apos M2 (G2 final); D-T17 ativo"
+  },
+  "note": "Dossie de aceite D-T49: sem dados reais permanece blocked_without_real_data; nenhum numero de aceitacao e produzido; nada e assinado; fixture completa apenas fica ready_for_signoff para decisao do dono."
+}

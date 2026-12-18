@@ -735,6 +735,74 @@ def build_contact_packets(
     }
 
 
+def r06_monitoring_decision(
+    current_date: str,
+    last_retry_date: str | None,
+    *,
+    new_coordinates_or_eligible_data: bool = False,
+) -> dict[str, Any]:
+    """Regra D-T47 de retry read-only e atualizacao de ledger (Passo 24).
+
+    - Retry automatico somente em data nova (``current_date > last_retry_date``);
+      na mesma data (ou anterior) nao reexecuta e nao gera artefato.
+    - Nova versao de ledger (v3/v4...) somente quando
+      ``new_coordinates_or_eligible_data=true``; caso contrario registrar
+      "retry sem mudanca" e manter o ledger corrente.
+    - Dados novos seguem para o Passo 27 (intake real), nunca para o 25.
+    """
+    current = str(current_date or "")[:10]
+    last = str(last_retry_date or "")[:10] if last_retry_date else None
+    new_data = bool(new_coordinates_or_eligible_data)
+    if last is not None and (not current or current <= last):
+        return {
+            "schema_version": "r06_monitoring_decision_v1",
+            "current_date": current,
+            "last_retry_date": last,
+            "is_new_date": False,
+            "new_coordinates_or_eligible_data": new_data,
+            "action": "skip_not_new_date",
+            "should_run_retry": False,
+            "should_write_ledger": False,
+            "should_update_contact_packets": False,
+            "record_as": "nao_reexecutado_data_nao_nova",
+            "next_step": "aguardar nova data para retry read-only; dados externos "
+                         "novos seguem para o Passo 27 via tools/r06_intake.py",
+        }
+    if new_data:
+        return {
+            "schema_version": "r06_monitoring_decision_v1",
+            "current_date": current,
+            "last_retry_date": last,
+            "is_new_date": True,
+            "new_coordinates_or_eligible_data": True,
+            "action": "run_retry_and_intake_new_source",
+            "should_run_retry": True,
+            "should_write_ledger": True,
+            "ledger_target": "r06_block_ledger_v3.json (ou proxima versao, "
+                             "nunca sobrescrever v2)",
+            "should_update_contact_packets": True,
+            "record_as": "dados_novos_ingerir_passos_27",
+            "next_step": "baixar/hash/ingerir com ceos_source_checklist_v1 + "
+                         "tree_source_v1 (se tree-level) + LOSO real + "
+                         "g2_acceptance_runner_v1 (Passo 27), real_data_confirmed "
+                         "somente com dados reais",
+        }
+    return {
+        "schema_version": "r06_monitoring_decision_v1",
+        "current_date": current,
+        "last_retry_date": last,
+        "is_new_date": True,
+        "new_coordinates_or_eligible_data": False,
+        "action": "run_retry_no_change",
+        "should_run_retry": True,
+        "should_write_ledger": False,
+        "should_update_contact_packets": False,
+        "record_as": "retry_sem_mudanca",
+        "next_step": "registrar retry sem mudanca em docs/NNN com hash; manter "
+                     "ledger e pacotes de contato correntes; nenhum ledger novo",
+    }
+
+
 __all__ = [
     "INTAKE_SCHEMA_VERSION",
     "LEDGER_V3_SCHEMA_VERSION",
@@ -744,5 +812,6 @@ __all__ = [
     "build_dryrun_pre_intake_report",
     "build_ledger_v3",
     "compute_loso",
+    "r06_monitoring_decision",
     "run_intake",
 ]

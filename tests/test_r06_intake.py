@@ -334,3 +334,44 @@ def test_r06_contact_packets_cover_all_ledger_blocks_without_claiming_data():
         assert f"--source-id {sid}" in packet["ingestion_command"]
         assert "--ledger-v3" in packet["ingestion_command"]
         assert packet["real_data_confirmed_required_for_close"] is True
+
+def test_r06_monitoring_decision_rules_for_dates_and_new_data():
+    from biomass_model.validation.r06_intake import r06_monitoring_decision
+
+    same = r06_monitoring_decision(
+        "2026-12-18", "2026-12-18",
+        new_coordinates_or_eligible_data=True,
+    )
+    assert same["action"] == "skip_not_new_date"
+    assert same["is_new_date"] is False
+    assert same["should_run_retry"] is False
+    assert same["should_write_ledger"] is False
+    assert same["should_update_contact_packets"] is False
+
+    older = r06_monitoring_decision(
+        "2026-12-17", "2026-12-18",
+        new_coordinates_or_eligible_data=False,
+    )
+    assert older["action"] == "skip_not_new_date"
+    assert older["should_run_retry"] is False
+
+    no_change = r06_monitoring_decision(
+        "2026-12-19", "2026-12-18",
+        new_coordinates_or_eligible_data=False,
+    )
+    assert no_change["action"] == "run_retry_no_change"
+    assert no_change["should_run_retry"] is True
+    assert no_change["should_write_ledger"] is False
+    assert no_change["should_update_contact_packets"] is False
+    assert no_change["record_as"] == "retry_sem_mudanca"
+
+    new_source = r06_monitoring_decision(
+        "2026-12-19", "2026-12-18",
+        new_coordinates_or_eligible_data=True,
+    )
+    assert new_source["action"] == "run_retry_and_intake_new_source"
+    assert new_source["should_run_retry"] is True
+    assert new_source["should_write_ledger"] is True
+    assert new_source["should_update_contact_packets"] is True
+    assert "Passo 27" in new_source["next_step"]
+    assert "nunca sobrescrever v2" in new_source["ledger_target"]

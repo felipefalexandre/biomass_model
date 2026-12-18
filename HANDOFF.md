@@ -1643,3 +1643,69 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   R-13/R-09 pelo protocolo D-T34; reexecutar `audit_g7_traceability.py` após novos
   artefatos versionados.
 
+## Lote Passos 23–27 concluído — ponto de retomada (2026-12-18)
+
+- **Decisões antes do código (`docs/135 §17`):** D-T46 (G6 — fechado com exceções
+  conhecidas legadas), D-T47 (R-06 — retry read-only só em data nova; ledger novo só
+  com `new_coordinates_or_eligible_data=true`), D-T48 (Produto C — não expandir
+  templates nesta janela), D-T49 (dossiê de aceite R-13/R-09 + marcos D-T7/R-17) e
+  D-T7-passo23..27. Verificação: IDs `D-T24`–`D-T41`, `D-T43`–`D-T49`, `D-T7-passo16..27`
+  únicos; seções `§10`–`§17` únicas.
+- **Passo 23 — G6 (D-T46) e assess G0–G7:** `src/biomass_model/assess_g6.py` +
+  `tools/build_g6_assessment.py` → `g6_assessment_v1.json` (`f09b71ba…`, 5.695 B):
+  `status=fechado_com_excecoes_conhecidas`, `blockers=[]`, `n_exceptions=2` (tickets
+  `G6-TABLE-READY-FAIXA` 10 e `G6-TABLE-READY-DOMINIO` 11, dono `ciencia/dados`,
+  `ready.csv` intocado), fail-closed; consolida `68095418…`, `be9bfd20…`, `e7062a32…`,
+  `04e92dea…`; teste `tests/test_g6_assessment.py` 2 passed. Assess único G0–G7 em
+  `docs/149`: G0 parcial experimental; G1 parcial; G2 blocked; G3 parcial/D-T17;
+  G4 parcial; G5 parcial; G6 fechado com exceções legadas; G7 parcial; nenhum portão
+  completo para MRV; 0 champion.
+- **Passo 24 — R-06 monitoramento (D-T47):** `r06_monitoring_decision` em
+  `validation/r06_intake.py` (+ teste em `tests/test_r06_intake.py`, 6 passed). Data
+  2026-12-18 coincide com o último retry (`ffa16629…`) → retry não reexecutado, “retry
+  sem mudança” registrado em `docs/150`, **sem ledger novo** (`ef507376…` preservado)
+  e sem regenerar pacotes (`496488dc…`). Caminho de recepção checklist→hash→ingestão→
+  LOSO→runner revalidado por fixtures; `g2_closed=true` só com `real_data_confirmed=true`;
+  nenhum `g2_closed=true` sem dado real.
+- **Passo 25 — Produto C (D-T48):** **não executar** expansão de templates nesta
+  janela (D-T31 sem necessidade real; 0 templates novos; Produto C v2 `2afde345…`,
+  v1 `66bb9d0d…`, `r24_*`, model cards, mapas e IBGE preservados; produto
+  `experimental=true`/`champion=false`; decisão em `docs/151`).
+- **Passo 26 — dossiê R-13/R-09 (D-T49) e marcos D-T7:** `validation/r13_r09_dossier.py`
+  + `tools/build_r13_r09_dossier.py` → `r13_r09_dossier_v1.json` (`f7c3562c…`, 3.970 B):
+  `status=blocked_without_real_data`, 9 pendências, `signed=false`,
+  `no_acceptance_number_produced=true`, `d_t17_active=true`; inputs `c07a49e1…`,
+  `dbbf022a…`, `2a49309c…`, `2afde345…`, `66bb9d0d…`, `5e4d68ff…`; testes
+  `tests/test_r13_r09_dossier.py` 3 passed (bloqueado; fixture completa →
+  `ready_for_signoff` sem assinatura; G2 fechado com R-09/R-13 inválidos →
+  `pending_requirements`). Matriz de marcos M1–M5 em `docs/152`: M1 coords/fonte
+  pós-2017 (dono `ciencia/dados`, prazos 2027-01-31/2027-02-10) BLOQUEADO; M2 G2
+  final BLOQUEADO; M3 aceite R-13/R-09 BLOQUEADO; M4 decisão `d_t7_acceptance_v1`
+  NÃO INICIADO; M5 retreino `*_v2` NÃO INICIADO. Sem M1–M4 retreino/promoção
+  bloqueados; R-17 só após M2; D-T17 ativo; nenhum número de aceitação.
+- **Passo 27 (contingente) — BLOQUEADO por dado externo:** sem coordenadas/dados
+  reais pós-2017; não executado/simulado; registro com dono/prazos em `docs/153`.
+  `g2_acceptance_current_v1.json` (`c07a49e1…`) segue `blocked` (`n_eligible=0`, 0/30
+  por bioma, `temporal_not_evaluated`); registry `99d8ce3c…` (11 challengers,
+  0 champion). Quando dados chegarem: `tools/r06_intake.py` sem `--dry-run` (com
+  `--real-data-confirmed` só após confirmação real) → ledger v3/v4 sem sobrescrever
+  v2 → LOSO real/ceos-check → `tools/run_g2_acceptance.py` → `g2_final_v1.json` se
+  D-T25 satisfeito → R-13/R-09 pelo protocolo/dossiê → M4/M5.
+- **Verificação do lote:** suíte **379 passed** (`junit_lote23_27_final.xml`,
+  `sha256=bfbeccfa…`); +6 testes (g6_assessment +2, r06_intake +1, r13_r09_dossier +3);
+  2 artefatos novos em `data/reference/validation/` (`g6_assessment_v1.json`,
+  `r13_r09_dossier_v1.json`) com hashes em `docs/153`; baseline em `docs/130`;
+  `data/` rastreado limpo; nenhum artefato histórico/bundle/registry/tabela/mapa/raster
+  alterado; 0 champion. **Nota G7:** índice/auditoria v2 (`d2b56396…`/`3c1ae53e…`) é
+  snapshot pós-commit do Passo 22; os 2 artefatos novos do lote serão incorporados na
+  próxima revisão do índice G7 (G7 parcial). Backlog mantido: R-10, R-18, R-19, R-17.
+- **Próximo prompt sugerido (retomada):** “Contexto: Passos 6–27 concluídos/Passo 27
+  bloqueado por dado externo; docs/149–docs/153; … Executar apenas quando houver
+  coordenadas/dados reais pós-2017: rodar `tools/r06_intake.py` sem `--dry-run` com
+  `--real-data-confirmed` só após confirmação real, gerar ledger v3/v4 sem sobrescrever
+  v2 `ef507376…`, LOSO/ceos-check, `tools/run_g2_acceptance.py` → `g2_final_v1.json`;
+  se fechar, executar R-13/R-09 pelo protocolo/dossiê e atualizar marcos M1–M5 em
+  docs/NNN; caso contrário registrar bloqueio com dono/prazo; incorporar novos
+  artefatos em nova revisão do índice/auditoria G7; suíte verde (379+), baseline
+  atualizada, data/ limpo, 0 champion; commit/push e HANDOFF atualizado.”
+
