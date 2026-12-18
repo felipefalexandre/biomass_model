@@ -1,0 +1,233 @@
+{
+  "schema_version": "r06_retry_readonly_v1",
+  "date": "2026-12-18",
+  "ticket": "R-06/D-T38 (Passo 20)",
+  "access_mode": "read-only; sem login, sem simulacao; apenas GET/HEAD/API e hash de arquivos locais",
+  "sources_checked": [
+    "I07",
+    "I10",
+    "I16",
+    "I17",
+    "I18",
+    "I19",
+    "I20",
+    "I21",
+    "I22",
+    "I23"
+  ],
+  "n_checks": 17,
+  "checks": [
+    {
+      "check": "mendeley_dataset_api",
+      "url": "https://data.mendeley.com/public-api/datasets/x7nrbr98yt",
+      "method": "GET",
+      "http_status": 200,
+      "final_url": "https://data.mendeley.com/public-api/datasets/x7nrbr98yt",
+      "bytes": 6802,
+      "sha256": "c1692ca4bb6fe188ba6142e569703c6a61e8ef50c280b1a3fe987910a92bff3b",
+      "result": "sem_coordenadas_no_metadado_publico",
+      "details": {
+        "files": [
+          {
+            "filename": "serra_da_mocidade_v1.xlsx",
+            "size": 74334,
+            "sha256": "e6a5fb96989ea6f428be9f76b83c8704175108fdd4cb0b368a55f48af420f8da"
+          }
+        ],
+        "version": 1,
+        "doi": "10.17632/x7nrbr98yt.1",
+        "license": "CC BY 4.0"
+      },
+      "source_id": "I22"
+    },
+    {
+      "check": "local_raw_file",
+      "path": "data/raw/inventarios/beltran_aleman_2021/serra_da_mocidade_v1.xlsx",
+      "sha256": "e6a5fb96989ea6f428be9f76b83c8704175108fdd4cb0b368a55f48af420f8da",
+      "expected_sha256": "e6a5fb96989ea6f428be9f76b83c8704175108fdd4cb0b368a55f48af420f8da",
+      "result": "inalterado_sem_coordenadas",
+      "source_id": "I22"
+    },
+    {
+      "check": "eidc_catalogue_json",
+      "url": "https://catalogue.ceh.ac.uk/id/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3?format=json",
+      "method": "GET",
+      "http_status": 200,
+      "final_url": "https://catalogue.ceh.ac.uk/documents/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3?format=json",
+      "bytes": 9738,
+      "sha256": "721c64d182a9dc1966faba703046445bc5f9b705356d3a5e0d03c053607488c7",
+      "result": "metadado_publico_sem_coordenadas_por_parcela",
+      "details": "metadado confirma CSV DBH/especie/datas; sem lat/lon por parcela; area 0.25 ha e OGL v3 documentados",
+      "source_id": "I20"
+    },
+    {
+      "check": "afex_zip",
+      "path": "data/raw/inventarios/afex_2021/afex_tree_census.zip",
+      "sha256": "7f9c9a65168a87ab4f2c3ae63491f87b19a0fcc771ba8fcf7b8036000ed7cea5",
+      "result": "inalterado_sem_coordenadas",
+      "source_id": "I20"
+    },
+    {
+      "check": "afex_tree_csv",
+      "path": "data/raw/inventarios/afex_2021/afex_tree_census/data/tree_census.csv",
+      "sha256": "2284c51fa46e9b0f243699191040854a1ed670539210d285815e5e388126b700",
+      "result": "inalterado_sem_coordenadas",
+      "source_id": "I20"
+    },
+    {
+      "check": "afex_treatments_csv",
+      "path": "data/raw/inventarios/afex_2021/AFEX2.0_Treatments.csv",
+      "sha256": "c0a47a1a8ca4bc95bcf004495afb1f88e841d506eb965798ac220f6e69c5bb9a",
+      "result": "inalterado_sem_coordenadas",
+      "source_id": "I20"
+    },
+    {
+      "check": "eidc_zip_head",
+      "url": "https://data-package.ceh.ac.uk/data/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3.zip",
+      "method": "HEAD",
+      "http_status": 200,
+      "final_url": "https://data-package.ceh.ac.uk/data/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3.zip",
+      "bytes": null,
+      "sha256": null,
+      "result": "sem_coordenadas_no_pacote_publico",
+      "details": "HEAD sem conteudo; conteudo ja verificado no zip local",
+      "source_id": "I20"
+    },
+    {
+      "check": "doi_package",
+      "url": "https://doi.org/10.5521/forestplots.net/2025_3",
+      "method": "GET",
+      "http_status": 200,
+      "final_url": "https://forestplots.net/data-packages/Cruz-et-al-2025",
+      "bytes": 9217,
+      "sha256": "8613c2090835770a88fd8ab7d31d95f2598902793a2d0339406d09552fbbb337",
+      "result": "registro_ou_404_anonimo_sem_dados",
+      "details": null,
+      "source_id": "I19"
+    },
+    {
+      "check": "forestplots_site",
+      "url": "https://forestplots.net/",
+      "method": "GET",
+      "http_status": 200,
+      "final_url": "https://forestplots.net/",
+      "bytes": 16571,
+      "sha256": "861e12ce4fe0523ec92cec7fad426e89b17651111bcb5b3b4d92775de8fa6567",
+      "result": "registro_ou_404_anonimo_sem_dados",
+      "details": null,
+      "source_id": "I19"
+    },
+    {
+      "check": "forestplots_data_packages",
+      "url": "https://forestplots.net/data-packages",
+      "method": "GET",
+      "http_status": 200,
+      "final_url": "https://forestplots.net/data-packages",
+      "bytes": 2645,
+      "sha256": "b6f51747eff3ae5b117bde5700d7e9fcd8ca9b6d2fd613a7a3154be08acfdac8",
+      "result": "registro_ou_404_anonimo_sem_dados",
+      "details": null,
+      "source_id": "I19"
+    },
+    {
+      "check": "forestgeo_site",
+      "url": "https://forestgeo.si.edu/",
+      "method": "GET",
+      "http_status": 403,
+      "final_url": null,
+      "bytes": null,
+      "sha256": null,
+      "result": "portal_publico_sem_dados_plot_level_anonimo",
+      "details": null,
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "source_id": "I23"
+    },
+    {
+      "check": "geo_trees_data_portal",
+      "url": "https://data.geo-trees.org/",
+      "method": "GET",
+      "http_status": 200,
+      "final_url": "https://data.geo-trees.org/map/geotrees",
+      "bytes": 14359,
+      "sha256": "e38f64309f9d150a60867172c90990e11717ada6f10254a895d999a7c72704c1",
+      "result": "pagina_publica_mapa_geowiki_sem_dados_plot_level",
+      "details": null,
+      "source_id": "I21"
+    },
+    {
+      "check": "figshare_article_api",
+      "url": "https://api.figshare.com/v2/articles/16616488",
+      "method": "GET",
+      "http_status": 200,
+      "final_url": "https://api.figshare.com/v2/articles/16616488",
+      "bytes": 14700,
+      "sha256": "ed2113e2381e60f4600a21e1e911a5bfff610f9dbe7d7b419844bc5d8939c003",
+      "result": "somente_pdf_artigo_sem_base_plot_level",
+      "details": {
+        "files": [
+          {
+            "name": "1-s2.0-S0378112721007052-main.pdf",
+            "size": 13625908,
+            "computed_md5": "46000077e8e086f5f5d5abaab4fa5167"
+          }
+        ],
+        "license": "CC BY 4.0 (artigo)"
+      },
+      "source_id": "I16"
+    },
+    {
+      "check": "crossref_metadata",
+      "url": "https://api.crossref.org/works/10.1016/j.foreco.2021.119155",
+      "method": "GET",
+      "http_status": 200,
+      "final_url": "https://api.crossref.org/works/10.1016/j.foreco.2021.119155",
+      "bytes": 45641,
+      "sha256": "2758fe8bb1bf45ec8a8c846cd9de951cd59f1d4faf63373600895188589ce073",
+      "result": "sem_link_deposito_dados_identificado_em_metadado",
+      "details": null,
+      "source_id": "I17"
+    },
+    {
+      "check": "mdpi_article_page",
+      "url": "https://www.mdpi.com/2072-4292/12/17/2685",
+      "method": "GET",
+      "http_status": 200,
+      "final_url": "https://www.mdpi.com/2072-4292/12/17/2685",
+      "bytes": 874988,
+      "sha256": "83c85c57976eef92613c6b440b1da4a25fdf1a132259a4778b098c3c7331e63b",
+      "result": "n15_2014_0.10ha_pre2017_nao_elegivel_D_T25",
+      "details": null,
+      "source_id": "I18"
+    },
+    {
+      "check": "local_maraca_census",
+      "path": "data/raw/inventarios/maraca/biometric/maracá_data_base_forest-inventory.xlsm",
+      "sha256": "6f77a61f2249af4230a2d4dd0063857921c6612308877c57387df81b3faef638",
+      "expected_sha256": "6f77a61f2249af4230a2d4dd0063857921c6612308877c57387df81b3faef638",
+      "result": "inalterado_same_site_I08_sem_altura_especie",
+      "source_id": "I10"
+    },
+    {
+      "check": "local_rainfor_tree_data",
+      "path": "data/raw/inventarios/rainfor/data/tree_data.csv",
+      "sha256": "fd297f5686b5d8d7ec155ba71c0133d80f3e6a6fbe38b18aa649d33f2eafeee7",
+      "expected_sha256": "fd297f5686b5d8d7ec155ba71c0133d80f3e6a6fbe38b18aa649d33f2eafeee7",
+      "result": "inalterado_sem_area_altura_wd",
+      "source_id": "I07"
+    }
+  ],
+  "new_coordinates_or_eligible_data": false,
+  "conclusion": "Nenhuma coordenada ou fonte pos-2017 elegivel nova obtida: Mendeley I22 segue so xlsx sem lat/lon; EIDC/AFEX sem coords por parcela; ForestPlots exige registro; ForestGEO/GEO-TREES sem dados plot-level anonimos; Figshare I16 so PDF; Costa sem deposito identificado; Sano/Bispo 15 parcelas 0.10 ha 2014 nao elegiveis; I10/I07 locais inalterados sem metadados. G2 continua draft/g2_closed=false; ledger v2 atualizado.",
+  "g2_state": {
+    "status": "draft",
+    "g2_closed": false,
+    "promotion_eligible": false,
+    "n_eligible": 0,
+    "temporal_not_evaluated": true,
+    "failures": [
+      "temporal_not_evaluated",
+      "stratum_Amazônia_count_0_lt_30",
+      "stratum_Cerrado_count_0_lt_30"
+    ]
+  }
+}

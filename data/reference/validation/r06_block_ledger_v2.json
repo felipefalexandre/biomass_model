@@ -1,0 +1,543 @@
+{
+  "schema_version": "r06_block_ledger_v2",
+  "date": "2026-12-18",
+  "ticket": "R-06/D-T38 (Passo 20)",
+  "previous_version": {
+    "path": "data/reference/validation/r06_block_ledger_v1.json",
+    "sha256": "8bd79eb9cd1ac5d9562fdf8cc900ac3c4d04063f2c0b06e25bb5d9586204116d"
+  },
+  "retry_audit": {
+    "path": "data/reference/validation/r06_retry_readonly_2026_12_18_v1.json",
+    "sha256": "ffa1662931debfd034127bcbce696e06d4813456d4383b63d6d22946512c14f6"
+  },
+  "readonly_retry_2026_12_18": {
+    "access_mode": "read-only; sem login, sem simulacao; apenas GET/HEAD/API e hash de arquivos locais",
+    "sources_checked": [
+      "I07",
+      "I10",
+      "I16",
+      "I17",
+      "I18",
+      "I19",
+      "I20",
+      "I21",
+      "I22",
+      "I23"
+    ],
+    "n_checks": 17,
+    "new_coordinates_or_eligible_data": false,
+    "conclusion": "Nenhuma coordenada ou fonte pos-2017 elegivel nova obtida: Mendeley I22 segue so xlsx sem lat/lon; EIDC/AFEX sem coords por parcela; ForestPlots exige registro; ForestGEO/GEO-TREES sem dados plot-level anonimos; Figshare I16 so PDF; Costa sem deposito identificado; Sano/Bispo 15 parcelas 0.10 ha 2014 nao elegiveis; I10/I07 locais inalterados sem metadados. G2 continua draft/g2_closed=false; ledger v2 atualizado."
+  },
+  "g2_state": {
+    "status": "draft",
+    "g2_closed": false,
+    "promotion_eligible": false,
+    "n_eligible": 0,
+    "temporal_not_evaluated": true,
+    "source_report": {
+      "path": "data/reference/validation/g2_acceptance_current_v1.json",
+      "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe"
+    }
+  },
+  "blocks": [
+    {
+      "source_id": "I22",
+      "source": "BeltranAleman2021 (PSM-01/02/03)",
+      "license": "CC BY 4.0 (Mendeley Data doi:10.17632/x7nrbr98yt.1)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-31",
+      "what_is_missing": "coordenadas oficiais PSM-01/02/03; 3 parcelas; PSM-03 0,192 ha <0,25 ha; altura 341/676",
+      "vacancies": "Amazônia; capacidade máxima 2 parcelas elegíveis (PSM-01/02) após coords; PSM-03 falha área",
+      "next_command": "solicitar coords via ForestPlots.net/autores; após resposta: registrar hash/licença, atualizar CSV/adaptador de coords, rodar python tools/ingest_beltran_aleman.py e python tools/run_g2_acceptance.py",
+      "request_template": "Assunto: Solicitacao de coordenadas oficiais das parcelas PSM-01/02/03 (Serra da Mocidade, doi:10.17632/x7nrbr98yt.1)\nSolicitamos latitude/longitude oficiais (datum/precisao, >=4 casas) das parcelas PSM-01, PSM-02 e PSM-03 do deposito Mendeley CC BY 4.0, para validacao independente pos-2017 (D-T25). Confirmar area (0,530/0,334/0,192 ha) e termos de uso; responder ate 2027-01-31.\n",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "CC BY 4.0 (Mendeley Data doi:10.17632/x7nrbr98yt.1)",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "response_ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "last_readonly_retry_2026_12_18": {
+        "n_checks": 2,
+        "checks": [
+          {
+            "check": "mendeley_dataset_api",
+            "url": "https://data.mendeley.com/public-api/datasets/x7nrbr98yt",
+            "http_status": 200,
+            "sha256": "c1692ca4bb6fe188ba6142e569703c6a61e8ef50c280b1a3fe987910a92bff3b",
+            "result": "sem_coordenadas_no_metadado_publico"
+          },
+          {
+            "check": "local_raw_file",
+            "url": "data/raw/inventarios/beltran_aleman_2021/serra_da_mocidade_v1.xlsx",
+            "http_status": null,
+            "sha256": "e6a5fb96989ea6f428be9f76b83c8704175108fdd4cb0b368a55f48af420f8da",
+            "result": "inalterado_sem_coordenadas"
+          }
+        ],
+        "new_coordinates_or_eligible_data": false,
+        "status": "blocked_unchanged",
+        "owner": "ciencia/dados",
+        "deadline": "2027-01-31",
+        "license": "CC BY 4.0 (Mendeley Data doi:10.17632/x7nrbr98yt.1)"
+      }
+    },
+    {
+      "source_id": "I20",
+      "source": "Cunha2021_AFEX (B1P1..B4P8)",
+      "license": "OGL-UK-3.0 (Open Government Licence v3; NERC EIDC)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-31",
+      "what_is_missing": "coordenadas lat/lon das 32 parcelas; sem altura total; decisão registrada sobre desenho de fertilização (4 blocos x 8 tratamentos, controle n=4)",
+      "vacancies": "Amazônia; até 32 parcelas 0,25 ha se coords + decisão de desenho aceita; não contabilizado hoje",
+      "next_command": "solicitar coords B1P1..B4P8 aos autores/EIDC e registrar decisão de fertilização; após resposta: hash/licença, atualizar adaptador coords, rodar python tools/ingest_afex.py e python tools/run_g2_acceptance.py",
+      "request_template": "Assunto: Solicitacao de coordenadas das 32 parcelas AFEX (doi:10.5285/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3, OGL v3)\nSolicitamos latitude/longitude oficiais (precisao >=4 casas) de B1P1..B4P8, e confirmacao de area (50x50 m), licenca OGL v3 e orientacao sobre uso das parcelas fertilizadas (tratamentos x controle) como referencia externa; responder ate 2027-01-31.\n",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "OGL-UK-3.0 (Open Government Licence v3; NERC EIDC)",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "response_ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "last_readonly_retry_2026_12_18": {
+        "n_checks": 5,
+        "checks": [
+          {
+            "check": "eidc_catalogue_json",
+            "url": "https://catalogue.ceh.ac.uk/id/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3?format=json",
+            "http_status": 200,
+            "sha256": "721c64d182a9dc1966faba703046445bc5f9b705356d3a5e0d03c053607488c7",
+            "result": "metadado_publico_sem_coordenadas_por_parcela"
+          },
+          {
+            "check": "afex_zip",
+            "url": "data/raw/inventarios/afex_2021/afex_tree_census.zip",
+            "http_status": null,
+            "sha256": "7f9c9a65168a87ab4f2c3ae63491f87b19a0fcc771ba8fcf7b8036000ed7cea5",
+            "result": "inalterado_sem_coordenadas"
+          },
+          {
+            "check": "afex_tree_csv",
+            "url": "data/raw/inventarios/afex_2021/afex_tree_census/data/tree_census.csv",
+            "http_status": null,
+            "sha256": "2284c51fa46e9b0f243699191040854a1ed670539210d285815e5e388126b700",
+            "result": "inalterado_sem_coordenadas"
+          },
+          {
+            "check": "afex_treatments_csv",
+            "url": "data/raw/inventarios/afex_2021/AFEX2.0_Treatments.csv",
+            "http_status": null,
+            "sha256": "c0a47a1a8ca4bc95bcf004495afb1f88e841d506eb965798ac220f6e69c5bb9a",
+            "result": "inalterado_sem_coordenadas"
+          },
+          {
+            "check": "eidc_zip_head",
+            "url": "https://data-package.ceh.ac.uk/data/c2587e20-ba4a-4444-8ce9-ccdec15b0aa3.zip",
+            "http_status": 200,
+            "sha256": null,
+            "result": "sem_coordenadas_no_pacote_publico"
+          }
+        ],
+        "new_coordinates_or_eligible_data": false,
+        "status": "blocked_unchanged",
+        "owner": "ciencia/dados",
+        "deadline": "2027-01-31",
+        "license": "OGL-UK-3.0 (Open Government Licence v3; NERC EIDC)"
+      }
+    },
+    {
+      "source_id": "I19",
+      "source": "ForestPlots_network",
+      "license": "termos ForestPlots.net; pacotes CC-BY-SA (DOI por modulo)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-31",
+      "what_is_missing": "registro/login e aceite de termos; pacotes/metadados (inclui PSM-01/02/03 e outras parcelas Amazonia/Cerrado)",
+      "vacancies": "Amazônia + Cerrado; nº elegível pós-2017 a confirmar após registro",
+      "next_command": "criar/concluir registro ForestPlots.net; baixar metadados/pacote; rodar ceos_source_checklist_v1 + sha256 + ingestão + validation/source_eval.py + python tools/run_g2_acceptance.py",
+      "request_template": "Assunto: Solicitacao de registro/acesso ForestPlots.net\nSolicitamos acesso registrado a pacotes/metadados publicos (CC-BY-SA) com parcelas pos-2017, incluindo PSM-01/02/03; aceitamos termos e forneceremos coordenadas com precisao >=4 casas, area, altura/WD e datas para triagem CEOS; previsao 2027-01-31.\n",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "termos ForestPlots.net; pacotes CC-BY-SA (DOI por modulo)",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "response_ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "last_readonly_retry_2026_12_18": {
+        "n_checks": 3,
+        "checks": [
+          {
+            "check": "doi_package",
+            "url": "https://doi.org/10.5521/forestplots.net/2025_3",
+            "http_status": 200,
+            "sha256": "8613c2090835770a88fd8ab7d31d95f2598902793a2d0339406d09552fbbb337",
+            "result": "registro_ou_404_anonimo_sem_dados"
+          },
+          {
+            "check": "forestplots_site",
+            "url": "https://forestplots.net/",
+            "http_status": 200,
+            "sha256": "861e12ce4fe0523ec92cec7fad426e89b17651111bcb5b3b4d92775de8fa6567",
+            "result": "registro_ou_404_anonimo_sem_dados"
+          },
+          {
+            "check": "forestplots_data_packages",
+            "url": "https://forestplots.net/data-packages",
+            "http_status": 200,
+            "sha256": "b6f51747eff3ae5b117bde5700d7e9fcd8ca9b6d2fd613a7a3154be08acfdac8",
+            "result": "registro_ou_404_anonimo_sem_dados"
+          }
+        ],
+        "new_coordinates_or_eligible_data": false,
+        "status": "blocked_unchanged",
+        "owner": "ciencia/dados",
+        "deadline": "2027-01-31",
+        "license": "termos ForestPlots.net; pacotes CC-BY-SA (DOI por modulo)"
+      }
+    },
+    {
+      "source_id": "I23",
+      "source": "ForestGEO_Manaus",
+      "license": "termos ForestGEO (Smithsonian; acesso mediante registro)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-01-31",
+      "what_is_missing": "acesso/registro ForestGEO; dados nao baixados; 1 parcela = 1 sitio (limite de independencia)",
+      "vacancies": "Amazônia; limitada (1 parcela/1 sitio), não substitui >=30",
+      "next_command": "solicitar acesso; após dados: ceos_source_checklist_v1 + sha256 + ingestão + LOSO + runner",
+      "request_template": "Assunto: Solicitacao de acesso aos dados ForestGEO Manaus\nSolicitamos termos de acesso e metadados/dados de censo pos-2017 (coords, area, altura/WD/documentacao), reconhecendo que 1 parcela conta como 1 sitio; responder ate 2027-01-31.\n",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "termos ForestGEO (Smithsonian; acesso mediante registro)",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "response_ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "last_readonly_retry_2026_12_18": {
+        "n_checks": 1,
+        "checks": [
+          {
+            "check": "forestgeo_site",
+            "url": "https://forestgeo.si.edu/",
+            "http_status": 403,
+            "sha256": null,
+            "result": "portal_publico_sem_dados_plot_level_anonimo"
+          }
+        ],
+        "new_coordinates_or_eligible_data": false,
+        "status": "blocked_unchanged",
+        "owner": "ciencia/dados",
+        "deadline": "2027-01-31",
+        "license": "termos ForestGEO (Smithsonian; acesso mediante registro)"
+      }
+    },
+    {
+      "source_id": "I10",
+      "source": "MARACA_CENSO_ARVORE",
+      "license": "CC BY 4.0",
+      "owner": "ciencia/modelagem",
+      "deadline": "2027-02-10",
+      "what_is_missing": "sem altura/especie/WD por arvore; mesmo sitio do holdout interno I08 MARACA_PPBIO (D-T25 proibe I08 como validacao externa)",
+      "vacancies": "nunca fecha vaga G2 (holdout interno proibido em D-T25)",
+      "next_command": "nao usar para G2; manter apenas auditoria alometrica/sensibilidade (sem ingestao como validacao externa)",
+      "request_template": "Uso restrito: auditar alometria/sensibilidade local; nunca contar como validacao externa G2 (mesmo sitio do holdout I08, D-T25).\n",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "CC BY 4.0",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "response_ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "last_readonly_retry_2026_12_18": {
+        "n_checks": 1,
+        "checks": [
+          {
+            "check": "local_maraca_census",
+            "url": "data/raw/inventarios/maraca/biometric/maracá_data_base_forest-inventory.xlsm",
+            "http_status": null,
+            "sha256": "6f77a61f2249af4230a2d4dd0063857921c6612308877c57387df81b3faef638",
+            "result": "inalterado_same_site_I08_sem_altura_especie"
+          }
+        ],
+        "new_coordinates_or_eligible_data": false,
+        "status": "blocked_unchanged",
+        "owner": "ciencia/modelagem",
+        "deadline": "2027-02-10",
+        "license": "CC BY 4.0"
+      }
+    },
+    {
+      "source_id": "I07",
+      "source": "RAINFOR",
+      "license": "OGL-UK-3.0",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "what_is_missing": "area, altura, WD, especie, condicao e data ausentes; coords ~556 m; sem AGB/ha (T3)",
+      "vacancies": "Amazônia/Cerrado (capacidade pós-2017 desconhecida)",
+      "next_command": "solicitar metadados completos; após dados: ceos_source_checklist_v1 + sha256 + ingestão + LOSO + runner",
+      "request_template": "Assunto: Solicitacao de metadados de area/altura/WD/data RAINFOR\nSolicitamos metadados por parcela (area, altura, densidade de madeira, especie/condicao, data, coordenadas >=4 casas) para triagem CEOS/D-T25; licenca OGL-UK-3.0; responder ate 2027-02-10.\n",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "OGL-UK-3.0",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "response_ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "last_readonly_retry_2026_12_18": {
+        "n_checks": 1,
+        "checks": [
+          {
+            "check": "local_rainfor_tree_data",
+            "url": "data/raw/inventarios/rainfor/data/tree_data.csv",
+            "http_status": null,
+            "sha256": "fd297f5686b5d8d7ec155ba71c0133d80f3e6a6fbe38b18aa649d33f2eafeee7",
+            "result": "inalterado_sem_area_altura_wd"
+          }
+        ],
+        "new_coordinates_or_eligible_data": false,
+        "status": "blocked_unchanged",
+        "owner": "ciencia/dados",
+        "deadline": "2027-02-10",
+        "license": "OGL-UK-3.0"
+      }
+    },
+    {
+      "source_id": "I16",
+      "source": "Zimbres2021",
+      "license": "CC BY 4.0 (artigo Figshare; dados plot-level a confirmar)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "what_is_missing": "dados plot-level nao publicos no Figshare (so PDF); 1.373 parcelas de campo 1995-2020 + LiDAR; necessario coords/area/data/H/WD/AGB por parcela",
+      "vacancies": "Cerrado; potencial >30 após filtro pós-2017/coords/area/H/WD/CEOS",
+      "next_command": "solicitar base plot-level aos autores/Figshare; após dados: ceos_source_checklist_v1 + sha256 + ingestão + LOSO + runner",
+      "request_template": "Assunto: Solicitacao da base plot-level Zimbres et al. 2021 (Cerrado)\nSolicitamos a tabela de parcelas de campo (n=1.373; coords >=4 casas, area, data, equacao, AGB, H/WD e licenca) do estudo doi:10.1016/j.foreco.2021.119615 (Figshare 16616488 tem apenas o PDF) para triagem CEOS/D-T25; responder ate 2027-02-10.\n",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "CC BY 4.0 (artigo Figshare; dados plot-level a confirmar)",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "response_ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "last_readonly_retry_2026_12_18": {
+        "n_checks": 1,
+        "checks": [
+          {
+            "check": "figshare_article_api",
+            "url": "https://api.figshare.com/v2/articles/16616488",
+            "http_status": 200,
+            "sha256": "ed2113e2381e60f4600a21e1e911a5bfff610f9dbe7d7b419844bc5d8939c003",
+            "result": "somente_pdf_artigo_sem_base_plot_level"
+          }
+        ],
+        "new_coordinates_or_eligible_data": false,
+        "status": "blocked_unchanged",
+        "owner": "ciencia/dados",
+        "deadline": "2027-02-10",
+        "license": "CC BY 4.0 (artigo Figshare; dados plot-level a confirmar)"
+      }
+    },
+    {
+      "source_id": "I17",
+      "source": "Costa2021",
+      "license": "a confirmar",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "what_is_missing": "dados plot-level nao baixados; coords/WD a verificar",
+      "vacancies": "Cerrado/Amazônia (capacidade a confirmar)",
+      "next_command": "localizar deposito/licenca e solicitar dados; após dados: ceos_source_checklist_v1 + sha256 + ingestão + LOSO + runner",
+      "request_template": "Assunto: Solicitacao de dados plot-level Costa et al. 2021 (doi:10.1016/j.foreco.2021.119155)\nSolicitamos disponibilidade, licenca e metadados por parcela (coords, area, data, H/WD, equacao/AGB) para triagem CEOS/D-T25; responder ate 2027-02-10.\n",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "a confirmar",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "response_ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "last_readonly_retry_2026_12_18": {
+        "n_checks": 1,
+        "checks": [
+          {
+            "check": "crossref_metadata",
+            "url": "https://api.crossref.org/works/10.1016/j.foreco.2021.119155",
+            "http_status": 200,
+            "sha256": "2758fe8bb1bf45ec8a8c846cd9de951cd59f1d4faf63373600895188589ce073",
+            "result": "sem_link_deposito_dados_identificado_em_metadado"
+          }
+        ],
+        "new_coordinates_or_eligible_data": false,
+        "status": "blocked_unchanged",
+        "owner": "ciencia/dados",
+        "deadline": "2027-02-10",
+        "license": "a confirmar"
+      }
+    },
+    {
+      "source_id": "I18",
+      "source": "Sano2020/Bispo2020 (10.3390/rs12172685)",
+      "license": "artigo open access MDPI; licenca de dados a confirmar",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "what_is_missing": "dados plot-level nao baixados; 15 parcelas 0,10 ha de 2014 (pre-2017) nao atendem D-T25 (area/periodo); n~15<30",
+      "vacancies": "não fecha vaga (0 elegível por area/periodo)",
+      "next_command": "usar apenas contexto/condicional; nao contar para D-T25",
+      "request_template": "Uso apenas como contexto/condicional: 15 parcelas 20x50 m (0,10 ha) de 2014 nao atendem area/periodo D-T25.\n",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "artigo open access MDPI; licenca de dados a confirmar",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "response_ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "last_readonly_retry_2026_12_18": {
+        "n_checks": 1,
+        "checks": [
+          {
+            "check": "mdpi_article_page",
+            "url": "https://www.mdpi.com/2072-4292/12/17/2685",
+            "http_status": 200,
+            "sha256": "83c85c57976eef92613c6b440b1da4a25fdf1a132259a4778b098c3c7331e63b",
+            "result": "n15_2014_0.10ha_pre2017_nao_elegivel_D_T25"
+          }
+        ],
+        "new_coordinates_or_eligible_data": false,
+        "status": "blocked_unchanged",
+        "owner": "ciencia/dados",
+        "deadline": "2027-02-10",
+        "license": "artigo open access MDPI; licenca de dados a confirmar"
+      }
+    },
+    {
+      "source_id": "I21",
+      "source": "GEO_TREES",
+      "license": "termos GEO-TREES (acesso por login)",
+      "owner": "ciencia/dados",
+      "deadline": "2027-02-10",
+      "what_is_missing": "acesso por login; dados nao baixados; sitios na regiao e licenca a confirmar",
+      "vacancies": "Amazônia/Cerrado (capacidade a confirmar)",
+      "next_command": "solicitar login/termos; após dados: ceos_source_checklist_v1 + sha256 + ingestão + LOSO + runner",
+      "request_template": "Assunto: Solicitacao de acesso GEO-TREES\nSolicitamos credenciais/termos e catalogo de sitios pos-2017 com metadados (coords >=4 casas, area, H/WD, datas, licenca) para triagem CEOS/D-T25; responder ate 2027-02-10.\n",
+      "prefilled_ceos_checklist": {
+        "area_ha": ">=0,25 ha por parcela (ou upscaled declarado)",
+        "coords": "<=30 m ou >=4 casas decimais; lat/lon explicitos",
+        "height": "altura documentada ou metodo declarado (tree_source_v1)",
+        "wood_density": "WD documentada ou lookup GWDB com rank/source",
+        "period": "pos-2017 (>=2018); map_year avaliado no ceos-check",
+        "license": "termos GEO-TREES (acesso por login)",
+        "independent": "nunca usado em ajuste/hiperparametro/calibracao; fora do buffer de 25 km; nunca holdout I08"
+      },
+      "response_ingestion_pipeline": [
+        "ceos_source_checklist_v1",
+        "sha256_brutos",
+        "ingestao_canonica_area_coords_H_WD_periodo",
+        "tree_source_v1_tree_reproducible_true_se_tree_level",
+        "validation_source_eval_loso_preprocess_treino_baseline_identica",
+        "tools/run_g2_acceptance.py"
+      ],
+      "last_readonly_retry_2026_12_18": {
+        "n_checks": 1,
+        "checks": [
+          {
+            "check": "geo_trees_data_portal",
+            "url": "https://data.geo-trees.org/",
+            "http_status": 200,
+            "sha256": "e38f64309f9d150a60867172c90990e11717ada6f10254a895d999a7c72704c1",
+            "result": "pagina_publica_mapa_geowiki_sem_dados_plot_level"
+          }
+        ],
+        "new_coordinates_or_eligible_data": false,
+        "status": "blocked_unchanged",
+        "owner": "ciencia/dados",
+        "deadline": "2027-02-10",
+        "license": "termos GEO-TREES (acesso por login)"
+      }
+    }
+  ]
+}

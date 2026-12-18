@@ -1465,3 +1465,68 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   (com `real_data_confirmed` só quando houver dados reais) e, então, reavaliar R-13/R-09
   pelo protocolo D-T34.
 
+## Passo 20 concluído — ponto de retomada (2026-12-18)
+
+- **Decisões antes do código (`docs/135 §14`):** D-T36 (varredura QA G6 read-only dos
+  rasters históricos), D-T37 (drill de reprodutibilidade em tmp), D-T38 (re-tentativa
+  read-only R-06 + ledger v2) e D-T7-passo20 (retreino adiado). Verificação `docs/135
+  §10–§14`: D-T24–D-T38 e D-T7-passo16/17/18/19/20 únicos (1 linha cada); seções §10–§14
+  únicas; notas de resultado D-T26/D-T24 presentes.
+- **R-06 — re-tentativa read-only (`D-T38`):** `tools/r06_readonly_retry.py` →
+  `r06_retry_readonly_2026_12_18_v1.json` (`ffa16629…`, 17 checagens/10 fontes, somente
+  GET/HEAD/API e hash de arquivos locais, sem login/simulação;
+  `new_coordinates_or_eligible_data=false`). I22 Mendeley API 200 (`c1692ca4…`) só
+  `.xlsx` sem lat/lon, local `e6a5fb96…` inalterado; I20 EIDC JSON 200 (`721c64d1…`),
+  locais inalterados, sem coords por parcela; I19 ForestPlots exige registro; I23
+  ForestGEO 403; I21 GEO-TREES página pública (`e38f6430…`) só mapa/GeoWiki; I16 Figshare
+  só PDF (`ed2113e2…`); I17 Crossref (`2758fe8b…`) sem depósito; I18 Sano/Bispo 15
+  parcelas 0,10 ha de 2014 não elegíveis; I10/I07 locais inalterados sem altura/WD.
+  `tools/update_r06_ledger_v2.py` → `r06_block_ledger_v2.json` (`ef507376…`, 10 blocos,
+  v1 `8bd79eb9…` preservado, prazos 2027-01-31/2027-02-10 mantidos, `g2_state=draft`,
+  `g2_closed=false`, `n_eligible=0`, `temporal_not_evaluated`). **Nada ingerido; G2 não
+  fechou.**
+- **G6/QA sweep read-only (`D-T36`):** `qa_raster_sweep` em `src/biomass_model/qa.py` +
+  teste `tests/test_qa.py::test_qa_raster_sweep_aggregates_status_and_flags_without_modifying`;
+  `tools/qa_raster_sweep.py` → `qa_raster_sweep_v1.json` (`68095418…`): 24 rasters de
+  mapa/validação (`validation_base`, `benchmark`, `product_c`; padrão
+  `agb|local_map|regenerated|mapgrid`), `by_status={pass:1, warn:23, fail:0}`,
+  `by_flag={}`; `crs`/`grade_nao_rotacionada`/`zero_nodata`/`faixa_agbd` pass 24,
+  `valores_finitos` warn 23, `bordas` warn 11 (NoData de domínio/recorte; ex.:
+  `_regenerated_5km.tif` 13.845/28.900 NoData; `par21_agb_map_ndfi_mt.tif`
+  1.265/1.764; `eba_on_mapgrid*.tif` 680/28.900); único `pass`
+  `par2018_agb_map_ndfi.tif`. Nenhum raster regravado; avisos com dono QA/geoespacial
+  (ticket G6/R-15); não fecha G6 plenamente.
+- **Drill de reprodutibilidade (`D-T37`):** `tools/reproducibility_drill.py` (workdir
+  isolado `data/processed/reproducibility_drill/work`, ignorado; entrada copiada sem
+  `reissue_v2`) → `reproducibility_drill_v1.json` (`7c1bc458…`): `ready_r04_v3.csv`
+  (`29ed02f2…`), manifesto (`b4ad7a34…`) e 3 model cards (`84a477ba…`, `05f6dfe7…`,
+  `d74ce9b7…`) **byte-idênticos**; contratos `reissue_v2` 11/11 conferem; relatório
+  `reissue_v2` bruto difere (`11cb70c8…` vs `255f7621…`) **só** por
+  `reissued_bundle.sha256` (`reissue_v2_report_matches_except_joblib_hashes=true`);
+  bundles `.joblib` 0/11 byte-idênticos (joblib/sklearn). Estável: contratos/hashes
+  lógicos/entradas e alvos com timestamp fixo; instável: bytes de `.joblib`
+  (`docs/133 §6.5`). Nada histórico sobrescrito.
+- **G2/G0/G7:** `g2_acceptance_current_v1.json` (`c07a49e1…`) inalterado —
+  `status=blocked`, `g2_closed=false`, `promotion_eligible=false`, `n_eligible=0`,
+  `temporal_not_evaluated` na linha congelada (`map_year=None`), 0/30 em Amazônia e 0/30
+  no Cerrado, LOSO ok, holdout I08 excluído. Gates dos 3 cards: G0
+  `partial_experimental_model_card_only_not_complete_for_MRV`, G2
+  `open_g2_draft_no_final_validation_D-T25`, G3 `blocked_D-T17…`, G6 `partial_QA_warn`;
+  `champion=false`, `mrv_ready=false`. Nenhum G2 alterado por decreto.
+- **R-24/R-12, R-13/R-09:** preservados (`4ae02ab3…`, `fbfc05f7…`, `2afde345…`,
+  `c613670c…` avaliado_mantido_bloqueado; `dbbf022a…` blocked_without_real_data; D-T17
+  ativo; nenhum número de aceitação).
+- **D-T7:** matriz atualizada em `docs/146 §5`; retreino adiado; nenhum aceite
+  `d_t7_acceptance_v1` assinado; promoção impossível sem G2 final (gate R-02 recusa os
+  11); registry `99d8ce3c…` (11 challengers, 0 champion); candidatas R-17 não
+  registradas; backlog R-10/R-18/R-19 mantido.
+- **Verificação:** suíte **362 passed** (`junit_p20_final.xml`,
+  `sha256=8412b388…`); +1 teste (sweep QA agregado); 4 evidências novas versionadas em
+  `data/reference/validation/` (`qa_raster_sweep_v1.json`, `r06_retry_readonly_2026_12_18_v1.json`,
+  `r06_block_ledger_v2.json`, `reproducibility_drill_v1.json`) com hashes em `docs/146`;
+  baseline em `docs/130`; `data/` rastreado limpo. **Próximo:** concluir pedidos de
+  coords PSM-01/02/03 e AFEX B1P1..B4P8 (+ decisão de fertilização) e registro
+  ForestPlots/ForestGEO/GEO-TREES/Zimbres/Costa/Sano; com dados reais rodar ingestão +
+  LOSO + `python tools/run_g2_acceptance.py` (com `real_data_confirmed` só quando houver
+  dados reais) e então reavaliar R-13/R-09 pelo protocolo D-T34.
+

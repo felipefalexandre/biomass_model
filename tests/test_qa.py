@@ -106,3 +106,33 @@ def test_mrv_check_includes_qa_section(tmp_path):
     res = check_predictions(csv)
     assert "qa" in res
     assert res["qa"]["schema_version"] == "qa_predictions_v1"
+
+def test_qa_raster_sweep_aggregates_status_and_flags_without_modifying(tmp_path):
+    import hashlib
+    from biomass_model.qa import qa_raster_sweep
+
+    good = tmp_path / "good.tif"
+    bad = tmp_path / "bad.tif"
+    _raster(good, values=np.array([[10.0, 20.0], [30.0, 40.0]]))
+    _raster(bad, crs=None,
+            values=np.array([[0.0, 900.0], [np.nan, 10.0]]))
+    before = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in (good, bad)}
+    unreadable = tmp_path / "broken.tif"
+    unreadable.write_text("nao e raster", encoding="utf-8")
+    report = qa_raster_sweep([good, bad, unreadable])
+    assert report["schema_version"] == "qa_raster_sweep_v1"
+    assert report["n_rasters"] == 3
+    assert report["by_status"]["pass"] >= 1
+    assert report["by_status"]["fail"] >= 2
+    assert report["by_flag"]["zero_agb"] >= 1
+    assert report["by_flag"]["acima_faixa"] >= 1
+    assert report["by_flag"]["raster_sem_crs"] == 1
+    assert report["by_flag"]["raster_unreadable"] == 1
+    by_path = {item["path"]: item for item in report["items"]}
+    assert len(by_path[good.as_posix()]["sha256"]) == 64
+    assert by_path[good.as_posix()]["status"] == "pass"
+    assert any(a["flag"] == "acima_faixa" and a["reason"]
+               for a in by_path[bad.as_posix()]["anomalies"])
+    assert by_path[unreadable.as_posix()]["status"] == "fail"
+    after = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in (good, bad)}
+    assert before == after

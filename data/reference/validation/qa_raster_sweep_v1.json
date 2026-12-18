@@ -1,0 +1,1272 @@
+{
+  "schema_version": "qa_raster_sweep_v1",
+  "version": null,
+  "year": null,
+  "n_rasters": 24,
+  "status": "warn",
+  "by_status": {
+    "pass": 1,
+    "warn": 23,
+    "fail": 0
+  },
+  "by_flag": {},
+  "by_check_status": {
+    "crs": {
+      "pass": 24
+    },
+    "grade_nao_rotacionada": {
+      "pass": 24
+    },
+    "valores_finitos": {
+      "warn": 23,
+      "pass": 1
+    },
+    "zero_nodata": {
+      "pass": 24
+    },
+    "faixa_agbd": {
+      "pass": 24
+    },
+    "bordas": {
+      "warn": 11,
+      "pass": 13
+    }
+  },
+  "items": [
+    {
+      "path": "data/processed/validation_base/_regenerated_5km.tif",
+      "sha256": "cb50bd6a3a00fe5dd08444d7684502931e4b07c4fbf6ca713954739d699d36f2",
+      "bytes": 445416,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\_regenerated_5km.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884210.0, 0.0, -30.0, 9635410.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 13845,
+          "detail": "13845 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=13845, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "warn",
+          "count": 378,
+          "detail": "fracao valida na borda=0.444"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/local_model_par/local_map.tif",
+      "sha256": "b0af728c9ceed0a3a608313e086edcb28e6b19ebb6bf9cee73949e81b65ae391",
+      "bytes": 567473,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\local_model_par\\local_map.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884210.0, 0.0, -30.0, 9635410.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 12838,
+          "detail": "12838 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=12838, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "warn",
+          "count": 361,
+          "detail": "fracao valida na borda=0.469"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/local_model_par/local_map_masked.tif",
+      "sha256": "70ecf1d0a382e2048110014c20d2d8391ee1b286b4ceeb963c3fbe6d61214811",
+      "bytes": 1388674,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\local_model_par\\local_map_masked.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884210.0, 0.0, -30.0, 9635410.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 12838,
+          "detail": "12838 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=12838, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "warn",
+          "count": 361,
+          "detail": "fracao valida na borda=0.469"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/local_model_par_2025/local_map.tif",
+      "sha256": "9468a9b5f3532130680fab8bc5fbb450dcc2d603fed1f575a7a62b94ded2981a",
+      "bytes": 551010,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\local_model_par_2025\\local_map.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884200.0, 0.0, -30.0, 9635420.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 13044,
+          "detail": "13044 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=13044, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "warn",
+          "count": 346,
+          "detail": "fracao valida na borda=0.491"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/local_model_par_2025/local_map_masked.tif",
+      "sha256": "86ba209dd7ec07ad684c979e6f421dd331ce6d8656145a8b5333af069d3a05b9",
+      "bytes": 1388674,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\local_model_par_2025\\local_map_masked.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884200.0, 0.0, -30.0, 9635420.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 13044,
+          "detail": "13044 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=13044, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "warn",
+          "count": 346,
+          "detail": "fracao valida na borda=0.491"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/local_model_par_als/local_map.tif",
+      "sha256": "fc78d2190c7fd1c0b45c79c011e5620a04044997af74d1ae4cae774ea4b84af4",
+      "bytes": 563570,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\local_model_par_als\\local_map.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884210.0, 0.0, -30.0, 9635410.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 12838,
+          "detail": "12838 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=12838, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "warn",
+          "count": 361,
+          "detail": "fracao valida na borda=0.469"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/local_model_par_als/local_map_masked.tif",
+      "sha256": "7421960b044f3b55f13e13e6ce4f5ef626d850c5cf35df2d4ab3ff4aadc1776b",
+      "bytes": 1388674,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\local_model_par_als\\local_map_masked.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884210.0, 0.0, -30.0, 9635410.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 12838,
+          "detail": "12838 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=12838, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "warn",
+          "count": 361,
+          "detail": "fracao valida na borda=0.469"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_5km.tif",
+      "sha256": "3c406b06aa536dc711c59940cd9f4425e24d66ab67d3b5d60c59247def509968",
+      "bytes": 287758,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par2018_agb_5km.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884210.0, 0.0, -30.0, 9635410.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 13845,
+          "detail": "13845 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=13845, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "warn",
+          "count": 378,
+          "detail": "fracao valida na borda=0.444"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_5km_30m_degrad.tif",
+      "sha256": "4c03cebd5a96a5a0a7e297766cf88670c265810ecef1edd5ea8ff7e89df86e15",
+      "bytes": 558088,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par2018_agb_5km_30m_degrad.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884210.0, 0.0, -30.0, 9635410.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 12838,
+          "detail": "12838 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=12838, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "warn",
+          "count": 361,
+          "detail": "fracao valida na borda=0.469"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_5km_degrad.tif",
+      "sha256": "69bf4ac00d8b3653067703e48bc23e90797c89016f982646af2190a004a91d5f",
+      "bytes": 559338,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par2018_agb_5km_degrad.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884210.0, 0.0, -30.0, 9635410.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 12838,
+          "detail": "12838 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=12838, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "warn",
+          "count": 361,
+          "detail": "fracao valida na borda=0.469"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_map.tif",
+      "sha256": "df2f4056c0427c052466bf80d01d6038f508de933427810130f49b1a65bb44f2",
+      "bytes": 23276,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par2018_agb_map.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 886130.0, 0.0, -30.0, 9633490.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 2,
+          "detail": "2 pixeis NoData de 1764"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=2, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 2,
+          "detail": "fracao valida na borda=0.988"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_map_mt50_v2.tif",
+      "sha256": "5fcd1b816bbd9344f426519e584e56562f7434cc572e6f29e1b14622c6f13d38",
+      "bytes": 24882,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par2018_agb_map_mt50_v2.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 886130.0, 0.0, -30.0, 9633490.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 1,
+          "detail": "1 pixeis NoData de 1764"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=1, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 1,
+          "detail": "fracao valida na borda=0.994"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_map_mt55.tif",
+      "sha256": "5fcd1b816bbd9344f426519e584e56562f7434cc572e6f29e1b14622c6f13d38",
+      "bytes": 24882,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par2018_agb_map_mt55.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 886130.0, 0.0, -30.0, 9633490.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 1,
+          "detail": "1 pixeis NoData de 1764"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=1, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 1,
+          "detail": "fracao valida na borda=0.994"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_map_ndfi.tif",
+      "sha256": "a29b7a10122b63749b448bbf417919d00d099968d0db0e6029505ca99a86a2cc",
+      "bytes": 23334,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par2018_agb_map_ndfi.tif",
+      "version": null,
+      "year": null,
+      "status": "pass",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 886130.0, 0.0, -30.0, 9633490.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 pixeis NoData de 1764"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 0,
+          "detail": "fracao valida na borda=1.000"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_map_ndfi_mt.tif",
+      "sha256": "c89403a41aea96b2b35f7720789c8b875eb343199f81fbc8f9cf2e35860ef8dd",
+      "bytes": 24142,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par2018_agb_map_ndfi_mt.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 886130.0, 0.0, -30.0, 9633490.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 505,
+          "detail": "505 pixeis NoData de 1764"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=505, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 57,
+          "detail": "fracao valida na borda=0.661"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_map_ndfi_mt50.tif",
+      "sha256": "07d84fab0a2734acd14b1edb2a83c944ed9e8b81b4a11fbd406f4b859754f966",
+      "bytes": 23321,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par2018_agb_map_ndfi_mt50.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 886130.0, 0.0, -30.0, 9633490.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 1,
+          "detail": "1 pixeis NoData de 1764"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=1, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 1,
+          "detail": "fracao valida na borda=0.994"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par21_agb_map_mt50_v2.tif",
+      "sha256": "81f96dd3aa2d5605d9c10c186ddce61ab5b25193f2468b0f4b1a867ea522299c",
+      "bytes": 23968,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par21_agb_map_mt50_v2.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 885170.0, 0.0, -30.0, 9633420.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 984,
+          "detail": "984 pixeis NoData de 1764"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=984, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 56,
+          "detail": "fracao valida na borda=0.667"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par21_agb_map_mt55.tif",
+      "sha256": "155d4d4cc87445355f31957a324a68a547ea563ac9569b4cdf4355061d698d08",
+      "bytes": 23986,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par21_agb_map_mt55.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 885170.0, 0.0, -30.0, 9633420.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 995,
+          "detail": "995 pixeis NoData de 1764"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=995, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 59,
+          "detail": "fracao valida na borda=0.649"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par21_agb_map_ndfi.tif",
+      "sha256": "f47e951b9684e9798b3c4b188434cd35f1a5910d32e1e156000437883322b609",
+      "bytes": 22014,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par21_agb_map_ndfi.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 885170.0, 0.0, -30.0, 9633420.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 1037,
+          "detail": "1037 pixeis NoData de 1764"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=1037, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 65,
+          "detail": "fracao valida na borda=0.613"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par21_agb_map_ndfi_mt.tif",
+      "sha256": "ae78c86685c75caa780a5a75c4d21a64a3bc2e820e1937395201c3a165fea45f",
+      "bytes": 21807,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par21_agb_map_ndfi_mt.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 885170.0, 0.0, -30.0, 9633420.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 1265,
+          "detail": "1265 pixeis NoData de 1764"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=1265, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "warn",
+          "count": 90,
+          "detail": "fracao valida na borda=0.464"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/validation_base/par21_agb_map_ndfi_mt50.tif",
+      "sha256": "81dfb0b2fdb4e4dc2c85052ceb4e6d037dd11fb37ddea58145beefa388d7bbe5",
+      "bytes": 22111,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\validation_base\\par21_agb_map_ndfi_mt50.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 885170.0, 0.0, -30.0, 9633420.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 984,
+          "detail": "984 pixeis NoData de 1764"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=984, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 56,
+          "detail": "fracao valida na borda=0.667"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/benchmark/eba_on_mapgrid.tif",
+      "sha256": "ad19101e7c55c0490465f919d157640d4fb6db828260de28540a5b3bf2198e93",
+      "bytes": 102588,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\benchmark\\eba_on_mapgrid.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884210.0, 0.0, -30.0, 9635410.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 680,
+          "detail": "680 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=680, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 178,
+          "detail": "fracao valida na borda=0.738"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/benchmark/eba_on_mapgrid_30m_degrad.tif",
+      "sha256": "ad19101e7c55c0490465f919d157640d4fb6db828260de28540a5b3bf2198e93",
+      "bytes": 102588,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\benchmark\\eba_on_mapgrid_30m_degrad.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884210.0, 0.0, -30.0, 9635410.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 680,
+          "detail": "680 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=680, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 178,
+          "detail": "fracao valida na borda=0.738"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    },
+    {
+      "path": "data/processed/benchmark/eba_on_mapgrid_degrad.tif",
+      "sha256": "ad19101e7c55c0490465f919d157640d4fb6db828260de28540a5b3bf2198e93",
+      "bytes": 102588,
+      "schema_version": "qa_raster_v1",
+      "raster": "data\\processed\\benchmark\\eba_on_mapgrid_degrad.tif",
+      "version": null,
+      "year": null,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "crs=EPSG:32722"
+        },
+        {
+          "check": "grade_nao_rotacionada",
+          "status": "pass",
+          "count": 0,
+          "detail": "transform=(30.0, 0.0, 884210.0, 0.0, -30.0, 9635410.0)"
+        },
+        {
+          "check": "valores_finitos",
+          "status": "warn",
+          "count": 680,
+          "detail": "680 pixeis NoData de 28900"
+        },
+        {
+          "check": "zero_nodata",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=680, sobreposicao=0"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "bordas",
+          "status": "pass",
+          "count": 178,
+          "detail": "fracao valida na borda=0.738"
+        }
+      ],
+      "anomalies": [],
+      "n_anomalies": 0,
+      "note": "Toda anomalia de raster tem flag e reason; zero e NoData sao separados."
+    }
+  ],
+  "note": "Varredura read-only: nenhum raster e alterado/regravado; toda anomalia tem flag+reason; discrepancia e achado com dono/ticket.",
+  "selection": {
+    "roots": [
+      "data/processed/validation_base",
+      "data/processed/benchmark",
+      "data/processed/product_c"
+    ],
+    "name_pattern": "(agb|local_map|regenerated|mapgrid)",
+    "n_sources": 5,
+    "rule": "rasters de mapa/validacao (agb/local_map/regenerated/mapgrid) em validation_base/benchmark/product_c; insumos S2/DEM/S1/NDFI/ALS excluidos; leitura read-only, sem regravar"
+  }
+}

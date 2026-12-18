@@ -370,4 +370,98 @@ def qa_raster_map(
     }
 
 
-__all__ = ["qa_predictions", "qa_raster_map"]
+def qa_raster_sweep(
+    raster_paths,
+    *,
+    version: str | None = None,
+    year: int | None = None,
+    value_band: int = 1,
+    class_band: int | None = None,
+    class_raster: str | Path | None = None,
+    max_agbd: float = 600.0,
+    min_agbd: float = 0.0,
+    domain_classes=None,
+) -> dict[str, Any]:
+    """Varredura read-only de varios rasters com agregacao por status/flag."""
+    import hashlib
+
+    def _sha256(path: Path) -> str | None:
+        if not path.exists() or not path.is_file():
+            return None
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+
+    items: list[dict[str, Any]] = []
+    for raw_path in raster_paths:
+        path = Path(raw_path)
+        sha = _sha256(path)
+        size = int(path.stat().st_size) if path.exists() else None
+        try:
+            report = qa_raster_map(
+                path, version=version, year=year, value_band=value_band,
+                class_band=class_band, class_raster=class_raster,
+                max_agbd=max_agbd, min_agbd=min_agbd,
+                domain_classes=domain_classes,
+            )
+            item = {"path": path.as_posix(), "sha256": sha, "bytes": size, **report}
+        except Exception as exc:  # noqa: BLE001
+            item = {
+                "path": path.as_posix(),
+                "sha256": sha,
+                "bytes": size,
+                "schema_version": "qa_raster_v1",
+                "version": version,
+                "year": year,
+                "status": "fail",
+                "checks": [],
+                "anomalies": [{
+                    "flag": "raster_unreadable",
+                    "reason": f"{type(exc).__name__}: {str(exc)[:200]}",
+                    "row_index": None,
+                }],
+                "n_anomalies": 1,
+                "note": "falha ao abrir/ler raster; registrado como anomalia fail",
+            }
+        items.append(item)
+
+    by_status = {"pass": 0, "warn": 0, "fail": 0}
+    by_flag: dict[str, int] = {}
+    by_check_status: dict[str, dict[str, int]] = {}
+    for item in items:
+        status = str(item.get("status", "fail"))
+        by_status[status] = by_status.get(status, 0) + 1
+        for anomaly in item.get("anomalies", []):
+            flag = str(anomaly.get("flag", "sem_flag"))
+            by_flag[flag] = by_flag.get(flag, 0) + 1
+        for check in item.get("checks", []):
+            name = str(check.get("check"))
+            cstatus = str(check.get("status"))
+            by_check_status.setdefault(name, {})
+            by_check_status[name][cstatus] = by_check_status[name].get(cstatus, 0) + 1
+    if not items:
+        overall = "not_available"
+    elif by_status.get("fail", 0):
+        overall = "fail"
+    elif by_status.get("warn", 0):
+        overall = "warn"
+    else:
+        overall = "pass"
+    return {
+        "schema_version": "qa_raster_sweep_v1",
+        "version": version,
+        "year": year,
+        "n_rasters": int(len(items)),
+        "status": overall,
+        "by_status": by_status,
+        "by_flag": by_flag,
+        "by_check_status": by_check_status,
+        "items": items,
+        "note": "Varredura read-only: nenhum raster e alterado/regravado; toda "
+                "anomalia tem flag+reason; discrepancia e achado com dono/ticket.",
+    }
+
+
+__all__ = ["qa_predictions", "qa_raster_map", "qa_raster_sweep"]
