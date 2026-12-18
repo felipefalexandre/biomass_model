@@ -1767,7 +1767,7 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   `tools/run_g2_acceptance.py` → R-13/R-09 → M4/M5.
 - **Verificação do lote:** suíte **388 passed** (`junit_lote28_32_final.xml`,
   `sha256=6ff7c761…`); +9 testes (environment_lock 2, gate_assessments 2, r06_status 2,
-  backlog_feasibility 2, g7 v3 1); 10 artefatos novos versionados (lock, drill v2, 6 assessments,
+  backlog_feasibility 2, g7 v3 1); 13 artefatos novos versionados (lock, drill v2, 6 assessments,
   contact packets v2, r06 status, backlog feasibility, index/audit G7 v3) com hashes em
   `docs/154`–`docs/158`; baseline em `docs/130`; `data/` rastreado limpo; nenhum
   artefato histórico/bundle/registry/tabela/raster alterado; 0 champion. **Próximo
