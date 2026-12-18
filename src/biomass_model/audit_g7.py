@@ -189,8 +189,6 @@ def audit_g7_traceability(
             "path": rel,
             "kind": doc_entry.get("kind", "document"),
             "exists": bool(ok),
-            "sha256": _sha256_file(p) if ok else None,
-            "bytes": int(p.stat().st_size) if ok else None,
         })
         if not ok:
             missing.append({"path": rel, "kind": doc_entry.get("kind", "document")})

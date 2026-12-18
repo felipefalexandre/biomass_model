@@ -1610,7 +1610,7 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   `g7_traceability_index_v2.json` (`d2b56396…`): 1.427 JSONs + 5 canônicos + 13 docs
   obrigatórios + 3 model cards; **1.390 legados** `legacy=true/frozen=true` (1.383
   manifests de camadas + 7 validações antigas), excluindo a si próprio, índice v1 e
-  relatórios de auditoria v1/v2. `g7_traceability_v2.json` (`4cddfb13…`, pós-commit com
+  relatórios de auditoria v1/v2. `g7_traceability_v2.json` (`3c1ae53e…`, pós-commit com
   estado limpo): `schema_version=g7_traceability_v2`, `status=ok`, **`g7_status=parcial`**,
   1.432 arquivos/1.390 legados conferidos, todos os checks true
   (`legacy_hashes_match=true`), `undocumented_artifacts=[]` (não-legado) e
@@ -1633,7 +1633,7 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   impossível sem G2 final; 0 champion; R-17 sem registro/promoção; R-13/R-09 sem número
   de aceitação (D-T17 ativo); R-24/D-T24/D-T31 inalterados; backlog R-10/R-18/R-19/R-17
   mantido.
-- **Verificação:** suíte **373 passed** (`junit_p22_final.xml`, `sha256=9440d6c0…`);
+- **Verificação:** suíte **373 passed** (`junit_p22_final.xml`, `sha256=313dadf2…`);
   +3 testes; 4 artefatos novos versionados em `data/reference/validation/`
   (`g6_ready_table_findings_v1.json`, `r06_contact_packets_v1.json`,
   `g7_traceability_index_v2.json`, `g7_traceability_v2.json`) com hashes em `docs/148`;

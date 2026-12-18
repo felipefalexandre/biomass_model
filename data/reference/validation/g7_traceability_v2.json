@@ -19833,93 +19833,67 @@
     {
       "path": "ADR/README.md",
       "kind": "adr_readme",
-      "exists": true,
-      "sha256": "974f257b750ab05144031585ebd3edad04c99f678c6682fff61ef8b84551d8e7",
-      "bytes": 4255
+      "exists": true
     },
     {
       "path": "ADR/0027-hierarquia-referencia.md",
       "kind": "adr",
-      "exists": true,
-      "sha256": "21f92742c99f4fcb4348e33bf884330e4a8ff9aeb80da08702f603cf22357fe6",
-      "bytes": 2007
+      "exists": true
     },
     {
       "path": "ADR/0028-produto-poligono.md",
       "kind": "adr",
-      "exists": true,
-      "sha256": "baeca0825a422ae82517be54e0b4a23db01fb40d6eed299d089e3c378fc60fb3",
-      "bytes": 1988
+      "exists": true
     },
     {
       "path": "ADR/0030-resolucao-30m-oficial.md",
       "kind": "adr",
-      "exists": true,
-      "sha256": "8d83ece830c111586963eac5c9c5417a559172b9454606cc411216cca0c9dbb4",
-      "bytes": 1579
+      "exists": true
     },
     {
       "path": "ADR/0032-ingestao-canonica-inventarios.md",
       "kind": "adr",
-      "exists": true,
-      "sha256": "9860138819b0fc0c3668808b0a3a12b7ea498e72f33e019c0b1637422344797c",
-      "bytes": 1916
+      "exists": true
     },
     {
       "path": "ADR/0033-champion-challenger.md",
       "kind": "adr",
-      "exists": true,
-      "sha256": "c496fad2e8af839fd1e12ee1f4d247a38804ce1e76d31c01989c8b28acb85ea3",
-      "bytes": 1894
+      "exists": true
     },
     {
       "path": "ADR/0037-chuva-merge-era5-demais-variaveis.md",
       "kind": "adr",
-      "exists": true,
-      "sha256": "04eba650a95581e5c9db0724357c386d1d9fa2422a5026386ed25f16083decff",
-      "bytes": 2452
+      "exists": true
     },
     {
       "path": "ADR/0038-regra-temporal-vegetacao-agb-total.md",
       "kind": "adr",
-      "exists": true,
-      "sha256": "a402ecc5b8ea529e0ad683d8064c95c806cee7714e99356ae6bc374e9c1f9c82",
-      "bytes": 6113
+      "exists": true
     },
     {
       "path": "docs/130_development_unblock_roadmap.md",
       "kind": "doc",
-      "exists": true,
-      "sha256": "6de2109c2a6a2a890b432f5bc207868a6c447c7fb038a3d5816609ef93b12d7f",
-      "bytes": 38214
+      "exists": true
     },
     {
       "path": "docs/135_decisions_p_passo10.md",
       "kind": "doc",
-      "exists": true,
-      "sha256": "7420ec0446b5573f6e41d7a08db6aa2aa4ba52ec821c7794c103719e687d7d48",
-      "bytes": 48737
+      "exists": true
     },
     {
       "path": "docs/146_passo20_qa_sweep_retry_r06_drill.md",
       "kind": "doc",
-      "exists": true,
-      "sha256": "055feee9ae0bdbc979320f66fe7aafb7a785784e220831e8068c4adbcc004a39",
-      "bytes": 15750
+      "exists": true
     },
     {
       "path": "docs/147_passo21_g6_triage_qa_tables_r06_intake_g7_audit.md",
       "kind": "doc",
-      "exists": true,
-      "sha256": "bc53d1efc1dae100035edbd4592e0cf46a713be0f4af2f4ee634388d2a51905e",
-      "bytes": 17448
+      "exists": true
     },
     {
       "path": "docs/148_passo22_g6_findings_g7_legacy_r06_packets.md",
       "kind": "doc",
-      "exists": true,
-      "sha256": "8e500947fff10f400beaddc691e3bba596cb3fc9949bb11b7f605ced558fbee4",
-      "bytes": 15020
+      "exists": true
     }
   ],
   "model_cards": [
