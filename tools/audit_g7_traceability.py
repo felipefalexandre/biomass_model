@@ -37,11 +37,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--root", default=".")
     parser.add_argument("--date", default="2026-12-18")
     parser.add_argument("--no-git", action="store_true")
+    parser.add_argument("--check-only", action="store_true")
     args = parser.parse_args(argv)
     root = Path(args.root)
     index_arg = args.index
     if index_arg is None:
-        for version in (4, 3, 2):
+        for version in (5, 4, 3, 2):
             candidate = root / (REF / f"g7_traceability_index_v{version}.json")
             if candidate.exists():
                 index_arg = (REF / f"g7_traceability_index_v{version}.json").as_posix()
@@ -54,23 +55,52 @@ def main(argv: list[str] | None = None) -> int:
     schema = index_payload.get("schema_version")
     is_v2 = schema in {
         "g7_traceability_index_v2", "g7_traceability_index_v3",
-        "g7_traceability_index_v4",
+        "g7_traceability_index_v4", "g7_traceability_index_v5",
     }
     is_v3 = schema in {
         "g7_traceability_index_v3", "g7_traceability_index_v4",
+        "g7_traceability_index_v5",
     }
-    is_v4 = schema == "g7_traceability_index_v4"
+    is_v4 = schema in {"g7_traceability_index_v4", "g7_traceability_index_v5"}
+    is_v5 = schema == "g7_traceability_index_v5"
     out_arg = args.out
     if out_arg is None:
         out_arg = (
-            (REF / "g7_traceability_v4.json").as_posix() if is_v4
-            else ((REF / "g7_traceability_v3.json").as_posix() if is_v3
-                  else ((REF / "g7_traceability_v2.json").as_posix() if is_v2
-                        else (REF / "g7_traceability_v1.json").as_posix()))
+            (REF / "g7_traceability_v5.json").as_posix() if is_v5
+            else ((REF / "g7_traceability_v4.json").as_posix() if is_v4
+                  else ((REF / "g7_traceability_v3.json").as_posix() if is_v3
+                        else ((REF / "g7_traceability_v2.json").as_posix() if is_v2
+                              else (REF / "g7_traceability_v1.json").as_posix())))
         )
     report = audit_g7_traceability(
         index_arg, root=root, check_git=not args.no_git, date=args.date,
     )
+    checks_ok = bool(report.get("checks")) and all(report["checks"].values())
+    if args.check_only:
+        print(json.dumps({
+            "check_only": True,
+            "wrote_report": False,
+            "schema_version": report["schema_version"],
+            "status": report["status"],
+            "g7_status": report["g7_status"],
+            "index": report["index"],
+            "n_files_checked": report["n_files_checked"],
+            "n_legacy_checked": report["n_legacy_checked"],
+            "checks": report["checks"],
+            "n_divergences": {
+                "missing": len(report["divergences"]["missing"]),
+                "hash_mismatches": len(report["divergences"]["hash_mismatches"]),
+                "documented_or_card_mismatches": len(
+                    report["divergences"]["documented_or_card_mismatches"]
+                ),
+                "unindexed_files": len(report["divergences"]["unindexed_files"]),
+                "historical_artifacts_altered": bool(
+                    report["divergences"]["historical_artifacts_altered"]
+                ),
+            },
+        }, indent=2, ensure_ascii=False, default=str))
+        ok = report["status"] == "ok" and checks_ok
+        return 0 if ok else 1
     out = Path(out_arg)
     if not out.is_absolute():
         out = root / out

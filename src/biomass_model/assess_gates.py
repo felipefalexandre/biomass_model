@@ -471,6 +471,47 @@ def assess_g7(
     )
 
 
+def validate_status_transition(
+    previous_status: str,
+    current_status: str,
+    *,
+    previous_evidence: list[dict[str, Any]] | None = None,
+    new_evidence: list[dict[str, Any]] | None = None,
+    justification: str | None = None,
+) -> bool:
+    """Fail-closed: mudanca de status exige evidencia nova com sha256 e justificativa."""
+    allowed = set(VALID_STATUSES) | {"fechado_com_excecoes_conhecidas"}
+    if previous_status not in allowed:
+        raise ValueError(f"status anterior invalido: {previous_status!r}")
+    if current_status not in allowed:
+        raise ValueError(f"status atual invalido: {current_status!r}")
+    if previous_status == current_status:
+        return True
+    previous_refs = {
+        str(ev.get("ref")) for ev in (previous_evidence or [])
+        if isinstance(ev, dict) and ev.get("ref")
+    }
+    fresh = []
+    for ev in (new_evidence or []):
+        if not isinstance(ev, dict) or not str(ev.get("ref") or "").strip():
+            continue
+        if str(ev.get("ref")) in previous_refs:
+            continue
+        if _is_sha64(ev.get("sha256")):
+            fresh.append(ev)
+    if not fresh:
+        raise ValueError(
+            "mudanca de status exige evidencia nova com sha256: "
+            f"{previous_status}->{current_status}"
+        )
+    if not str(justification or "").strip():
+        raise ValueError(
+            "mudanca de status exige justificativa: "
+            f"{previous_status}->{current_status}"
+        )
+    return True
+
+
 __all__ = [
     "GATE_ASSESSMENT_SCHEMA_VERSION",
     "VALID_GATES",
@@ -482,4 +523,5 @@ __all__ = [
     "assess_g4",
     "assess_g5",
     "assess_g7",
+    "validate_status_transition",
 ]

@@ -18,6 +18,7 @@ from typing import Any
 from .process_guards import check_g7_coverage, latest_g7_index_path
 
 MASTER_INDEX_SCHEMA_VERSION = "master_traceability_index_v1"
+MASTER_INDEX_V2_SCHEMA_VERSION = "master_traceability_index_v2"
 
 
 def _sha256(path: Path) -> str | None:
@@ -39,6 +40,23 @@ def evidence(root: str | Path, rel: str) -> dict[str, Any]:
         "bytes": int(path.stat().st_size) if path.exists() else None,
         "sha256": _sha256(path),
     }
+
+
+def latest_master_index_path(root: str | Path = ".") -> Path | None:
+    """Retorna o indice mestre de maior versao existente (v2 > v1)."""
+    base = Path(root) / "data" / "reference" / "validation"
+    candidates = list(base.glob("master_traceability_index_v*.json"))
+    if not candidates:
+        return None
+
+    def _version(path: Path) -> int:
+        stem = path.stem
+        try:
+            return int(stem.rsplit("_v", 1)[1])
+        except (IndexError, ValueError):
+            return 0
+
+    return max(candidates, key=_version)
 
 
 def verify_master_index(index: dict[str, Any], root: str | Path) -> list[str]:
@@ -72,6 +90,7 @@ def build_master_index(
     root: str | Path = ".",
     *,
     date: str = "2026-12-18",
+    version: int = 1,
 ) -> dict[str, Any]:
     root_p = Path(root)
 
@@ -217,6 +236,147 @@ def build_master_index(
     ):
         _add(dt_id, "decision", "executed", [], [doc, "docs/135", "docs/162"],
              owner="QA + ciencia + engenharia")
+    if version >= 2:
+        new_v2_files = [
+            "data/reference/dataset_card_ready_r04_v3_v1.json",
+            "data/reference/validation/coords_preflight_v1.json",
+            "tools/ci_local.py",
+            "src/biomass_model/ci_policy.py",
+            "tests/test_ci_local.py",
+            "docs/169_docs_index_consolidation.md",
+        ]
+        assessment_map = {
+            "G0": "g0_assessment_v3.json",
+            "G1": "g1_assessment_v3.json",
+            "G3": "g3_assessment_v3.json",
+            "G4": "g4_assessment_v3.json",
+            "G5": "g5_assessment_v3.json",
+            "G6": "g6_assessment_v3.json",
+            "G7": "g7_assessment_v3.json",
+        }
+        for entry in entries:
+            gate = str(entry.get("id"))
+            if gate in assessment_map:
+                v3_rel = (
+                    "data/reference/validation/" + assessment_map[gate]
+                )
+                entry["status"] = _status(v3_rel)
+                entry["evidence"] = [evidence(root_p, v3_rel)] + list(
+                    entry.get("evidence") or []
+                ) + [evidence(root_p, rel) for rel in new_v2_files]
+                entry["docs"] = sorted(set(
+                    list(entry.get("docs") or [])
+                    + ["docs/166", "docs/167", "docs/168", "docs/169",
+                       "docs/170"]
+                ))
+            elif gate == "G2":
+                entry["docs"] = sorted(set(
+                    list(entry.get("docs") or [])
+                    + ["docs/166", "docs/167", "docs/168", "docs/169",
+                       "docs/170", "docs/171"]
+                ))
+                entry["evidence"] = list(entry.get("evidence") or []) + [
+                    evidence(root_p, rel) for rel in new_v2_files
+                ]
+            elif gate in {"R-16", "R-24", "R-06", "R-13/R-09", "D-T7",
+                          "D-T17", "R-10", "R-18", "R-19", "R-17"}:
+                entry["docs"] = sorted(set(
+                    list(entry.get("docs") or []) + ["docs/170", "docs/171"]
+                ))
+        _add("D-T61", "decision", "executed",
+             ["tools/ci_local.py", "src/biomass_model/ci_policy.py",
+              "tests/test_ci_local.py"],
+             ["docs/166", "docs/170"], owner="QA + engenharia",
+             notes="CI somente leitura via runner local (fallback D-T61b sem "
+                   "GHA/workflow); sem escrita em data/reference, sem rede, "
+                   "sem git push; junit em data/processed")
+        _add("ready_r04_v3", "dataset", "experimental_not_mrv",
+             ["data/reference/dataset_card_ready_r04_v3_v1.json",
+              "data/processed/feature_store/biome/ready_r04_v3.csv",
+              "data/reference/validation/ready_r04_v3.manifest.json"],
+             ["docs/167", "docs/170"], owner="ciencia/dados + QA",
+             blocker="dataset experimental de treino; nao e produto MRV; "
+                     "G2 blocked; D-T17 ativo; 0 champion",
+             notes="599 linhas/142 colunas; 590 IFN_SFB + 9 MARACA_PPBIO")
+        _add("D-T62", "decision", "executed",
+             ["data/reference/dataset_card_ready_r04_v3_v1.json",
+              "src/biomass_model/dataset_card.py",
+              "tools/build_dataset_card.py",
+              "tests/test_dataset_card.py"],
+             ["docs/167", "docs/170"], owner="ciencia/dados + QA",
+             notes="dataset card experimental de ready_r04_v3; 599 linhas/142 "
+                   "colunas; verify_dataset_card falha em hash divergente")
+        _add("D-T63", "validator", "read_only_fixture_not_real_data",
+             ["data/reference/validation/coords_preflight_v1.json",
+              "src/biomass_model/validation/coordinates_preflight.py",
+              "tools/coords_preflight.py"],
+             ["docs/168", "docs/170"], owner="geoespacial + ciencia/dados",
+             blocker="M1 pendente: nenhum dado real pos-2017; preflight "
+                     "executado apenas com fixture (ready_for_intake=false); "
+                     "nunca grava ledger nem g2_closed=true")
+        _add("D-T64", "decision", "executed",
+             ["docs/169_docs_index_consolidation.md",
+              "src/biomass_model/docs_index.py", "tools/build_docs_index.py",
+              "README.md"],
+             ["docs/169", "docs/170"], owner="engenharia + documentacao",
+             notes="indice de navegacao cobre todos os docs/NNN; historico "
+                   "preservado sem renumeracao; docs/130 com adendo")
+        _add("D-T65", "decision", "executed",
+             ["data/reference/validation/g0_assessment_v3.json",
+              "data/reference/validation/g1_assessment_v3.json",
+              "data/reference/validation/g3_assessment_v3.json",
+              "data/reference/validation/g4_assessment_v3.json",
+              "data/reference/validation/g5_assessment_v3.json",
+              "data/reference/validation/g6_assessment_v3.json",
+              "data/reference/validation/g7_assessment_v3.json"],
+             ["docs/170"], owner="QA + ciencia",
+             notes="7 assessments v3; status mantidos; evidencia nova CI/"
+                   "dataset card/preflight/docs index com sha256; nenhuma "
+                   "mudanca de status sem evidencia passa no validator")
+        _add("D-T66", "decision", "reviewed_open_items",
+             ["data/reference/validation/open_decisions_v1.json",
+              "src/biomass_model/open_decisions.py",
+              "tools/open_decisions_review.py"],
+             ["docs/171", "docs/170"], owner="QA + ciencia",
+             blocker="R-10/R-17/R-18/R-19 permanecem no backlog com motivo; "
+                     "tickets G5-JOBLIB e G6-TABLE-READY-* abertos; D-T17 ativo",
+             notes="63 decisoes P pendentes, 11 itens R sem dono/prazo no "
+                   "docs/130 com dono indicado, 3 tickets, 4 backlog; nenhum "
+                   "item fechado por decreto")
+        _add("D-T67", "decision", "executed",
+             ["tools/build_master_index.py",
+              "tools/build_g7_traceability_index.py"],
+             ["docs/172", "docs/170"], owner="QA + engenharia + ciencia",
+             notes="indice mestre v2 e G7 v5 pos-commit idempotente; G7 "
+                   "permanece parcial; auditoria externa e G2 final pendentes")
+        for dt_id, status, doc in (
+            ("D-T7-passo40", "deferred", "docs/166"),
+            ("D-T7-passo41", "deferred", "docs/167"),
+            ("D-T7-passo42", "deferred", "docs/168"),
+            ("D-T7-passo43", "deferred", "docs/169"),
+            ("D-T7-passo44", "deferred", "docs/170"),
+            ("D-T7-passo45", "deferred", "docs/171"),
+            ("D-T7-passo46", "deferred", "docs/172"),
+            ("D-T7-passo47", "blocked_by_M1", "docs/174"),
+        ):
+            _add(dt_id, "decision", status, [],
+                 [doc, "docs/135"], owner="dono do produto + ciencia",
+                 blocker="retreino adiado/sem dado real; G2 blocked; "
+                         "0 champion")
+        return {
+            "schema_version": MASTER_INDEX_V2_SCHEMA_VERSION,
+            "date": date,
+            "ticket": "D-T67 (Passo 46)",
+            "rule": "hashes calculados dos arquivos versionados; sem "
+                    "digitacao manual; status honestos; nenhum champion/MRV "
+                    "completo",
+            "n_entries": len(entries),
+            "entries": entries,
+            "note": "Indice mestre v2 inclui CI, dataset card, preflight, "
+                    "docs/169, assessments v3, open_decisions e D-T61..D-T67; "
+                    "preserva v1 3a558061; G7 v5 cobre este arquivo; G7 "
+                    "permanece parcial.",
+        }
     return {
         "schema_version": MASTER_INDEX_SCHEMA_VERSION,
         "date": date,
@@ -233,7 +393,9 @@ def build_master_index(
 
 __all__ = [
     "MASTER_INDEX_SCHEMA_VERSION",
+    "MASTER_INDEX_V2_SCHEMA_VERSION",
     "build_master_index",
     "evidence",
+    "latest_master_index_path",
     "verify_master_index",
 ]

@@ -10,7 +10,10 @@ from biomass_model.assess_gates import (
     assess_g5,
     assess_g7,
     build_gate_assessment,
+    validate_status_transition,
 )
+
+ROOT = __import__("pathlib").Path(__file__).resolve().parents[1]
 
 
 def _sha(ch="a"):
@@ -191,3 +194,71 @@ def test_assessors_aggregate_each_gate_with_honest_status():
     g7_closed = assess_g7(index, audit, _cards(), g2_closed=True,
                           external_audit_done=True, evidence=ev)
     assert g7_closed["status"] == "fechado"
+
+
+def test_status_transition_requires_new_evidence_with_sha_and_justification():
+    ev_new = {"ref": "novo_v3.json", "sha256": "b" * 64}
+    ev_old = {"ref": "antigo_v1.json", "sha256": "a" * 64}
+    assert validate_status_transition("parcial", "parcial") is True
+    with pytest.raises(ValueError, match="evidencia nova"):
+        validate_status_transition("parcial", "fechado", previous_evidence=[ev_old])
+    with pytest.raises(ValueError, match="evidencia nova"):
+        validate_status_transition(
+            "parcial", "fechado", previous_evidence=[ev_old],
+            new_evidence=[ev_old], justification="tentativa sem evidencia nova",
+        )
+    with pytest.raises(ValueError, match="sha256"):
+        validate_status_transition(
+            "parcial", "fechado", previous_evidence=[ev_old],
+            new_evidence=[{"ref": "novo.json", "sha256": "invalido"}],
+            justification="x",
+        )
+    with pytest.raises(ValueError, match="justificativa"):
+        validate_status_transition(
+            "parcial", "fechado", previous_evidence=[ev_old],
+            new_evidence=[ev_new], justification=" ",
+        )
+    assert validate_status_transition(
+        "parcial", "fechado", previous_evidence=[ev_old],
+        new_evidence=[ev_new], justification="evidencia real nova",
+    ) is True
+
+
+def test_gate_assessments_v3_keep_statuses_and_cite_new_evidence():
+    import json
+    from pathlib import Path
+
+    ref = ROOT / "data/reference/validation"
+    new_refs = {
+        "tools/ci_local.py",
+        "src/biomass_model/ci_policy.py",
+        "tests/test_ci_local.py",
+        "data/reference/dataset_card_ready_r04_v3_v1.json",
+        "data/reference/validation/coords_preflight_v1.json",
+        "docs/169_docs_index_consolidation.md",
+    }
+    expected = {
+        "g0": "parcial", "g1": "fechado_com_excecoes", "g3": "parcial",
+        "g4": "parcial", "g5": "fechado_com_excecoes",
+        "g6": "fechado_com_excecoes_conhecidas", "g7": "parcial",
+    }
+    for gate, expected_status in expected.items():
+        payload = json.loads(
+            (ref / f"{gate}_assessment_v3.json").read_text(encoding="utf-8")
+        )
+        assert payload["schema_version"] == "gate_assessment_v3"
+        assert payload["status"] == expected_status
+        assert payload.get("gate", gate.upper()) == gate.upper()
+        refs = {e.get("ref") for e in payload.get("evidence") or []}
+        assert new_refs <= refs, (gate, new_refs - refs)
+        assert all(
+            isinstance(e.get("sha256"), str) and len(e["sha256"]) == 64
+            for e in payload["evidence"] if e.get("ref") in new_refs
+        )
+        assert payload["status"] != "fechado" or gate in {
+            "g1", "g5", "g6"
+        } and expected_status != "fechado"
+    g7 = json.loads((ref / "g7_assessment_v3.json").read_text(encoding="utf-8"))
+    assert g7["status"] == "parcial"
+    assert g7.get("result_note", {}).get("passo") == 46
+    assert g7["result_note"]["status_effect"].startswith("nenhum")

@@ -1,0 +1,27 @@
+{
+  "fixture_mode": true,
+  "source_id": "FIXTURE-PREFLIGHT-001",
+  "records": [
+    {
+      "record_id": "p1",
+      "lat": null,
+      "lon": null,
+      "area_ha": 0.25,
+      "year": 2018,
+      "height_m": 20.0,
+      "wd_g_cm3": 0.6
+    },
+    {
+      "record_id": "p2",
+      "lat": 10.0,
+      "lon": -50.0,
+      "area_ha": 0.10,
+      "year": 2016,
+      "height_m": null,
+      "wd_g_cm3": null
+    }
+  ],
+  "raw_files": [
+    "tests/fixtures/coords_preflight_fixture_raw.txt"
+  ]
+}

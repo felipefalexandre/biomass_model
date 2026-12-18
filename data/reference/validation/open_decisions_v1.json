@@ -1,0 +1,927 @@
+{
+  "schema_version": "open_decisions_v1",
+  "date": "2026-12-18",
+  "ticket": "D-T66 (Passo 45)",
+  "mode": "read_only_review",
+  "docs130_scanned": true,
+  "no_closure_by_decree": true,
+  "status_changes": [],
+  "sources": [
+    {
+      "ref": "docs/135_decisions_p_passo10.md",
+      "exists": true,
+      "bytes": 82891,
+      "sha256": "38c004351ef02e5d7e95e6258e4474f606d6c3b3cf0fabeb751c03aae0131486"
+    },
+    {
+      "ref": "data/reference/validation/backlog_feasibility_v1.json",
+      "exists": true,
+      "bytes": 6079,
+      "sha256": "363e352c447fead8149136eca79fcff2cba5f3890fd4e1f9c1d7ec645ee6bc32"
+    },
+    {
+      "ref": "data/reference/validation/g5_assessment_v3.json",
+      "exists": true,
+      "bytes": 4171,
+      "sha256": "a635382b8627deb5eee5d7ede0a631786ddd952be55c3b0c15b2355aff5ebb41"
+    },
+    {
+      "ref": "data/reference/validation/g1_assessment_v3.json",
+      "exists": true,
+      "bytes": 4068,
+      "sha256": "ad13b34d70d54d7b198fe5478248112907787006db747c763d137ce51389a962"
+    },
+    {
+      "ref": "data/reference/validation/g6_assessment_v3.json",
+      "exists": true,
+      "bytes": 7136,
+      "sha256": "9e1ebdd325b1d129b322b8a8c51243a8206e59ab5c45ed49aa389091f7ec879c"
+    },
+    {
+      "ref": "data/reference/validation/g5_assessment_v1.json",
+      "exists": true,
+      "bytes": 2803,
+      "sha256": "6d558f44bf232555c278dd35c31b395532b418a73b41694c0f797f51d1c14c6c"
+    },
+    {
+      "ref": "data/reference/validation/g1_assessment_v1.json",
+      "exists": true,
+      "bytes": 2700,
+      "sha256": "5f6bd5a6e41fe38131615c1921ff268a00844b4f968bc2f2f1dda2bc2d4d2bea"
+    },
+    {
+      "ref": "data/reference/validation/g6_assessment_v1.json",
+      "exists": true,
+      "bytes": 5695,
+      "sha256": "f09b71ba21eec1f38a39413c9ff4b0c5b4652cf08fd3a894e17f13d6e0360b85"
+    }
+  ],
+  "n_pending_decisions": 63,
+  "n_r_items": 11,
+  "n_tickets": 3,
+  "n_backlog_items": 4,
+  "pending_decisions": [
+    {
+      "id": "D-T12 (R-16)",
+      "decision_excerpt": "Schema mínimo de ingestão árvore-a-árvore `tree_source_v1`: exige hash SHA-256 do arquivo de árvores, equação + versão + executável + fonte, WD com fonte e rank (`species`/`genus`/`global`), método de imputação de altura (ou cobertura declarada), regra de agregação por parcela. Sem todos os campos a ingestão é bloqueada; `tree_reproducible=true` só é concedi",
+      "status": "pending_followup",
+      "owner": "Engenharia de dados + alometria",
+      "deadline": "Implementado no Passo 11 (R-16)",
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T15",
+      "decision_excerpt": "**R-09:** implementar conformal agrupado (por bioma/fold) e variantes jackknife+/CV+ em OOF, reportando cobertura/largura por bioma/estrato/fold; caracterizar AOA (cobertura, erro dentro/fora, limitações). Incerteza de modelo (entropy/margin) não é IC de AGB; aceite 85–95% em sítios independentes fica **parcial pendente de R-06**. Componentes de incerteza se",
+      "status": "pending_followup",
+      "owner": "Ciência/modelagem",
+      "deadline": "Implementado no Passo 13",
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T14",
+      "decision_excerpt": "**R-08 (critério de adoção, antes do experimento):** avaliar dentro dos folds (nunca no fold de teste) baseline vs transformação log/Box-Cox-like, pesos/oversampling de alta biomassa e recalibração linear/isotônica/quantílica; adotar somente se houver ganho consistente em OOF espacial (slope≈1, sd_ratio≈1, redução de viés por faixa sem piorar RMSE e cobertur",
+      "status": "pending_followup",
+      "owner": "Ciência/modelagem",
+      "deadline": "Resultado registrado em docs/139 após experimento",
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T17",
+      "decision_excerpt": "**Bloqueador G3:** cobertura IC90 de **0,333** em Maracá/biomassa alta (n=9; widths ~310 Mg/ha) é insuficiente e bloqueia G3. **Consequência explícita:** nenhum IC de produto (mapa/Produto C) pode ser apresentado como calibrado em biomassa alta até R-06/correção validada em sítios independentes; os ICs atuais são OOF internos/exploratórios.",
+      "status": "pending_followup",
+      "owner": "Ciência + QA",
+      "deadline": "Bloqueio até R-06",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T18",
+      "decision_excerpt": "**Produto C em mapa real:** usar `par2018_agb_5km_30m_degrad.tif` (calibração/validação experimental, 30 m, EPSG:32722) e polígono real do município de Paragominas/PA (IBGE Malha Municipal 2025, arquivo novo derivado em `data/processed/produto_c/inputs/`), contrato canônico `reissue_v2/s2_strict_amazon_baseline.contract.json`; saída versionada `produto_c_par",
+      "status": "pending_followup",
+      "owner": "Geoespacial + ciência",
+      "deadline": "Executado no Passo 14",
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T21",
+      "decision_excerpt": "**R-06/R-07 (G2 draft):** processar as 3 fontes reais já congeladas (PLOS2018, CEDA_MANAUS, ORNL_MODERN_FN2015) com `ceos_source_checklist_v1` + SHA-256, LOSO real (`validation/source_eval.py`, RF baseline vs média, `return_oof=True`) e `ceos-check` anexado; gerar `data/reference/validation/g2_draft_v1.json` com `status=draft`, `g2_closed=false`, `promotion_",
+      "status": "pending_followup",
+      "owner": "Ciência/dados + modelagem",
+      "deadline": "Executado no Passo 15; blocos até 2027-01-27/2027-02-10",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T22",
+      "decision_excerpt": "**R-13/R-09 (fechamento):** manter **parcial/pendente**. O aceite 85–95% em sítios independentes não é avaliável sem R-06 real (0 sítios pós-2017; linha congelada condicional). Reavaliar imediatamente após o primeiro conjunto independente pós-2017 adquirido/ingerido; dono ciência/modelagem; prazo de revisão 2027-01-31. D-T17 continua: nenhum IC de produto ap",
+      "status": "pending_followup",
+      "owner": "Ciência/modelagem",
+      "deadline": "Revisão 2027-01-31 (após R-06)",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo15",
+      "decision_excerpt": "**Retreino continua adiado:** matriz D-T7 atualizada em `docs/141 §3` (10a.1, 10b, D-T6/D-T13, R-20, R-21, R-22, R-14 ✅; R-24 reaberto; R-06/R-07/R-13/R-09 parciais; nenhum aceite `d_t7_acceptance_v1` assinado). Promoção impossível sem G2 real (gate R-02 recusa os 11 challengers); nenhuma candidata R-17 registrada/promovida; backlog R-10/R-18/R-19 mantido.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T25",
+      "decision_excerpt": "**Critério de fechamento de G2 (G2 final):** só contam para fechar G2 sítios/parcelas **independentes** (nunca usados em ajuste, pré-processamento, hiperparâmetro ou calibração; fora do buffer de 25 km do treino; nunca o holdout interno Maracá I08), **pós-2017** (período compatível com o mapa), com área/suporte documentado, coordenadas ≤30 m ou ≥4 casas, alt",
+      "status": "pending_followup",
+      "owner": "Ciência/modelagem + dados",
+      "deadline": "Revisão 2027-01-31 (depende de aquisição)",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T26",
+      "decision_excerpt": "**Fitofisionomia IBGE como preditor (`cat_fitofisionomia_group_*`):** **não entra** no retreino/modelo atual; permanece bloqueada como preditor até teste pareado sob mesmo split/blocos/buffer/seed/baseline (R-07), com n explícito e ganho sustentado em OOF espacial e por estrato, sem vazamento, e decisão registrada (ADR-0029). A camada IBGE é usada para estra",
+      "status": "pending_followup",
+      "owner": "4,05",
+      "deadline": "→",
+      "next_step": "aguardar M4 (d_t7_acceptance_v1 assinado) e G2 final; sem retreino/promocao automatica",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T27",
+      "decision_excerpt": "**R-13/R-09 (reavaliação conjunta):** mantêm-se parciais/pendentes até existir G2 final conforme D-T25 (ou fonte pós-2017 independente suficiente); qualquer fechamento do aceite 85–95% em sítios independentes exige a mesma base independente, sem reabrir condicionais pré-2017, e respeita D-T17 (nenhum IC de produto como calibrado em biomassa alta até correção",
+      "status": "pending_followup",
+      "owner": "Ciência/modelagem",
+      "deadline": "2027-01-31",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo16",
+      "decision_excerpt": "**Retreino continua adiado:** matriz D-T7 atualizada em `docs/142 §4`; nenhum aceite `d_t7_acceptance_v1` assinado (forma em `docs/135 §6`); promoção impossível sem G2 final real (D-T25; gate R-02 recusa os 11 challengers); nenhuma candidata R-17 registrada/promovida; futuros retreinos, se aprovados, seriam `*_v2`/challengers com antigos preservados; backlog",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T28",
+      "decision_excerpt": "**R-12 / D-T26 — teste pareado pré-registrado:** executar diagnóstico `baseline vs baseline + fitofisionomia_group one-hot` sobre `ready_r04_v3` (599 linhas) sob protocolo idêntico ao benchmark/R-08 (mesmos folds espaciais com buffer e LOSO 2 fontes, seed 42, RF 60 árvores, pré-processamento/seleção de features só no treino, métricas por bioma/estrato/faixa/",
+      "status": "pending_followup",
+      "owner": "Ciência/modelagem",
+      "deadline": "Executado no Passo 17",
+      "next_step": "aguardar M4 (d_t7_acceptance_v1 assinado) e G2 final; sem retreino/promocao automatica",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T30",
+      "decision_excerpt": "**R-13/R-09 (reavaliação conjunta):** permanecem parciais/pendentes (D-T27) porque D-T25 não foi satisfeito (0 parcelas independentes pós-2017 elegíveis por bioma/estrato; I22 sem coords); revisão 2027-01-31; D-T17 ativo (nenhum IC de produto apresentado como calibrado em biomassa alta). Se G2 final não for atingido nesta janela, registrar bloqueio por fonte",
+      "status": "pending_followup",
+      "owner": "Ciência/modelagem",
+      "deadline": "2027-01-31",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo17",
+      "decision_excerpt": "**Retreino continua adiado:** matriz D-T7 atualizada em `docs/143`; nenhum aceite `d_t7_acceptance_v1` assinado; promoção impossível sem G2 final (gate R-02 recusa os 11); nenhuma candidata R-17 registrada/promovida; futuros retreinos, se aprovados, seriam `*_v2`/challengers; backlog R-10/R-18/R-19 mantido.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T26-confirmado",
+      "decision_excerpt": "**R-12/D-T26 — resultado confirmado:** teste pareado executado (`fitofisionomia_paired_v1.json`, `c613670c…`) e decidido **`avaliado_mantido_bloqueado`** (`width_worse`: IC90 201,68→204,15; spatial R² 0,090→0,171/RMSE 71,17→67,93; LOSO margem mínima). **Não é preditor liberado**; `cat_fitofisionomia_*` segue bloqueado para retreino até F1 (treino IBGE × mapa",
+      "status": "pending_followup",
+      "owner": "Ciência/modelagem",
+      "deadline": "Mantido bloqueado",
+      "next_step": "aguardar M4 (d_t7_acceptance_v1 assinado) e G2 final; sem retreino/promocao automatica",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T30-confirmado",
+      "decision_excerpt": "**R-13/R-09 — estado confirmado:** permanecem **parciais/pendentes** (D-T27/D-T30); revisão 2027-01-31; D-T17 ativo (nenhum IC de produto como calibrado em biomassa alta até correção validada); sem G2 final, nada fecha R-13/R-09.",
+      "status": "pending_followup",
+      "owner": "Ciência/modelagem",
+      "deadline": "2027-01-31",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo18",
+      "decision_excerpt": "**Retreino continua adiado:** matriz D-T7 atualizada em `docs/144` (fechados: 10a.1, 10b, D-T6/D-T13, R-08/D-T14, R-20/R-21/R-22/R-14, R-24/D-T24; parciais/bloqueios: R-06/G2, R-13, R-09/D-T30, D-T17, R-12/D-T26, R-10); nenhum aceite `d_t7_acceptance_v1` assinado; promoção impossível sem G2 final (gate R-02 recusa os 11); nenhuma candidata R-17 registrada/pr",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo19",
+      "decision_excerpt": "**Retreino continua adiado:** matriz D-T7 atualizada em `docs/145` (fechados: 10a.1, 10b, D-T6/D-T13, R-08/D-T14, R-20/R-21/R-22/R-14, R-24/D-T24; parciais/bloqueios: R-06/G2, R-13, R-09/D-T30, D-T17, R-12/D-T26, R-10); nenhum aceite `d_t7_acceptance_v1` assinado (aceite não pode cobrir mudança de população não diagnosticada); promoção impossível sem G2 fina",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo20",
+      "decision_excerpt": "**Retreino continua adiado:** matriz D-T7 atualizada em `docs/146` (fechados: 10a.1, 10b, D-T6/D-T13, R-08/D-T14, R-20/R-21/R-22/R-14, R-24/D-T24, G0/G7 experimental; parciais/bloqueios: R-06/G2, R-13, R-09/D-T30, D-T17, R-12/D-T26, R-10); nenhum aceite `d_t7_acceptance_v1` assinado; promoção impossível sem G2 final (gate R-02 recusa os 11); 0 champion; cand",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T39",
+      "decision_excerpt": "**G6/QA — política de severidade, triagem dos warns e QA de tabelas (read-only):** política: `fail` é anomalia bloqueante; `warn` só é **esperado** quando (a) a checagem é `valores_finitos`/`bordas`, (b) `n_anomalies=0` (sem `zero_agb`/`acima_faixa`/`raster_sem_crs`/`raster_unreadable`) e (c) o padrão de NoData é estrutural de domínio/recorte (fração de NoDa",
+      "status": "pending_followup",
+      "owner": "QA + geoespacial",
+      "deadline": "Executado no Passo 21",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T40",
+      "decision_excerpt": "**R-06 — orquestrador de intake (dry-run) e ledger v3:** comando único reproduzível `tools/r06_intake.py` (módulo `validation/r06_intake.py`): SHA-256 dos brutos + `ceos_source_checklist_v1` → ingestão canônica (valida `tree_source_v1` e só concede `tree_reproducible=true` com metadados completos, sem inventar coeficientes) → LOSO real via `validation/source",
+      "status": "pending_followup",
+      "owner": "Ciência/dados + engenharia",
+      "deadline": "Executado no Passo 21",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T41",
+      "decision_excerpt": "**G7 — auditoria read-only de rastreabilidade (parcial):** escopo desta rodada = conferir hashes dos JSONs de `data/reference/validation/` e `data/manifests/` contra índice versionado (`g7_traceability_index_v1.json`), verificar que hashes documentados em `docs/NNN` conferem, que ADRs referenciados, model cards (`model_card_v1`) e changelog existem, e que ne",
+      "status": "pending_followup",
+      "owner": "divergente`, lista de arquivos/canonical hashes e estado git; teste com índice íntegro e adulterado em tmp. G7 permanece **parcial** (promoção justificada só com G2 final); nenhum artefato histórico é modificado para passar a auditoria.",
+      "deadline": "QA + ciência",
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo21",
+      "decision_excerpt": "**Retreino continua adiado:** matriz D-T7 atualizada em `docs/147` (fechados: 10a.1, 10b, D-T6/D-T13, R-08/D-T14, R-20/R-21/R-22/R-14, R-24/D-T24, G0/G7 experimental; parciais/bloqueios: R-06/G2, R-13, R-09/D-T30, D-T17, R-12/D-T26, G6, G7, R-10); nenhum aceite `d_t7_acceptance_v1` assinado; promoção impossível sem G2 final (gate R-02 recusa os 11); 0 champi",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T43",
+      "decision_excerpt": "**G6 — achados de `ready.csv` (exceção conhecida legada):** a tabela legada `ready.csv` (7.475 linhas; `912ae59b…`) permanece **intocada**; os 21 achados do QA de tabelas — (a) 10 linhas >600 Mg/ha (`G6-TABLE-READY-FAIXA`) e (b) 11 linhas com `mapbiomas_class` 25/29/33 fora do domínio canônico (`G6-TABLE-READY-DOMINIO`) — são tratados como **exceção conhecid",
+      "status": "pending_followup",
+      "owner": "QA + ciencia/dados",
+      "deadline": "Executado no Passo 22",
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo22",
+      "decision_excerpt": "**Retreino continua adiado:** matriz D-T7 atualizada em `docs/148` (fechados: 10a.1, 10b, D-T6/D-T13, R-08/D-T14, R-20/R-21/R-22/R-14, R-24/D-T24, G0/G7 experimental; parciais/bloqueios: R-06/G2, R-13, R-09/D-T30, D-T17, R-12/D-T26, G6, G7, R-10); nenhum aceite `d_t7_acceptance_v1` assinado; promoção impossível sem G2 final (gate R-02 recusa os 11); 0 champi",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T46",
+      "decision_excerpt": "**G6 — política de fechamento (Passo 23):** adotar **(a) “fechado com exceções conhecidas legadas”**, justificado por `docs/44` G6 (“QA/QC automatizado e flags: faixas válidas, nodata, bordas, consistência anual, duplicatas — relatório de QA + flags”): sweep de 24 rasters `68095418…` (0 fail; 23 warns classificados como esperados em `be9bfd20…`), sweep de 7 ",
+      "status": "pending_followup",
+      "owner": "QA + ciência",
+      "deadline": "Executado no Passo 23",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T48",
+      "decision_excerpt": "**Produto C — expansão de templates (Passo 25):** **não executar nesta janela** (D-T31: reabrir generalização só com necessidade real de estratificação). Motivo: sem dados novos/G2 bloqueado; Produto C v2 (`2afde345…`) e auditoria IBGE de 2 templates (`4ae02ab3…`, `fbfc05f7…`) já cobrem a evidência requerida; gerar novos mapas experimentais sem demanda consu",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Decidido no Passo 25",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T49",
+      "decision_excerpt": "**R-13/R-09 — dossiê de aceite e marcos D-T7 (Passo 26):** o dossiê de aceite será um artefato versionado `r13_r09_dossier_v1.json` gerado por `src/biomass_model/validation/r13_r09_dossier.py` + `tools/build_r13_r09_dossier.py`, que (sem assinar nada e sem produzir número de aceitação) coleta: (i) saída do `g2_acceptance_runner` (`closed` + `real_data_confir",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Executado no Passo 26",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo23",
+      "decision_excerpt": "**Retreino continua adiado:** assess G0–G7 em `docs/149` (G0 partial experimental, G1 parcial, G2 blocked, G3 parcial/D-T17, G4 parcial, G5 parcial, G6 conforme D-T46, G7 parcial); nenhum aceite `d_t7_acceptance_v1`; promoção impossível sem G2 final; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo24",
+      "decision_excerpt": "**Retreino continua adiado:** monitoramento R-06 em `docs/150` sem data nova/retry sem mudança e sem ledger novo; G2 draft/blocked; nenhum `g2_closed=true` sem dado real.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo25",
+      "decision_excerpt": "**Retreino continua adiado:** Produto C não expandido nesta janela (`docs/151`, D-T48); experimental=true/champion=false; nenhuma promoção.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "aguardar M4 (d_t7_acceptance_v1 assinado) e G2 final; sem retreino/promocao automatica",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo26",
+      "decision_excerpt": "**Retreino bloqueado por marcos (docs/152):** dossiê R-13/R-09 `blocked_without_real_data`; sem M1–M4 retreino/promoção bloqueados; R-17 só após M2; D-T17 ativo.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Bloqueado",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo27",
+      "decision_excerpt": "**Passo 27 contingente bloqueado:** sem coordenadas/dados reais pós-2017; registrar bloqueio com dono/prazos em `docs/153`; nenhuma simulação, nenhum G2 final, nenhum aceite R-13/R-09, nenhum retreino/promoção; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Bloqueado por dado externo",
+      "next_step": "aguardar M1; depois intake real (ledger v3/v4 sem sobrescrever v2) -> LOSO/ceos-check -> runner G2",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T51",
+      "decision_excerpt": "**Assessores por portão G0/G1/G3/G4/G5/G7 (Passo 29):** padrão espelho de `g6_assessment_v1`: `schema_version=gate_assessment_v1`, `gate`, `status` ∈ `{fechado, fechado_com_excecoes, parcial, blocked}`, `blockers` (cada um com `blocker`+`owner`), `exceptions` (cada uma com `owner`+`ticket`), `evidence` (hashes/documentos), `checks`, `revert_rule` (novo fail/",
+      "status": "pending_followup",
+      "owner": "QA + ciência",
+      "deadline": "Executado no Passo 29",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T52",
+      "decision_excerpt": "**Critério de fechamento G1 (Passo 29):** G1 pode ir a `fechado_com_excecoes` quando satisfeitos: export canônico versionado (`ready_r04_v3.csv` `29ed02f2…` + manifesto `b4ad7a34…`), metadados reais/hashes R-14, QA de plausibilidade sem flag (`max≤500`, `min≥0.1`, `n_flagged=0`), rastreabilidade (`tree_source_v1`/R-16, `ready_r04_v3` reconciliado, G6 fechado",
+      "status": "pending_followup",
+      "owner": "QA + ciencia/dados",
+      "deadline": "Executado no Passo 29",
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T54",
+      "decision_excerpt": "**Backlog R-18/R-19/R-10 (Passo 32):** permanecem exploratórios/bloqueados; esta rodada faz apenas verificação de viabilidade **read-only** (SITS/sits disponível no ambiente? cubos/coleções acessíveis sem conta? pacotes de embedding disponíveis? checagens de pacotes/executáveis sem download) e gera plano de piloto com gates (paridade amostra×cubo, sem vazame",
+      "status": "pending_followup",
+      "owner": "Ciência + engenharia",
+      "deadline": "Executado no Passo 32",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo28",
+      "decision_excerpt": "**Retreino continua adiado:** lock/drill v2 incorporam G5 (fechado com exceção documentada ou parcial); nenhum aceite `d_t7_acceptance_v1`; promoção impossível sem G2 final; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo29",
+      "decision_excerpt": "**Retreino continua adiado:** assessores G0/G1/G3/G4/G5/G7 + índice/auditoria G7 v3; G2 blocked; nenhuma promoção/MRV completo; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo30",
+      "decision_excerpt": "**Retreino continua adiado:** R-06 status `r06_status_v1.json` blocked/sem dado real; pacotes v2 `not_sent`; nenhum `g2_closed=true`; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo31",
+      "decision_excerpt": "**Passo 31 contingente bloqueado (M1):** sem coordenadas/dados reais pós-2017; registrar bloqueio com dono/prazos em `docs/158`; nenhuma simulação; sem M1–M4 sem retreino/promoção; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Bloqueado por dado externo",
+      "next_step": "aguardar M1; depois intake real (ledger v3/v4 sem sobrescrever v2) -> LOSO/ceos-check -> runner G2",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo32",
+      "decision_excerpt": "**Retreino continua adiado:** R-18/R-19/R-10 apenas feasibility/plano com gates (docs/156), sem execução de piloto/treino/registry; decisão do dono e R-06/G2 bloqueiam pilotos; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T56",
+      "decision_excerpt": "**R-16 — sensibilidade alométrica em amostra de campo (Passo 34):** escopo honesto: executar apenas equações executáveis com inputs existentes (domínio DAP declarado; `allometry/protocol.py` valida status/unidade; equações `pendente_coeficientes`/`catalogo` bloqueadas) sobre AFEX 2021 (4.809 árvores vivas DAP≥10 cm; 83 palmeiras Arecaceae → equação ORNL; sem",
+      "status": "pending_followup",
+      "owner": "Ciência/modelagem + dados",
+      "deadline": "Executado no Passo 34",
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T58",
+      "decision_excerpt": "**G3/G4 — diagnóstico interno sem aceite (Passo 36):** nada fecha G3/G4; diagnóstico read-only, `no_acceptance_number=true`, `D-T17` ativo: (a) AOA estratificada em OOF real (`characterize_aoa` por bioma/classe/faixa de AGB, cobertura e erro dentro/fora); (b) tabela de área/AGB por classe sem suporte nos 2 templates IBGE + 13 classes sem observação no treino",
+      "status": "pending_followup",
+      "owner": "Ciência/modelagem + geoespacial",
+      "deadline": "Executado no Passo 36",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T59",
+      "decision_excerpt": "**Índice mestre de rastreabilidade + G7 v4 (Passo 37):** `src/biomass_model/master_index.py` + `tools/build_master_index.py` geram `master_traceability_index_v1.json` a partir das fontes versionadas (assess G0–G7/G6/dossiê/status R-06/feasibility/lock/drill/r24/sensibilidade/diagnósticos), sem digitação manual de hashes: R-item/D-T/gate → status → evidência ",
+      "status": "pending_followup",
+      "owner": "QA + engenharia + ciência",
+      "deadline": "Executado no Passo 37 (G7 v4 pós-commit)",
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo33",
+      "decision_excerpt": "**Retreino continua adiado:** guardas de processo (D-T55) verdes; G2 blocked; nenhuma promoção; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo34",
+      "decision_excerpt": "**Retreino continua adiado:** sensibilidade alométrica executada com limitações (D-T56) não é validação/acurácia; G2 blocked; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo35",
+      "decision_excerpt": "**Retreino continua adiado:** divergência R-24 documentada (D-T57); IBGE segue estratificação oficial, substituto fallback com aviso; R-24 não fechado por decreto; G2 blocked; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo36",
+      "decision_excerpt": "**Retreino continua adiado:** diagnósticos G3/G4 sem aceite (D-T58); G3 parcial (D-T17), G4 parcial; nenhum número de aceitação; promoção bloqueada; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo37",
+      "decision_excerpt": "**Retreino continua adiado:** índice mestre + G7 v4 pós-commit com G7 parcial; G2 blocked; promoção exige G2 final + R-02; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo38",
+      "decision_excerpt": "**Retreino continua adiado:** runbook operacional versionado; marcos M1–M5 com M1–M3 bloqueados/M4–M5 não iniciados; nenhuma promoção; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "aguardar M4 (d_t7_acceptance_v1 assinado) e G2 final; sem retreino/promocao automatica",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo39",
+      "decision_excerpt": "**Passo 39 contingente bloqueado (M1):** sem coordenadas/dados reais pós-2017; bloqueio com dono/prazos registrado em `docs/164`; nenhuma simulação, nenhum G2 final/aceite/retreino/promoção; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Bloqueado por dado externo",
+      "next_step": "aguardar M1; depois intake real (ledger v3/v4 sem sobrescrever v2) -> LOSO/ceos-check -> runner G2",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T65",
+      "decision_excerpt": "**Refresh de assessores de portão v3 (Passo 44):** apenas status mantido com nota nova, salvo evidência real: G0/G3/G4/G7 continuam `parcial`; G1/G5 continuam `fechado_com_excecoes`; G6 continua `fechado_com_excecoes_conhecidas`; G2 continua `blocked`; nenhum portão fecha para MRV. Cada assessment v3 cita também, com hashes, dataset card (Passo 41), prefligh",
+      "status": "pending_followup",
+      "owner": "QA + ciência",
+      "deadline": "Executado no Passo 44",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T66",
+      "decision_excerpt": "**Revisão de backlog e decisões abertas (Passo 45):** varredura read-only de `docs/135` + `docs/130` + `backlog_feasibility_v1.json` para listar (a) decisões P com follow-up pendente, (b) tickets abertos (`G5-JOBLIB-BLOB-NAO-DETERMINISTICO`, `G6-TABLE-READY-FAIXA`, `G6-TABLE-READY-DOMINIO`), (c) itens R sem dono/prazo declarado, (d) D-T17 — todos com dono, p",
+      "status": "pending_followup",
+      "owner": "QA + ciência",
+      "deadline": "Executado no Passo 45",
+      "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T67",
+      "decision_excerpt": "**Índice mestre v2 + G7 v5 (Passo 46):** mesma fonte automática do D-T59, sem digitação manual de hashes, incluindo artefatos dos Passos 40–44 (CI, dataset card, preflight, índice de docs, assessments v3) e `open_decisions_v1`; `tools/build_master_index.py --version 2` → `master_traceability_index_v2.json` (preserva v1 `3a558061…`); teste: artefato novo não ",
+      "status": "pending_followup",
+      "owner": "QA + engenharia + ciência",
+      "deadline": "Executado no Passo 46 (G7 v5 pós-commit)",
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo40",
+      "decision_excerpt": "**Retreino continua adiado:** CI/runner local somente leitura; nenhum intake/retreino/promoção; G2 blocked; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo41",
+      "decision_excerpt": "**Retreino continua adiado:** dataset card experimental de `ready_r04_v3`; nenhum dado alterado; G2 blocked; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo42",
+      "decision_excerpt": "**Retreino continua adiado:** pré-validador de coordenadas apenas prepara M1 sem executá-lo; sem ledger novo; sem `g2_closed=true`; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo43",
+      "decision_excerpt": "**Retreino continua adiado:** consolidação de documentação/índice; histórico preservado; G2 blocked; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo44",
+      "decision_excerpt": "**Retreino continua adiado:** assessments v3 mantêm status com nota nova; evidências novas citadas; nenhum portão fechado para MRV; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "aguardar M4 (d_t7_acceptance_v1 assinado) e G2 final; sem retreino/promocao automatica",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo45",
+      "decision_excerpt": "**Retreino continua adiado:** revisão de decisões abertas/tickets/backlog read-only; nenhum item fechado por decreto; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "aguardar M4 (d_t7_acceptance_v1 assinado) e G2 final; sem retreino/promocao automatica",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo46",
+      "decision_excerpt": "**Retreino continua adiado:** índice mestre v2 + G7 v5 pós-commit idempotente; G7 permanece parcial; promoção exige G2 final + R-02; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Adiado",
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    },
+    {
+      "id": "D-T7-passo47",
+      "decision_excerpt": "**Passo 47 contingente bloqueado (M1):** sem coordenadas/dados reais pós-2017; pré-validador não executado sobre dado real; bloqueio com dono/prazos registrado em `docs/174`; nenhuma simulação, nenhum ledger v3/v4, nenhum G2 final/aceite/retreino/promoção; 0 champion.",
+      "status": "pending_followup",
+      "owner": "Dono do produto + ciência",
+      "deadline": "Bloqueado por dado externo",
+      "next_step": "aguardar M1 (coordenadas/dados reais pos-2017); executar preflight fail-closed e depois intake real pelo runbook",
+      "source": "docs/135_decisions_p_passo10.md",
+      "closed": false
+    }
+  ],
+  "r_items_without_owner_deadline": [
+    {
+      "id": "R-05",
+      "source_status": "**parcial (avança com Produto C v2)**",
+      "owner": "QA + geoespacial + ciencia",
+      "owner_declared_in_docs130": false,
+      "deadline": "2027-01-31 (revisao M3)",
+      "deadline_declared_in_docs130": false,
+      "next_step": "manter item no backlog/parcial; reavaliar somente com evidencia real ou decisao do dono; sem fechamento por decreto",
+      "source": "docs/130_development_unblock_roadmap.md",
+      "closed": false
+    },
+    {
+      "id": "R-06",
+      "source_status": "**parcial (2 fontes pós-2017 ingeridas sem coords; G2 segue draft; runner dry-run blocked)**",
+      "owner": "ciencia/dados",
+      "owner_declared_in_docs130": false,
+      "deadline": "2027-01-31/2027-02-10 (M1)",
+      "deadline_declared_in_docs130": false,
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/130_development_unblock_roadmap.md",
+      "closed": false
+    },
+    {
+      "id": "R-09",
+      "source_status": "**parcial (decisão de fechamento registrada: permanece pendente)**",
+      "owner": "ciencia/modelagem",
+      "owner_declared_in_docs130": false,
+      "deadline": "2027-01-31 (revisao M3)",
+      "deadline_declared_in_docs130": false,
+      "next_step": "manter item no backlog/parcial; reavaliar somente com evidencia real ou decisao do dono; sem fechamento por decreto",
+      "source": "docs/130_development_unblock_roadmap.md",
+      "closed": false
+    },
+    {
+      "id": "R-10",
+      "source_status": "**adiado**",
+      "owner": "dono do produto + ciencia/dados",
+      "owner_declared_in_docs130": false,
+      "deadline": "sem prazo (fonte externa + decisao do dono)",
+      "deadline_declared_in_docs130": false,
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/130_development_unblock_roadmap.md",
+      "closed": false
+    },
+    {
+      "id": "R-12",
+      "source_status": "**parcial (camada IBGE/Produto C v2; preditor avaliado e mantido bloqueado)**",
+      "owner": "geoespacial + ciencia/modelagem",
+      "owner_declared_in_docs130": false,
+      "deadline": "sem prazo (validacao por template)",
+      "deadline_declared_in_docs130": false,
+      "next_step": "manter item no backlog/parcial; reavaliar somente com evidencia real ou decisao do dono; sem fechamento por decreto",
+      "source": "docs/130_development_unblock_roadmap.md",
+      "closed": false
+    },
+    {
+      "id": "R-13",
+      "source_status": "**parcial (D-T30/D-T27: permanece pendente)**",
+      "owner": "ciencia/modelagem",
+      "owner_declared_in_docs130": false,
+      "deadline": "2027-01-31 (revisao M3)",
+      "deadline_declared_in_docs130": false,
+      "next_step": "manter item no backlog/parcial; reavaliar somente com evidencia real ou decisao do dono; sem fechamento por decreto",
+      "source": "docs/130_development_unblock_roadmap.md",
+      "closed": false
+    },
+    {
+      "id": "R-16",
+      "source_status": "**executado_com_limitacoes (D-T56)**",
+      "owner": "ciencia/modelagem + dados",
+      "owner_declared_in_docs130": false,
+      "deadline": "sensibilidade executada com limitacoes; sem prazo de fechamento",
+      "deadline_declared_in_docs130": false,
+      "next_step": "manter item no backlog/parcial; reavaliar somente com evidencia real ou decisao do dono; sem fechamento por decreto",
+      "source": "docs/130_development_unblock_roadmap.md",
+      "closed": false
+    },
+    {
+      "id": "R-17",
+      "source_status": "**parcial (benchmark diagnóstico executado)**",
+      "owner": "ciencia/modelagem",
+      "owner_declared_in_docs130": false,
+      "deadline": "somente apos M2/G2 final",
+      "deadline_declared_in_docs130": false,
+      "next_step": "manter G2 blocked ate dado real/M1-M2; nunca g2_closed=true sem dado real confirmado",
+      "source": "docs/130_development_unblock_roadmap.md",
+      "closed": false
+    },
+    {
+      "id": "R-18",
+      "source_status": "**backlog P3 adiado**",
+      "owner": "ciencia/dados + engenharia",
+      "owner_declared_in_docs130": false,
+      "deadline": "backlog (sem prazo; gates + decisao do dono)",
+      "deadline_declared_in_docs130": false,
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/130_development_unblock_roadmap.md",
+      "closed": false
+    },
+    {
+      "id": "R-19",
+      "source_status": "**backlog P3 adiado**",
+      "owner": "ciencia/modelagem",
+      "owner_declared_in_docs130": false,
+      "deadline": "backlog (sem prazo; gates + decisao do dono)",
+      "deadline_declared_in_docs130": false,
+      "next_step": "reavaliar somente com evidencia real/artefato novo; sem fechamento por decreto",
+      "source": "docs/130_development_unblock_roadmap.md",
+      "closed": false
+    },
+    {
+      "id": "R-24",
+      "source_status": "**parcial (fonte generalizada; divergência D-T57 documentada)**",
+      "owner": "QA + geoespacial + ciencia",
+      "owner_declared_in_docs130": false,
+      "deadline": "sem prazo (licenca/cobertura por template e validacao)",
+      "deadline_declared_in_docs130": false,
+      "next_step": "manter item no backlog/parcial; reavaliar somente com evidencia real ou decisao do dono; sem fechamento por decreto",
+      "source": "docs/130_development_unblock_roadmap.md",
+      "closed": false
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "G5-JOBLIB-BLOB-NAO-DETERMINISTICO",
+      "owner": "engenharia/QA",
+      "status": "not_byte_reproducible",
+      "reason": "bundles .joblib reemitidos (joblib/sklearn) nao sao byte-identicos; record_hash/contratos/hashes logicos/lock sao autoritativos (opcao a da D-T50)",
+      "n": null,
+      "table": null,
+      "sources": [
+        "data/reference/validation/g5_assessment_v3.json",
+        "data/reference/validation/g5_assessment_v1.json"
+      ],
+      "next_step": "manter excecao documentada .joblib not_byte_reproducible (D-T50); ticket aberto com engenharia/QA; sem correcao nao validada",
+      "closed": false
+    },
+    {
+      "ticket_id": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "status": "open_exception",
+      "reason": "ready.csv legado lenhoso (tabela intocada)",
+      "n": 11,
+      "table": "data/processed/feature_store/biome/ready.csv",
+      "sources": [
+        "data/reference/validation/g1_assessment_v3.json",
+        "data/reference/validation/g6_assessment_v3.json",
+        "data/reference/validation/g1_assessment_v1.json",
+        "data/reference/validation/g6_assessment_v1.json"
+      ],
+      "next_step": "manter ready.csv legado intocado; ticket aberto ciencia/dados; nao alterar tabela historica sem decisao",
+      "closed": false
+    },
+    {
+      "ticket_id": "G6-TABLE-READY-FAIXA",
+      "owner": "ciencia/dados",
+      "status": "open_exception",
+      "reason": "ready.csv legado lenhoso (tabela intocada)",
+      "n": 10,
+      "table": "data/processed/feature_store/biome/ready.csv",
+      "sources": [
+        "data/reference/validation/g1_assessment_v3.json",
+        "data/reference/validation/g6_assessment_v3.json",
+        "data/reference/validation/g1_assessment_v1.json",
+        "data/reference/validation/g6_assessment_v1.json"
+      ],
+      "next_step": "manter ready.csv legado intocado; ticket aberto ciencia/dados; nao alterar tabela historica sem decisao",
+      "closed": false
+    }
+  ],
+  "d_t17": {
+    "id": "D-T17",
+    "status": "active",
+    "owner": "ciencia/modelagem",
+    "deadline": "revisao 2027-01-31 (M3)",
+    "next_step": "aguardar M2/R-06 e validacao independente; nenhum IC calibrado em biomassa alta ate correcao validada",
+    "source": "docs/135_decisions_p_passo10.md",
+    "closed": false
+  },
+  "backlog_items": [
+    {
+      "id": "R-10",
+      "name": "componente nao lenhoso",
+      "status": "blocked_external_decision",
+      "owner": "dono do produto + ciencia/dados",
+      "reason": "fonte externa + decisao; defaults nao lenhosos nao calibrados localmente; nao executar",
+      "pilot_allowed": false,
+      "next_step": "manter no backlog com motivo; nao executar piloto sem gates (R-06/G2, particoes/dados) e decisao explicita do dono",
+      "source": "data/reference/validation/backlog_feasibility_v1.json",
+      "closed": false
+    },
+    {
+      "id": "R-18",
+      "name": "SITS/series temporais e fenologia",
+      "status": "blocked",
+      "owner": "ciencia/dados + engenharia",
+      "reason": "exploratorio; sem SITS/cubos verificados sem conta e sem M2/decisao do dono; nao executar nesta rodada",
+      "pilot_allowed": false,
+      "next_step": "manter no backlog com motivo; nao executar piloto sem gates (R-06/G2, particoes/dados) e decisao explicita do dono",
+      "source": "data/reference/validation/backlog_feasibility_v1.json",
+      "closed": false
+    },
+    {
+      "id": "R-19",
+      "name": "embeddings/modelos profundos e active learning",
+      "status": "blocked",
+      "owner": "ciencia/modelagem",
+      "reason": "exploratorio; depende de M2/particoes externas/decisao; active learning so para priorizar rotulos reais",
+      "pilot_allowed": false,
+      "next_step": "manter no backlog com motivo; nao executar piloto sem gates (R-06/G2, particoes/dados) e decisao explicita do dono",
+      "source": "data/reference/validation/backlog_feasibility_v1.json",
+      "closed": false
+    },
+    {
+      "id": "R-17",
+      "name": "arquitetura/benchmark diagnostico",
+      "status": "blocked_until_M2",
+      "owner": "ciencia/modelagem",
+      "reason": "reavaliacao de arquiteturas somente apos M2/G2 final (docs/152, docs/162; item nao presente no backlog_feasibility_v1, derivado de docs/130)",
+      "pilot_allowed": false,
+      "next_step": "manter no backlog com motivo; R-17 somente apos M2/G2 final e decisao do dono",
+      "source": "docs/130_development_unblock_roadmap.md",
+      "closed": false
+    }
+  ],
+  "limitations": [
+    "Revisao read-only: nenhum item e fechado por decreto; nenhum ticket e encerrado.",
+    "docs/130 nao possui colunas de dono/prazo por item R; donos e prazos indicados vem do backlog/assessments e sao marcados como nao declarados no docs/130.",
+    "D-T17 ativo; G2 blocked; nenhum dado real pos-2017; M1-M5 mantidos."
+  ],
+  "note": "D-T66: itens abertos com dono e proximo passo; R-10/R-17/R-18/R-19 permanecem no backlog com motivo; 0 champion."
+}

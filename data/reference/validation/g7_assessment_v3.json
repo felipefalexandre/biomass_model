@@ -1,0 +1,127 @@
+{
+  "schema_version": "gate_assessment_v3",
+  "date": "2026-12-18",
+  "ticket": "Passo 44/D-T65 (v3)",
+  "gate": "G7",
+  "requested_status": "parcial",
+  "status": "parcial",
+  "reverted_to_parcial_due_to_blockers": false,
+  "blockers": [
+    {
+      "blocker": "G7 parcial: promocao/auditoria justificada so com G2 final (G2 blocked)",
+      "owner": "dono do produto + ciencia"
+    },
+    {
+      "blocker": "auditoria externa independente pendente",
+      "owner": "dono do produto + ciencia"
+    }
+  ],
+  "exceptions": [],
+  "evidence": [
+    {
+      "ref": "data/reference/validation/g7_traceability_index_v4.json",
+      "exists": true,
+      "sha256": "0843db8490003c2b4e331d62147ca46eced8712a6f7dafcdf07791704e1c2f8c",
+      "bytes": 508811
+    },
+    {
+      "ref": "data/reference/validation/g7_traceability_v4.json",
+      "exists": true,
+      "sha256": "258d09e24d5bd981f3ae09d6cbda4574cfd508169535bd947c6c83a3d2d87395",
+      "bytes": 928837
+    },
+    {
+      "ref": "data/reference/model_registry/registry.json",
+      "exists": true,
+      "sha256": "99d8ce3c4315a78dc4f9efd26c302b98846209c0d71b6349287637c8e1b7231d",
+      "bytes": 20028
+    },
+    {
+      "ref": "data/reference/validation/model_card_produto_c_paragominas_2018_v1.json",
+      "exists": true,
+      "sha256": "84a477bae5983f9c5f1608f1a626ea072f7e8f92f125f66ebfe92d62c5cd0538",
+      "bytes": 6161
+    },
+    {
+      "ref": "data/reference/validation/model_card_produto_c_paragominas_2018_v2.json",
+      "exists": true,
+      "sha256": "05f6dfe7fae728239449741c059dd4e04b3d85c72e122929d286aac881fea28f",
+      "bytes": 6443
+    },
+    {
+      "ref": "data/reference/validation/model_card_reissue_v2.json",
+      "exists": true,
+      "sha256": "d74ce9b7731d37a67f125ca6a409030fae227bb50f5453b1f9acfbdb3a03159a",
+      "bytes": 10571
+    },
+    {
+      "ref": "tools/ci_local.py",
+      "exists": true,
+      "sha256": "d336bcbe099f3fcb49bb6b549f2f4120addf6cecf5ec193a3a1c8f8a7a42c604",
+      "bytes": 8334
+    },
+    {
+      "ref": "src/biomass_model/ci_policy.py",
+      "exists": true,
+      "sha256": "da31958549d8b02aa1e85fb07842f3b9fd2b037e51be2e32ab2d5b2d11189910",
+      "bytes": 6529
+    },
+    {
+      "ref": "tests/test_ci_local.py",
+      "exists": true,
+      "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a",
+      "bytes": 5551
+    },
+    {
+      "ref": "data/reference/dataset_card_ready_r04_v3_v1.json",
+      "exists": true,
+      "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2",
+      "bytes": 12552
+    },
+    {
+      "ref": "data/reference/validation/coords_preflight_v1.json",
+      "exists": true,
+      "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3",
+      "bytes": 3645
+    },
+    {
+      "ref": "docs/169_docs_index_consolidation.md",
+      "exists": true,
+      "sha256": "f6d4517d0d69eae37c8b6d004d54a24ee6461dd00672c986a6fa3602e598b459",
+      "bytes": 58587
+    }
+  ],
+  "checks": {
+    "index_valid": true,
+    "audit_ok": true,
+    "audit_honest_partial": true,
+    "audit_hashes_match": true,
+    "audit_no_unindexed": true,
+    "cards_changelog": true,
+    "g2_closed_for_promotion": false,
+    "external_audit_done": false,
+    "no_blockers": false,
+    "exceptions_owned": true,
+    "evidence_present": true
+  },
+  "revert_rule": "fail-closed: novo fail/anomalia nao classificada/sem dono ou lock drift/record_hash instavel reabre para parcial; status fechado com blocker e rebaixado a parcial",
+  "notes": [
+    "D-T44: G7 permanece parcial; indice/auditoria v2 snapshot; indice v3 em preparacao no Passo 29.3",
+    "D-T65 v3: status mantido com nota nova; evidencias novas (CI, dataset card, preflight, docs/169) com sha256 anexadas; nenhum portao fecha para MRV."
+  ],
+  "note": "Assessment de portao D-T51; nao declara MRV completo, nao assina aceite e nao promove modelo.",
+  "status_maintained": true,
+  "result_note": {
+    "passo": 46,
+    "decision": "D-T67",
+    "status_effect": "nenhum; G7 permanece parcial",
+    "summary": "Indice mestre v2 inclui CI, dataset card, preflight, docs/169, assessments v3 e open_decisions; G7 v5 (index/auditoria versionados em docs/172/173) mantem 1.445+ legados congelados; auditoria externa e G2 final seguem pendentes.",
+    "master_index_v2": {
+      "path": "data/reference/validation/master_traceability_index_v2.json",
+      "note": "hash registrado em docs/172 e coberto pelo indice/auditoria G7 v5; sem auto-referencia neste assessment."
+    },
+    "g7_v5": {
+      "note": "indice/auditoria G7 v5 pos-commit idempotentes; hashes em docs/172/173; G7 permanece parcial."
+    }
+  }
+}

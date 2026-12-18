@@ -10,6 +10,7 @@ para MRV; G2/G6 continuam com seus artefatos proprios.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -23,6 +24,7 @@ from biomass_model.assess_gates import (
     assess_g4,
     assess_g5,
     assess_g7,
+    validate_status_transition,
 )
 from biomass_model.environment_lock import check_environment_lock
 from biomass_model.inventory.tree_sources import TREE_SOURCE_SCHEMA_VERSION
@@ -83,6 +85,9 @@ def _ev(path: Path | str) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--date", default="2026-12-18")
+    parser.add_argument("--version", type=int, choices=(1, 3), default=3)
+    parser.add_argument("--only", default=None,
+                        help="lista de portoes separada por virgula (ex.: G7)")
     parser.add_argument("--tests-passed", type=int, required=True)
     parser.add_argument("--tests-failed", type=int, default=0)
     parser.add_argument("--tests-errors", type=int, default=0)
@@ -292,20 +297,173 @@ def main(argv: list[str] | None = None) -> int:
         "g7_assessment_v1.json": g7,
     }
     summary = {}
-    for name, payload in outputs.items():
-        out = REF / name
-        out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-        summary[name] = {
-            "sha256": _sha256(out),
-            "gate": payload["gate"],
-            "status": payload["status"],
-            "requested_status": payload["requested_status"],
-            "n_blockers": len(payload["blockers"]),
-            "n_exceptions": len(payload["exceptions"]),
-            "n_evidence": len(payload["evidence"]),
+    if args.version == 1:
+        for name, payload in outputs.items():
+            out = REF / name
+            out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+            summary[name] = {
+                "sha256": _sha256(out),
+                "gate": payload["gate"],
+                "status": payload["status"],
+                "requested_status": payload["requested_status"],
+                "n_blockers": len(payload["blockers"]),
+                "n_exceptions": len(payload["exceptions"]),
+                "n_evidence": len(payload["evidence"]),
+            }
+        print(json.dumps({"date": args.date, "outputs": summary, "tests": tests},
+                         indent=2, ensure_ascii=False))
+        return 0
+
+    # ---- versao 3 (D-T65, Passo 44): status mantido + evidencia nova ----
+    from biomass_model.process_guards import latest_g7_index_path
+
+    base_by_gate: dict[str, dict] = {
+        "G0": g0, "G1": g1, "G3": g3, "G4": g4, "G5": g5, "G7": g7,
+    }
+    # G7 assessment v3 cita o ultimo par G7 completo ANTERIOR ao G7 v5
+    # (v4); o indice v5 e construido depois do Passo 44/46 e inclui este
+    # assessment, evitando auto-referencia circular.
+    latest_idx_path = G7_INDEX
+    latest_audit_path = G7_AUDIT
+    for candidate_version in (4, 3, 2):
+        candidate_idx = REF / f"g7_traceability_index_v{candidate_version}.json"
+        candidate_aud = REF / f"g7_traceability_v{candidate_version}.json"
+        if candidate_idx.exists() and candidate_aud.exists():
+            latest_idx_path = candidate_idx
+            latest_audit_path = candidate_aud
+            break
+    if latest_idx_path.exists() and latest_audit_path.exists():
+        idx3 = json.loads(latest_idx_path.read_text(encoding="utf-8"))
+        aud3 = json.loads(latest_audit_path.read_text(encoding="utf-8"))
+        index_info3 = {
+            "path": latest_idx_path.as_posix(),
+            "sha256": _sha256(latest_idx_path),
+            "schema_version": idx3.get("schema_version"),
+            "n_artifacts": idx3.get("n_artifacts"),
         }
-    print(json.dumps({"date": args.date, "outputs": summary, "tests": tests},
-                     indent=2, ensure_ascii=False))
+        audit_info3 = {
+            "path": latest_audit_path.as_posix(),
+            "sha256": _sha256(latest_audit_path),
+            "status": aud3.get("status"),
+            "g7_status": aud3.get("g7_status"),
+            "checks": aud3.get("checks"),
+        }
+        g7_ev3 = [
+            _ev(latest_idx_path), _ev(latest_audit_path), _ev(REGISTRY),
+        ] + [_ev(p) for p in CARD_PATHS]
+        base_by_gate["G7"] = assess_g7(
+            index_info3, audit_info3, cards_payload,
+            g2_closed=bool(g2.get("g2_closed")), external_audit_done=False,
+            evidence=g7_ev3,
+        )
+    g6_payload = json.loads(
+        (REF / "g6_assessment_v1.json").read_text(encoding="utf-8")
+    )
+    base_by_gate["G6"] = g6_payload
+
+    new_evidence_paths = [
+        "tools/ci_local.py",
+        "src/biomass_model/ci_policy.py",
+        "tests/test_ci_local.py",
+        "data/reference/dataset_card_ready_r04_v3_v1.json",
+        "data/reference/validation/coords_preflight_v1.json",
+        "docs/169_docs_index_consolidation.md",
+    ]
+    new_evidence = []
+    for rel in new_evidence_paths:
+        ev = _ev(rel)
+        if not ev["exists"]:
+            raise ValueError(f"evidencia nova ausente: {rel}")
+        new_evidence.append(ev)
+
+    selected_gates = list(base_by_gate)
+    if args.only:
+        selected_gates = [
+            g.strip().upper() for g in str(args.only).split(",") if g.strip()
+        ]
+        unknown = [g for g in selected_gates if g not in base_by_gate]
+        if unknown:
+            raise ValueError(f"portoes desconhecidos em --only: {unknown}")
+
+    for gate in selected_gates:
+        base = base_by_gate[gate]
+        payload = copy.deepcopy(base)
+        payload["schema_version"] = "gate_assessment_v3"
+        payload["ticket"] = (
+            "Passo 44/D-T65 (v3; G6/D-T46 mantido)" if gate == "G6"
+            else "Passo 44/D-T65 (v3)"
+        )
+        payload.setdefault("gate", gate)
+        payload["evidence"] = list(payload.get("evidence") or []) + new_evidence
+        payload["notes"] = list(payload.get("notes") or []) + [
+            "D-T65 v3: status mantido com nota nova; evidencias novas "
+            "(CI, dataset card, preflight, docs/169) com sha256 anexadas; "
+            "nenhum portao fecha para MRV."
+        ]
+        payload["status_maintained"] = True
+        if gate == "G7":
+            payload["result_note"] = {
+                "passo": 46,
+                "decision": "D-T67",
+                "status_effect": "nenhum; G7 permanece parcial",
+                "summary": "Indice mestre v2 inclui CI, dataset card, "
+                           "preflight, docs/169, assessments v3 e "
+                           "open_decisions; G7 v5 (index/auditoria "
+                           "versionados em docs/172/173) mantem 1.445+ "
+                           "legados congelados; auditoria externa e G2 "
+                           "final seguem pendentes.",
+                "master_index_v2": {
+                    "path": "data/reference/validation/"
+                            "master_traceability_index_v2.json",
+                    "note": "hash registrado em docs/172 e coberto pelo "
+                            "indice/auditoria G7 v5; sem auto-referencia "
+                            "neste assessment.",
+                },
+                "g7_v5": {
+                    "note": "indice/auditoria G7 v5 pos-commit idempotentes; "
+                            "hashes em docs/172/173; G7 permanece parcial.",
+                },
+            }
+        # transicao fail-closed contra a versao anterior mais recente (< v3)
+        previous: dict | None = None
+        previous_version = 0
+        for candidate in REF.glob(f"{gate.lower()}_assessment_v*.json"):
+            try:
+                version = int(candidate.stem.rsplit("_v", 1)[1])
+            except (IndexError, ValueError):
+                continue
+            if 1 <= version < 3 and version > previous_version:
+                previous_version = version
+                previous = json.loads(candidate.read_text(encoding="utf-8"))
+        if previous is not None:
+            prev_status = str(previous.get("status"))
+            justification = (
+                "D-T65 v3: status mantido com nota e evidencia nova"
+                if prev_status == str(payload.get("status"))
+                else "D-T65 v3: revisao com evidencia nova CI/dataset card/"
+                     "preflight/docs index"
+            )
+            validate_status_transition(
+                prev_status, str(payload.get("status")),
+                previous_evidence=list(previous.get("evidence") or []),
+                new_evidence=new_evidence, justification=justification,
+            )
+        out = REF / f"{gate.lower()}_assessment_v3.json"
+        out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        summary[out.name] = {
+            "sha256": _sha256(out),
+            "bytes": int(out.stat().st_size),
+            "gate": payload.get("gate"),
+            "status": payload.get("status"),
+            "requested_status": payload.get("requested_status"),
+            "n_blockers": len(payload.get("blockers") or []),
+            "n_exceptions": len(payload.get("exceptions") or []),
+            "n_evidence": len(payload.get("evidence") or []),
+        }
+    print(json.dumps({
+        "date": args.date, "version": args.version,
+        "outputs": summary, "tests": tests,
+    }, indent=2, ensure_ascii=False))
     return 0
 
 

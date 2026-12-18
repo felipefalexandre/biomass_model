@@ -4,17 +4,17 @@
 
 **Regra de precedência:** P0 = bloqueio de correção do produto/rastreabilidade ou risco de promoção indevida; P1 = bloqueio científico de G2/G3 e decisões de alvo/estratificação; P2 = robustez, QA e arquitetura; P3 = exploração com validação externa obrigatória. Nenhuma promoção de modelo ocorre antes de P0 + G2 (`docs/44:113-124`; ADR-0033).
 
-**Baseline única de testes (atualizada 2026-12-18):** **405 passed, 0 failed, 0 errors,
-0 skipped** (`junit_lote33_39_final.xml`, `sha256=d783cc4f…`; 259→278 nos Passos 6–9,
+**Baseline única de testes (atualizada 2026-12-18):** **420 passed, 0 failed, 0 errors,
+0 skipped** (`junit_ci_local.xml`, `sha256=1268f93f…`; 259→278 nos Passos 6–9,
 278→284 no Passo 10a, 284→299 no Passo 11, 299→314 no Passo 12, 314→324 no Passo 13,
 324→330 no Passo 14, 330→334 no Passo 15, 334→337 no Passo 16, 337→342 no Passo 17,
 342→342 no Passo 18, 342→361 no Passo 19, 361→362 no Passo 20, 362→370 no Passo 21,
-370→373 no Passo 22, 373→379 no lote 23–27, 379→388 no lote 28–32 e 388→405 no lote
-33–39; ver `docs/134 §6`, `docs/137`–`docs/165`). O número 203 citado no plano original
-estava desatualizado. Execução e decisões recentes: `docs/154`–`docs/165`; evidências
-anteriores em `docs/132`–`docs/153`.
+370→373 no Passo 22, 373→379 no lote 23–27, 379→388 no lote 28–32, 388→405 no lote
+33–39 e 405→420 no lote 40–47; ver `docs/134 §6`, `docs/137`–`docs/174`). O número 203
+citado no plano original estava desatualizado. Execução e decisões recentes:
+`docs/154`–`docs/174`; evidências anteriores em `docs/132`–`docs/153`.
 
-## Status de execução (após lote 33–39)
+## Status de execução (após lote 40–47; histórico preservado)
 
 | Item | Status | Evidência / observação |
 |---|---|---|
@@ -104,3 +104,14 @@ invisível; nenhum foi executado nesta rodada.
 
 ## Definition of done para MRV (resumo)
 `docs/44:113-116`: G0–G7 completos com artefatos verificáveis; G2 com sítios independentes nunca usados no ajuste, ≥30 parcelas triadas CEOS por bioma/estrato e métricas por box/estrato; G3 com IC calibrado em célula, estrato e polígono e componentes declarados; G4 com domínio `VEGETATION_CLASSES` aplicado no mapa/Produto C, relatório por classe/fitofisionomia e AOA; G5 com commit, seed, ambiente, hashes e testes; G6 com QA automatizado e flags; G7 com ADRs, model card, changelog e promoção justificada. Sem isso, o produto permanece **experimental**.
+
+## Adendo D-T64 — reconciliação de navegação (2026-12-18)
+
+As linhas e o histórico acima são preservados sem exclusão nem renumeração; este adendo reconcilia apenas a leitura das linhas obsoletas com o estado atual do lote 40–47:
+
+- **Mapa vigente:** `README.md` (entrada), `docs/169_docs_index_consolidation.md` (índice completo por tema/R-item/portão) e runbook `data/reference/validation/operational_runbook_v1.json` (`tools/build_runbook.py --verify`).
+- **Status atuais (assessments v3, docs/170):** G0 parcial, G1 fechado_com_excecoes, G2 blocked, G3 parcial (D-T17 ativo), G4 parcial, G5 fechado_com_excecoes, G6 fechado_com_excecoes_conhecidas, G7 parcial; nenhum portão completo para MRV; 0 champion. Linhas antigas que dizem "fechado" para R-16/R-24 ou "após lote 28–32" foram superadas por R-16 `executado_com_limitacoes` (docs/160), R-24 parcial com divergência D-T57 (docs/160), diagnósticos G3/G4 (docs/161), índice mestre v2 e G7 v5 (docs/172), dataset card (docs/167), preflight (docs/168) e CI somente leitura (docs/166).
+- **R-10/R-17/R-18/R-19:** permanecem no backlog com motivo (docs/156, docs/171); R-10 = fonte externa+decisão; R-17 só após M2; R-18/R-19 pilotos somente com gates e decisão do dono.
+- **M1–M5:** M1–M3 bloqueados (sem coordenadas/dados reais pós-2017; Passos 27/31/39/47); M4–M5 não iniciados; prazos 2027-01-31/2027-02-10 vigentes; proibições mantidas (sem `g2_closed=true` sem dado real, sem retreino sem `d_t7_acceptance_v1`, sem promoção sem G2 final + R-02).
+- **Dados/artefatos:** preservados `ready.csv` (`912ae59b…`), `ready_r04_v3.csv` (`29ed02f2…`) + manifesto `b4ad7a34…`, `r06_block_ledger_v2.json` (`ef507376…`), `r13_r09_dossier_v1.json` (`f7c3562c…`), `backlog_feasibility_v1.json` (`363e352c…`), `registry.json` (`99d8ce3c…`) e `g2_acceptance_current_v1.json` (`c07a49e1…`).
+- **Lote 40–47 (D-T61–D-T67):** CI somente leitura + runner local (`docs/166`; CI local verde, suíte **420 passed**, `junit_ci_local.xml` `1268f93f…`); dataset card (`docs/167`), preflight de coordenadas fixture-only (`docs/168`), índice de docs/169, 7 assessments v3 com status mantidos (`docs/170`), `open_decisions_v1.json` (docs/171), índice mestre v2 + G7 v5 (hashes do índice/auditoria registrados em `docs/172`/`docs/173`), Passo 47 bloqueado por M1 (`docs/174`); G2 blocked, D-T17 ativo, 0 champion.

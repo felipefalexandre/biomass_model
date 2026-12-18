@@ -1,0 +1,196 @@
+{
+  "schema_version": "gate_assessment_v3",
+  "date": "2026-12-18",
+  "ticket": "Passo 44/D-T65 (v3; G6/D-T46 mantido)",
+  "policy": {
+    "decision": "D-T46",
+    "selected": "fechado_com_excecoes_conhecidas",
+    "justification": "docs/44 G6 exige QA/QC automatizado e flags (faixas, nodata, bordas, consistencia anual, duplicatas): sweep 24 rasters sem fail, 23 warns classificados como NoData estrutural; sweep 7 tabelas sem fail; 21 achados legados de ready.csv com flag+motivo+dono+ticket, ausentes de v2/v3; ready.csv intocado; R-15/R-03 fechados e mrv-check integrado. Excecoes legadas permanecem abertas e rastreadas; qualquer fail/anomalia nao classificada ou sem dono reverte para parcial (fail-closed).",
+    "legacy_table_untouched": true,
+    "mrv_complete": false,
+    "note": "Fechar G6 nao fecha G2/G3/G4 nem MRV completo"
+  },
+  "status": "fechado_com_excecoes_conhecidas",
+  "g6_status": "fechado_com_excecoes_conhecidas",
+  "blockers": [],
+  "inputs": {
+    "data/reference/validation/qa_raster_sweep_v1.json": {
+      "sha256": "6809541874ff646ccd2456eb9e62e3efb7f380cc2d07fa80cd51db513ed8a207",
+      "bytes": 38091,
+      "schema_version": "qa_raster_sweep_v1"
+    },
+    "data/reference/validation/g6_raster_warn_triage_v1.json": {
+      "sha256": "be9bfd20107119cb671c0b699a11e79a5101290bb8999d819e382078b1ca117e",
+      "bytes": 33155,
+      "schema_version": "g6_raster_warn_triage_v1"
+    },
+    "data/reference/validation/qa_table_sweep_v1.json": {
+      "sha256": "e7062a328b11fdcf098145a4a1a4ed1482be71375b5536d1df3e2a6902445782",
+      "bytes": 29319,
+      "schema_version": "qa_table_sweep_v1"
+    },
+    "data/reference/validation/g6_ready_table_findings_v1.json": {
+      "sha256": "04e92deafa6bdb9dce844454949c4330ef8fcc73a182e35842183ba49963566e",
+      "bytes": 18050,
+      "schema_version": "g6_ready_table_findings_v1"
+    }
+  },
+  "summary": {
+    "raster_sweep": {
+      "n_rasters": 24,
+      "status": "warn",
+      "by_status": {
+        "pass": 1,
+        "warn": 23,
+        "fail": 0
+      },
+      "by_flag": {}
+    },
+    "raster_triage": {
+      "n_pass_sweep": 1,
+      "n_warn_or_fail": 23,
+      "n_expected": 23,
+      "n_anomalies": 0,
+      "by_classification": {
+        "expected_domain_or_clip_nodata": 23
+      },
+      "by_pattern": {
+        "mascara_estrutural_dominio_ou_recorte": 16,
+        "faixa_externa_recorte": 7
+      }
+    },
+    "table_sweep": {
+      "n_tables": 7,
+      "status": "warn",
+      "by_status": {
+        "pass": 6,
+        "warn": 1,
+        "fail": 0
+      },
+      "by_flag": {
+        "acima_faixa": 10,
+        "fora_dominio": 11
+      },
+      "by_table": {
+        "data/processed/feature_store/biome/ready.csv": "warn",
+        "data/processed/features/features_ready.csv": "pass",
+        "data/processed/features/train_611_temporal/total/ifn_features_total.csv": "pass",
+        "data/processed/features/train_611_temporal/total/maraca_features_total.csv": "pass",
+        "data/processed/feature_store/biome/ready_r04_v2.csv": "pass",
+        "data/processed/feature_store/biome/ready_r04_v3.csv": "pass",
+        "data/reference/validation/g2_loso_predictions_v1.csv": "pass"
+      }
+    },
+    "ready_findings": {
+      "n_findings": 21,
+      "by_flag": {
+        "fora_dominio": 11,
+        "acima_faixa": 10
+      },
+      "by_class": {
+        "29": 3,
+        "33": 7,
+        "25": 1,
+        "NaN": 10
+      },
+      "by_ticket": {
+        "G6-TABLE-READY-DOMINIO": 11,
+        "G6-TABLE-READY-FAIXA": 10
+      },
+      "exclusion_reason_counts_v3": {
+        "unknown_class": 11,
+        "mapbiomas_class_missing": 10
+      },
+      "v3_rows": 599,
+      "v3_max_agb_mg_ha": 456.2081336,
+      "v3_n_above_600": 0,
+      "v3_n_outside_domain": 0,
+      "all_findings_excluded_with_reason_v3": true,
+      "tables_unchanged": true
+    }
+  },
+  "exceptions": [
+    {
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "flag": "fora_dominio",
+      "table": "data/processed/feature_store/biome/ready.csv",
+      "table_label": "ready.csv",
+      "n": 11,
+      "owner": "ciencia/dados",
+      "next_command": "revisar as 11 linhas com mapbiomas_class 25/29/33 fora do dominio canonico em ready.csv (store legado); decidir filtro/reingestao D-T13; reexecutar python tools/qa_table_sweep.py",
+      "known_legacy_exception": true,
+      "source_finding": "qa_table_sweep_v1/ready.csv"
+    },
+    {
+      "ticket": "G6-TABLE-READY-FAIXA",
+      "flag": "acima_faixa",
+      "table": "data/processed/feature_store/biome/ready.csv",
+      "table_label": "ready.csv",
+      "n": 10,
+      "owner": "ciencia/dados",
+      "next_command": "revisar as 10 linhas >600 Mg/ha (R-04/docs/124) e o filtro de plausibilidade; nao mascarar; reexecutar python tools/qa_table_sweep.py",
+      "known_legacy_exception": true,
+      "source_finding": "qa_table_sweep_v1/ready.csv"
+    }
+  ],
+  "closed_exception_tickets": [
+    "G6-TABLE-READY-DOMINIO",
+    "G6-TABLE-READY-FAIXA"
+  ],
+  "n_exceptions": 2,
+  "checks": {
+    "raster_sweep_no_fail": true,
+    "raster_triage_all_expected": true,
+    "table_sweep_no_fail": true,
+    "table_findings_owned_and_ticketed": true,
+    "findings_are_known_legacy": true,
+    "legacy_ready_table_untouched": true,
+    "legacy_findings_excluded_v3": true,
+    "v3_clean": true,
+    "no_blockers": true
+  },
+  "note": "Avaliacao G6 read-only (D-T46): fechado com excecoes conhecidas legadas somente se nao houver fail/anomalia nao classificada; excecoes ficam listadas com dono/ticket; ready.csv intocado; G6 nao implica MRV completo.",
+  "gate": "G6",
+  "evidence": [
+    {
+      "ref": "tools/ci_local.py",
+      "exists": true,
+      "sha256": "d336bcbe099f3fcb49bb6b549f2f4120addf6cecf5ec193a3a1c8f8a7a42c604",
+      "bytes": 8334
+    },
+    {
+      "ref": "src/biomass_model/ci_policy.py",
+      "exists": true,
+      "sha256": "da31958549d8b02aa1e85fb07842f3b9fd2b037e51be2e32ab2d5b2d11189910",
+      "bytes": 6529
+    },
+    {
+      "ref": "tests/test_ci_local.py",
+      "exists": true,
+      "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a",
+      "bytes": 5551
+    },
+    {
+      "ref": "data/reference/dataset_card_ready_r04_v3_v1.json",
+      "exists": true,
+      "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2",
+      "bytes": 12552
+    },
+    {
+      "ref": "data/reference/validation/coords_preflight_v1.json",
+      "exists": true,
+      "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3",
+      "bytes": 3645
+    },
+    {
+      "ref": "docs/169_docs_index_consolidation.md",
+      "exists": true,
+      "sha256": "f6d4517d0d69eae37c8b6d004d54a24ee6461dd00672c986a6fa3602e598b459",
+      "bytes": 58587
+    }
+  ],
+  "notes": [
+    "D-T65 v3: status mantido com nota nova; evidencias novas (CI, dataset card, preflight, docs/169) com sha256 anexadas; nenhum portao fecha para MRV."
+  ],
+  "status_maintained": true
+}

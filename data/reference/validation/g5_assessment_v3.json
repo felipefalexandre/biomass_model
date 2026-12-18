@@ -1,0 +1,119 @@
+{
+  "schema_version": "gate_assessment_v3",
+  "date": "2026-12-18",
+  "ticket": "Passo 44/D-T65 (v3)",
+  "gate": "G5",
+  "requested_status": "fechado_com_excecoes",
+  "status": "fechado_com_excecoes",
+  "reverted_to_parcial_due_to_blockers": false,
+  "blockers": [],
+  "exceptions": [
+    {
+      "ticket": "G5-JOBLIB-BLOB-NAO-DETERMINISTICO",
+      "owner": "engenharia/QA",
+      "status": "not_byte_reproducible",
+      "reason": "bundles .joblib reemitidos (joblib/sklearn) nao sao byte-identicos; record_hash/contratos/hashes logicos/lock sao autoritativos (opcao a da D-T50)",
+      "n_bundles": 11,
+      "n_byte_identical": 0,
+      "policy": "D-T50"
+    }
+  ],
+  "evidence": [
+    {
+      "ref": "data/reference/environment_lock_v1.json",
+      "exists": true,
+      "sha256": "374e369f69c11455b6055842d689de523d97f5a76c886177bd1cfee931b79a15",
+      "bytes": 930
+    },
+    {
+      "ref": "data/reference/validation/reproducibility_drill_v2.json",
+      "exists": true,
+      "sha256": "1ef90134efce812a86a439219a142b0bd2896f75022848d8dd9277bd684bf70c",
+      "bytes": 16989
+    },
+    {
+      "ref": "data/reference/model_registry/registry.json",
+      "exists": true,
+      "sha256": "99d8ce3c4315a78dc4f9efd26c302b98846209c0d71b6349287637c8e1b7231d",
+      "bytes": 20028
+    },
+    {
+      "ref": "src/biomass_model/reproducibility.py",
+      "exists": true,
+      "sha256": "27d39ca4d9e308022d1b6555a513fae2dcf997c77494a7f3c2eaf1811246afe4",
+      "bytes": 2547
+    },
+    {
+      "ref": "src/biomass_model/environment_lock.py",
+      "exists": true,
+      "sha256": "384b82539c7c39a13297a5f43a398ad1fac5ed7943969a50a8fa4408826c0025",
+      "bytes": 3521
+    },
+    {
+      "ref": "tools/ci_local.py",
+      "exists": true,
+      "sha256": "d336bcbe099f3fcb49bb6b549f2f4120addf6cecf5ec193a3a1c8f8a7a42c604",
+      "bytes": 8334
+    },
+    {
+      "ref": "src/biomass_model/ci_policy.py",
+      "exists": true,
+      "sha256": "da31958549d8b02aa1e85fb07842f3b9fd2b037e51be2e32ab2d5b2d11189910",
+      "bytes": 6529
+    },
+    {
+      "ref": "tests/test_ci_local.py",
+      "exists": true,
+      "sha256": "26a1329e3d93f66fda8845f82306276eac98fb7120c0e26f0d68dae726d4205a",
+      "bytes": 5551
+    },
+    {
+      "ref": "data/reference/dataset_card_ready_r04_v3_v1.json",
+      "exists": true,
+      "sha256": "ef8d18f46dd90d28b522257b743c8654c2419c00bfd686f06d3516665ea149c2",
+      "bytes": 12552
+    },
+    {
+      "ref": "data/reference/validation/coords_preflight_v1.json",
+      "exists": true,
+      "sha256": "6ad43c56c2669d8be304e6ffcacbb04d9c7b935be73c9e47e9939abafa25faf3",
+      "bytes": 3645
+    },
+    {
+      "ref": "docs/169_docs_index_consolidation.md",
+      "exists": true,
+      "sha256": "f6d4517d0d69eae37c8b6d004d54a24ee6461dd00672c986a6fa3602e598b459",
+      "bytes": 58587
+    }
+  ],
+  "checks": {
+    "lock_valid": true,
+    "lock_ok": true,
+    "drill_v2_schema": true,
+    "record_hash_stable": true,
+    "fixed_targets_match": true,
+    "contracts_match": true,
+    "report_matches_except_joblib": true,
+    "joblib_exception_documented": true,
+    "tests_green": true,
+    "no_blockers": true,
+    "exceptions_owned": true,
+    "evidence_present": true
+  },
+  "revert_rule": "fail-closed: novo fail/anomalia nao classificada/sem dono ou lock drift/record_hash instavel reabre para parcial; status fechado com blocker e rebaixado a parcial",
+  "notes": [
+    "D-T50 opcao (a): hash logico/record_hash/lock autoritativos; .joblib nao byte-reprodutivel como excecao documentada",
+    "D-T65 v3: status mantido com nota nova; evidencias novas (CI, dataset card, preflight, docs/169) com sha256 anexadas; nenhum portao fecha para MRV."
+  ],
+  "note": "Assessment de portao D-T51; nao declara MRV completo, nao assina aceite e nao promove modelo.",
+  "tests_summary": {
+    "passed": 420,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "min_required": 379,
+    "junit_sha256": "1268f93fd70eccdc85b70fef90b661194d3ccbac599af1d5e9d4db7a2980054e",
+    "suite_status": "green"
+  },
+  "status_maintained": true
+}

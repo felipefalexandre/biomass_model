@@ -1,0 +1,123 @@
+{
+  "schema_version": "coords_preflight_v1",
+  "date": "2026-12-18",
+  "ticket": "D-T63 (Passo 42)",
+  "mode": "preflight_read_only",
+  "fixture_mode": true,
+  "inputs": {
+    "input": {
+      "path": "tests/fixtures/coords_preflight_invalid_fixture.json",
+      "bytes": 494,
+      "sha256": "fd9de2166c81f5f2d93120a8196981d5e25cb50f4b346442a634db8835a9164d"
+    },
+    "raw_files": [
+      {
+        "path": "tests/fixtures/coords_preflight_fixture_raw.txt",
+        "exists": true,
+        "bytes": 65,
+        "sha256": "9d400f3cd0c16137b429cc67bd2da274386083040e609e536dcf4254334d6a58"
+      }
+    ]
+  },
+  "bounds": {
+    "lat_min": -18.5,
+    "lat_max": 5.5,
+    "lon_min": -74.5,
+    "lon_max": -43.0,
+    "note": "caixa envolvente aproximada da Amazonia Legal (D-T63); plausibilidade geografica, nao valida bioma/limite oficial"
+  },
+  "rules": {
+    "min_area_ha": 0.25,
+    "min_year_exclusive": 2017,
+    "required_fields": [
+      "lat",
+      "lon",
+      "area_ha",
+      "year",
+      "height_m",
+      "wd_g_cm3"
+    ]
+  },
+  "real_data_confirmed": false,
+  "ready_for_intake": false,
+  "checks": {
+    "has_records": true,
+    "all_coordinates_valid": false,
+    "all_areas_ok": false,
+    "all_years_ok": false,
+    "all_hw_present": false,
+    "files_hashed": true,
+    "real_data_confirmed_flag": false,
+    "fixture_mode": true,
+    "all_checks_ok": false
+  },
+  "n_records": 2,
+  "records": [
+    {
+      "record_id": "p1",
+      "checks": {
+        "coordinates_present": false,
+        "coordinates_in_bounds": false,
+        "area_ok": true,
+        "year_ok": true,
+        "height_present": true,
+        "wd_present": true
+      },
+      "failures": [
+        "missing_coordinates"
+      ],
+      "ready": false
+    },
+    {
+      "record_id": "p2",
+      "checks": {
+        "coordinates_present": true,
+        "coordinates_in_bounds": false,
+        "area_ok": false,
+        "year_ok": false,
+        "height_present": false,
+        "wd_present": false
+      },
+      "failures": [
+        "coordinates_out_of_bounds",
+        "area_below_min_ha",
+        "year_not_post_2017",
+        "height_missing_or_invalid",
+        "wd_missing_or_invalid"
+      ],
+      "ready": false
+    }
+  ],
+  "failures": [
+    "p1:missing_coordinates",
+    "p2:coordinates_out_of_bounds",
+    "p2:area_below_min_ha",
+    "p2:year_not_post_2017",
+    "p2:height_missing_or_invalid",
+    "p2:wd_missing_or_invalid",
+    "fixture_mode_not_real_data",
+    "real_data_not_confirmed"
+  ],
+  "failure_codes": [
+    "area_below_min_ha",
+    "coordinates_out_of_bounds",
+    "fixture_mode_not_real_data",
+    "height_missing_or_invalid",
+    "missing_coordinates",
+    "real_data_not_confirmed",
+    "wd_missing_or_invalid",
+    "year_not_post_2017"
+  ],
+  "no_ledger_written": true,
+  "never_writes_ledger": true,
+  "ingests": false,
+  "g2_closed": false,
+  "next_step": "ready_for_intake=false: nao executar intake; corrigir falhas ou aguardar dado real pos-2017 com coordenadas (M1).",
+  "limitations": [
+    "Pre-validador read-only: nao grava ledger, nao ingere, nao define g2_closed=true.",
+    "Faixa de coordenadas e caixa envolvente plausivel da Amazonia Legal registrada em D-T63; nao valida bioma/limite oficial.",
+    "real_data_confirmed somente via flag explicita; fixture nunca produz ready_for_intake=true.",
+    "H/WD ausentes sao fail-closed (D-T25 exige H/WD); nenhum valor imputado."
+  ],
+  "note": "D-T63 preflight; nenhum dado real recebido (M1 pendente); nenhum ledger novo; nenhum champion."
+}

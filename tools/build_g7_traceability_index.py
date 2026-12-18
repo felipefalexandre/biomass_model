@@ -69,6 +69,18 @@ REQUIRED_DOCUMENTS_V4 = [
     ("doc", "docs/164_passo39_bloqueio_contingente.md"),
     ("doc", "docs/165_lote33_39_verificacao.md"),
 ]
+REQUIRED_DOCUMENTS_V5 = [
+    *REQUIRED_DOCUMENTS_V4,
+    ("doc", "docs/166_passo40_ci_automacao_minima.md"),
+    ("doc", "docs/167_passo41_dataset_card_ready_r04_v3.md"),
+    ("doc", "docs/168_passo42_preflight_coordenadas.md"),
+    ("doc", "docs/169_docs_index_consolidation.md"),
+    ("doc", "docs/170_passo44_assessments_v3.md"),
+    ("doc", "docs/171_passo45_open_decisions.md"),
+    ("doc", "docs/172_passo46_master_index_v2_g7_v5.md"),
+    ("doc", "docs/173_lote40_47_verificacao.md"),
+    ("doc", "docs/174_passo47_bloqueio_contingente.md"),
+]
 
 MODEL_CARDS = [
     "data/reference/validation/model_card_produto_c_paragominas_2018_v1.json",
@@ -104,6 +116,22 @@ EXCLUDED_V4 = [
     "data/reference/validation/g7_traceability_v3.json",
     "data/reference/validation/g7_traceability_v4.json",
 ]
+EXCLUDED_V5 = [
+    "data/reference/validation/g7_traceability_index_v1.json",
+    "data/reference/validation/g7_traceability_index_v2.json",
+    "data/reference/validation/g7_traceability_index_v3.json",
+    "data/reference/validation/g7_traceability_index_v4.json",
+    "data/reference/validation/g7_traceability_index_v5.json",
+    "data/reference/validation/g7_traceability_v1.json",
+    "data/reference/validation/g7_traceability_v2.json",
+    "data/reference/validation/g7_traceability_v3.json",
+    "data/reference/validation/g7_traceability_v4.json",
+    "data/reference/validation/g7_traceability_v5.json",
+]
+
+NON_LEGACY_REFERENCE_V5 = {
+    "data/reference/dataset_card_ready_r04_v3_v1.json",
+}
 
 LEGACY_VALIDATION = {
     "data/reference/validation/frozen_pre2017_manifest.json",
@@ -127,7 +155,7 @@ def _sha256(path: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=".")
-    parser.add_argument("--version", type=int, choices=(1, 2, 3, 4), default=2)
+    parser.add_argument("--version", type=int, choices=(1, 2, 3, 4, 5), default=2)
     parser.add_argument("--out", default=None)
     parser.add_argument("--date", default="2026-12-18")
     parser.add_argument("--docs", default="docs")
@@ -139,10 +167,12 @@ def main(argv: list[str] | None = None) -> int:
     ).as_posix()
     excluded = {
         1: EXCLUDED_V1, 2: EXCLUDED_V2, 3: EXCLUDED_V3, 4: EXCLUDED_V4,
+        5: EXCLUDED_V5,
     }[version]
     required_spec = {
         1: REQUIRED_DOCUMENTS_V1, 2: REQUIRED_DOCUMENTS_V2,
         3: REQUIRED_DOCUMENTS_V3, 4: REQUIRED_DOCUMENTS_V4,
+        5: REQUIRED_DOCUMENTS_V5,
     }[version]
     docs_texts = {
         p.relative_to(root).as_posix(): p.read_text(encoding="utf-8", errors="replace")
@@ -186,8 +216,11 @@ def main(argv: list[str] | None = None) -> int:
                 elif rel in LEGACY_VALIDATION:
                     legacy = True
                     legacy_category = "legacy_validation"
-                elif version >= 4 and rel.startswith("data/reference/") and not rel.startswith(
-                    "data/reference/validation/"
+                elif (
+                    version >= 4
+                    and rel.startswith("data/reference/")
+                    and not rel.startswith("data/reference/validation/")
+                    and not (version >= 5 and rel in NON_LEGACY_REFERENCE_V5)
                 ):
                     legacy = True
                     parent = Path(rel).parent.name or "reference"
@@ -232,12 +265,14 @@ def main(argv: list[str] | None = None) -> int:
         2: "g7_traceability_index_v2",
         3: "g7_traceability_index_v3",
         4: "g7_traceability_index_v4",
+        5: "g7_traceability_index_v5",
     }
     ticket_by_version = {
         1: "G7/D-T41 (Passo 21)",
         2: "G7/D-T44 (Passo 22)",
         3: "G7/D-T44/D-T51 (Passo 29)",
         4: "G7/D-T44/D-T59 (Passo 37)",
+        5: "G7/D-T44/D-T67 (Passo 46)",
     }
     index = {
         "schema_version": schema_by_version[version],

@@ -9,6 +9,14 @@
 **Data de referência desta versão:** 2026-11-24
 **Autor:** Felipe Alexandre (registro de trabalho)
 
+## Entrada rápida (lote 40–47 / D-T64)
+
+- **O que é:** repositório experimental de estimativa de AGB (Amazônia e Cerrado) com rastreabilidade, decisões versionadas e verificadores read-only.
+- **O que não é:** **não é produto MRV**, não tem aceite G2 final/R-13/R-09 nem `d_t7_acceptance_v1`; **0 champion**; G0/G3/G4/G7 parciais e G2 blocked; `ready_r04_v3` é dataset experimental de treino interno sob gates.
+- **Navegação:** índice consolidado em [`docs/169_docs_index_consolidation.md`](docs/169_docs_index_consolidation.md) (todos os `docs/NNN` por tema/R-item/portão, sem renumerar histórico); runbook de retomada em `data/reference/validation/operational_runbook_v1.json` (`tools/build_runbook.py --verify`).
+- **Artefatos e verificadores:** `data/reference/validation/` (índice mestre v2, assessments v3, preflight, decisões abertas, diagnósticos) e `data/reference/dataset_card_ready_r04_v3_v1.json`; CI somente leitura via runner local `tools/ci_local.py` (fallback D-T61b sem workflow GHA; junit em `data/processed/`); verificadores `tools/check_environment_lock.py`, `tools/build_master_index.py --verify`, `tools/audit_g7_traceability.py --check-only`, `tests/test_process_guards.py`.
+- **Bloqueios M1–M5:** M1–M3 bloqueados (sem coordenadas/dados reais pós-2017; Passos 27/31/39/47) e M4–M5 não iniciados; prazos 2027-01-31/2027-02-10; proibições: nenhum `g2_closed=true` sem dado real, nenhum retreino sem `d_t7_acceptance_v1` assinado, nenhuma promoção sem G2 final + gate R-02.
+
 ---
 
 ## 1. O que é este repositório

@@ -16,12 +16,29 @@ def _sha(path: Path) -> str:
 
 
 def test_master_index_current_is_valid_when_latest_g7_covers_all():
-    # Apos o G7 v4 existir, o indice mestre atual deve verificar sem issues.
+    # Apos o G7 v5 existir, o indice mestre v2 deve verificar sem issues;
+    # v1 e preservado sem alteracao.
     actual = json.loads(
-        (ROOT / "data/reference/validation/master_traceability_index_v1.json")
+        (ROOT / "data/reference/validation/master_traceability_index_v2.json")
         .read_text(encoding="utf-8")
     )
+    assert actual["schema_version"] == "master_traceability_index_v2"
     assert verify_master_index(actual, ROOT) == []
+    v1_path = ROOT / "data/reference/validation/master_traceability_index_v1.json"
+    assert _sha(v1_path).startswith("3a558061")
+    v1 = json.loads(v1_path.read_text(encoding="utf-8"))
+    assert v1["schema_version"] == "master_traceability_index_v1"
+    assert verify_master_index(v1, ROOT) == []
+    ids = {e["id"] for e in actual["entries"]}
+    for needed in ("D-T61", "D-T62", "D-T63", "D-T64", "D-T65", "D-T66",
+                   "D-T67", "ready_r04_v3"):
+        assert needed in ids
+    for gate in ("G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7"):
+        entry = next(e for e in actual["entries"] if e["id"] == gate)
+        refs = {ev["path"] for ev in entry["evidence"]}
+        assert any(p.endswith("_assessment_v3.json") for p in refs) or gate == "G2"
+        assert "data/reference/dataset_card_ready_r04_v3_v1.json" in refs
+        assert "data/reference/validation/coords_preflight_v1.json" in refs
 
 
 def test_master_index_fixture_detects_tampered_evidence_and_unindexed_json(tmp_path):

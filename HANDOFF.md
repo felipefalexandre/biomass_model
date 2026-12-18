@@ -2,7 +2,7 @@
 
 **Atualizado:** 2026-12-18 - **Ultimo commit:** consulte git log -1 - **Branch:** main
 **Repo:** https://github.com/felipefalexandre/biomass_model · **Clone local:** ajuste ao seu caminho
-**Testes:** `python -m pytest` → 405 passed (2026-12-18; `junit_lote33_39_final.xml`).
+**Testes:** `python -m pytest` → 420 passed (2026-12-18; `junit_ci_local.xml` via CI local somente leitura).
 
 Leia este arquivo antes de qualquer ação. Ele resume o que foi feito, onde estão os dados, o
 que está validado e qual é o próximo passo. Não reinicie o projeto nem sobrescreva resultados.
@@ -1847,4 +1847,66 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   satisfeito → R-13/R-09 pelo protocolo/dossiê → M4/M5); sem dado novo, manter bloqueio, não
   retreinar/promover, reexecutar auditoria G7 só em nova revisão idempotente e manter suíte verde
   (405+), baseline atualizada, `data/` limpo, 0 champion; commit/push e HANDOFF atualizado.
+
+## Lote Passos 40–47 concluído — ponto de retomada (2026-12-18)
+
+- **Decisões e evidências:** D-T61–D-T67 e D-T7-passo40..47 registradas em `docs/135 §20` antes do
+  código; docs/166–174 publicados (Passo 47 bloqueado por M1 em docs/174); `docs/135` mantém
+  unicidade; baseline em `docs/130` **420 passed** (`junit_ci_local.xml` `1268f93f…`).
+- **Passo 40 — CI somente leitura (D-T61; fallback D-T61b):** push do workflow
+  `.github/workflows/ci.yml` recusado pelo remoto (OAuth App sem escopo `workflow`); arquivo não
+  versionado; entregue o runner local `tools/ci_local.py` + `src/biomass_model/ci_policy.py` +
+  `tests/test_ci_local.py` (4 testes): lint AST sem reformatar (BOM legado apenas em memória),
+  pytest com junit em `data/processed/`, guardas de processo, verificadores
+  (`check_environment_lock`, `build_master_index --verify`, `build_runbook --verify`,
+  `audit_g7_traceability --check-only` sem regravar), trava opcional `data/` sujo; proibido escrever
+  em `data/reference/`, rede ou `git push`. Runner local: `status=ok`, 7 stages, `junit_ci_local.xml`
+  `1268f93f…` (49.131 B, **420 passed**), summary `2b3f87dd…`. Sem execução GHA remota.
+- **Passo 41 — dataset card (D-T62):** `dataset_card_ready_r04_v3_v1.json` (`ef8d18f4…`, 12.552 B;
+  599 linhas/142 colunas; 590 IFN_SFB + 9 MARACA_PPBIO; experimental, não-MRV, `g2_closed=false`);
+  `verify_dataset_card` falha se CSV/manifesto divergirem; 2 testes.
+- **Passo 42 — preflight (D-T63):** `coordinates_preflight.py` + `tools/coords_preflight.py` →
+  `coords_preflight_v1.json` (`6ad43c56…`, 3.645 B; fixture; `ready_for_intake=false`,
+  `no_ledger_written=true`, `ingests=false`, `g2_closed=false`); valida coords/faixa Amazônia Legal
+  (lat −18.5..5.5, lon −74.5..−43.0), área ≥0,25 ha, ano ≥2018, H/WD e SHA-256 dos arquivos; 3 testes.
+- **Passo 43 — navegação de docs (D-T64):** `docs_index.py` + `build_docs_index.py` →
+  `docs/169_docs_index_consolidation.md` (`633f5529…`, 58.518 B, 175 docs indexados; todo doc no
+  índice e toda citação `docs/NNN` existente); README com entrada rápida; adendo D-T64 em docs/130
+  sem apagar histórico nem renumerar; 2 testes.
+- **Passo 44 — assessments v3 (D-T65):** 7 arquivos `g0/g1/g3/g4/g5/g6/g7_assessment_v3.json`
+  (status mantidos: G0/G3/G4/G7 parciais, G1/G5 fechados com exceções, G6 fechado com exceções
+  conhecidas; G2 blocked em `g2_acceptance_current_v1.json`); todos citam CI, dataset card,
+  preflight e docs/169 com sha256; `validate_status_transition` fail-closed (mudança sem evidência
+  nova+sha+justificativa falha); hashes em docs/170; 2 testes novos/adaptados.
+- **Passo 45 — decisões abertas (D-T66):** `open_decisions_v1.json` (`9aa3e20e…`, 55.018 B):
+  63 decisões P pendentes, 11 itens R sem dono/prazo no docs/130 com dono indicado, 3 tickets
+  (`G5-JOBLIB-BLOB-NAO-DETERMINISTICO`, `G6-TABLE-READY-FAIXA`, `G6-TABLE-READY-DOMINIO`), 4 itens
+  de backlog (R-10/R-17/R-18/R-19); D-T17 ativo; validator falha em item sem dono/ticket inexistente;
+  2 testes; nenhum item fechado por decreto.
+- **Passo 46 — índice mestre v2 + G7 v5 (D-T67):** `master_traceability_index_v2.json`
+  (`109a0825…`, 47.473 B, 40 entradas; v1 `3a558061…` preservado); `g7_traceability_index_v5.json`
+  (`21b984bb…`, 515.955 B; 1.513 JSONs, 1.445 legados, 6 canônicos, 39 docs; dataset card não-legado;
+  exclui índices/auditorias v1–v5) e `g7_traceability_v5.json` (auditoria pós-commit com
+  `git_state` limpo, checks true, reexecução idempotente; hash final em docs/172/173);
+  `g7_assessment_v3.json` com nota D-T67 e status parcial.
+- **Passo 47 — contingente BLOQUEADO por M1:** sem coordenadas/dados reais pós-2017; pré-validador
+  não executado sobre dado real; nada simulado; dono/prazos em docs/174 (2027-01-31/2027-02-10);
+  `g2_acceptance_current_v1.json` (`c07a49e1…`) blocked; registry `99d8ce3c…` 11 challengers/
+  0 champion.
+- **Preservados:** `ready.csv` (`912ae59b…`), `ready_r04_v3.csv` (`29ed02f2…`)/manifesto
+  (`b4ad7a34…`), `r06_block_ledger_v2` (`ef507376…`), `r06_status_v1` (`27551cee…`),
+  `r13_r09_dossier_v1` (`f7c3562c…`), `backlog_feasibility_v1` (`363e352c…`), `g6_assessment_v1`
+  (`f09b71ba…`), assessments v1/v2, `g7_traceability_index_v4`/`v4` (`0843db84…`/`258d09e2…`),
+  runbook (`3e51c4f1…`), lock/drill v2 e brutos/rasters/bundles históricos.
+- **Próximo prompt sugerido:** aguardar M1 (dados reais pós-2017 com coordenadas); rodar
+  `python tools/build_runbook.py --verify` e, se M1 chegar, executar Passo 47 pelo runbook:
+  `tools/coords_preflight.py --input <lote_real.json> --real-data-confirmed` (exigir
+  `ready_for_intake=true`) → `tools/r06_intake.py --ledger-v3 ... --real-data-confirmed` sem
+  sobrescrever ledger v2 `ef507376…` → LOSO/`ceos-check` com `map_year≠None` →
+  `tools/run_g2_acceptance.py` → `g2_final_v1.json` se D-T25 satisfeito → R-13/R-09 pelo
+  protocolo/dossiê → M4 assinatura `d_t7_acceptance_v1` → M5 retreino com lock/record_hash G5 e
+  CI read-only, sem promoção automática (promoção exige G2 final + gate R-02). Sem dado novo,
+  manter R-06/G2 blocked, R-10/R-17/R-18/R-19 no backlog, nenhum `g2_closed=true`, nenhum
+  retreino/promoção, reexecutar CI/verificadores e nova revisão idempotente do índice G7; suíte
+  verde (420+), baseline em docs/130 atualizada, `data/` limpo, 0 champion.
 

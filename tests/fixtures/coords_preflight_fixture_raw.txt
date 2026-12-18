@@ -1,0 +1,1 @@
+fixture raw file for coords_preflight (read-only; not real data)
