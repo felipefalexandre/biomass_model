@@ -1,0 +1,75 @@
+{
+  "schema_version": "r06_intake_v1",
+  "date": "2026-12-18",
+  "ticket": "R-06/D-T40 (Passo 21)",
+  "mode": "dry_run_pre_intake_sem_fonte",
+  "source_id": null,
+  "dry_run": true,
+  "real_data_confirmed_requested": false,
+  "real_data_confirmed_effective": false,
+  "status": "blocked",
+  "g2_closed": false,
+  "stage_failures": [
+    "no_new_source_data_received"
+  ],
+  "stage_hashes": {
+    "raw_sha256": "b60871949ccdb66db81cead51622ed8317c2de3061703f952381ed04b0dabea6",
+    "ceos_source_checklist_v1": "1fc3468a4a6422907c848afb0597c9c7a4032c9ee6b39729c9339d047bad6518",
+    "canonical_ingestion_tree_source_v1": "286da38c5e8d3d574ab2e3db56713e551a0dda57b2ccbfab51ce01f9c6f8f3ba",
+    "loso_source_eval": "5e4d68ff16c4e3044853ea17be38ab76c975251db32efe14e82e0f542da58719",
+    "g2_acceptance_runner_v1": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe"
+  },
+  "stages": {
+    "raw_sha256": {
+      "files": [],
+      "n_files": 0
+    },
+    "ceos_source_checklist_v1": {
+      "status": "not_available",
+      "note": "nenhuma fonte nova recebida; templates/prefilled_ceos_checklist por fonte ficam no ledger v2"
+    },
+    "canonical_ingestion_tree_source_v1": {
+      "status": "not_available",
+      "note": "sem dados brutos/observacoes de fonte nova; nenhuma coordenada ou coeficiente inventado"
+    },
+    "loso_source_eval": {
+      "status": "reference_only",
+      "report_path": "data/reference/validation/g2_loso_v1.json",
+      "report_sha256": "5e4d68ff16c4e3044853ea17be38ab76c975251db32efe14e82e0f542da58719",
+      "note": "LOSO real por fonte so roda quando houver fonte nova; referencia atual preservada"
+    },
+    "g2_acceptance_runner_v1": {
+      "status": "reference_only",
+      "result_path": "data/reference/validation/g2_acceptance_current_v1.json",
+      "result_sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe",
+      "result": {
+        "status": "blocked",
+        "g2_closed": false,
+        "promotion_eligible": false,
+        "n_eligible": 0,
+        "failures": [
+          "temporal_not_evaluated",
+          "stratum_Amazônia_count_0_lt_30",
+          "stratum_Cerrado_count_0_lt_30"
+        ]
+      }
+    }
+  },
+  "ledger": {
+    "v2_path": "data/reference/validation/r06_block_ledger_v2.json",
+    "v2_sha256": "ef507376a608745e313332331e52fb2ab483fa510f425cfc552b6c62e416356e",
+    "n_blocks": 10,
+    "v3_written": false,
+    "v3_path": null,
+    "v3_sha256": null,
+    "note": "ledger v3 somente ao ingerir fonte real; v2 preservado"
+  },
+  "g2_state": {
+    "status": "draft",
+    "g2_closed": false,
+    "promotion_eligible": false,
+    "n_eligible": 0,
+    "temporal_not_evaluated": true
+  },
+  "note": "Dry-run D-T40 sem fonte nova: nenhuma simulacao de acesso/login; etapas existentes referenciadas por hash; runner atual blocked; G2 nao fecha; fixture tests cobrem blocked->blocked e D-T25+real_data_confirmed->closed"
+}

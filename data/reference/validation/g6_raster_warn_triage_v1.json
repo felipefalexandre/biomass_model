@@ -1,0 +1,853 @@
+{
+  "schema_version": "g6_raster_warn_triage_v1",
+  "derived_from": {
+    "path": "data/reference/validation/qa_raster_sweep_v1.json",
+    "sha256": "6809541874ff646ccd2456eb9e62e3efb7f380cc2d07fa80cd51db513ed8a207"
+  },
+  "policy": {
+    "fail": "anomalia bloqueante com dono/ticket",
+    "warn_expected": "somente valores_finitos/bordas, n_anomalies=0 e NoData estrutural (fracao >= 0.1 ou todo NoData na faixa externa de 4 celulas)",
+    "warn_anomaly": "qualquer outro warn vira anomalia com dono e ticket",
+    "g6_status": "parcial ate nao haver fail e todos os warn classificados"
+  },
+  "n_pass_sweep": 1,
+  "n_warn_or_fail": 23,
+  "n_expected": 23,
+  "n_anomalies": 0,
+  "by_classification": {
+    "expected_domain_or_clip_nodata": 23
+  },
+  "by_pattern": {
+    "mascara_estrutural_dominio_ou_recorte": 16,
+    "faixa_externa_recorte": 7
+  },
+  "by_check": {
+    "valores_finitos": {
+      "expected": 23,
+      "anomaly": 0
+    },
+    "bordas": {
+      "expected": 11,
+      "anomaly": 0
+    }
+  },
+  "items": [
+    {
+      "path": "data/processed/validation_base/_regenerated_5km.tif",
+      "sha256": "cb50bd6a3a00fe5dd08444d7684502931e4b07c4fbf6ca713954739d699d36f2",
+      "current_sha256": "cb50bd6a3a00fe5dd08444d7684502931e4b07c4fbf6ca713954739d699d36f2",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 13845,
+        "nodata_fraction": 0.479066,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.479066, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 13845
+        },
+        {
+          "check": "bordas",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.479066, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 378
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/local_model_par/local_map.tif",
+      "sha256": "b0af728c9ceed0a3a608313e086edcb28e6b19ebb6bf9cee73949e81b65ae391",
+      "current_sha256": "b0af728c9ceed0a3a608313e086edcb28e6b19ebb6bf9cee73949e81b65ae391",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 12838,
+        "nodata_fraction": 0.444221,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.444221, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 12838
+        },
+        {
+          "check": "bordas",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.444221, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 361
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/local_model_par/local_map_masked.tif",
+      "sha256": "70ecf1d0a382e2048110014c20d2d8391ee1b286b4ceeb963c3fbe6d61214811",
+      "current_sha256": "70ecf1d0a382e2048110014c20d2d8391ee1b286b4ceeb963c3fbe6d61214811",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 12838,
+        "nodata_fraction": 0.444221,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.444221, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 12838
+        },
+        {
+          "check": "bordas",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.444221, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 361
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/local_model_par_2025/local_map.tif",
+      "sha256": "9468a9b5f3532130680fab8bc5fbb450dcc2d603fed1f575a7a62b94ded2981a",
+      "current_sha256": "9468a9b5f3532130680fab8bc5fbb450dcc2d603fed1f575a7a62b94ded2981a",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 13044,
+        "nodata_fraction": 0.451349,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.451349, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 13044
+        },
+        {
+          "check": "bordas",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.451349, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 346
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/local_model_par_2025/local_map_masked.tif",
+      "sha256": "86ba209dd7ec07ad684c979e6f421dd331ce6d8656145a8b5333af069d3a05b9",
+      "current_sha256": "86ba209dd7ec07ad684c979e6f421dd331ce6d8656145a8b5333af069d3a05b9",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 13044,
+        "nodata_fraction": 0.451349,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.451349, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 13044
+        },
+        {
+          "check": "bordas",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.451349, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 346
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/local_model_par_als/local_map.tif",
+      "sha256": "fc78d2190c7fd1c0b45c79c011e5620a04044997af74d1ae4cae774ea4b84af4",
+      "current_sha256": "fc78d2190c7fd1c0b45c79c011e5620a04044997af74d1ae4cae774ea4b84af4",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 12838,
+        "nodata_fraction": 0.444221,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.444221, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 12838
+        },
+        {
+          "check": "bordas",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.444221, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 361
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/local_model_par_als/local_map_masked.tif",
+      "sha256": "7421960b044f3b55f13e13e6ce4f5ef626d850c5cf35df2d4ab3ff4aadc1776b",
+      "current_sha256": "7421960b044f3b55f13e13e6ce4f5ef626d850c5cf35df2d4ab3ff4aadc1776b",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 12838,
+        "nodata_fraction": 0.444221,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.444221, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 12838
+        },
+        {
+          "check": "bordas",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.444221, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 361
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_5km.tif",
+      "sha256": "3c406b06aa536dc711c59940cd9f4425e24d66ab67d3b5d60c59247def509968",
+      "current_sha256": "3c406b06aa536dc711c59940cd9f4425e24d66ab67d3b5d60c59247def509968",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 13845,
+        "nodata_fraction": 0.479066,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.479066, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 13845
+        },
+        {
+          "check": "bordas",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.479066, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 378
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_5km_30m_degrad.tif",
+      "sha256": "4c03cebd5a96a5a0a7e297766cf88670c265810ecef1edd5ea8ff7e89df86e15",
+      "current_sha256": "4c03cebd5a96a5a0a7e297766cf88670c265810ecef1edd5ea8ff7e89df86e15",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 12838,
+        "nodata_fraction": 0.444221,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.444221, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 12838
+        },
+        {
+          "check": "bordas",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.444221, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 361
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_5km_degrad.tif",
+      "sha256": "69bf4ac00d8b3653067703e48bc23e90797c89016f982646af2190a004a91d5f",
+      "current_sha256": "69bf4ac00d8b3653067703e48bc23e90797c89016f982646af2190a004a91d5f",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 12838,
+        "nodata_fraction": 0.444221,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.444221, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 12838
+        },
+        {
+          "check": "bordas",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.444221, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 361
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_map.tif",
+      "sha256": "df2f4056c0427c052466bf80d01d6038f508de933427810130f49b1a65bb44f2",
+      "current_sha256": "df2f4056c0427c052466bf80d01d6038f508de933427810130f49b1a65bb44f2",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          42,
+          42
+        ],
+        "nodata_count": 2,
+        "nodata_fraction": 0.001134,
+        "all_nodata_in_outer_strip": true,
+        "pattern": "faixa_externa_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.001134, pattern=faixa_externa_recorte)",
+          "count": 2
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_map_mt50_v2.tif",
+      "sha256": "5fcd1b816bbd9344f426519e584e56562f7434cc572e6f29e1b14622c6f13d38",
+      "current_sha256": "5fcd1b816bbd9344f426519e584e56562f7434cc572e6f29e1b14622c6f13d38",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          42,
+          42
+        ],
+        "nodata_count": 1,
+        "nodata_fraction": 0.000567,
+        "all_nodata_in_outer_strip": true,
+        "pattern": "faixa_externa_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.000567, pattern=faixa_externa_recorte)",
+          "count": 1
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_map_mt55.tif",
+      "sha256": "5fcd1b816bbd9344f426519e584e56562f7434cc572e6f29e1b14622c6f13d38",
+      "current_sha256": "5fcd1b816bbd9344f426519e584e56562f7434cc572e6f29e1b14622c6f13d38",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          42,
+          42
+        ],
+        "nodata_count": 1,
+        "nodata_fraction": 0.000567,
+        "all_nodata_in_outer_strip": true,
+        "pattern": "faixa_externa_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.000567, pattern=faixa_externa_recorte)",
+          "count": 1
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_map_ndfi_mt.tif",
+      "sha256": "c89403a41aea96b2b35f7720789c8b875eb343199f81fbc8f9cf2e35860ef8dd",
+      "current_sha256": "c89403a41aea96b2b35f7720789c8b875eb343199f81fbc8f9cf2e35860ef8dd",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          42,
+          42
+        ],
+        "nodata_count": 505,
+        "nodata_fraction": 0.286281,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.286281, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 505
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par2018_agb_map_ndfi_mt50.tif",
+      "sha256": "07d84fab0a2734acd14b1edb2a83c944ed9e8b81b4a11fbd406f4b859754f966",
+      "current_sha256": "07d84fab0a2734acd14b1edb2a83c944ed9e8b81b4a11fbd406f4b859754f966",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          42,
+          42
+        ],
+        "nodata_count": 1,
+        "nodata_fraction": 0.000567,
+        "all_nodata_in_outer_strip": true,
+        "pattern": "faixa_externa_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.000567, pattern=faixa_externa_recorte)",
+          "count": 1
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par21_agb_map_mt50_v2.tif",
+      "sha256": "81f96dd3aa2d5605d9c10c186ddce61ab5b25193f2468b0f4b1a867ea522299c",
+      "current_sha256": "81f96dd3aa2d5605d9c10c186ddce61ab5b25193f2468b0f4b1a867ea522299c",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          42,
+          42
+        ],
+        "nodata_count": 984,
+        "nodata_fraction": 0.557823,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.557823, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 984
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par21_agb_map_mt55.tif",
+      "sha256": "155d4d4cc87445355f31957a324a68a547ea563ac9569b4cdf4355061d698d08",
+      "current_sha256": "155d4d4cc87445355f31957a324a68a547ea563ac9569b4cdf4355061d698d08",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          42,
+          42
+        ],
+        "nodata_count": 995,
+        "nodata_fraction": 0.564059,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.564059, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 995
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par21_agb_map_ndfi.tif",
+      "sha256": "f47e951b9684e9798b3c4b188434cd35f1a5910d32e1e156000437883322b609",
+      "current_sha256": "f47e951b9684e9798b3c4b188434cd35f1a5910d32e1e156000437883322b609",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          42,
+          42
+        ],
+        "nodata_count": 1037,
+        "nodata_fraction": 0.587868,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.587868, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 1037
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par21_agb_map_ndfi_mt.tif",
+      "sha256": "ae78c86685c75caa780a5a75c4d21a64a3bc2e820e1937395201c3a165fea45f",
+      "current_sha256": "ae78c86685c75caa780a5a75c4d21a64a3bc2e820e1937395201c3a165fea45f",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          42,
+          42
+        ],
+        "nodata_count": 1265,
+        "nodata_fraction": 0.71712,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.71712, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 1265
+        },
+        {
+          "check": "bordas",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.71712, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 90
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/validation_base/par21_agb_map_ndfi_mt50.tif",
+      "sha256": "81dfb0b2fdb4e4dc2c85052ceb4e6d037dd11fb37ddea58145beefa388d7bbe5",
+      "current_sha256": "81dfb0b2fdb4e4dc2c85052ceb4e6d037dd11fb37ddea58145beefa388d7bbe5",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          42,
+          42
+        ],
+        "nodata_count": 984,
+        "nodata_fraction": 0.557823,
+        "all_nodata_in_outer_strip": false,
+        "pattern": "mascara_estrutural_dominio_ou_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.557823, pattern=mascara_estrutural_dominio_ou_recorte)",
+          "count": 984
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/benchmark/eba_on_mapgrid.tif",
+      "sha256": "ad19101e7c55c0490465f919d157640d4fb6db828260de28540a5b3bf2198e93",
+      "current_sha256": "ad19101e7c55c0490465f919d157640d4fb6db828260de28540a5b3bf2198e93",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 680,
+        "nodata_fraction": 0.023529,
+        "all_nodata_in_outer_strip": true,
+        "pattern": "faixa_externa_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.023529, pattern=faixa_externa_recorte)",
+          "count": 680
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/benchmark/eba_on_mapgrid_30m_degrad.tif",
+      "sha256": "ad19101e7c55c0490465f919d157640d4fb6db828260de28540a5b3bf2198e93",
+      "current_sha256": "ad19101e7c55c0490465f919d157640d4fb6db828260de28540a5b3bf2198e93",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 680,
+        "nodata_fraction": 0.023529,
+        "all_nodata_in_outer_strip": true,
+        "pattern": "faixa_externa_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.023529, pattern=faixa_externa_recorte)",
+          "count": 680
+        }
+      ],
+      "anomalies": []
+    },
+    {
+      "path": "data/processed/benchmark/eba_on_mapgrid_degrad.tif",
+      "sha256": "ad19101e7c55c0490465f919d157640d4fb6db828260de28540a5b3bf2198e93",
+      "current_sha256": "ad19101e7c55c0490465f919d157640d4fb6db828260de28540a5b3bf2198e93",
+      "status": "warn",
+      "classification": "expected_domain_or_clip_nodata",
+      "expected": true,
+      "reasons": [],
+      "owner": "QA/geoespacial",
+      "ticket": null,
+      "next_command": "manter aviso classificado como esperado; reexecutar python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado",
+      "nodata_pattern": {
+        "shape": [
+          170,
+          170
+        ],
+        "nodata_count": 680,
+        "nodata_fraction": 0.023529,
+        "all_nodata_in_outer_strip": true,
+        "pattern": "faixa_externa_recorte"
+      },
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "check_status": "warn",
+          "classification": "expected_domain_or_clip_nodata",
+          "reason": "NoData estrutural de dominio/recorte (fracao=0.023529, pattern=faixa_externa_recorte)",
+          "count": 680
+        }
+      ],
+      "anomalies": []
+    }
+  ],
+  "anomalies": [],
+  "g6_status": "parcial",
+  "all_warn_classified": true,
+  "note": "Triagem read-only D-T39: avisos esperados de NoData de dominio/recorte sao classificados com dono e proximo comando; anomalias recebem ticket; G6 permanece parcial e nenhum raster e alterado/regravado."
+}

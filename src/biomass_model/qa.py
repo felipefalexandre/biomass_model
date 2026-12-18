@@ -37,6 +37,8 @@ def qa_predictions(
     max_agbd: float = 600.0,
     min_agbd: float = 0.0,
     domain_classes=None,
+    check_borders: bool = True,
+    duplicate_cols: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
     """Relatorio de QA por versao/ano/fonte/classe para tabela de predicoes."""
     df = frame.copy()
@@ -93,7 +95,25 @@ def qa_predictions(
 
     # duplicatas espaciais/temporais
     key_cols = [c for c in (*spatial_cols, temporal_col) if c in df.columns]
-    if spatial_cols[0] in df.columns and spatial_cols[1] in df.columns:
+    if duplicate_cols is not None:
+        missing_dup = [c for c in duplicate_cols if c not in df.columns]
+        if missing_dup:
+            checks.append(_check(
+                "duplicatas_espaciais_temporais", "not_available", 0,
+                f"colunas de duplicata ausentes: {missing_dup}",
+            ))
+        else:
+            subset = list(duplicate_cols)
+            dup_mask = df.duplicated(subset=subset, keep=False)
+            n_dup = int(dup_mask.sum())
+            checks.append(_check(
+                "duplicatas_espaciais_temporais", "pass" if n_dup == 0 else "fail",
+                n_dup, f"{n_dup} linhas duplicadas em {subset}",
+            ))
+            for idx in np.nonzero(dup_mask.to_numpy())[0]:
+                add_anomaly(int(idx), "duplicata_espacial_temporal",
+                            f"chave duplicada em {subset}")
+    elif spatial_cols[0] in df.columns and spatial_cols[1] in df.columns:
         subset = key_cols if temporal_col in df.columns else list(spatial_cols)
         dup_mask = df.duplicated(subset=subset, keep=False)
         n_dup = int(dup_mask.sum())
@@ -111,7 +131,12 @@ def qa_predictions(
         ))
 
     # bordas (celulas na borda do grid inferido)
-    if spatial_cols[0] in df.columns and spatial_cols[1] in df.columns:
+    if not check_borders:
+        checks.append(_check(
+            "bordas", "not_available", 0,
+            "checagem de bordas desativada (tabela sem grid)",
+        ))
+    elif spatial_cols[0] in df.columns and spatial_cols[1] in df.columns:
         rows = pd.to_numeric(df[spatial_cols[0]], errors="coerce")
         cols = pd.to_numeric(df[spatial_cols[1]], errors="coerce")
         border = rows.isin([rows.min(), rows.max()]) | cols.isin([cols.min(), cols.max()])
@@ -464,4 +489,353 @@ def qa_raster_sweep(
     }
 
 
-__all__ = ["qa_predictions", "qa_raster_map", "qa_raster_sweep"]
+def triage_raster_sweep(
+    sweep_report: dict[str, Any],
+    *,
+    derived_from: dict[str, Any] | None = None,
+    border_strip_cells: int = 4,
+    structural_nodata_fraction: float = 0.10,
+    expected_owner: str = "QA/geoespacial",
+) -> dict[str, Any]:
+    """Triagem D-T39 dos warns de ``qa_raster_sweep_v1`` (somente leitura).
+
+    Esperado: warn apenas em ``valores_finitos``/``bordas``, sem anomalias,
+    com NoData estrutural (fracao >= limiar ou todo NoData na faixa externa
+    de ``border_strip_cells``). Qualquer outro warn vira anomalia com dono e
+    ticket. Le os rasters apenas para medir o padrao de NoData; nao regrava.
+    """
+    import hashlib
+
+    import rasterio
+
+    if not isinstance(sweep_report, dict) or "items" not in sweep_report:
+        raise ValueError("triage_raster_sweep exige relatorio qa_raster_sweep_v1")
+
+    def _sha256(path: Path) -> str | None:
+        if not path.exists() or not path.is_file():
+            return None
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+
+    def _pattern(path: Path) -> dict[str, Any]:
+        with rasterio.open(path) as ds:
+            data = ds.read(1).astype("float64")
+            if ds.nodata is not None and np.isfinite(ds.nodata):
+                data = np.where(data == ds.nodata, np.nan, data)
+        nd = ~np.isfinite(data)
+        h, w = nd.shape
+        n = int(nd.sum())
+        frac = float(n / nd.size) if nd.size else 0.0
+        rows, cols = np.nonzero(nd)
+        outer = (
+            (rows < int(border_strip_cells))
+            | (rows >= h - int(border_strip_cells))
+            | (cols < int(border_strip_cells))
+            | (cols >= w - int(border_strip_cells))
+        )
+        all_outer = bool(n > 0 and outer.all())
+        if n == 0:
+            pattern = "sem_nodata"
+        elif all_outer:
+            pattern = "faixa_externa_recorte"
+        elif frac >= float(structural_nodata_fraction):
+            pattern = "mascara_estrutural_dominio_ou_recorte"
+        else:
+            pattern = "nodata_interior_isolado"
+        return {
+            "shape": [int(h), int(w)],
+            "nodata_count": n,
+            "nodata_fraction": round(frac, 6),
+            "all_nodata_in_outer_strip": all_outer,
+            "pattern": pattern,
+        }
+
+    items: list[dict[str, Any]] = []
+    n_pass = 0
+    by_classification: dict[str, int] = {}
+    by_pattern: dict[str, int] = {}
+    by_check: dict[str, dict[str, int]] = {}
+    anomalies: list[dict[str, Any]] = []
+    for item in sweep_report.get("items", []):
+        status = str(item.get("status", "fail"))
+        if status == "pass":
+            n_pass += 1
+            continue
+        path = Path(str(item.get("path")))
+        current_sha = _sha256(path)
+        reasons: list[str] = []
+        checks = item.get("checks", [])
+        warn_or_fail_checks = [
+            c for c in checks if str(c.get("status")) in {"warn", "fail"}
+        ]
+        classification = "anomaly"
+        nodata_info: dict[str, Any] | None = None
+        if (
+            status == "warn"
+            and int(item.get("n_anomalies", 0)) == 0
+            and warn_or_fail_checks
+            and all(str(c.get("status")) == "warn" for c in warn_or_fail_checks)
+            and all(str(c.get("check")) in {"valores_finitos", "bordas"}
+                    for c in warn_or_fail_checks)
+        ):
+            if item.get("sha256") and current_sha != item.get("sha256"):
+                reasons.append("raster alterado desde o sweep (sha256 divergente)")
+            elif not path.exists():
+                reasons.append("raster ausente no caminho do sweep")
+            else:
+                try:
+                    nodata_info = _pattern(path)
+                except Exception as exc:  # noqa: BLE001
+                    reasons.append(f"raster ilegivel: {type(exc).__name__}: {exc}")
+                if nodata_info is not None:
+                    expected_pattern = (
+                        nodata_info["pattern"] == "faixa_externa_recorte"
+                        or (
+                            nodata_info["pattern"]
+                            == "mascara_estrutural_dominio_ou_recorte"
+                            and nodata_info["nodata_fraction"]
+                            >= float(structural_nodata_fraction)
+                        )
+                    )
+                    if expected_pattern:
+                        classification = "expected_domain_or_clip_nodata"
+                    else:
+                        reasons.append(
+                            "warn sem NoData estrutural de dominio/recorte "
+                            f"(pattern={nodata_info['pattern']}, "
+                            f"frac={nodata_info['nodata_fraction']})"
+                        )
+        else:
+            if int(item.get("n_anomalies", 0)) > 0:
+                reasons.append(
+                    f"{int(item['n_anomalies'])} anomalias com flag no sweep"
+                )
+            if any(str(c.get("status")) == "fail" for c in checks):
+                reasons.append("checagem fail no sweep")
+            if str(item.get("status")) == "fail":
+                reasons.append("status fail no sweep")
+            if not reasons:
+                reasons.append("warn nao classificado como esperado pela politica D-T39")
+
+        expected = classification == "expected_domain_or_clip_nodata"
+        stem = path.stem
+        ticket = None if expected else f"G6-RASTER-{stem}"
+        next_command = (
+            "manter aviso classificado como esperado; reexecutar "
+            "python tools/qa_raster_sweep.py apos regenerar o mapa; nenhum raster regravado"
+            if expected else
+            f"revisar o raster/regenerar o mapa e reexecutar python tools/qa_raster_sweep.py; "
+            f"abrir ticket {ticket}"
+        )
+        check_rows = []
+        for c in warn_or_fail_checks:
+            name = str(c.get("check"))
+            if expected and str(c.get("status")) == "warn":
+                cclass = "expected_domain_or_clip_nodata"
+                creason = (
+                    f"NoData estrutural de dominio/recorte (fracao="
+                    f"{nodata_info['nodata_fraction']}, pattern={nodata_info['pattern']})"
+                    if nodata_info else "warn esperado pela politica D-T39"
+                )
+            else:
+                cclass = "anomaly"
+                creason = str(c.get("detail"))
+            by_check.setdefault(name, {"expected": 0, "anomaly": 0})
+            by_check[name]["expected" if cclass.startswith("expected") else "anomaly"] += 1
+            check_rows.append({
+                "check": name,
+                "check_status": str(c.get("status")),
+                "classification": cclass,
+                "reason": creason,
+                "count": int(c.get("count", 0)),
+            })
+        pattern_name = (
+            nodata_info["pattern"] if nodata_info else (
+                "anomalia_com_flag" if reasons else "nao_avaliado"
+            )
+        )
+        by_classification[classification] = by_classification.get(classification, 0) + 1
+        by_pattern[pattern_name] = by_pattern.get(pattern_name, 0) + 1
+        row = {
+            "path": path.as_posix(),
+            "sha256": item.get("sha256"),
+            "current_sha256": current_sha,
+            "status": status,
+            "classification": classification,
+            "expected": bool(expected),
+            "reasons": reasons,
+            "owner": expected_owner,
+            "ticket": ticket,
+            "next_command": next_command,
+            "nodata_pattern": nodata_info,
+            "checks": check_rows,
+            "anomalies": item.get("anomalies", []),
+        }
+        items.append(row)
+        if not expected:
+            anomalies.append({
+                "path": path.as_posix(),
+                "ticket": ticket,
+                "owner": expected_owner,
+                "reasons": reasons,
+                "next_command": next_command,
+                "flags": [a.get("flag") for a in item.get("anomalies", [])],
+            })
+
+    n_expected = int(sum(1 for i in items if i["expected"]))
+    n_anomalies = int(len(items) - n_expected)
+    return {
+        "schema_version": "g6_raster_warn_triage_v1",
+        "derived_from": derived_from or {},
+        "policy": {
+            "fail": "anomalia bloqueante com dono/ticket",
+            "warn_expected": "somente valores_finitos/bordas, n_anomalies=0 e "
+                             "NoData estrutural (fracao >= "
+                             f"{structural_nodata_fraction} ou todo NoData na faixa "
+                             f"externa de {border_strip_cells} celulas)",
+            "warn_anomaly": "qualquer outro warn vira anomalia com dono e ticket",
+            "g6_status": "parcial ate nao haver fail e todos os warn classificados",
+        },
+        "n_pass_sweep": int(n_pass),
+        "n_warn_or_fail": int(len(items)),
+        "n_expected": n_expected,
+        "n_anomalies": n_anomalies,
+        "by_classification": by_classification,
+        "by_pattern": by_pattern,
+        "by_check": by_check,
+        "items": items,
+        "anomalies": anomalies,
+        "g6_status": "parcial",
+        "all_warn_classified": bool(len(items) == n_expected + n_anomalies),
+        "note": "Triagem read-only D-T39: avisos esperados de NoData de dominio/recorte "
+                "sao classificados com dono e proximo comando; anomalias recebem ticket; "
+                "G6 permanece parcial e nenhum raster e alterado/regravado.",
+    }
+
+
+def qa_table_sweep(table_specs) -> dict[str, Any]:
+    """Varredura read-only de QA em tabelas com agregacao por status/flag.
+
+    ``table_specs``: iteravel de dicts ``{"path": ..., "qa": {...}}`` (kwargs
+    de ``qa_predictions``). Nenhuma tabela e alterada/regravada.
+    """
+    import hashlib
+
+    def _sha256(path: Path) -> str | None:
+        if not path.exists() or not path.is_file():
+            return None
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+
+    items: list[dict[str, Any]] = []
+    for spec in table_specs:
+        path = Path(spec["path"])
+        kwargs = dict(spec.get("qa") or {})
+        sha = _sha256(path)
+        size = int(path.stat().st_size) if path.exists() else None
+        try:
+            frame = pd.read_csv(path, low_memory=False)
+            report = qa_predictions(frame, **kwargs)
+            by_flag: dict[str, int] = {}
+            for anomaly in report.get("anomalies", []):
+                flag = str(anomaly.get("flag", "sem_flag"))
+                by_flag[flag] = by_flag.get(flag, 0) + 1
+            checks_by_name = {
+                str(c["check"]): {
+                    "status": str(c["status"]),
+                    "count": int(c["count"]),
+                    "detail": str(c["detail"]),
+                }
+                for c in report.get("checks", [])
+            }
+            item = {
+                "path": path.as_posix(),
+                "label": spec.get("label") or path.as_posix(),
+                "sha256": sha,
+                "bytes": size,
+                "schema_version": report["schema_version"],
+                "n": report["n"],
+                "status": report["status"],
+                "checks": report["checks"],
+                "checks_by_name": checks_by_name,
+                "anomalies": report["anomalies"],
+                "n_anomalies": report["n_anomalies"],
+                "by_flag": by_flag,
+                "by_source": report.get("by_source", {}),
+                "by_class": report.get("by_class", {}),
+                "anomalies_by_source": report.get("anomalies_by_source", {}),
+            }
+        except Exception as exc:  # noqa: BLE001
+            item = {
+                "path": path.as_posix(),
+                "label": spec.get("label") or path.as_posix(),
+                "sha256": sha,
+                "bytes": size,
+                "schema_version": "qa_predictions_v1",
+                "n": None,
+                "status": "fail",
+                "checks": [],
+                "checks_by_name": {},
+                "anomalies": [{
+                    "row_index": None,
+                    "flag": "table_unreadable",
+                    "reason": f"{type(exc).__name__}: {str(exc)[:200]}",
+                }],
+                "n_anomalies": 1,
+                "by_flag": {"table_unreadable": 1},
+                "by_source": {},
+                "by_class": {},
+                "anomalies_by_source": {},
+            }
+        items.append(item)
+
+    by_status = {"pass": 0, "warn": 0, "fail": 0}
+    by_flag: dict[str, int] = {}
+    by_check_status: dict[str, dict[str, int]] = {}
+    by_table: dict[str, str] = {}
+    for item in items:
+        status = str(item.get("status", "fail"))
+        by_status[status] = by_status.get(status, 0) + 1
+        by_table[str(item["path"])] = status
+        for flag, count in item.get("by_flag", {}).items():
+            by_flag[str(flag)] = by_flag.get(str(flag), 0) + int(count)
+        for check in item.get("checks", []):
+            name = str(check.get("check"))
+            cstatus = str(check.get("status"))
+            by_check_status.setdefault(name, {})
+            by_check_status[name][cstatus] = by_check_status[name].get(cstatus, 0) + 1
+    if not items:
+        overall = "not_available"
+    elif by_status.get("fail", 0):
+        overall = "fail"
+    elif by_status.get("warn", 0):
+        overall = "warn"
+    else:
+        overall = "pass"
+    return {
+        "schema_version": "qa_table_sweep_v1",
+        "n_tables": int(len(items)),
+        "status": overall,
+        "by_status": by_status,
+        "by_flag": by_flag,
+        "by_check_status": by_check_status,
+        "by_table": by_table,
+        "items": items,
+        "note": "Varredura read-only: nenhuma tabela e alterada; toda anomalia tem "
+                "flag e reason; achados recebem dono/ticket na triagem do relatorio.",
+    }
+
+
+__all__ = [
+    "qa_predictions",
+    "qa_raster_map",
+    "qa_raster_sweep",
+    "triage_raster_sweep",
+    "qa_table_sweep",
+]

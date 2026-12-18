@@ -1,0 +1,1014 @@
+{
+  "schema_version": "qa_table_sweep_v1",
+  "n_tables": 7,
+  "status": "warn",
+  "by_status": {
+    "pass": 6,
+    "warn": 1,
+    "fail": 0
+  },
+  "by_flag": {
+    "acima_faixa": 10,
+    "fora_dominio": 11
+  },
+  "by_check_status": {
+    "valores_finitos": {
+      "pass": 7
+    },
+    "faixa_agbd": {
+      "warn": 1,
+      "pass": 6
+    },
+    "duplicatas_espaciais_temporais": {
+      "pass": 7
+    },
+    "bordas": {
+      "not_available": 7
+    },
+    "consistencia_temporal_declive": {
+      "pass": 6,
+      "not_available": 1
+    },
+    "zero_nodata_fora_dominio": {
+      "pass": 7
+    },
+    "crs": {
+      "pass": 5,
+      "not_available": 2
+    }
+  },
+  "by_table": {
+    "data/processed/feature_store/biome/ready.csv": "warn",
+    "data/processed/features/features_ready.csv": "pass",
+    "data/processed/features/train_611_temporal/total/ifn_features_total.csv": "pass",
+    "data/processed/features/train_611_temporal/total/maraca_features_total.csv": "pass",
+    "data/processed/feature_store/biome/ready_r04_v2.csv": "pass",
+    "data/processed/feature_store/biome/ready_r04_v3.csv": "pass",
+    "data/reference/validation/g2_loso_predictions_v1.csv": "pass"
+  },
+  "items": [
+    {
+      "path": "data/processed/feature_store/biome/ready.csv",
+      "label": "ready.csv",
+      "sha256": "912ae59b172a3c72917bbc5636a14f730f33af3c538e7287552516384250b763",
+      "bytes": 6759456,
+      "schema_version": "qa_predictions_v1",
+      "n": 7475,
+      "status": "warn",
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 7475"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "warn",
+          "count": 10,
+          "detail": "0 <0.0; 10 >600.0"
+        },
+        {
+          "check": "duplicatas_espaciais_temporais",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['lon', 'lat', 'year']"
+        },
+        {
+          "check": "bordas",
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        {
+          "check": "consistencia_temporal_declive",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 quedas relativas > 0.5"
+        },
+        {
+          "check": "zero_nodata_fora_dominio",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=11, sobreposicao_zero_nodata=0"
+        },
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas sem CRS"
+        }
+      ],
+      "checks_by_name": {
+        "valores_finitos": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 7475"
+        },
+        "faixa_agbd": {
+          "status": "warn",
+          "count": 10,
+          "detail": "0 <0.0; 10 >600.0"
+        },
+        "duplicatas_espaciais_temporais": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['lon', 'lat', 'year']"
+        },
+        "bordas": {
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        "consistencia_temporal_declive": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 quedas relativas > 0.5"
+        },
+        "zero_nodata_fora_dominio": {
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=11, sobreposicao_zero_nodata=0"
+        },
+        "crs": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas sem CRS"
+        }
+      },
+      "anomalies": [
+        {
+          "row_index": 2965,
+          "flag": "acima_faixa",
+          "reason": "valor 1944.75045 > 600.0",
+          "source": "IFN_SFB",
+          "mapbiomas_class": null,
+          "year": 2014
+        },
+        {
+          "row_index": 3813,
+          "flag": "acima_faixa",
+          "reason": "valor 629.6762021 > 600.0",
+          "source": "IFN_SFB",
+          "mapbiomas_class": null,
+          "year": 2022
+        },
+        {
+          "row_index": 6569,
+          "flag": "acima_faixa",
+          "reason": "valor 923.9323805 > 600.0",
+          "source": "IFN_SFB",
+          "mapbiomas_class": null,
+          "year": 2014
+        },
+        {
+          "row_index": 6983,
+          "flag": "acima_faixa",
+          "reason": "valor 938.0331431 > 600.0",
+          "source": "IFN_SFB",
+          "mapbiomas_class": null,
+          "year": 2022
+        },
+        {
+          "row_index": 6994,
+          "flag": "acima_faixa",
+          "reason": "valor 1046.045637 > 600.0",
+          "source": "IFN_SFB",
+          "mapbiomas_class": null,
+          "year": 2023
+        },
+        {
+          "row_index": 7026,
+          "flag": "acima_faixa",
+          "reason": "valor 685.6228449 > 600.0",
+          "source": "IFN_SFB",
+          "mapbiomas_class": null,
+          "year": 2023
+        },
+        {
+          "row_index": 7052,
+          "flag": "acima_faixa",
+          "reason": "valor 675.9908461 > 600.0",
+          "source": "IFN_SFB",
+          "mapbiomas_class": null,
+          "year": 2023
+        },
+        {
+          "row_index": 7053,
+          "flag": "acima_faixa",
+          "reason": "valor 640.6339786 > 600.0",
+          "source": "IFN_SFB",
+          "mapbiomas_class": null,
+          "year": 2023
+        },
+        {
+          "row_index": 7062,
+          "flag": "acima_faixa",
+          "reason": "valor 798.9270427 > 600.0",
+          "source": "IFN_SFB",
+          "mapbiomas_class": null,
+          "year": 2022
+        },
+        {
+          "row_index": 7457,
+          "flag": "acima_faixa",
+          "reason": "valor 1667.309701 > 600.0",
+          "source": "IFN_SFB",
+          "mapbiomas_class": null,
+          "year": 2021
+        },
+        {
+          "row_index": 43,
+          "flag": "fora_dominio",
+          "reason": "classe fora do dominio canonico/flag outside_domain",
+          "source": "IFN_SFB",
+          "mapbiomas_class": 29.0,
+          "year": 2018
+        },
+        {
+          "row_index": 98,
+          "flag": "fora_dominio",
+          "reason": "classe fora do dominio canonico/flag outside_domain",
+          "source": "IFN_SFB",
+          "mapbiomas_class": 33.0,
+          "year": 2017
+        },
+        {
+          "row_index": 101,
+          "flag": "fora_dominio",
+          "reason": "classe fora do dominio canonico/flag outside_domain",
+          "source": "IFN_SFB",
+          "mapbiomas_class": 29.0,
+          "year": 2017
+        },
+        {
+          "row_index": 111,
+          "flag": "fora_dominio",
+          "reason": "classe fora do dominio canonico/flag outside_domain",
+          "source": "IFN_SFB",
+          "mapbiomas_class": 33.0,
+          "year": 2020
+        },
+        {
+          "row_index": 266,
+          "flag": "fora_dominio",
+          "reason": "classe fora do dominio canonico/flag outside_domain",
+          "source": "IFN_SFB",
+          "mapbiomas_class": 33.0,
+          "year": 2018
+        },
+        {
+          "row_index": 342,
+          "flag": "fora_dominio",
+          "reason": "classe fora do dominio canonico/flag outside_domain",
+          "source": "IFN_SFB",
+          "mapbiomas_class": 29.0,
+          "year": 2020
+        },
+        {
+          "row_index": 483,
+          "flag": "fora_dominio",
+          "reason": "classe fora do dominio canonico/flag outside_domain",
+          "source": "IFN_SFB",
+          "mapbiomas_class": 33.0,
+          "year": 2023
+        },
+        {
+          "row_index": 643,
+          "flag": "fora_dominio",
+          "reason": "classe fora do dominio canonico/flag outside_domain",
+          "source": "IFN_SFB",
+          "mapbiomas_class": 33.0,
+          "year": 2018
+        },
+        {
+          "row_index": 1289,
+          "flag": "fora_dominio",
+          "reason": "classe fora do dominio canonico/flag outside_domain",
+          "source": "IFN_SFB",
+          "mapbiomas_class": 33.0,
+          "year": 2018
+        },
+        {
+          "row_index": 1324,
+          "flag": "fora_dominio",
+          "reason": "classe fora do dominio canonico/flag outside_domain",
+          "source": "IFN_SFB",
+          "mapbiomas_class": 33.0,
+          "year": 2018
+        },
+        {
+          "row_index": 1325,
+          "flag": "fora_dominio",
+          "reason": "classe fora do dominio canonico/flag outside_domain",
+          "source": "IFN_SFB",
+          "mapbiomas_class": 25.0,
+          "year": 2018
+        }
+      ],
+      "n_anomalies": 21,
+      "by_flag": {
+        "acima_faixa": 10,
+        "fora_dominio": 11
+      },
+      "by_source": {
+        "IFN_SFB": 7466,
+        "MARACA_PPBIO": 9
+      },
+      "by_class": {
+        "3": 198,
+        "15": 187,
+        "4": 118,
+        "11": 34,
+        "12": 20,
+        "6": 17,
+        "21": 12,
+        "39": 8,
+        "33": 7,
+        "29": 3,
+        "9": 2,
+        "41": 2,
+        "32": 1,
+        "25": 1
+      },
+      "anomalies_by_source": {
+        "IFN_SFB": 21
+      }
+    },
+    {
+      "path": "data/processed/features/features_ready.csv",
+      "label": "features_ready.csv",
+      "sha256": "546fc9e0dfa5e0a4913da5da80ed76923d51fa5d8aec414d7068064439b42448",
+      "bytes": 28589,
+      "schema_version": "qa_predictions_v1",
+      "n": 58,
+      "status": "pass",
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 58"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "duplicatas_espaciais_temporais",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['lon', 'lat', 'year']"
+        },
+        {
+          "check": "bordas",
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        {
+          "check": "consistencia_temporal_declive",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 quedas relativas > 0.5"
+        },
+        {
+          "check": "zero_nodata_fora_dominio",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=0, sobreposicao_zero_nodata=0"
+        },
+        {
+          "check": "crs",
+          "status": "not_available",
+          "count": 0,
+          "detail": "coluna crs ausente na tabela"
+        }
+      ],
+      "checks_by_name": {
+        "valores_finitos": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 58"
+        },
+        "faixa_agbd": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        "duplicatas_espaciais_temporais": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['lon', 'lat', 'year']"
+        },
+        "bordas": {
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        "consistencia_temporal_declive": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 quedas relativas > 0.5"
+        },
+        "zero_nodata_fora_dominio": {
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=0, sobreposicao_zero_nodata=0"
+        },
+        "crs": {
+          "status": "not_available",
+          "count": 0,
+          "detail": "coluna crs ausente na tabela"
+        }
+      },
+      "anomalies": [],
+      "n_anomalies": 0,
+      "by_flag": {},
+      "by_source": {
+        "IFN/SFB": 58
+      },
+      "by_class": {
+        "3": 38,
+        "4": 20
+      },
+      "anomalies_by_source": {}
+    },
+    {
+      "path": "data/processed/features/train_611_temporal/total/ifn_features_total.csv",
+      "label": "total/ifn_features_total.csv",
+      "sha256": "fc426c438fe1fdac93fc9bb3dc7422edfb66377480f139785d13622348c9e5f4",
+      "bytes": 938310,
+      "schema_version": "qa_predictions_v1",
+      "n": 590,
+      "status": "pass",
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 590"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "duplicatas_espaciais_temporais",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['lon', 'lat', 'year']"
+        },
+        {
+          "check": "bordas",
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        {
+          "check": "consistencia_temporal_declive",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 quedas relativas > 0.5"
+        },
+        {
+          "check": "zero_nodata_fora_dominio",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=0, sobreposicao_zero_nodata=0"
+        },
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas sem CRS"
+        }
+      ],
+      "checks_by_name": {
+        "valores_finitos": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 590"
+        },
+        "faixa_agbd": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        "duplicatas_espaciais_temporais": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['lon', 'lat', 'year']"
+        },
+        "bordas": {
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        "consistencia_temporal_declive": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 quedas relativas > 0.5"
+        },
+        "zero_nodata_fora_dominio": {
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=0, sobreposicao_zero_nodata=0"
+        },
+        "crs": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas sem CRS"
+        }
+      },
+      "anomalies": [],
+      "n_anomalies": 0,
+      "by_flag": {},
+      "by_source": {
+        "IFN_SFB": 590
+      },
+      "by_class": {
+        "3": 189,
+        "15": 187,
+        "4": 118,
+        "11": 34,
+        "12": 20,
+        "6": 17,
+        "21": 12,
+        "39": 8,
+        "9": 2,
+        "41": 2,
+        "32": 1
+      },
+      "anomalies_by_source": {}
+    },
+    {
+      "path": "data/processed/features/train_611_temporal/total/maraca_features_total.csv",
+      "label": "total/maraca_features_total.csv",
+      "sha256": "50a8164c24b539ad5875878f61a408b26437669f7531d84785778f26eaf50e65",
+      "bytes": 15661,
+      "schema_version": "qa_predictions_v1",
+      "n": 9,
+      "status": "pass",
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 9"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "duplicatas_espaciais_temporais",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['lon', 'lat', 'year']"
+        },
+        {
+          "check": "bordas",
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        {
+          "check": "consistencia_temporal_declive",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 quedas relativas > 0.5"
+        },
+        {
+          "check": "zero_nodata_fora_dominio",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=0, sobreposicao_zero_nodata=0"
+        },
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas sem CRS"
+        }
+      ],
+      "checks_by_name": {
+        "valores_finitos": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 9"
+        },
+        "faixa_agbd": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        "duplicatas_espaciais_temporais": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['lon', 'lat', 'year']"
+        },
+        "bordas": {
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        "consistencia_temporal_declive": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 quedas relativas > 0.5"
+        },
+        "zero_nodata_fora_dominio": {
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=0, sobreposicao_zero_nodata=0"
+        },
+        "crs": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas sem CRS"
+        }
+      },
+      "anomalies": [],
+      "n_anomalies": 0,
+      "by_flag": {},
+      "by_source": {
+        "MARACA_PPBIO": 9
+      },
+      "by_class": {
+        "3": 9
+      },
+      "anomalies_by_source": {}
+    },
+    {
+      "path": "data/processed/feature_store/biome/ready_r04_v2.csv",
+      "label": "ready_r04_v2.csv",
+      "sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+      "bytes": 1073077,
+      "schema_version": "qa_predictions_v1",
+      "n": 599,
+      "status": "pass",
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 599"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "duplicatas_espaciais_temporais",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['lon', 'lat', 'year']"
+        },
+        {
+          "check": "bordas",
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        {
+          "check": "consistencia_temporal_declive",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 quedas relativas > 0.5"
+        },
+        {
+          "check": "zero_nodata_fora_dominio",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=0, sobreposicao_zero_nodata=0"
+        },
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas sem CRS"
+        }
+      ],
+      "checks_by_name": {
+        "valores_finitos": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 599"
+        },
+        "faixa_agbd": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        "duplicatas_espaciais_temporais": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['lon', 'lat', 'year']"
+        },
+        "bordas": {
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        "consistencia_temporal_declive": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 quedas relativas > 0.5"
+        },
+        "zero_nodata_fora_dominio": {
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=0, sobreposicao_zero_nodata=0"
+        },
+        "crs": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas sem CRS"
+        }
+      },
+      "anomalies": [],
+      "n_anomalies": 0,
+      "by_flag": {},
+      "by_source": {
+        "IFN_SFB": 590,
+        "MARACA_PPBIO": 9
+      },
+      "by_class": {
+        "3": 198,
+        "15": 187,
+        "4": 118,
+        "11": 34,
+        "12": 20,
+        "6": 17,
+        "21": 12,
+        "39": 8,
+        "9": 2,
+        "41": 2,
+        "32": 1
+      },
+      "anomalies_by_source": {}
+    },
+    {
+      "path": "data/processed/feature_store/biome/ready_r04_v3.csv",
+      "label": "ready_r04_v3.csv",
+      "sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+      "bytes": 1073077,
+      "schema_version": "qa_predictions_v1",
+      "n": 599,
+      "status": "pass",
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 599"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "duplicatas_espaciais_temporais",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['lon', 'lat', 'year']"
+        },
+        {
+          "check": "bordas",
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        {
+          "check": "consistencia_temporal_declive",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 quedas relativas > 0.5"
+        },
+        {
+          "check": "zero_nodata_fora_dominio",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=0, sobreposicao_zero_nodata=0"
+        },
+        {
+          "check": "crs",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas sem CRS"
+        }
+      ],
+      "checks_by_name": {
+        "valores_finitos": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 599"
+        },
+        "faixa_agbd": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        "duplicatas_espaciais_temporais": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['lon', 'lat', 'year']"
+        },
+        "bordas": {
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        "consistencia_temporal_declive": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 quedas relativas > 0.5"
+        },
+        "zero_nodata_fora_dominio": {
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=0, sobreposicao_zero_nodata=0"
+        },
+        "crs": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas sem CRS"
+        }
+      },
+      "anomalies": [],
+      "n_anomalies": 0,
+      "by_flag": {},
+      "by_source": {
+        "IFN_SFB": 590,
+        "MARACA_PPBIO": 9
+      },
+      "by_class": {
+        "3": 198,
+        "15": 187,
+        "4": 118,
+        "11": 34,
+        "12": 20,
+        "6": 17,
+        "21": 12,
+        "39": 8,
+        "9": 2,
+        "41": 2,
+        "32": 1
+      },
+      "anomalies_by_source": {}
+    },
+    {
+      "path": "data/reference/validation/g2_loso_predictions_v1.csv",
+      "label": "g2_loso_predictions_v1.csv",
+      "sha256": "45dedbfc62acb0740a7fc91688df489f4b628beba18e5bd7dd57275584c3c245",
+      "bytes": 11083,
+      "schema_version": "qa_predictions_v1",
+      "n": 81,
+      "status": "pass",
+      "checks": [
+        {
+          "check": "valores_finitos",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 81"
+        },
+        {
+          "check": "faixa_agbd",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        {
+          "check": "duplicatas_espaciais_temporais",
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['observation_id']"
+        },
+        {
+          "check": "bordas",
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        {
+          "check": "consistencia_temporal_declive",
+          "status": "not_available",
+          "count": 0,
+          "detail": "pixel_row/pixel_col/year ausentes"
+        },
+        {
+          "check": "zero_nodata_fora_dominio",
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=0, sobreposicao_zero_nodata=0"
+        },
+        {
+          "check": "crs",
+          "status": "not_available",
+          "count": 0,
+          "detail": "coluna crs ausente na tabela"
+        }
+      ],
+      "checks_by_name": {
+        "valores_finitos": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 nao finitos de 81"
+        },
+        "faixa_agbd": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 <0.0; 0 >600.0"
+        },
+        "duplicatas_espaciais_temporais": {
+          "status": "pass",
+          "count": 0,
+          "detail": "0 linhas duplicadas em ['observation_id']"
+        },
+        "bordas": {
+          "status": "not_available",
+          "count": 0,
+          "detail": "checagem de bordas desativada (tabela sem grid)"
+        },
+        "consistencia_temporal_declive": {
+          "status": "not_available",
+          "count": 0,
+          "detail": "pixel_row/pixel_col/year ausentes"
+        },
+        "zero_nodata_fora_dominio": {
+          "status": "pass",
+          "count": 0,
+          "detail": "zero=0, nodata=0, fora_dominio=0, sobreposicao_zero_nodata=0"
+        },
+        "crs": {
+          "status": "not_available",
+          "count": 0,
+          "detail": "coluna crs ausente na tabela"
+        }
+      },
+      "anomalies": [],
+      "n_anomalies": 0,
+      "by_flag": {},
+      "by_source": {
+        "ORNL_MODERN_FN2015": 31,
+        "PLOS2018": 27,
+        "CEDA_MANAUS": 23
+      },
+      "by_class": {
+        "3": 55,
+        "4": 19,
+        "21": 3,
+        "12": 2,
+        "15": 2
+      },
+      "anomalies_by_source": {}
+    }
+  ],
+  "note": "Varredura read-only: nenhuma tabela e alterada; toda anomalia tem flag e reason; achados recebem dono/ticket na triagem do relatorio.",
+  "triage": {
+    "policy": "D-T39: todo flag de anomalia em tabela recebe dono/ticket e proximo comando; achados inesperados nao sao mascarados",
+    "n_findings": 2,
+    "findings": [
+      {
+        "table": "data/processed/feature_store/biome/ready.csv",
+        "table_label": "ready.csv",
+        "flag": "acima_faixa",
+        "n": 10,
+        "owner": "ciencia/dados",
+        "ticket": "G6-TABLE-READY-FAIXA",
+        "next_command": "revisar as 10 linhas >600 Mg/ha (R-04/docs/124) e o filtro de plausibilidade; nao mascarar; reexecutar python tools/qa_table_sweep.py",
+        "known_registered": true
+      },
+      {
+        "table": "data/processed/feature_store/biome/ready.csv",
+        "table_label": "ready.csv",
+        "flag": "fora_dominio",
+        "n": 11,
+        "owner": "ciencia/dados",
+        "ticket": "G6-TABLE-READY-DOMINIO",
+        "next_command": "revisar as 11 linhas com mapbiomas_class 25/29/33 fora do dominio canonico em ready.csv (store legado); decidir filtro/reingestao D-T13; reexecutar python tools/qa_table_sweep.py",
+        "known_registered": true
+      }
+    ],
+    "by_owner": {
+      "ciencia/dados": 2
+    },
+    "by_ticket": {
+      "G6-TABLE-READY-FAIXA": 1,
+      "G6-TABLE-READY-DOMINIO": 1
+    },
+    "unexpected_findings": [],
+    "all_anomalies_owned": true
+  }
+}

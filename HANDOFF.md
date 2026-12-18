@@ -1530,3 +1530,62 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   LOSO + `python tools/run_g2_acceptance.py` (com `real_data_confirmed` só quando houver
   dados reais) e então reavaliar R-13/R-09 pelo protocolo D-T34.
 
+## Passo 21 concluído — ponto de retomada (2026-12-18)
+
+- **Decisões antes do código (`docs/135 §15`):** D-T39 (política de severidade G6,
+  triagem dos warns e QA de tabelas read-only), D-T40 (orquestrador de intake R-06
+  dry-run + ledger v3), D-T41 (auditoria read-only G7) e D-T7-passo21 (retreino adiado).
+  Verificação: D-T24–D-T41 e D-T7-passo16..21 únicos (1 linha cada); seções §10–§15 únicas.
+- **Passo 21.0:** `g2_acceptance_current_v1.json` (`c07a49e1…`) inalterado (blocked,
+  `g2_closed=false`, `promotion_eligible=false`, `n_eligible=0`, `temporal_not_evaluated`,
+  0/30 por bioma); gate R-02 testado recusando os 11 challengers; registry `99d8ce3c…`
+  (11 challengers, 0 champion).
+- **G6 — triagem e QA de tabelas (`D-T39`):** `triage_raster_sweep`/`qa_table_sweep` em
+  `src/biomass_model/qa.py` (+ `check_borders`/`duplicate_cols` opcionais) e testes em
+  `tests/test_qa.py`. `tools/triage_g6_rasters.py` → `g6_raster_warn_triage_v1.json`
+  (`be9bfd20…`): 23 warns → **23 esperados, 0 anomalias** (16 máscara estrutural de
+  domínio/recorte + 7 faixa externa de recorte; `bordas` 11 esperados); dono
+  QA/geoespacial; `g6_status=parcial`. `tools/qa_table_sweep.py` →
+  `qa_table_sweep_v1.json` (`e7062a32…`): 7 tabelas (`ready.csv`, `features_ready.csv`,
+  `total/ifn_features_total.csv`, `total/maraca_features_total.csv`, `ready_r04_v2/v3`,
+  `g2_loso_predictions_v1.csv`), `by_status={pass:6, warn:1, fail:0}`; achados em
+  `ready.csv` com dono/ticket: `acima_faixa` 10 linhas >600 Mg/ha (`G6-TABLE-READY-FAIXA`)
+  e `fora_dominio` 11 linhas classes 25/29/33 (`G6-TABLE-READY-DOMINIO`), ambos dono
+  `ciencia/dados`; nenhuma tabela/rasters alterados. **G6 permanece parcial.**
+- **R-06 — intake orquestrado (`D-T40`):** `src/biomass_model/validation/r06_intake.py`
+  + `tools/r06_intake.py`; `python tools/r06_intake.py --dry-run --date 2026-12-18` →
+  `r06_intake_dryrun_v1.json` (`407ddc7e…`): `status=blocked`, `g2_closed=false`,
+  `stage_failures=["no_new_source_data_received"]`, referencia ledger v2 (`ef507376…`),
+  LOSO e runner (`c07a49e1…`); `v3_written=false`. Mecanismo `build_ledger_v3` atualiza
+  bloco (status/checklist/brutos/tree_source/LOSO/runner/stage_hashes) e `g2_state` sem
+  sobrescrever v2. Testes (`tests/test_r06_intake.py`, 4): fixture bloqueada dry-run →
+  blocked sem v3; fixture 30+30 biomas com `tree_source_v1` válido + `real_data_confirmed`
+  → closed (n_eligible=60) gravando v3 em tmp; dry-run da mesma → blocked
+  (`real_data_not_confirmed`); tree_source inválido/`tree_reproducible=true` sem
+  metadados → blocked fail-closed; dry-run pré-intake referenciando artefatos por hash.
+- **G7 — auditoria read-only (`D-T41`):** `src/biomass_model/audit_g7.py`,
+  `tools/build_g7_traceability_index.py`, `tools/audit_g7_traceability.py`; teste
+  `tests/test_g7_traceability.py` (índice íntegro ok; adulterações → divergente).
+  `g7_traceability_index_v1.json` (`374c3892…`): 1.425 JSONs (validation + manifests) +
+  5 hashes canônicos (registry/reissue/ready) + 11 docs/ADRs + 3 model cards, excluindo
+  índice e relatório. `g7_traceability_v1.json` (`95b7ebb5…`): `status=ok`,
+  **`g7_status=parcial`**, 1.430 arquivos conferidos, todos os checks true, git sem
+  modificações rastreadas em `data/` (5 novos `??` = evidência nova), 1.390 undocumented
+  informativos (1.383 manifests + 7 validações antigas). Promoção justificada só com G2
+  final; G7 não é completo.
+- **D-T7:** matriz em `docs/147 §5`; retreino adiado; sem `d_t7_acceptance_v1`; promoção
+  impossível sem G2 final; 0 champion; R-17 sem registro/promoção; R-13/R-09 sem número
+  de aceitação (D-T17 ativo); R-24/D-T24/D-T31 inalterados; backlog R-10/R-18/R-19/R-17
+  mantido.
+- **Verificação:** suíte **370 passed** (`junit_p21_final.xml`, `sha256=cedd7014…`);
+  +8 testes (qa +2, r06_intake +4, g7 +2); 5 artefatos novos versionados em
+  `data/reference/validation/` (`g6_raster_warn_triage_v1.json`, `qa_table_sweep_v1.json`,
+  `r06_intake_dryrun_v1.json`, `g7_traceability_index_v1.json`, `g7_traceability_v1.json`)
+  com hashes em `docs/147`; baseline em `docs/130`; `data/` rastreado limpo.
+  **Próximo:** quando coordenadas/dados reais chegarem, usar
+  `python tools/r06_intake.py --source-id <Ixx> --observations <csv> --checklist <csv>
+  --raw <bruto> --map-year <ano> [--tree-metadata <json>]` (sem `--dry-run`, com
+  `--real-data-confirmed` só após confirmação real) para gerar `r06_block_ledger_v3.json`
+  e, se o runner fechar, reavaliar R-13/R-09 pelo protocolo D-T34; manter
+  `python tools/audit_g7_traceability.py` após novos artefatos versionados.
+
