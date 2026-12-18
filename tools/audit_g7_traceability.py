@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     root = Path(args.root)
     index_arg = args.index
     if index_arg is None:
-        for version in (3, 2):
+        for version in (4, 3, 2):
             candidate = root / (REF / f"g7_traceability_index_v{version}.json")
             if candidate.exists():
                 index_arg = (REF / f"g7_traceability_index_v{version}.json").as_posix()
@@ -52,14 +52,21 @@ def main(argv: list[str] | None = None) -> int:
     index_abs = index_path if index_path.is_absolute() else root / index_path
     index_payload = json.loads(index_abs.read_text(encoding="utf-8"))
     schema = index_payload.get("schema_version")
-    is_v2 = schema in {"g7_traceability_index_v2", "g7_traceability_index_v3"}
-    is_v3 = schema == "g7_traceability_index_v3"
+    is_v2 = schema in {
+        "g7_traceability_index_v2", "g7_traceability_index_v3",
+        "g7_traceability_index_v4",
+    }
+    is_v3 = schema in {
+        "g7_traceability_index_v3", "g7_traceability_index_v4",
+    }
+    is_v4 = schema == "g7_traceability_index_v4"
     out_arg = args.out
     if out_arg is None:
         out_arg = (
-            (REF / "g7_traceability_v3.json").as_posix() if is_v3
-            else ((REF / "g7_traceability_v2.json").as_posix() if is_v2
-                  else (REF / "g7_traceability_v1.json").as_posix())
+            (REF / "g7_traceability_v4.json").as_posix() if is_v4
+            else ((REF / "g7_traceability_v3.json").as_posix() if is_v3
+                  else ((REF / "g7_traceability_v2.json").as_posix() if is_v2
+                        else (REF / "g7_traceability_v1.json").as_posix()))
         )
     report = audit_g7_traceability(
         index_arg, root=root, check_git=not args.no_git, date=args.date,

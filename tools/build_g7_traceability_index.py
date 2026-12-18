@@ -59,6 +59,16 @@ REQUIRED_DOCUMENTS_V3 = [
     ("doc", "docs/157_passo30_r06_status_report.md"),
     ("doc", "docs/158_passo31_bloqueio_lote28_32_verificacao.md"),
 ]
+REQUIRED_DOCUMENTS_V4 = [
+    *REQUIRED_DOCUMENTS_V3,
+    ("doc", "docs/159_passo33_process_guards.md"),
+    ("doc", "docs/160_passo34_35_sensibilidade_alometrica_r24_divergencia.md"),
+    ("doc", "docs/161_passo36_g3_g4_diagnosticos_sem_aceite.md"),
+    ("doc", "docs/162_passo37_master_index_g7_v4.md"),
+    ("doc", "docs/163_passo38_runbook_operacional.md"),
+    ("doc", "docs/164_passo39_bloqueio_contingente.md"),
+    ("doc", "docs/165_lote33_39_verificacao.md"),
+]
 
 MODEL_CARDS = [
     "data/reference/validation/model_card_produto_c_paragominas_2018_v1.json",
@@ -84,6 +94,16 @@ EXCLUDED_V3 = [
     "data/reference/validation/g7_traceability_v2.json",
     "data/reference/validation/g7_traceability_v3.json",
 ]
+EXCLUDED_V4 = [
+    "data/reference/validation/g7_traceability_index_v1.json",
+    "data/reference/validation/g7_traceability_index_v2.json",
+    "data/reference/validation/g7_traceability_index_v3.json",
+    "data/reference/validation/g7_traceability_index_v4.json",
+    "data/reference/validation/g7_traceability_v1.json",
+    "data/reference/validation/g7_traceability_v2.json",
+    "data/reference/validation/g7_traceability_v3.json",
+    "data/reference/validation/g7_traceability_v4.json",
+]
 
 LEGACY_VALIDATION = {
     "data/reference/validation/frozen_pre2017_manifest.json",
@@ -107,7 +127,7 @@ def _sha256(path: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=".")
-    parser.add_argument("--version", type=int, choices=(1, 2, 3), default=2)
+    parser.add_argument("--version", type=int, choices=(1, 2, 3, 4), default=2)
     parser.add_argument("--out", default=None)
     parser.add_argument("--date", default="2026-12-18")
     parser.add_argument("--docs", default="docs")
@@ -118,11 +138,11 @@ def main(argv: list[str] | None = None) -> int:
         REF / f"g7_traceability_index_v{version}.json"
     ).as_posix()
     excluded = {
-        1: EXCLUDED_V1, 2: EXCLUDED_V2, 3: EXCLUDED_V3,
+        1: EXCLUDED_V1, 2: EXCLUDED_V2, 3: EXCLUDED_V3, 4: EXCLUDED_V4,
     }[version]
     required_spec = {
         1: REQUIRED_DOCUMENTS_V1, 2: REQUIRED_DOCUMENTS_V2,
-        3: REQUIRED_DOCUMENTS_V3,
+        3: REQUIRED_DOCUMENTS_V3, 4: REQUIRED_DOCUMENTS_V4,
     }[version]
     docs_texts = {
         p.relative_to(root).as_posix(): p.read_text(encoding="utf-8", errors="replace")
@@ -134,12 +154,27 @@ def main(argv: list[str] | None = None) -> int:
         return [rel for rel, text in docs_texts.items() if prefix in text]
 
     excluded_set = {Path(x).as_posix() for x in excluded}
+    canonical_spec = list(CANONICAL)
+    if version >= 3:
+        canonical_spec.append(
+            ("environment_lock_v1", "data/reference/environment_lock_v1.json")
+        )
+    canonical_paths = {Path(rel).as_posix() for _, rel in canonical_spec}
+    patterns = ["data/reference/validation/*.json", "data/manifests/*.json"]
+    if version >= 4:
+        patterns = ["data/reference/**/*.json", "data/manifests/*.json"]
     artifacts = []
-    for pattern in ("data/reference/validation/*.json", "data/manifests/*.json"):
+    seen_artifact_paths: set[str] = set()
+    for pattern in patterns:
         for p in sorted(root.glob(pattern)):
-            rel = p.relative_to(root).as_posix()
-            if rel in excluded_set:
+            if not p.is_file():
                 continue
+            rel = p.relative_to(root).as_posix()
+            if rel in excluded_set or rel in canonical_paths:
+                continue
+            if rel in seen_artifact_paths:
+                continue
+            seen_artifact_paths.add(rel)
             sha = _sha256(p)
             doc_refs = documented_in(sha)
             legacy = False
@@ -151,6 +186,12 @@ def main(argv: list[str] | None = None) -> int:
                 elif rel in LEGACY_VALIDATION:
                     legacy = True
                     legacy_category = "legacy_validation"
+                elif version >= 4 and rel.startswith("data/reference/") and not rel.startswith(
+                    "data/reference/validation/"
+                ):
+                    legacy = True
+                    parent = Path(rel).parent.name or "reference"
+                    legacy_category = f"legacy_reference_{parent}"
             entry = {
                 "path": rel,
                 "sha256": sha,
@@ -162,11 +203,6 @@ def main(argv: list[str] | None = None) -> int:
             }
             artifacts.append(entry)
     canonical = []
-    canonical_spec = list(CANONICAL)
-    if version >= 3:
-        canonical_spec.append(
-            ("environment_lock_v1", "data/reference/environment_lock_v1.json")
-        )
     for role, rel in canonical_spec:
         p = root / rel
         if not p.exists():
@@ -195,11 +231,13 @@ def main(argv: list[str] | None = None) -> int:
         1: "g7_traceability_index_v1",
         2: "g7_traceability_index_v2",
         3: "g7_traceability_index_v3",
+        4: "g7_traceability_index_v4",
     }
     ticket_by_version = {
         1: "G7/D-T41 (Passo 21)",
         2: "G7/D-T44 (Passo 22)",
         3: "G7/D-T44/D-T51 (Passo 29)",
+        4: "G7/D-T44/D-T59 (Passo 37)",
     }
     index = {
         "schema_version": schema_by_version[version],

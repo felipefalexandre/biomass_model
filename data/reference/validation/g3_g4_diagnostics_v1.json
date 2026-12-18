@@ -1,0 +1,952 @@
+{
+  "schema_version": "g3_g4_diagnostics_v1",
+  "date": "2026-12-18",
+  "ticket": "G3/G4/D-T58 (Passo 36)",
+  "no_acceptance_number": true,
+  "d_t17_active": true,
+  "inputs": {
+    "data/processed/feature_store/biome/ready_r04_v3.csv": {
+      "sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+      "rows": 599,
+      "rows_finite_target": 599
+    },
+    "data/reference/validation/produto_c_paragominas_2018_v2_ibge_fitofisionomia.json": {
+      "sha256": "2afde345a860edb6eccff867eeb25d07f3833a99c4faeac519802322f46aac4d"
+    },
+    "data/reference/validation/r24_ibge_par2018_map42_v1.json": {
+      "sha256": "fbfc05f774a625e728610f9da334d553fec505fd2999263a1abbdcc3d48efbe7"
+    }
+  },
+  "aoa_oof": {
+    "method": "idem r09_conformal_aoa (RF 60 arvores, OOF espacial, AOA q95)",
+    "n": 599,
+    "trees": 60,
+    "seed": 42,
+    "overall": {
+      "n": 599,
+      "threshold": null,
+      "coverage_fraction": 0.8113522537562604,
+      "n_inside": 486,
+      "n_outside": 113,
+      "distance_mean_inside": 4.823445299410703,
+      "distance_mean_outside": 8.083569623467271,
+      "error_inside_mean_abs": 46.337136075814755,
+      "error_outside_mean_abs": 62.975047061828185,
+      "error_ratio_outside_inside": 1.3590621345003113,
+      "by_group": [],
+      "limitations": [
+        "AOA mede extrapolacao no espaco de features; nao garante acuracia nem substitui validacao independente (R-06).",
+        "Erro dentro/fora usa o erro fornecido (ex.: |pred-obs|); se ausente, fica None e nao zero.",
+        "Cobertura 85-95% de IC em sitios independentes permanece pendente de R-06."
+      ],
+      "flags": [],
+      "flag": "ok",
+      "reason": null
+    },
+    "by_biome": [
+      {
+        "group": "Amazônia",
+        "n": 235,
+        "coverage_fraction": 0.7574468085106383,
+        "n_inside": 178,
+        "n_outside": 57,
+        "distance_mean_inside": 4.7071209118887944,
+        "distance_mean_outside": 8.107498307565756,
+        "error_inside_mean_abs": 68.0951535105923,
+        "error_outside_mean_abs": 72.50778340510251,
+        "error_ratio_outside_inside": 1.0648009390833346,
+        "flags": [],
+        "flag": "ok",
+        "reason": null
+      },
+      {
+        "group": "Cerrado",
+        "n": 364,
+        "coverage_fraction": 0.8461538461538461,
+        "n_inside": 308,
+        "n_outside": 56,
+        "distance_mean_inside": 4.890671731160377,
+        "distance_mean_outside": 8.059213641438458,
+        "error_inside_mean_abs": 33.76269742844332,
+        "error_outside_mean_abs": 53.2720832838525,
+        "error_ratio_outside_inside": 1.5778384827443777,
+        "flags": [
+          "erro_fora_maior"
+        ],
+        "flag": "erro_fora_maior",
+        "reason": "erro medio fora/dentro=1.578 > 1.1"
+      }
+    ],
+    "by_mapbiomas_class": [
+      {
+        "group": "11.0",
+        "n": 34,
+        "coverage_fraction": 0.5294117647058824,
+        "n_inside": 18,
+        "n_outside": 16,
+        "distance_mean_inside": 5.633560895853333,
+        "distance_mean_outside": 8.596080929163222,
+        "error_inside_mean_abs": 22.01848074920393,
+        "error_outside_mean_abs": 52.957253706555136,
+        "error_ratio_outside_inside": 2.40512750674089,
+        "flags": [
+          "erro_fora_maior"
+        ],
+        "flag": "erro_fora_maior",
+        "reason": "erro medio fora/dentro=2.405 > 1.1"
+      },
+      {
+        "group": "12.0",
+        "n": 20,
+        "coverage_fraction": 0.65,
+        "n_inside": 13,
+        "n_outside": 7,
+        "distance_mean_inside": 5.436712418116951,
+        "distance_mean_outside": 8.33884999533134,
+        "error_inside_mean_abs": 28.902419110062674,
+        "error_outside_mean_abs": 27.22630924350717,
+        "error_ratio_outside_inside": 0.9420079730982813,
+        "flags": [],
+        "flag": "ok",
+        "reason": null
+      },
+      {
+        "group": "15.0",
+        "n": 187,
+        "coverage_fraction": 0.9037433155080213,
+        "n_inside": 169,
+        "n_outside": 18,
+        "distance_mean_inside": 4.68911911867794,
+        "distance_mean_outside": 9.067584615560039,
+        "error_inside_mean_abs": 48.75278303721144,
+        "error_outside_mean_abs": 50.67176305609179,
+        "error_ratio_outside_inside": 1.039361445631025,
+        "flags": [],
+        "flag": "ok",
+        "reason": null
+      },
+      {
+        "group": "21.0",
+        "n": 12,
+        "coverage_fraction": 0.75,
+        "n_inside": 9,
+        "n_outside": 3,
+        "distance_mean_inside": 5.828726633269631,
+        "distance_mean_outside": 6.716243156696952,
+        "error_inside_mean_abs": 33.04969924544524,
+        "error_outside_mean_abs": 38.317290539731154,
+        "error_ratio_outside_inside": 1.1593839403852326,
+        "flags": [
+          "erro_fora_maior"
+        ],
+        "flag": "erro_fora_maior",
+        "reason": "erro medio fora/dentro=1.159 > 1.1"
+      },
+      {
+        "group": "3.0",
+        "n": 198,
+        "coverage_fraction": 0.8080808080808081,
+        "n_inside": 160,
+        "n_outside": 38,
+        "distance_mean_inside": 4.723560941147076,
+        "distance_mean_outside": 7.611986796013462,
+        "error_inside_mean_abs": 58.80768503300142,
+        "error_outside_mean_abs": 83.46312462765114,
+        "error_ratio_outside_inside": 1.4192554014124803,
+        "flags": [
+          "erro_fora_maior"
+        ],
+        "flag": "erro_fora_maior",
+        "reason": "erro medio fora/dentro=1.419 > 1.1"
+      },
+      {
+        "group": "32.0",
+        "n": 1,
+        "coverage_fraction": 0.0,
+        "n_inside": 0,
+        "n_outside": 1,
+        "distance_mean_inside": null,
+        "distance_mean_outside": 8.803501724767905,
+        "error_inside_mean_abs": null,
+        "error_outside_mean_abs": 81.55019841413309,
+        "error_ratio_outside_inside": null,
+        "flags": [
+          "aoa_extrapolacao"
+        ],
+        "flag": "aoa_extrapolacao",
+        "reason": "cobertura AOA 0.000 < 0.50 (1 de 1 fora)"
+      },
+      {
+        "group": "39.0",
+        "n": 8,
+        "coverage_fraction": 0.375,
+        "n_inside": 3,
+        "n_outside": 5,
+        "distance_mean_inside": 5.531005002714188,
+        "distance_mean_outside": 8.005357763338813,
+        "error_inside_mean_abs": 188.69956432652228,
+        "error_outside_mean_abs": 44.84443022222863,
+        "error_ratio_outside_inside": 0.2376498874402839,
+        "flags": [
+          "aoa_extrapolacao"
+        ],
+        "flag": "aoa_extrapolacao",
+        "reason": "cobertura AOA 0.375 < 0.50 (5 de 8 fora)"
+      },
+      {
+        "group": "4.0",
+        "n": 118,
+        "coverage_fraction": 0.8813559322033898,
+        "n_inside": 104,
+        "n_outside": 14,
+        "distance_mean_inside": 4.77479250416145,
+        "distance_mean_outside": 7.941510026541118,
+        "error_inside_mean_abs": 27.699234646451757,
+        "error_outside_mean_abs": 50.912850030065464,
+        "error_ratio_outside_inside": 1.8380598121178537,
+        "flags": [
+          "erro_fora_maior"
+        ],
+        "flag": "erro_fora_maior",
+        "reason": "erro medio fora/dentro=1.838 > 1.1"
+      },
+      {
+        "group": "41.0",
+        "n": 2,
+        "coverage_fraction": 0.0,
+        "n_inside": 0,
+        "n_outside": 2,
+        "distance_mean_inside": null,
+        "distance_mean_outside": 6.725300737343602,
+        "error_inside_mean_abs": null,
+        "error_outside_mean_abs": 61.383951577378355,
+        "error_ratio_outside_inside": null,
+        "flags": [
+          "aoa_extrapolacao"
+        ],
+        "flag": "aoa_extrapolacao",
+        "reason": "cobertura AOA 0.000 < 0.50 (2 de 2 fora)"
+      },
+      {
+        "group": "6.0",
+        "n": 17,
+        "coverage_fraction": 0.5294117647058824,
+        "n_inside": 9,
+        "n_outside": 8,
+        "distance_mean_inside": 5.7782188734806645,
+        "distance_mean_outside": 7.801639301913803,
+        "error_inside_mean_abs": 39.181326294223275,
+        "error_outside_mean_abs": 76.99164942347589,
+        "error_ratio_outside_inside": 1.9650087606867765,
+        "flags": [
+          "erro_fora_maior"
+        ],
+        "flag": "erro_fora_maior",
+        "reason": "erro medio fora/dentro=1.965 > 1.1"
+      },
+      {
+        "group": "9.0",
+        "n": 2,
+        "coverage_fraction": 0.5,
+        "n_inside": 1,
+        "n_outside": 1,
+        "distance_mean_inside": 6.248231310930989,
+        "distance_mean_outside": 9.03822501615233,
+        "error_inside_mean_abs": 2.435766292961766,
+        "error_outside_mean_abs": 122.38440300880617,
+        "error_ratio_outside_inside": 50.24472313392311,
+        "flags": [
+          "erro_fora_maior"
+        ],
+        "flag": "erro_fora_maior",
+        "reason": "erro medio fora/dentro=50.245 > 1.1"
+      }
+    ],
+    "by_agb_range": [
+      {
+        "group": "100-150",
+        "n": 47,
+        "coverage_fraction": 0.9361702127659575,
+        "n_inside": 44,
+        "n_outside": 3,
+        "distance_mean_inside": 4.8257361722864225,
+        "distance_mean_outside": 8.221559839987362,
+        "error_inside_mean_abs": 60.48314800777182,
+        "error_outside_mean_abs": 52.89415771608528,
+        "error_ratio_outside_inside": 0.8745271940754243,
+        "flags": [],
+        "flag": "ok",
+        "reason": null
+      },
+      {
+        "group": "20-50",
+        "n": 149,
+        "coverage_fraction": 0.7919463087248322,
+        "n_inside": 118,
+        "n_outside": 31,
+        "distance_mean_inside": 4.875151775498481,
+        "distance_mean_outside": 8.179797985056446,
+        "error_inside_mean_abs": 26.415170904355108,
+        "error_outside_mean_abs": 61.06091287793937,
+        "error_ratio_outside_inside": 2.3115850016276887,
+        "flags": [
+          "erro_fora_maior"
+        ],
+        "flag": "erro_fora_maior",
+        "reason": "erro medio fora/dentro=2.312 > 1.1"
+      },
+      {
+        "group": "50-100",
+        "n": 81,
+        "coverage_fraction": 0.7777777777777778,
+        "n_inside": 63,
+        "n_outside": 18,
+        "distance_mean_inside": 4.815652851302575,
+        "distance_mean_outside": 7.182528439466547,
+        "error_inside_mean_abs": 26.805722065202186,
+        "error_outside_mean_abs": 24.37236178719768,
+        "error_ratio_outside_inside": 0.9092223566264842,
+        "flags": [],
+        "flag": "ok",
+        "reason": null
+      },
+      {
+        "group": "<20",
+        "n": 264,
+        "coverage_fraction": 0.8257575757575758,
+        "n_inside": 218,
+        "n_outside": 46,
+        "distance_mean_inside": 4.860231812084574,
+        "distance_mean_outside": 8.524807656243393,
+        "error_inside_mean_abs": 36.94859926358362,
+        "error_outside_mean_abs": 56.16132685329125,
+        "error_ratio_outside_inside": 1.519985276103379,
+        "flags": [
+          "erro_fora_maior"
+        ],
+        "flag": "erro_fora_maior",
+        "reason": "erro medio fora/dentro=1.520 > 1.1"
+      },
+      {
+        "group": ">=150",
+        "n": 58,
+        "coverage_fraction": 0.7413793103448276,
+        "n_inside": 43,
+        "n_outside": 15,
+        "distance_mean_inside": 4.504126738550664,
+        "distance_mean_outside": 7.585219086499719,
+        "error_inside_mean_abs": 162.74521684235214,
+        "error_outside_mean_abs": 136.1657332134168,
+        "error_ratio_outside_inside": 0.8366804005387001,
+        "flags": [],
+        "flag": "ok",
+        "reason": null
+      }
+    ],
+    "note": "AOA sinaliza extrapolacao no espaco de features; nao e validacao nem garante acuracia (R-06); erro usa |pred-obs| OOF."
+  },
+  "ic_by_agb_range": {
+    "nominal_coverage": 0.9,
+    "cross_conformal": [
+      {
+        "agb_range_mg_ha": "<20",
+        "method": "cross_conformal",
+        "n": 264,
+        "coverage": 0.9621212121212122,
+        "width_mean": 228.64379714772522,
+        "mean_abs_error": 40.29627149512358,
+        "flags": [
+          "cobertura_fora_85_95"
+        ],
+        "flag": "cobertura_fora_85_95",
+        "reason": "cobertura 0.962 fora de [0.85, 0.95]"
+      },
+      {
+        "agb_range_mg_ha": "20-50",
+        "method": "cross_conformal",
+        "n": 149,
+        "coverage": 0.9463087248322147,
+        "width_mean": 226.33124264935364,
+        "mean_abs_error": 33.62334540892633,
+        "flags": [],
+        "flag": "ok",
+        "reason": null
+      },
+      {
+        "agb_range_mg_ha": "50-100",
+        "method": "cross_conformal",
+        "n": 81,
+        "coverage": 1.0,
+        "width_mean": 219.59283920444983,
+        "mean_abs_error": 26.264975336756738,
+        "flags": [
+          "cobertura_fora_85_95"
+        ],
+        "flag": "cobertura_fora_85_95",
+        "reason": "cobertura 1.000 fora de [0.85, 0.95]"
+      },
+      {
+        "agb_range_mg_ha": "100-150",
+        "method": "cross_conformal",
+        "n": 47,
+        "coverage": 0.9787234042553191,
+        "width_mean": 213.95893495751392,
+        "mean_abs_error": 59.99874437213224,
+        "flags": [
+          "cobertura_fora_85_95"
+        ],
+        "flag": "cobertura_fora_85_95",
+        "reason": "cobertura 0.979 fora de [0.85, 0.95]"
+      },
+      {
+        "agb_range_mg_ha": ">=150",
+        "method": "cross_conformal",
+        "n": 58,
+        "coverage": 0.22413793103448276,
+        "width_mean": 202.94889073514406,
+        "mean_abs_error": 155.87121245555852,
+        "flags": [
+          "cobertura_fora_85_95"
+        ],
+        "flag": "cobertura_fora_85_95",
+        "reason": "cobertura 0.224 fora de [0.85, 0.95]"
+      }
+    ],
+    "cv_plus": [
+      {
+        "agb_range_mg_ha": "<20",
+        "method": "cv_plus",
+        "n": 264,
+        "coverage": 0.9659090909090909,
+        "width_mean": 231.26341046169097,
+        "mean_abs_error": 40.29627149512358,
+        "flags": [
+          "cobertura_fora_85_95"
+        ],
+        "flag": "cobertura_fora_85_95",
+        "reason": "cobertura 0.966 fora de [0.85, 0.95]"
+      },
+      {
+        "agb_range_mg_ha": "20-50",
+        "method": "cv_plus",
+        "n": 149,
+        "coverage": 0.9664429530201343,
+        "width_mean": 229.56233474153774,
+        "mean_abs_error": 33.62334540892633,
+        "flags": [
+          "cobertura_fora_85_95"
+        ],
+        "flag": "cobertura_fora_85_95",
+        "reason": "cobertura 0.966 fora de [0.85, 0.95]"
+      },
+      {
+        "agb_range_mg_ha": "50-100",
+        "method": "cv_plus",
+        "n": 81,
+        "coverage": 1.0,
+        "width_mean": 221.88797027851524,
+        "mean_abs_error": 26.264975336756745,
+        "flags": [
+          "cobertura_fora_85_95"
+        ],
+        "flag": "cobertura_fora_85_95",
+        "reason": "cobertura 1.000 fora de [0.85, 0.95]"
+      },
+      {
+        "agb_range_mg_ha": "100-150",
+        "method": "cv_plus",
+        "n": 47,
+        "coverage": 1.0,
+        "width_mean": 216.6305216603694,
+        "mean_abs_error": 59.99874437213224,
+        "flags": [
+          "cobertura_fora_85_95"
+        ],
+        "flag": "cobertura_fora_85_95",
+        "reason": "cobertura 1.000 fora de [0.85, 0.95]"
+      },
+      {
+        "agb_range_mg_ha": ">=150",
+        "method": "cv_plus",
+        "n": 58,
+        "coverage": 0.22413793103448276,
+        "width_mean": 205.60614838975943,
+        "mean_abs_error": 155.87121245555852,
+        "flags": [
+          "cobertura_fora_85_95"
+        ],
+        "flag": "cobertura_fora_85_95",
+        "reason": "cobertura 0.224 fora de [0.85, 0.95]"
+      }
+    ],
+    "no_correction_proposed": true,
+    "note": "Confirma/dimensiona D-T17 por faixa; nenhuma proporcao de correcao; IC nao inclui erro de referencia/alometria."
+  },
+  "unsupported_classes": {
+    "templates": [
+      {
+        "template": "par2018_agb_5km_30m_degrad",
+        "product_c_v2": "data/reference/validation/produto_c_paragominas_2018_v2_ibge_fitofisionomia.json",
+        "rows": [
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 4,
+            "label": "Formação Savânica",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": true,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 4 sem area neste template (par2018_agb_5km_30m_degrad)"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 5,
+            "label": "Mangue",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 5 sem area neste template (par2018_agb_5km_30m_degrad); classe 5 sem observacao no treino"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 7,
+            "label": "Savana Alagada (beta)",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 7 sem area neste template (par2018_agb_5km_30m_degrad); classe 7 sem observacao no treino"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 9,
+            "label": "Silvicultura",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": true,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 9 sem area neste template (par2018_agb_5km_30m_degrad)"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 20,
+            "label": "Cana",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 20 sem area neste template (par2018_agb_5km_30m_degrad); classe 20 sem observacao no treino"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 21,
+            "label": "Mosaico de usos",
+            "status": "sem_calculo",
+            "area_ha": 89.01000000000211,
+            "observed_in_training": true,
+            "flags": [
+              "sem_calculo_sem_suporte"
+            ],
+            "flag": "sem_calculo_sem_suporte",
+            "reason": "classe 21 sem suporte no contrato (R-11): 89.01 ha sem calculo"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 32,
+            "label": "Apicum",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": true,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 32 sem area neste template (par2018_agb_5km_30m_degrad)"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 35,
+            "label": "Dendê",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 35 sem area neste template (par2018_agb_5km_30m_degrad); classe 35 sem observacao no treino"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 39,
+            "label": "Soja",
+            "status": "sem_calculo",
+            "area_ha": 386.18999999997226,
+            "observed_in_training": true,
+            "flags": [
+              "sem_calculo_sem_suporte"
+            ],
+            "flag": "sem_calculo_sem_suporte",
+            "reason": "classe 39 sem suporte no contrato (R-11): 386.19 ha sem calculo"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 40,
+            "label": "Arroz",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 40 sem area neste template (par2018_agb_5km_30m_degrad); classe 40 sem observacao no treino"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 41,
+            "label": "Outras Lavouras Temporárias",
+            "status": "sem_calculo",
+            "area_ha": 323.99999999998954,
+            "observed_in_training": true,
+            "flags": [
+              "sem_calculo_sem_suporte"
+            ],
+            "flag": "sem_calculo_sem_suporte",
+            "reason": "classe 41 sem suporte no contrato (R-11): 324.00 ha sem calculo"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 46,
+            "label": "Café",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 46 sem area neste template (par2018_agb_5km_30m_degrad); classe 46 sem observacao no treino"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 47,
+            "label": "Citrus",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 47 sem area neste template (par2018_agb_5km_30m_degrad); classe 47 sem observacao no treino"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 48,
+            "label": "Outras Lavouras Perenes",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 48 sem area neste template (par2018_agb_5km_30m_degrad); classe 48 sem observacao no treino"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 49,
+            "label": "Restinga Arbórea",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 49 sem area neste template (par2018_agb_5km_30m_degrad); classe 49 sem observacao no treino"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 50,
+            "label": "Restinga Herbácea ou Arbustiva",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 50 sem area neste template (par2018_agb_5km_30m_degrad); classe 50 sem observacao no treino"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 62,
+            "label": "Algodão (beta)",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 62 sem area neste template (par2018_agb_5km_30m_degrad); classe 62 sem observacao no treino"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 77,
+            "label": "Formação Herbáceo Arbustiva",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 77 sem area neste template (par2018_agb_5km_30m_degrad); classe 77 sem observacao no treino"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 84,
+            "label": "Marismas (beta)",
+            "status": "sem_calculo",
+            "area_ha": 0.0,
+            "observed_in_training": false,
+            "flags": [
+              "sem_area_no_template"
+            ],
+            "flag": "sem_area_no_template",
+            "reason": "classe 84 sem area neste template (par2018_agb_5km_30m_degrad); classe 84 sem observacao no treino"
+          }
+        ],
+        "nonzero_rows": [
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 21,
+            "label": "Mosaico de usos",
+            "status": "sem_calculo",
+            "area_ha": 89.01000000000211,
+            "observed_in_training": true,
+            "flags": [
+              "sem_calculo_sem_suporte"
+            ],
+            "flag": "sem_calculo_sem_suporte",
+            "reason": "classe 21 sem suporte no contrato (R-11): 89.01 ha sem calculo"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 39,
+            "label": "Soja",
+            "status": "sem_calculo",
+            "area_ha": 386.18999999997226,
+            "observed_in_training": true,
+            "flags": [
+              "sem_calculo_sem_suporte"
+            ],
+            "flag": "sem_calculo_sem_suporte",
+            "reason": "classe 39 sem suporte no contrato (R-11): 386.19 ha sem calculo"
+          },
+          {
+            "template": "par2018_agb_5km_30m_degrad",
+            "code": 41,
+            "label": "Outras Lavouras Temporárias",
+            "status": "sem_calculo",
+            "area_ha": 323.99999999998954,
+            "observed_in_training": true,
+            "flags": [
+              "sem_calculo_sem_suporte"
+            ],
+            "flag": "sem_calculo_sem_suporte",
+            "reason": "classe 41 sem suporte no contrato (R-11): 324.00 ha sem calculo"
+          }
+        ]
+      },
+      {
+        "template": "par2018_agb_map_42",
+        "r24_report": "data/reference/validation/r24_ibge_par2018_map42_v1.json",
+        "classes_raster": [
+          {
+            "code": 1,
+            "label": "Floresta Ombrófila Densa Submontana",
+            "n_pixels": 1764,
+            "area_ha": 158.76
+          }
+        ],
+        "rows": [],
+        "note": "template map42 so contem classe 3 (IBGE 1); nenhuma classe sem suporte com area > 0 neste template"
+      }
+    ],
+    "classes_without_observation": [
+      {
+        "code": 5,
+        "label": "Mangue",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 5 (Mangue) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      },
+      {
+        "code": 7,
+        "label": "Savana Alagada (beta)",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 7 (Savana Alagada (beta)) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      },
+      {
+        "code": 20,
+        "label": "Cana",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 20 (Cana) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      },
+      {
+        "code": 35,
+        "label": "Dendê",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 35 (Dendê) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      },
+      {
+        "code": 40,
+        "label": "Arroz",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 40 (Arroz) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      },
+      {
+        "code": 46,
+        "label": "Café",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 46 (Café) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      },
+      {
+        "code": 47,
+        "label": "Citrus",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 47 (Citrus) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      },
+      {
+        "code": 48,
+        "label": "Outras Lavouras Perenes",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 48 (Outras Lavouras Perenes) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      },
+      {
+        "code": 49,
+        "label": "Restinga Arbórea",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 49 (Restinga Arbórea) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      },
+      {
+        "code": 50,
+        "label": "Restinga Herbácea ou Arbustiva",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 50 (Restinga Herbácea ou Arbustiva) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      },
+      {
+        "code": 62,
+        "label": "Algodão (beta)",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 62 (Algodão (beta)) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      },
+      {
+        "code": 77,
+        "label": "Formação Herbáceo Arbustiva",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 77 (Formação Herbáceo Arbustiva) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      },
+      {
+        "code": 84,
+        "label": "Marismas (beta)",
+        "observed_in_training": false,
+        "area_ha_template_5km": 0.0,
+        "area_ha_template_map42": 0.0,
+        "status": "sem_observacao_no_treino",
+        "flag": "sem_observacao_e_sem_calculo",
+        "reason": "classe 84 (Marismas (beta)) sem observacao no treino (ready_r04_v3) e sem calculo no Produto C v2"
+      }
+    ],
+    "n_classes_without_observation": 13,
+    "observed_training_classes": [
+      3,
+      4,
+      6,
+      9,
+      11,
+      12,
+      15,
+      21,
+      32,
+      39,
+      41
+    ],
+    "biome_wide_area_note": "area relevante por bioma nao esta disponivel localmente (apenas 2 templates de Paragominas); nao inventar area biome-wide"
+  },
+  "limitations": [
+    "Diagnostico interno OOF; nao e validacao independente nem aceite.",
+    "Nenhum numero de aceitacao; D-T17 permanece ativo; G3/G4 parciais.",
+    "AOA e conformal usam o mesmo OOF surrogate; erro de referencia/alometria nao incluido.",
+    "Area relevante por bioma para as 13 classes sem observacao nao esta disponivel localmente; tabela cobre os 2 templates IBGE.",
+    "Nenhum dado/rastar/produto foi alterado."
+  ],
+  "note": "D-T58: diagnostico G3/G4 sem aceite; assessments v1 preservados; notas de resultado em g3/g4_assessment_v2.json (mesmo status)."
+}

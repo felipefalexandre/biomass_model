@@ -1,0 +1,361 @@
+{
+  "schema_version": "operational_runbook_v1",
+  "date": "2026-12-18",
+  "ticket": "D-T60 (Passo 38)",
+  "purpose": "runbook unico para qualquer retomada humana ou agente",
+  "state": {
+    "gates": {
+      "G0": "parcial",
+      "G1": "fechado_com_excecoes",
+      "G2": "blocked",
+      "G3": "parcial",
+      "G4": "parcial",
+      "G5": "fechado_com_excecoes",
+      "G6": "fechado_com_excecoes_conhecidas",
+      "G7": "parcial"
+    },
+    "registry": {
+      "path": "data/reference/model_registry/registry.json",
+      "sha256": "99d8ce3c4315a78dc4f9efd26c302b98846209c0d71b6349287637c8e1b7231d",
+      "n_models": 11,
+      "status_counts": {
+        "challenger": 11
+      },
+      "champions": 0
+    },
+    "r06_status": "blocked_waiting_real_data",
+    "g2_closed": false,
+    "milestones": {
+      "M1": {
+        "name": "coords/fonte reais pos-2017",
+        "owner": "ciencia/dados",
+        "deadline": "2027-01-31 / 2027-02-10 (por fonte no ledger)",
+        "status": "blocked",
+        "criteria": ">=30 parcelas independentes/bioma/estrato, coords <=30 m ou 4-6 casas, area >=0.25 ha, H/WD, periodo, sem I08",
+        "blocker": "sem coordenadas/dados reais pos-2017",
+        "next_step": "Passo 31 (tools/r06_intake.py sem dry-run; real_data_confirmed=true somente com dados reais)"
+      },
+      "M2": {
+        "name": "G2 final closed",
+        "owner": "ciencia/modelagem",
+        "deadline": "apos M1",
+        "status": "blocked",
+        "criteria": "g2_acceptance_runner closed + real_data_confirmed=true + temporal avaliado + >=30 elegiveis/bioma/estrato",
+        "blocker": "G2 blocked/draft (n_eligible=0)"
+      },
+      "M3": {
+        "name": "aceite R-13/R-09 (protocolo D-T34)",
+        "owner": "ciencia/modelagem",
+        "deadline": "apos M2",
+        "status": "blocked",
+        "criteria": "dossie ready_for_signoff com R-09 IC90 85-95% e R-13 Sigma densidade*area/componentes D-T10/n>=30/sem I08",
+        "blocker": "dossie blocked_without_real_data"
+      },
+      "M4": {
+        "name": "decisao do dono d_t7_acceptance_v1",
+        "owner": "dono do produto + ciencia",
+        "deadline": "apos M1-M3",
+        "status": "not_started",
+        "criteria": "d_t7_acceptance_v1 assinado com escopo/defeitos/prazo",
+        "blocker": "M1-M3 pendentes; nenhum aceite assinado"
+      },
+      "M5": {
+        "name": "retreino *_v2/challengers (se aprovado)",
+        "owner": "engenharia + ciencia",
+        "deadline": "apos M4",
+        "status": "not_started",
+        "criteria": "novos challengers versionados, 30 CSVs congelados preservados; promocao exige G2 final + gate R-02",
+        "blocker": "M4 pendente; retreino adiado"
+      },
+      "deadlines_by_date": {
+        "2027-01-31": [
+          "I19",
+          "I20",
+          "I22",
+          "I23"
+        ],
+        "2027-02-10": [
+          "I07",
+          "I10",
+          "I16",
+          "I17",
+          "I18",
+          "I21"
+        ]
+      }
+    },
+    "deadlines": {
+      "2027-01-31": [
+        "I22",
+        "I20",
+        "I19",
+        "I23"
+      ],
+      "2027-02-10": [
+        "I07",
+        "I10",
+        "I16",
+        "I17",
+        "I18",
+        "I21"
+      ]
+    }
+  },
+  "prohibitions": [
+    "Nunca g2_closed=true sem dado real confirmado (real_data_confirmed=true).",
+    "Nunca retreinar sem d_t7_acceptance_v1 assinado pelo dono (M4).",
+    "Nunca promover modelo sem G2 final + gate R-02 (evidencia promotion_evidence_v1) + decisao explicita.",
+    "Nunca simular acesso/login/coordenadas ou preencher resposta de pacote de contato.",
+    "Nunca sobrescrever artefatos/ledgers/indices/docs versionados (v1/v2/...): criar nova versao.",
+    "Nunca alterar data/ historico, registry, bundles, tabelas, rasters, mapas ou brutos.",
+    "Nenhum champion e nenhum aceite MRV sem G2/G3/G4 completos."
+  ],
+  "commands": [
+    {
+      "step": "baseline_suite",
+      "when": "qualquer retomada",
+      "command": "python -m pytest --junitxml=data/processed/junit_<lote>_final.xml -q --disable-warnings"
+    },
+    {
+      "step": "process_guards",
+      "when": "qualquer alteracao de docs/artefatos",
+      "command": "python -m pytest tests/test_process_guards.py -q --disable-warnings"
+    },
+    {
+      "step": "r06_retry_readonly",
+      "when": "SOMENTE em data nova (> ultimo retry 2026-12-18); mesma data nao reexecuta",
+      "command": "python tools/r06_readonly_retry.py  # somente data nova; nunca sobrescrever versao anterior"
+    },
+    {
+      "step": "r06_status_report",
+      "when": "SOMENTE com mudanca real de estado ou a pedido do dono",
+      "command": "python tools/r06_status_report.py --date <data> --previous-status data/reference/validation/r06_status_v1.json --out <nova_versao_status.json>"
+    },
+    {
+      "step": "r06_intake_real",
+      "when": "M1 satisfeito (coords/dados reais pos-2017); real_data_confirmed=true SOMENTE com dados reais",
+      "command": "python tools/r06_intake.py --source-id <Ixx> --observations <csv> --checklist <csv> --raw <bruto> --map-year <ano> --ledger-v2 data/reference/validation/r06_block_ledger_v2.json --ledger-v3 <nova_versao_ledger> --real-data-confirmed"
+    },
+    {
+      "step": "g2_runner_real",
+      "when": "M1/M2 com dados reais e LOSO real; nunca fechar G2 sem real_data_confirmed=true",
+      "command": "python tools/run_g2_acceptance.py"
+    },
+    {
+      "step": "r13_r09_dossier",
+      "when": "apos G2 final fechado (M2); atualizar dossie/protocolo",
+      "command": "python tools/build_r13_r09_dossier.py"
+    },
+    {
+      "step": "environment_lock_check",
+      "when": "antes de rodar drill/retreino",
+      "command": "python tools/check_environment_lock.py --lock data/reference/environment_lock_v1.json"
+    },
+    {
+      "step": "drill_reproducibility",
+      "when": "apos mudancas de artefatos/release",
+      "command": "python tools/reproducibility_drill.py"
+    },
+    {
+      "step": "assessments_and_master_index",
+      "when": "apos novos artefatos/assessments",
+      "command": "python tools/build_g6_assessment.py && python tools/build_gate_assessments.py --date <data> --tests-passed <N> --junit-sha256 <sha> && python tools/build_master_index.py"
+    },
+    {
+      "step": "g7_audit",
+      "when": "pos-commit, com arvore limpa; usar ultimo indice G7",
+      "command": "python tools/audit_g7_traceability.py --date <data>"
+    },
+    {
+      "step": "runbook_verify",
+      "when": "antes de retomar; falha se hash de artefato-chave mudou",
+      "command": "python tools/build_runbook.py --verify"
+    },
+    {
+      "step": "r06_status_again",
+      "when": "se data nova + new_coordinates_or_eligible_data=true -> Passo 31/39 (nao outros); se nada mudou, registrar sem mudanca",
+      "command": "python tools/r06_status_report.py --date <data> --previous-status <ultimo_status> --out <nova_versao_ou_nao_escrita>"
+    }
+  ],
+  "milestones_order": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5"
+  ],
+  "key_artifacts": [
+    {
+      "path": "data/reference/model_registry/registry.json",
+      "role": "registry",
+      "exists": true,
+      "bytes": 20028,
+      "sha256": "99d8ce3c4315a78dc4f9efd26c302b98846209c0d71b6349287637c8e1b7231d"
+    },
+    {
+      "path": "data/reference/environment_lock_v1.json",
+      "role": "environment_lock",
+      "exists": true,
+      "bytes": 930,
+      "sha256": "374e369f69c11455b6055842d689de523d97f5a76c886177bd1cfee931b79a15"
+    },
+    {
+      "path": "data/processed/feature_store/biome/ready_r04_v3.csv",
+      "role": "canonical_export",
+      "exists": true,
+      "bytes": 1073077,
+      "sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460"
+    },
+    {
+      "path": "data/reference/validation/ready_r04_v3.manifest.json",
+      "role": "canonical_manifest",
+      "exists": true,
+      "bytes": 1490366,
+      "sha256": "b4ad7a34ea08187a6268e9f9a202b8828ea8aca90c981aaeb0cd06d56ec14154"
+    },
+    {
+      "path": "data/reference/validation/g2_acceptance_current_v1.json",
+      "role": "g2_runner",
+      "exists": true,
+      "bytes": 3481,
+      "sha256": "c07a49e1fdbb2ccadf9c0e99c90f3cd5b4a22f5522972f29c3ba5e37aea86dfe"
+    },
+    {
+      "path": "data/reference/validation/r13_r09_acceptance_protocol_v1.json",
+      "role": "r13_r09_protocol",
+      "exists": true,
+      "bytes": 2302,
+      "sha256": "dbbf022a9dc6a5c28970d8e0b19d81008ca1615ca80e524bb28e3e085eb049cb"
+    },
+    {
+      "path": "data/reference/validation/r13_r09_dossier_v1.json",
+      "role": "r13_r09_dossier",
+      "exists": true,
+      "bytes": 3970,
+      "sha256": "f7c3562c2f0f4a119f89bebb83645cdca6371f7a9b9747ea38106dbbb968cfb2"
+    },
+    {
+      "path": "data/reference/validation/r06_block_ledger_v2.json",
+      "role": "r06_ledger",
+      "exists": true,
+      "bytes": 28628,
+      "sha256": "ef507376a608745e313332331e52fb2ab483fa510f425cfc552b6c62e416356e"
+    },
+    {
+      "path": "data/reference/validation/r06_retry_readonly_2026_12_18_v1.json",
+      "role": "r06_retry",
+      "exists": true,
+      "bytes": 8924,
+      "sha256": "ffa1662931debfd034127bcbce696e06d4813456d4383b63d6d22946512c14f6"
+    },
+    {
+      "path": "data/reference/validation/r06_contact_packets_v2.json",
+      "role": "r06_packets",
+      "exists": true,
+      "bytes": 59009,
+      "sha256": "eba6db5d5ce7f782bd93936ee2f4086481fd27629455449572d6732ebced3f67"
+    },
+    {
+      "path": "data/reference/validation/r06_status_v1.json",
+      "role": "r06_status",
+      "exists": true,
+      "bytes": 6819,
+      "sha256": "27551cee0330614af18521b711efecba05936a1db482e767adf84b5bffe58614"
+    },
+    {
+      "path": "data/reference/validation/backlog_feasibility_v1.json",
+      "role": "backlog_feasibility",
+      "exists": true,
+      "bytes": 6079,
+      "sha256": "363e352c447fead8149136eca79fcff2cba5f3890fd4e1f9c1d7ec645ee6bc32"
+    },
+    {
+      "path": "data/reference/validation/reproducibility_drill_v2.json",
+      "role": "drill_v2",
+      "exists": true,
+      "bytes": 16989,
+      "sha256": "1ef90134efce812a86a439219a142b0bd2896f75022848d8dd9277bd684bf70c"
+    },
+    {
+      "path": "data/reference/validation/g6_assessment_v1.json",
+      "role": "g6_assessment",
+      "exists": true,
+      "bytes": 5695,
+      "sha256": "f09b71ba21eec1f38a39413c9ff4b0c5b4652cf08fd3a894e17f13d6e0360b85"
+    },
+    {
+      "path": "data/reference/validation/g0_assessment_v1.json",
+      "role": "g0_assessment",
+      "exists": true,
+      "bytes": 3161,
+      "sha256": "28007fb848059a7b0d0629c40787887aa86176c7afeeef63770fc4d8540ad9be"
+    },
+    {
+      "path": "data/reference/validation/g1_assessment_v1.json",
+      "role": "g1_assessment",
+      "exists": true,
+      "bytes": 2700,
+      "sha256": "5f6bd5a6e41fe38131615c1921ff268a00844b4f968bc2f2f1dda2bc2d4d2bea"
+    },
+    {
+      "path": "data/reference/validation/g3_assessment_v2.json",
+      "role": "g3_assessment",
+      "exists": true,
+      "bytes": 2855,
+      "sha256": "107daa3a60d08a45deebfa2e1791a717ffc612e4da68ddfc022050069ce80666"
+    },
+    {
+      "path": "data/reference/validation/g4_assessment_v2.json",
+      "role": "g4_assessment",
+      "exists": true,
+      "bytes": 3323,
+      "sha256": "fe2abd2f3ae0b5d2e216bce632eb7a5080344a575ebd6d5c0e5f9c3538cd74be"
+    },
+    {
+      "path": "data/reference/validation/g5_assessment_v1.json",
+      "role": "g5_assessment",
+      "exists": true,
+      "bytes": 2803,
+      "sha256": "6d558f44bf232555c278dd35c31b395532b418a73b41694c0f797f51d1c14c6c"
+    },
+    {
+      "path": "data/reference/validation/g7_assessment_v2.json",
+      "role": "g7_assessment",
+      "exists": true,
+      "bytes": 3146,
+      "sha256": "59c7d1840dd761dde3c4344714858f8cd495211952e15d901f2d11c8925d4de1"
+    },
+    {
+      "path": "data/reference/validation/alometric_sensitivity_field_v1.json",
+      "role": "r16_sensitivity",
+      "exists": true,
+      "bytes": 79247,
+      "sha256": "7d3fb8abc123853e6749997c95f01fd3b049e65e8b2523920a9b51c32237c513"
+    },
+    {
+      "path": "data/reference/validation/r24_divergence_v1.json",
+      "role": "r24_divergence",
+      "exists": true,
+      "bytes": 14301,
+      "sha256": "fc7f26526859d4a3ebd7abc1fc4f2702031768ac63c02c0de9c11322ba4eff8d"
+    },
+    {
+      "path": "data/reference/validation/g3_g4_diagnostics_v1.json",
+      "role": "g3_g4_diagnostics",
+      "exists": true,
+      "bytes": 34116,
+      "sha256": "5dbc7c0455dc8c09bb5daeb08f43f95bd75e2f10477d2386b8815cf0a8593c64"
+    },
+    {
+      "path": "data/reference/validation/master_traceability_index_v1.json",
+      "role": "master_index",
+      "exists": true,
+      "bytes": 20851,
+      "sha256": "3a558061a7afe681790a5b5749aa2fa82d15f1c547ee8eb8e77e2d48c80dd3b5"
+    }
+  ],
+  "verification": {
+    "rule": "verify_runbook confere SHA-256 de todos os key_artifacts; qualquer mudanca/ausencia falha."
+  },
+  "note": "Runbook D-T60 read-only; hashes calculados; aponta para marcos M1-M5 e prazos; G7 v4 posterior cobre este arquivo."
+}

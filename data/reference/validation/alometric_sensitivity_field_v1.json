@@ -1,0 +1,2145 @@
+{
+  "schema_version": "alometric_sensitivity_field_v1",
+  "date": "2026-12-18",
+  "ticket": "R-16/D-T56 (Passo 34)",
+  "scope": "sensibilidade diagnostica em amostras de campo; sem validacao de campo, sem acuracia, sem interpolacao de H/WD",
+  "accuracy_or_validation_claim": false,
+  "inputs": {
+    "equation_registry": {
+      "path": "C:/Users/FerreiraF1/Documents/biomass_model/data/reference/equacoes_alometricas.csv",
+      "exists": true,
+      "bytes": 75541,
+      "sha256": "590ad572983cfaf5e2305c1e31761bf6182ba2c8efb46a9a77c0c8e45e31e7ea"
+    },
+    "afex_tree_census": {
+      "path": "data/raw/inventarios/afex_2021/afex_tree_census/data/tree_census.csv",
+      "exists": true,
+      "bytes": 674708,
+      "sha256": "2284c51fa46e9b0f243699191040854a1ed670539210d285815e5e388126b700"
+    },
+    "afex_treatments": {
+      "path": "data/raw/inventarios/afex_2021/AFEX2.0_Treatments.csv",
+      "exists": true,
+      "bytes": 1063,
+      "sha256": "c0a47a1a8ca4bc95bcf004495afb1f88e841d506eb965798ac220f6e69c5bb9a"
+    },
+    "maraca_xlsm": {
+      "path": "data/raw/inventarios/maraca/biometric/maracá_data_base_forest-inventory.xlsm",
+      "exists": true,
+      "bytes": 235566,
+      "sha256": "6f77a61f2249af4230a2d4dd0063857921c6612308877c57387df81b3faef638"
+    }
+  },
+  "equation_registry": {
+    "validation": {
+      "rows": 230,
+      "catalog_rows": 222,
+      "standard_rows": 5,
+      "by_tipo": {
+        "SFB_painel": 222,
+        "padrao_pantropical": 3,
+        "equacao_palmeira": 2,
+        "equacao_liana": 1,
+        "modelo_altura": 1,
+        "prior_densidade": 1
+      },
+      "by_status": {
+        "catalogo": 222,
+        "padrao": 5,
+        "pendente_coeficientes": 2,
+        "prior_externo": 1
+      },
+      "requer_h": 127,
+      "requer_wd": 3,
+      "executable_equations": [
+        "AGB_Chave_2005_3var",
+        "AGB_Chave_2005_moist",
+        "AGB_Chave_2014",
+        "AGB_liana_ORNL",
+        "AGB_palmeira_ORNL"
+      ],
+      "sensitivity": {
+        "status": "planned",
+        "description": "sensibilidade alometrica em amostra de campo (troca de equacao dentro do dominio de DAP, variacao de H/WD dentro da cobertura/rank declarados) antes de usar novas fontes como validacao/calibracao"
+      }
+    },
+    "n_executable": 5,
+    "n_blocked": 225,
+    "executable": [
+      {
+        "equation_id": "AGB_liana_ORNL",
+        "status": "padrao",
+        "unit": "Mg/arvore",
+        "d_min_cm": 0.0,
+        "d_max_cm": null,
+        "requires": [
+          "dap_cm"
+        ],
+        "reference": "Adaptador ORNL (docs/38)"
+      },
+      {
+        "equation_id": "AGB_palmeira_ORNL",
+        "status": "padrao",
+        "unit": "Mg/arvore",
+        "d_min_cm": 0.0,
+        "d_max_cm": null,
+        "requires": [
+          "dap_cm"
+        ],
+        "reference": "Adaptador ORNL (docs/38)"
+      },
+      {
+        "equation_id": "AGB_Chave_2005_3var",
+        "status": "padrao",
+        "unit": "Mg/arvore",
+        "d_min_cm": 5.0,
+        "d_max_cm": null,
+        "requires": [
+          "dap_cm",
+          "height_m",
+          "wd_g_cm3"
+        ],
+        "reference": "Chave et al. 2005, Oecologia, doi:10.1007/s00442-005-0100-x"
+      },
+      {
+        "equation_id": "AGB_Chave_2005_moist",
+        "status": "padrao",
+        "unit": "Mg/arvore",
+        "d_min_cm": 5.0,
+        "d_max_cm": null,
+        "requires": [
+          "dap_cm"
+        ],
+        "reference": "Chave et al. 2005, Oecologia, doi:10.1007/s00442-005-0100-x"
+      },
+      {
+        "equation_id": "AGB_Chave_2014",
+        "status": "padrao",
+        "unit": "Mg/arvore",
+        "d_min_cm": 5.0,
+        "d_max_cm": null,
+        "requires": [
+          "dap_cm",
+          "height_m",
+          "wd_g_cm3"
+        ],
+        "reference": "Chave et al. 2014, Glob. Change Biol., doi:10.1111/gcb.12629"
+      }
+    ],
+    "blocked_sample": [
+      {
+        "equation_id": "AGB_Chave",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.1",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.10",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.100",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.101",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.102",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.103",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.104",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.105",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.106",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.107",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.108",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.109",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.11",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.110",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.115",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.116",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.117",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.118",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      },
+      {
+        "equation_id": "Eq.119",
+        "status": "catalogo",
+        "unit": "conferir_na_fonte",
+        "reason": "catalogo_sem_coeficientes_validados"
+      }
+    ],
+    "note": "222 SFB_painel catalogo + pendentes/nao vetadas bloqueadas; somente equacoes executaveis com status padrao e unidade Mg/arvore executadas"
+  },
+  "datasets": {
+    "AFEX_2021": {
+      "source_summary": {
+        "raw_rows": 4915,
+        "alive_rows": 4829,
+        "valid_rows_alive_dap_ge_10": 4809,
+        "palms_valid": 83,
+        "trees_valid": 4726,
+        "lianas_identified": 0,
+        "height_total_available": false,
+        "height_note": "MH_1..3 e altura de medicao/POM, nao altura total da arvore",
+        "census": "censo 3 (DBH_3), 2019"
+      },
+      "sensitivity": {
+        "dataset": "AFEX_2021",
+        "n_rows_input": 4809,
+        "domain": {
+          "declared_min_dap_cm": 10.0,
+          "declared_max_dap_cm": null,
+          "counts": {
+            "n_total": 4809,
+            "n_in_domain": 4809,
+            "n_below_min_cm": 0,
+            "n_invalid_dap": 0
+          },
+          "group_counts": {
+            "tree": 4726,
+            "palm": 83
+          },
+          "dap_min_in_domain_cm": 10.0,
+          "dap_max_in_domain_cm": 134.0
+        },
+        "equations_executed": [
+          "AGB_Chave_2005_moist",
+          "AGB_palmeira_ORNL"
+        ],
+        "blocked_equations": [
+          {
+            "equation_id": "AGB_Chave_2005_3var",
+            "reason": "height_total_missing_or_incomplete; wood_density_missing_or_incomplete"
+          },
+          {
+            "equation_id": "AGB_Chave_2014",
+            "reason": "height_total_missing_or_incomplete; wood_density_missing_or_incomplete"
+          }
+        ],
+        "primary_total_mg": 4457.020443114332,
+        "alternative_all_moist_total_mg": 4469.082844566734,
+        "delta_mg": 12.0624014524019,
+        "delta_fraction": 0.002706382348108174,
+        "palm_share_primary_agb": 0.00014535170716949896,
+        "three_var": {
+          "executed": false,
+          "reasons": [
+            "height_total_missing_or_incomplete",
+            "wood_density_missing_or_incomplete"
+          ]
+        },
+        "by_dap_class": [
+          {
+            "dap_class_cm": "10-20",
+            "n": 2965,
+            "n_palm": 83,
+            "primary_total_mg": 487.5999646963652,
+            "alternative_all_moist_total_mg": 499.6623661487671,
+            "delta_mg": 12.0624014524019,
+            "delta_fraction": 0.0247383148600376
+          },
+          {
+            "dap_class_cm": "20-30",
+            "n": 971,
+            "n_palm": 0,
+            "primary_total_mg": 702.6132735357608,
+            "alternative_all_moist_total_mg": 702.6132735357608,
+            "delta_mg": 0.0,
+            "delta_fraction": 0.0
+          },
+          {
+            "dap_class_cm": "30-50",
+            "n": 664,
+            "n_palm": 0,
+            "primary_total_mg": 1453.1047231027087,
+            "alternative_all_moist_total_mg": 1453.1047231027087,
+            "delta_mg": 0.0,
+            "delta_fraction": 0.0
+          },
+          {
+            "dap_class_cm": ">=50",
+            "n": 209,
+            "n_palm": 0,
+            "primary_total_mg": 1813.7024817794977,
+            "alternative_all_moist_total_mg": 1813.7024817794977,
+            "delta_mg": 0.0,
+            "delta_fraction": 0.0
+          }
+        ],
+        "plot_level": {
+          "plot_col": "plot_id",
+          "area_col": "area_ha",
+          "n_plots": 32,
+          "primary": {
+            "n": 32,
+            "min": 335.4591136345041,
+            "p25": 511.70362917459084,
+            "median": 562.6036470701032,
+            "mean": 557.1275553892915,
+            "p75": 590.6678726960872,
+            "max": 804.0392726776045
+          },
+          "alternative_all_moist": {
+            "n": 32,
+            "min": 342.4915192474488,
+            "p25": 512.5214045116803,
+            "median": 564.2569872243148,
+            "mean": 558.6353555708417,
+            "p75": 593.2029800683773,
+            "max": 804.4569827737064
+          },
+          "n_plots_with_abs_delta_gt_10pct": 0,
+          "plots": [
+            {
+              "plot_id": "B1P1",
+              "n_valid": 158,
+              "area_ha": 0.25,
+              "primary_total_mg": 119.29060700556113,
+              "alternative_total_mg": 119.85257016227393,
+              "primary_mg_ha": 477.1624280222445,
+              "alternative_mg_ha": 479.41028064909574,
+              "delta_fraction": 0.0047108751545426285
+            },
+            {
+              "plot_id": "B1P2",
+              "n_valid": 148,
+              "area_ha": 0.25,
+              "primary_total_mg": 146.7954361065314,
+              "alternative_total_mg": 147.09509025304516,
+              "primary_mg_ha": 587.1817444261256,
+              "alternative_mg_ha": 588.3803610121806,
+              "delta_fraction": 0.0020413042425670674
+            },
+            {
+              "plot_id": "B1P3",
+              "n_valid": 142,
+              "area_ha": 0.25,
+              "primary_total_mg": 141.79625351686627,
+              "alternative_total_mg": 142.05723960813975,
+              "primary_mg_ha": 567.1850140674651,
+              "alternative_mg_ha": 568.228958432559,
+              "delta_fraction": 0.0018405711349943157
+            },
+            {
+              "plot_id": "B1P4",
+              "n_valid": 175,
+              "area_ha": 0.25,
+              "primary_total_mg": 128.39491122463653,
+              "alternative_total_mg": 128.54386188280063,
+              "primary_mg_ha": 513.5796448985461,
+              "alternative_mg_ha": 514.1754475312025,
+              "delta_fraction": 0.0011600978320978495
+            },
+            {
+              "plot_id": "B1P5",
+              "n_valid": 173,
+              "area_ha": 0.25,
+              "primary_total_mg": 140.5205140935442,
+              "alternative_total_mg": 140.90867846329192,
+              "primary_mg_ha": 562.0820563741768,
+              "alternative_mg_ha": 563.6347138531677,
+              "delta_fraction": 0.0027623324057107217
+            },
+            {
+              "plot_id": "B1P6",
+              "n_valid": 142,
+              "area_ha": 0.25,
+              "primary_total_mg": 126.52961436893695,
+              "alternative_total_mg": 127.00905904146114,
+              "primary_mg_ha": 506.1184574757478,
+              "alternative_mg_ha": 508.03623616584457,
+              "delta_fraction": 0.0037891893918701393
+            },
+            {
+              "plot_id": "B1P7",
+              "n_valid": 136,
+              "area_ha": 0.25,
+              "primary_total_mg": 137.94864353343937,
+              "alternative_total_mg": 138.41833227230447,
+              "primary_mg_ha": 551.7945741337575,
+              "alternative_mg_ha": 553.6733290892179,
+              "delta_fraction": 0.0034048086797696378
+            },
+            {
+              "plot_id": "B1P8",
+              "n_valid": 144,
+              "area_ha": 0.25,
+              "primary_total_mg": 132.16919459744025,
+              "alternative_total_mg": 132.42202972722626,
+              "primary_mg_ha": 528.676778389761,
+              "alternative_mg_ha": 529.688118908905,
+              "delta_fraction": 0.0019129656540322422
+            },
+            {
+              "plot_id": "B2P1",
+              "n_valid": 159,
+              "area_ha": 0.25,
+              "primary_total_mg": 162.4118191114588,
+              "alternative_total_mg": 162.6085288345999,
+              "primary_mg_ha": 649.6472764458352,
+              "alternative_mg_ha": 650.4341153383996,
+              "delta_fraction": 0.0012111786212189812
+            },
+            {
+              "plot_id": "B2P2",
+              "n_valid": 143,
+              "area_ha": 0.25,
+              "primary_total_mg": 155.31009328756784,
+              "alternative_total_mg": 155.75038081764146,
+              "primary_mg_ha": 621.2403731502714,
+              "alternative_mg_ha": 623.0015232705658,
+              "delta_fraction": 0.002834893217521892
+            },
+            {
+              "plot_id": "B2P3",
+              "n_valid": 164,
+              "area_ha": 0.25,
+              "primary_total_mg": 146.96647384942327,
+              "alternative_total_mg": 147.73389757051777,
+              "primary_mg_ha": 587.8658953976931,
+              "alternative_mg_ha": 590.9355902820711,
+              "delta_fraction": 0.005221760453209063
+            },
+            {
+              "plot_id": "B2P4",
+              "n_valid": 140,
+              "area_ha": 0.25,
+              "primary_total_mg": 201.00981816940111,
+              "alternative_total_mg": 201.1142456934266,
+              "primary_mg_ha": 804.0392726776045,
+              "alternative_mg_ha": 804.4569827737064,
+              "delta_fraction": 0.000519514543998421
+            },
+            {
+              "plot_id": "B2P5",
+              "n_valid": 132,
+              "area_ha": 0.25,
+              "primary_total_mg": 128.10759319826062,
+              "alternative_total_mg": 128.28419382033584,
+              "primary_mg_ha": 512.4303727930425,
+              "alternative_mg_ha": 513.1367752813434,
+              "delta_fraction": 0.001378533603405682
+            },
+            {
+              "plot_id": "B2P6",
+              "n_valid": 128,
+              "area_ha": 0.25,
+              "primary_total_mg": 142.70682817892782,
+              "alternative_total_mg": 142.93237619922837,
+              "primary_mg_ha": 570.8273127157113,
+              "alternative_mg_ha": 571.7295047969135,
+              "delta_fraction": 0.0015804991476494395
+            },
+            {
+              "plot_id": "B2P7",
+              "n_valid": 117,
+              "area_ha": 0.25,
+              "primary_total_mg": 133.24817571233348,
+              "alternative_total_mg": 133.53023659476142,
+              "primary_mg_ha": 532.9927028493339,
+              "alternative_mg_ha": 534.1209463790457,
+              "delta_fraction": 0.002116808586084336
+            },
+            {
+              "plot_id": "B2P8",
+              "n_valid": 162,
+              "area_ha": 0.25,
+              "primary_total_mg": 142.4793771319175,
+              "alternative_total_mg": 143.6066429685118,
+              "primary_mg_ha": 569.91750852767,
+              "alternative_mg_ha": 574.4265718740472,
+              "delta_fraction": 0.007911782457826273
+            },
+            {
+              "plot_id": "B3P1",
+              "n_valid": 141,
+              "area_ha": 0.25,
+              "primary_total_mg": 146.8815250540853,
+              "alternative_total_mg": 147.5257537471584,
+              "primary_mg_ha": 587.5261002163412,
+              "alternative_mg_ha": 590.1030149886336,
+              "delta_fraction": 0.004386043056374057
+            },
+            {
+              "plot_id": "B3P2",
+              "n_valid": 150,
+              "area_ha": 0.25,
+              "primary_total_mg": 172.85469898682987,
+              "alternative_total_mg": 172.99721740967777,
+              "primary_mg_ha": 691.4187959473195,
+              "alternative_mg_ha": 691.9888696387111,
+              "delta_fraction": 0.000824498400583015
+            },
+            {
+              "plot_id": "B3P3",
+              "n_valid": 139,
+              "area_ha": 0.25,
+              "primary_total_mg": 176.4207896274016,
+              "alternative_total_mg": 176.4207896274016,
+              "primary_mg_ha": 705.6831585096064,
+              "alternative_mg_ha": 705.6831585096064,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "B3P4",
+              "n_valid": 132,
+              "area_ha": 0.25,
+              "primary_total_mg": 159.81949276451218,
+              "alternative_total_mg": 159.95998189077326,
+              "primary_mg_ha": 639.2779710580487,
+              "alternative_mg_ha": 639.839927563093,
+              "delta_fraction": 0.0008790487557615561
+            },
+            {
+              "plot_id": "B3P5",
+              "n_valid": 140,
+              "area_ha": 0.25,
+              "primary_total_mg": 83.86477840862602,
+              "alternative_total_mg": 85.6228798118622,
+              "primary_mg_ha": 335.4591136345041,
+              "alternative_mg_ha": 342.4915192474488,
+              "delta_fraction": 0.02096352529151082
+            },
+            {
+              "plot_id": "B3P6",
+              "n_valid": 153,
+              "area_ha": 0.25,
+              "primary_total_mg": 155.6789897789706,
+              "alternative_total_mg": 155.8722673783325,
+              "primary_mg_ha": 622.7159591158824,
+              "alternative_mg_ha": 623.48906951333,
+              "delta_fraction": 0.0012415137048122633
+            },
+            {
+              "plot_id": "B3P7",
+              "n_valid": 147,
+              "area_ha": 0.25,
+              "primary_total_mg": 126.59916006547432,
+              "alternative_total_mg": 126.59916006547432,
+              "primary_mg_ha": 506.3966402618973,
+              "alternative_mg_ha": 506.3966402618973,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "B3P8",
+              "n_valid": 149,
+              "area_ha": 0.25,
+              "primary_total_mg": 108.45709236007437,
+              "alternative_total_mg": 108.68194831013071,
+              "primary_mg_ha": 433.8283694402975,
+              "alternative_mg_ha": 434.72779324052283,
+              "delta_fraction": 0.002073224951576447
+            },
+            {
+              "plot_id": "B4P1",
+              "n_valid": 169,
+              "area_ha": 0.25,
+              "primary_total_mg": 133.14801976129434,
+              "alternative_total_mg": 133.38532729465678,
+              "primary_mg_ha": 532.5920790451773,
+              "alternative_mg_ha": 533.5413091786271,
+              "delta_fraction": 0.0017822836102848628
+            },
+            {
+              "plot_id": "B4P2",
+              "n_valid": 156,
+              "area_ha": 0.25,
+              "primary_total_mg": 140.7813094415074,
+              "alternative_total_mg": 141.21981514886545,
+              "primary_mg_ha": 563.1252377660296,
+              "alternative_mg_ha": 564.8792605954618,
+              "delta_fraction": 0.003114800601710838
+            },
+            {
+              "plot_id": "B4P3",
+              "n_valid": 176,
+              "area_ha": 0.25,
+              "primary_total_mg": 102.82343256555922,
+              "alternative_total_mg": 103.30105249049213,
+              "primary_mg_ha": 411.29373026223686,
+              "alternative_mg_ha": 413.2042099619685,
+              "delta_fraction": 0.004645049411556882
+            },
+            {
+              "plot_id": "B4P4",
+              "n_valid": 151,
+              "area_ha": 0.25,
+              "primary_total_mg": 149.76845114781736,
+              "alternative_total_mg": 150.00128735682404,
+              "primary_mg_ha": 599.0738045912694,
+              "alternative_mg_ha": 600.0051494272961,
+              "delta_fraction": 0.0015546412293258919
+            },
+            {
+              "plot_id": "B4P5",
+              "n_valid": 156,
+              "area_ha": 0.25,
+              "primary_total_mg": 129.3007765294135,
+              "alternative_total_mg": 129.8653024351259,
+              "primary_mg_ha": 517.203106117654,
+              "alternative_mg_ha": 519.4612097405036,
+              "delta_fraction": 0.004365990064908711
+            },
+            {
+              "plot_id": "B4P6",
+              "n_valid": 142,
+              "area_ha": 0.25,
+              "primary_total_mg": 127.38084957980901,
+              "alternative_total_mg": 127.66882305067278,
+              "primary_mg_ha": 509.52339831923604,
+              "alternative_mg_ha": 510.67529220269114,
+              "delta_fraction": 0.0022607281378143823
+            },
+            {
+              "plot_id": "B4P7",
+              "n_valid": 169,
+              "area_ha": 0.25,
+              "primary_total_mg": 144.47609739415273,
+              "alternative_total_mg": 144.74482586149435,
+              "primary_mg_ha": 577.9043895766109,
+              "alternative_mg_ha": 578.9793034459774,
+              "delta_fraction": 0.001860020253789699
+            },
+            {
+              "plot_id": "B4P8",
+              "n_valid": 176,
+              "area_ha": 0.25,
+              "primary_total_mg": 113.07962656255819,
+              "alternative_total_mg": 113.34904877822585,
+              "primary_mg_ha": 452.31850625023276,
+              "alternative_mg_ha": 453.3961951129034,
+              "delta_fraction": 0.0023825884808578654
+            }
+          ]
+        },
+        "limitations": [
+          "Sensibilidade diagnostica; nao e validacao de campo nem acuracia.",
+          "Sem altura total/WD completos, Chave 2005 3-var e Chave 2014 ficam bloqueadas; nenhum valor foi imputado.",
+          "Equacoes de catalogo/pendentes de coeficientes nao foram executadas."
+        ]
+      }
+    },
+    "MARACA_C4_2019": {
+      "source_summary": {
+        "raw_rows": 3122,
+        "valid_rows_dap_ge_10": 2937,
+        "palms_valid": 209,
+        "trees_valid": 2728,
+        "lianas_identified": 0,
+        "n_plots": 129,
+        "census": "C4 (2019-01-17), diameter_C4",
+        "height_total_available": false,
+        "height_note": "POM_mm e ponto de medicao, nao altura total; sem altura",
+        "area_note": "Plan1 nao traz area da parcela; totais por parcela em Mg e nao Mg/ha"
+      },
+      "sensitivity": {
+        "dataset": "MARACA_C4_2019",
+        "n_rows_input": 2937,
+        "domain": {
+          "declared_min_dap_cm": 10.0,
+          "declared_max_dap_cm": null,
+          "counts": {
+            "n_total": 2937,
+            "n_in_domain": 2937,
+            "n_below_min_cm": 0,
+            "n_invalid_dap": 0
+          },
+          "group_counts": {
+            "tree": 2728,
+            "palm": 209
+          },
+          "dap_min_in_domain_cm": 10.0,
+          "dap_max_in_domain_cm": 132.0
+        },
+        "equations_executed": [
+          "AGB_Chave_2005_moist",
+          "AGB_palmeira_ORNL"
+        ],
+        "blocked_equations": [
+          {
+            "equation_id": "AGB_Chave_2005_3var",
+            "reason": "height_total_missing_or_incomplete; wood_density_missing_or_incomplete"
+          },
+          {
+            "equation_id": "AGB_Chave_2014",
+            "reason": "height_total_missing_or_incomplete; wood_density_missing_or_incomplete"
+          }
+        ],
+        "primary_total_mg": 3008.6561559298934,
+        "alternative_all_moist_total_mg": 3183.3582774084907,
+        "delta_mg": 174.7021214785973,
+        "delta_fraction": 0.05806649627750554,
+        "palm_share_primary_agb": 0.0017592172962064717,
+        "three_var": {
+          "executed": false,
+          "reasons": [
+            "height_total_missing_or_incomplete",
+            "wood_density_missing_or_incomplete"
+          ]
+        },
+        "by_dap_class": [
+          {
+            "dap_class_cm": "10-20",
+            "n": 1591,
+            "n_palm": 55,
+            "primary_total_mg": 278.99451429124167,
+            "alternative_all_moist_total_mg": 290.0062993429804,
+            "delta_mg": 11.011785051738741,
+            "delta_fraction": 0.03946953967791483
+          },
+          {
+            "dap_class_cm": "20-30",
+            "n": 703,
+            "n_palm": 107,
+            "primary_total_mg": 436.541336103182,
+            "alternative_all_moist_total_mg": 516.3321868218574,
+            "delta_mg": 79.79085071867536,
+            "delta_fraction": 0.1827795998219417
+          },
+          {
+            "dap_class_cm": "30-50",
+            "n": 484,
+            "n_palm": 45,
+            "primary_total_mg": 999.3667455826529,
+            "alternative_all_moist_total_mg": 1065.885062444097,
+            "delta_mg": 66.51831686144408,
+            "delta_fraction": 0.0665604665709208
+          },
+          {
+            "dap_class_cm": ">=50",
+            "n": 159,
+            "n_palm": 2,
+            "primary_total_mg": 1293.7535599528167,
+            "alternative_all_moist_total_mg": 1311.134728799556,
+            "delta_mg": 17.38116884673923,
+            "delta_fraction": 0.013434682913933873
+          }
+        ],
+        "plot_level": {
+          "plot_col": "plot_id",
+          "area_col": null,
+          "n_plots": 129,
+          "primary": {
+            "n": 129,
+            "min": 4.753417578958834,
+            "p25": 14.832399923280558,
+            "median": 21.007471629626906,
+            "mean": 23.322915937441035,
+            "p75": 30.257009207557694,
+            "max": 60.12680213834851
+          },
+          "alternative_all_moist": {
+            "n": 129,
+            "min": 4.753417578958834,
+            "p25": 15.964830800535484,
+            "median": 22.51326808737998,
+            "mean": 24.67719594890303,
+            "p75": 31.31407458253385,
+            "max": 60.702595652063906
+          },
+          "n_plots_with_abs_delta_gt_10pct": 30,
+          "plots": [
+            {
+              "plot_id": "L1-0800-0850",
+              "n_valid": 23,
+              "area_ha": null,
+              "primary_total_mg": 11.441568725462043,
+              "alternative_total_mg": 13.569834476883543,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.1860117089263522
+            },
+            {
+              "plot_id": "L1-1000-1050",
+              "n_valid": 18,
+              "area_ha": null,
+              "primary_total_mg": 12.222952938119825,
+              "alternative_total_mg": 15.785434301815252,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.2914583228562623
+            },
+            {
+              "plot_id": "L1-1200-1250",
+              "n_valid": 27,
+              "area_ha": null,
+              "primary_total_mg": 19.98212976639083,
+              "alternative_total_mg": 21.02745619090349,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.05231306355896345
+            },
+            {
+              "plot_id": "L1-1400-1450",
+              "n_valid": 23,
+              "area_ha": null,
+              "primary_total_mg": 31.715139717833086,
+              "alternative_total_mg": 32.68949537419868,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.030722098815718676
+            },
+            {
+              "plot_id": "L1-2000-2050",
+              "n_valid": 24,
+              "area_ha": null,
+              "primary_total_mg": 32.73209116492933,
+              "alternative_total_mg": 34.87828328176691,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.06556843881508895
+            },
+            {
+              "plot_id": "L1-2200-2250",
+              "n_valid": 26,
+              "area_ha": null,
+              "primary_total_mg": 21.746296744131257,
+              "alternative_total_mg": 21.746296744131257,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L1-2400-2450",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 21.007471629626906,
+              "alternative_total_mg": 21.007471629626906,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L1-2600-2650",
+              "n_valid": 18,
+              "area_ha": null,
+              "primary_total_mg": 15.090260938015565,
+              "alternative_total_mg": 16.75621252575669,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.11039912395048396
+            },
+            {
+              "plot_id": "L1-3000-3050",
+              "n_valid": 33,
+              "area_ha": null,
+              "primary_total_mg": 14.186501775381569,
+              "alternative_total_mg": 14.186501775381569,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L1-3200-3250",
+              "n_valid": 23,
+              "area_ha": null,
+              "primary_total_mg": 16.086785536214336,
+              "alternative_total_mg": 16.951566568947204,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.053757230167959
+            },
+            {
+              "plot_id": "L1-3450-3500",
+              "n_valid": 34,
+              "area_ha": null,
+              "primary_total_mg": 58.49545383608804,
+              "alternative_total_mg": 58.49545383608804,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L1-3650-3700",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 18.146158908713378,
+              "alternative_total_mg": 18.146158908713378,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L1-3850-3900",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 27.5385763888833,
+              "alternative_total_mg": 27.65015434124433,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.004051696456105585
+            },
+            {
+              "plot_id": "L1-4050-4100",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 34.17851792925886,
+              "alternative_total_mg": 34.17851792925886,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L1-4250-4300",
+              "n_valid": 15,
+              "area_ha": null,
+              "primary_total_mg": 27.302113915079623,
+              "alternative_total_mg": 28.886990865150185,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.058049605792436315
+            },
+            {
+              "plot_id": "L1-4450-4500",
+              "n_valid": 20,
+              "area_ha": null,
+              "primary_total_mg": 13.352491621274302,
+              "alternative_total_mg": 14.59745597628083,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.09323835508145518
+            },
+            {
+              "plot_id": "L1-4650-4700",
+              "n_valid": 18,
+              "area_ha": null,
+              "primary_total_mg": 23.14021160777219,
+              "alternative_total_mg": 27.06345544308062,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.16954226269870043
+            },
+            {
+              "plot_id": "L1-4850-4900",
+              "n_valid": 19,
+              "area_ha": null,
+              "primary_total_mg": 22.699519264504296,
+              "alternative_total_mg": 23.892461296038444,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.052553625371246346
+            },
+            {
+              "plot_id": "L2-0900-0950",
+              "n_valid": 33,
+              "area_ha": null,
+              "primary_total_mg": 60.12680213834851,
+              "alternative_total_mg": 60.12680213834851,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L2-1100-1150",
+              "n_valid": 26,
+              "area_ha": null,
+              "primary_total_mg": 21.128063669909405,
+              "alternative_total_mg": 22.789498209769608,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.07863638456497167
+            },
+            {
+              "plot_id": "L2-1300-1350",
+              "n_valid": 20,
+              "area_ha": null,
+              "primary_total_mg": 39.67672633378169,
+              "alternative_total_mg": 41.74862009914446,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.052219372836682716
+            },
+            {
+              "plot_id": "L2-1500-1550",
+              "n_valid": 25,
+              "area_ha": null,
+              "primary_total_mg": 25.002944259479367,
+              "alternative_total_mg": 27.289815362700974,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.09146407237038036
+            },
+            {
+              "plot_id": "L2-1700-1750",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 33.20042769920639,
+              "alternative_total_mg": 34.773197475896765,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.04737197336551101
+            },
+            {
+              "plot_id": "L2-1900-1950",
+              "n_valid": 27,
+              "area_ha": null,
+              "primary_total_mg": 43.14048940102246,
+              "alternative_total_mg": 43.14048940102246,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L2-2150-2200",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 22.044243023640096,
+              "alternative_total_mg": 22.044243023640096,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L2-2350-2400",
+              "n_valid": 24,
+              "area_ha": null,
+              "primary_total_mg": 25.704284506215267,
+              "alternative_total_mg": 25.704284506215267,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L2-2600-2650",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 18.751181982830822,
+              "alternative_total_mg": 22.51326808737998,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.2006319445885515
+            },
+            {
+              "plot_id": "L2-2800-2850",
+              "n_valid": 27,
+              "area_ha": null,
+              "primary_total_mg": 38.80291150810168,
+              "alternative_total_mg": 41.63610698500541,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.07301502301733694
+            },
+            {
+              "plot_id": "L2-3050-3100",
+              "n_valid": 17,
+              "area_ha": null,
+              "primary_total_mg": 17.562487820050176,
+              "alternative_total_mg": 23.11384948323248,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.31609198651483794
+            },
+            {
+              "plot_id": "L2-3400-3450",
+              "n_valid": 17,
+              "area_ha": null,
+              "primary_total_mg": 16.329742410246308,
+              "alternative_total_mg": 16.329742410246308,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L2-3600-3650",
+              "n_valid": 18,
+              "area_ha": null,
+              "primary_total_mg": 21.444065648034876,
+              "alternative_total_mg": 22.226389543640316,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.03648206960591599
+            },
+            {
+              "plot_id": "L2-3800-3850",
+              "n_valid": 23,
+              "area_ha": null,
+              "primary_total_mg": 34.413666061527294,
+              "alternative_total_mg": 34.413666061527294,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L2-4000-4050",
+              "n_valid": 29,
+              "area_ha": null,
+              "primary_total_mg": 35.9732974998304,
+              "alternative_total_mg": 35.9732974998304,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L2-4200-4250",
+              "n_valid": 26,
+              "area_ha": null,
+              "primary_total_mg": 27.32549636460074,
+              "alternative_total_mg": 28.14021268341408,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.029815243168602793
+            },
+            {
+              "plot_id": "L2-4400-4450",
+              "n_valid": 27,
+              "area_ha": null,
+              "primary_total_mg": 24.869411261435065,
+              "alternative_total_mg": 25.083846411045528,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.008622445757008598
+            },
+            {
+              "plot_id": "L2-4600-4650",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 26.580290790516628,
+              "alternative_total_mg": 30.977702243641428,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.16543880154590776
+            },
+            {
+              "plot_id": "L2-4800-4850",
+              "n_valid": 31,
+              "area_ha": null,
+              "primary_total_mg": 12.352212766138708,
+              "alternative_total_mg": 12.352212766138708,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L3-0900-0950",
+              "n_valid": 23,
+              "area_ha": null,
+              "primary_total_mg": 14.90396294542986,
+              "alternative_total_mg": 17.402093563437475,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.16761519249305698
+            },
+            {
+              "plot_id": "L3-1100-1150",
+              "n_valid": 13,
+              "area_ha": null,
+              "primary_total_mg": 40.25037931203677,
+              "alternative_total_mg": 42.25554293535538,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.049817260298935115
+            },
+            {
+              "plot_id": "L3-1300-1350",
+              "n_valid": 32,
+              "area_ha": null,
+              "primary_total_mg": 38.864040479359474,
+              "alternative_total_mg": 41.057039503928905,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.05642745832703946
+            },
+            {
+              "plot_id": "L3-1500-1550",
+              "n_valid": 30,
+              "area_ha": null,
+              "primary_total_mg": 17.202850723541182,
+              "alternative_total_mg": 18.63824374029932,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.08343925316946911
+            },
+            {
+              "plot_id": "L3-1700-1750",
+              "n_valid": 25,
+              "area_ha": null,
+              "primary_total_mg": 6.736803884306921,
+              "alternative_total_mg": 6.736803884306921,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L3-1900-1950",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 22.189838224129517,
+              "alternative_total_mg": 22.9097156441541,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.03244176062724875
+            },
+            {
+              "plot_id": "L3-2150-2200",
+              "n_valid": 20,
+              "area_ha": null,
+              "primary_total_mg": 47.19535164017308,
+              "alternative_total_mg": 47.98570019820079,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.016746322054203275
+            },
+            {
+              "plot_id": "L3-2350-2400",
+              "n_valid": 27,
+              "area_ha": null,
+              "primary_total_mg": 24.08102355756767,
+              "alternative_total_mg": 24.473286522795835,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.016289297848591424
+            },
+            {
+              "plot_id": "L3-2550-2600",
+              "n_valid": 26,
+              "area_ha": null,
+              "primary_total_mg": 11.312050630443164,
+              "alternative_total_mg": 13.290009563101124,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.17485414424638868
+            },
+            {
+              "plot_id": "L3-2750-2800",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 15.955609136978287,
+              "alternative_total_mg": 15.955609136978287,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L3-2950-3000",
+              "n_valid": 29,
+              "area_ha": null,
+              "primary_total_mg": 14.569275776704028,
+              "alternative_total_mg": 15.792785543044829,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.08397876360451406
+            },
+            {
+              "plot_id": "L3-3150-3200",
+              "n_valid": 25,
+              "area_ha": null,
+              "primary_total_mg": 35.676434297517254,
+              "alternative_total_mg": 37.6797713701828,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.056152951159834895
+            },
+            {
+              "plot_id": "L3-3350-3400",
+              "n_valid": 15,
+              "area_ha": null,
+              "primary_total_mg": 29.843155710620103,
+              "alternative_total_mg": 30.699469023164205,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.028693792333743435
+            },
+            {
+              "plot_id": "L3-3550-3600",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 14.306172053429083,
+              "alternative_total_mg": 15.964830800535484,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.11594008103018952
+            },
+            {
+              "plot_id": "L3-4000-4050",
+              "n_valid": 28,
+              "area_ha": null,
+              "primary_total_mg": 15.775701350710557,
+              "alternative_total_mg": 15.775701350710557,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L3-4200-4250",
+              "n_valid": 20,
+              "area_ha": null,
+              "primary_total_mg": 14.007165245777822,
+              "alternative_total_mg": 14.674931719611939,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0476732059711655
+            },
+            {
+              "plot_id": "L3-4400-4450",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 22.45472072267679,
+              "alternative_total_mg": 26.620068403314832,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.1854998658002235
+            },
+            {
+              "plot_id": "L3-4600-4650",
+              "n_valid": 32,
+              "area_ha": null,
+              "primary_total_mg": 17.16622363328856,
+              "alternative_total_mg": 18.127441495751697,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.05599471864033936
+            },
+            {
+              "plot_id": "L3-4800-4850",
+              "n_valid": 18,
+              "area_ha": null,
+              "primary_total_mg": 34.18641267232342,
+              "alternative_total_mg": 34.97616143442248,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.023101246968168215
+            },
+            {
+              "plot_id": "L4-0050-0100",
+              "n_valid": 31,
+              "area_ha": null,
+              "primary_total_mg": 10.16223174678738,
+              "alternative_total_mg": 11.033325951646002,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0857187895891081
+            },
+            {
+              "plot_id": "L4-0250-0300",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 9.904348990317672,
+              "alternative_total_mg": 11.24334792426995,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.13519302836170866
+            },
+            {
+              "plot_id": "L4-0450-0500",
+              "n_valid": 11,
+              "area_ha": null,
+              "primary_total_mg": 10.609722430889997,
+              "alternative_total_mg": 17.01933691888022,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.6041265009279374
+            },
+            {
+              "plot_id": "L4-0650-0700",
+              "n_valid": 35,
+              "area_ha": null,
+              "primary_total_mg": 9.28032411167436,
+              "alternative_total_mg": 9.508237757593319,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.024558802384094542
+            },
+            {
+              "plot_id": "L4-0850-0900",
+              "n_valid": 27,
+              "area_ha": null,
+              "primary_total_mg": 14.659257774796833,
+              "alternative_total_mg": 17.656363735933727,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.20445141269633152
+            },
+            {
+              "plot_id": "L4-1050-1100",
+              "n_valid": 29,
+              "area_ha": null,
+              "primary_total_mg": 11.86252068948787,
+              "alternative_total_mg": 13.520023894569713,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.139726053885888
+            },
+            {
+              "plot_id": "L4-1250-1300",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 20.20155807048684,
+              "alternative_total_mg": 22.448994309573692,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.1112506387499987
+            },
+            {
+              "plot_id": "L4-1450-1500",
+              "n_valid": 27,
+              "area_ha": null,
+              "primary_total_mg": 15.134020499545981,
+              "alternative_total_mg": 15.134020499545981,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L4-1850-1900",
+              "n_valid": 29,
+              "area_ha": null,
+              "primary_total_mg": 7.2760764904400554,
+              "alternative_total_mg": 19.543546199310224,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 1.6860006522729993
+            },
+            {
+              "plot_id": "L4-2050-2100",
+              "n_valid": 31,
+              "area_ha": null,
+              "primary_total_mg": 15.375190131199778,
+              "alternative_total_mg": 15.375190131199778,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L4-2250-2300",
+              "n_valid": 24,
+              "area_ha": null,
+              "primary_total_mg": 31.910333452390844,
+              "alternative_total_mg": 35.002063960280495,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.09688806644726572
+            },
+            {
+              "plot_id": "L4-2450-2500",
+              "n_valid": 17,
+              "area_ha": null,
+              "primary_total_mg": 4.753417578958834,
+              "alternative_total_mg": 4.753417578958834,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L4-2650-2700",
+              "n_valid": 32,
+              "area_ha": null,
+              "primary_total_mg": 30.257009207557694,
+              "alternative_total_mg": 31.31407458253385,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.034936214869251435
+            },
+            {
+              "plot_id": "L4-2850-2900",
+              "n_valid": 23,
+              "area_ha": null,
+              "primary_total_mg": 18.491544719734826,
+              "alternative_total_mg": 20.068237034226787,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.08526558156113694
+            },
+            {
+              "plot_id": "L4-3050-3100",
+              "n_valid": 18,
+              "area_ha": null,
+              "primary_total_mg": 18.18377000631581,
+              "alternative_total_mg": 18.58667487580485,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.02215738921846771
+            },
+            {
+              "plot_id": "L4-3300-3350",
+              "n_valid": 29,
+              "area_ha": null,
+              "primary_total_mg": 14.534801028894043,
+              "alternative_total_mg": 14.92180785227975,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.02662622093115471
+            },
+            {
+              "plot_id": "L4-3500-3550",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 15.74521975591461,
+              "alternative_total_mg": 15.74521975591461,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L4-3800-3850",
+              "n_valid": 25,
+              "area_ha": null,
+              "primary_total_mg": 33.56224659593577,
+              "alternative_total_mg": 35.49435636985027,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.05756795119157709
+            },
+            {
+              "plot_id": "L4-4000-4050",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 10.798527071918343,
+              "alternative_total_mg": 11.913973924661382,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.10329620376132295
+            },
+            {
+              "plot_id": "L4-4200-4250",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 28.524329018223924,
+              "alternative_total_mg": 31.024819179538053,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.08766166452913195
+            },
+            {
+              "plot_id": "L4-4400-4450",
+              "n_valid": 25,
+              "area_ha": null,
+              "primary_total_mg": 16.014703621563978,
+              "alternative_total_mg": 16.014703621563978,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L4-4600-4650",
+              "n_valid": 25,
+              "area_ha": null,
+              "primary_total_mg": 32.73155459363089,
+              "alternative_total_mg": 32.73155459363089,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L4-4850-4900",
+              "n_valid": 24,
+              "area_ha": null,
+              "primary_total_mg": 22.405123293960845,
+              "alternative_total_mg": 24.055656900992783,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.07366768686681717
+            },
+            {
+              "plot_id": "L5-0050-0100",
+              "n_valid": 18,
+              "area_ha": null,
+              "primary_total_mg": 15.175472193903603,
+              "alternative_total_mg": 26.403255137618196,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.7398638276458439
+            },
+            {
+              "plot_id": "L5-0200-0250",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 27.46362598999569,
+              "alternative_total_mg": 27.46362598999569,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-0350-0400",
+              "n_valid": 19,
+              "area_ha": null,
+              "primary_total_mg": 15.534776721763517,
+              "alternative_total_mg": 18.755435672363237,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.20731929452759518
+            },
+            {
+              "plot_id": "L5-0500-0550",
+              "n_valid": 24,
+              "area_ha": null,
+              "primary_total_mg": 44.531506177564374,
+              "alternative_total_mg": 44.531506177564374,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-0650-0700",
+              "n_valid": 12,
+              "area_ha": null,
+              "primary_total_mg": 15.64081850479012,
+              "alternative_total_mg": 15.64081850479012,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-0950-1000",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 16.408220330040898,
+              "alternative_total_mg": 16.914816307286177,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.030874523077788082
+            },
+            {
+              "plot_id": "L5-1150-1200",
+              "n_valid": 24,
+              "area_ha": null,
+              "primary_total_mg": 5.818278735441968,
+              "alternative_total_mg": 7.850003094098696,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.34919680734449965
+            },
+            {
+              "plot_id": "L5-1300-1350",
+              "n_valid": 27,
+              "area_ha": null,
+              "primary_total_mg": 27.989169823170524,
+              "alternative_total_mg": 28.340582938488176,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.01255532470372658
+            },
+            {
+              "plot_id": "L5-1450-1500",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 23.420206387032287,
+              "alternative_total_mg": 24.665170742038814,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.05315770213262769
+            },
+            {
+              "plot_id": "L5-1600-1650",
+              "n_valid": 10,
+              "area_ha": null,
+              "primary_total_mg": 18.174877720711493,
+              "alternative_total_mg": 18.174877720711493,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-1750-1800",
+              "n_valid": 17,
+              "area_ha": null,
+              "primary_total_mg": 7.511216464552822,
+              "alternative_total_mg": 9.744279828141515,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.29729716539618295
+            },
+            {
+              "plot_id": "L5-1900-1950",
+              "n_valid": 23,
+              "area_ha": null,
+              "primary_total_mg": 28.821492189242676,
+              "alternative_total_mg": 28.821492189242676,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-2050-2100",
+              "n_valid": 17,
+              "area_ha": null,
+              "primary_total_mg": 11.60470435425644,
+              "alternative_total_mg": 11.60470435425644,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-2200-2250",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 11.695952826160942,
+              "alternative_total_mg": 17.420042615979693,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.4894077357267877
+            },
+            {
+              "plot_id": "L5-2350-2400",
+              "n_valid": 28,
+              "area_ha": null,
+              "primary_total_mg": 6.836696682132837,
+              "alternative_total_mg": 8.164976113282925,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.19428672835836652
+            },
+            {
+              "plot_id": "L5-2600-2650",
+              "n_valid": 23,
+              "area_ha": null,
+              "primary_total_mg": 20.411643696800787,
+              "alternative_total_mg": 20.411643696800787,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-2750-2800",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 8.336855485739882,
+              "alternative_total_mg": 8.336855485739882,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-2900-2950",
+              "n_valid": 24,
+              "area_ha": null,
+              "primary_total_mg": 29.629846516616922,
+              "alternative_total_mg": 29.629846516616922,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-3050-3100",
+              "n_valid": 23,
+              "area_ha": null,
+              "primary_total_mg": 20.142911068623892,
+              "alternative_total_mg": 20.79621797145794,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.03243358919712882
+            },
+            {
+              "plot_id": "L5-3350-3400",
+              "n_valid": 17,
+              "area_ha": null,
+              "primary_total_mg": 44.28255818798955,
+              "alternative_total_mg": 44.28255818798955,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-3500-3550",
+              "n_valid": 19,
+              "area_ha": null,
+              "primary_total_mg": 52.213559002822045,
+              "alternative_total_mg": 52.213559002822045,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-3650-3700",
+              "n_valid": 14,
+              "area_ha": null,
+              "primary_total_mg": 19.379730856619112,
+              "alternative_total_mg": 19.379730856619112,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-3800-3850",
+              "n_valid": 20,
+              "area_ha": null,
+              "primary_total_mg": 28.077570384332102,
+              "alternative_total_mg": 28.40012411241384,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.011487950120560713
+            },
+            {
+              "plot_id": "L5-3950-4000",
+              "n_valid": 25,
+              "area_ha": null,
+              "primary_total_mg": 24.149396373026082,
+              "alternative_total_mg": 24.149396373026082,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-4200-4250",
+              "n_valid": 18,
+              "area_ha": null,
+              "primary_total_mg": 13.135903951624918,
+              "alternative_total_mg": 15.034175209465491,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.14451013533832638
+            },
+            {
+              "plot_id": "L5-4400-4450",
+              "n_valid": 28,
+              "area_ha": null,
+              "primary_total_mg": 14.832399923280558,
+              "alternative_total_mg": 14.832399923280558,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-4600-4650",
+              "n_valid": 31,
+              "area_ha": null,
+              "primary_total_mg": 39.42202240626572,
+              "alternative_total_mg": 39.42202240626572,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-4800-4850",
+              "n_valid": 28,
+              "area_ha": null,
+              "primary_total_mg": 48.79345196281409,
+              "alternative_total_mg": 48.79345196281409,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L5-4950-5000",
+              "n_valid": 18,
+              "area_ha": null,
+              "primary_total_mg": 11.181032586417102,
+              "alternative_total_mg": 11.181032586417102,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L6-0100-0150",
+              "n_valid": 27,
+              "area_ha": null,
+              "primary_total_mg": 20.816960705578015,
+              "alternative_total_mg": 26.97088079210273,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.2956204881952695
+            },
+            {
+              "plot_id": "L6-0300-0350",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 31.831153586801392,
+              "alternative_total_mg": 34.15864860201474,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.07312003345610553
+            },
+            {
+              "plot_id": "L6-0500-0550",
+              "n_valid": 20,
+              "area_ha": null,
+              "primary_total_mg": 31.404311953556235,
+              "alternative_total_mg": 31.404311953556235,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L6-0700-0750",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 16.945396843137082,
+              "alternative_total_mg": 16.945396843137082,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L6-0900-0950",
+              "n_valid": 18,
+              "area_ha": null,
+              "primary_total_mg": 22.952109798657954,
+              "alternative_total_mg": 22.952109798657954,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L6-1100-1150",
+              "n_valid": 19,
+              "area_ha": null,
+              "primary_total_mg": 33.54332925006957,
+              "alternative_total_mg": 33.54332925006957,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L6-1300-1350",
+              "n_valid": 18,
+              "area_ha": null,
+              "primary_total_mg": 29.048045097924717,
+              "alternative_total_mg": 31.281358943365834,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.07688344733397126
+            },
+            {
+              "plot_id": "L6-1500-1550",
+              "n_valid": 18,
+              "area_ha": null,
+              "primary_total_mg": 41.22349874412037,
+              "alternative_total_mg": 42.366058856231,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.027716233384328905
+            },
+            {
+              "plot_id": "L6-1700-1750",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 26.56489347204822,
+              "alternative_total_mg": 27.175955723300813,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.023002623816111237
+            },
+            {
+              "plot_id": "L6-1900-1950",
+              "n_valid": 17,
+              "area_ha": null,
+              "primary_total_mg": 17.17575838863508,
+              "alternative_total_mg": 17.676214343103908,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.029137342476823022
+            },
+            {
+              "plot_id": "L6-2150-2200",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 32.08064828921822,
+              "alternative_total_mg": 33.193060189696844,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.03467548069633275
+            },
+            {
+              "plot_id": "L6-2350-2400",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 12.84687203933746,
+              "alternative_total_mg": 16.43774163247583,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.2795131439110651
+            },
+            {
+              "plot_id": "L6-2550-2600",
+              "n_valid": 16,
+              "area_ha": null,
+              "primary_total_mg": 28.22737405205914,
+              "alternative_total_mg": 29.693606686051844,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.05194364276636438
+            },
+            {
+              "plot_id": "L6-2750-2800",
+              "n_valid": 23,
+              "area_ha": null,
+              "primary_total_mg": 59.50965362052976,
+              "alternative_total_mg": 60.702595652063906,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.02004619349897545
+            },
+            {
+              "plot_id": "L6-2950-3000",
+              "n_valid": 29,
+              "area_ha": null,
+              "primary_total_mg": 9.881862422455956,
+              "alternative_total_mg": 11.483723962431494,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.16210117804670104
+            },
+            {
+              "plot_id": "L6-3300-3350",
+              "n_valid": 19,
+              "area_ha": null,
+              "primary_total_mg": 34.32117951330523,
+              "alternative_total_mg": 34.32117951330523,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L6-3500-3550",
+              "n_valid": 23,
+              "area_ha": null,
+              "primary_total_mg": 13.025056904216145,
+              "alternative_total_mg": 18.586144324201747,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.42695302299873306
+            },
+            {
+              "plot_id": "L6-3700-3750",
+              "n_valid": 22,
+              "area_ha": null,
+              "primary_total_mg": 32.072537620599135,
+              "alternative_total_mg": 32.92043275802259,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.02643679609806995
+            },
+            {
+              "plot_id": "L6-4150-4200",
+              "n_valid": 21,
+              "area_ha": null,
+              "primary_total_mg": 18.510828866970648,
+              "alternative_total_mg": 21.665529837247046,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.17042461971572828
+            },
+            {
+              "plot_id": "L6-4350-4400",
+              "n_valid": 16,
+              "area_ha": null,
+              "primary_total_mg": 12.13221331138163,
+              "alternative_total_mg": 12.13221331138163,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            },
+            {
+              "plot_id": "L6-4700-4750",
+              "n_valid": 26,
+              "area_ha": null,
+              "primary_total_mg": 29.37858351532308,
+              "alternative_total_mg": 29.37858351532308,
+              "primary_mg_ha": null,
+              "alternative_mg_ha": null,
+              "delta_fraction": 0.0
+            }
+          ]
+        },
+        "limitations": [
+          "Sensibilidade diagnostica; nao e validacao de campo nem acuracia.",
+          "Sem altura total/WD completos, Chave 2005 3-var e Chave 2014 ficam bloqueadas; nenhum valor foi imputado.",
+          "Equacoes de catalogo/pendentes de coeficientes nao foram executadas."
+        ]
+      }
+    }
+  },
+  "ifn": {
+    "in_scope": false,
+    "reason": "IFN sem dados por arvore (tree_reproducible=false); fora do escopo desta sensibilidade"
+  },
+  "wd_dependency": {
+    "wd_used_in_executed_equations": false,
+    "note": "Chave 2005 moist e ORNL nao usam WD; 3-var/Chave 2014 (que usam H e WD) bloqueadas por ausencia de altura total; dependencia de WD nao e avalialvel com estes brutos"
+  },
+  "flags": {
+    "strong_dependency": false,
+    "reasons": [],
+    "threshold_abs_delta_fraction": 0.1,
+    "palm_share_threshold": 0.1
+  },
+  "limitations": [
+    "Nao e validacao; sensibilidade diagnostica de equacoes executaveis.",
+    "AFEX: sem altura total (MH e altura de medicao/POM) e sem coords; 32 parcelas de 0,25 ha; desenho de fertilizacao nao usado.",
+    "Maraca: Plan1 sem area de parcela; totais por parcela em Mg; censo C4 2019; 129 parcelas; sem altura total.",
+    "Palmeiras identificadas por grupo/familia (Arecaceae); lianas nao identificadas nos brutos -> equacao de liana nao executada.",
+    "IFN fora do escopo (sem dados por arvore).",
+    "Nenhum valor de H/WD/coeficiente foi imputado ou inventado."
+  ],
+  "note": "R-16 executado com limitacoes: sensibilidade entre equacoes executaveis sobre AFEX e Maraca; nenhum numero de validacao ou aceite; G2/G3/G4 permanecem bloqueados/parciais."
+}
