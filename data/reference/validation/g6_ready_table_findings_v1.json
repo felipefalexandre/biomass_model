@@ -1,0 +1,559 @@
+{
+  "schema_version": "g6_ready_table_findings_v1",
+  "date": "2026-12-18",
+  "ticket": "G6/D-T43 (Passo 22)",
+  "policy": {
+    "legacy_table": "ready.csv permanece intocado",
+    "treatment": "excecao conhecida legada com dono ciencia/dados e ticket; futuros exports excluem/flagam com motivo",
+    "g6_status": "parcial; a excecao conhecida nao fecha G6 por decreto"
+  },
+  "files": {
+    "ready_csv": {
+      "path": "data/processed/feature_store/biome/ready.csv",
+      "sha256": "912ae59b172a3c72917bbc5636a14f730f33af3c538e7287552516384250b763",
+      "rows": 7475
+    },
+    "ready_r04_v2_csv": {
+      "path": "data/processed/feature_store/biome/ready_r04_v2.csv",
+      "sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+      "rows": 599
+    },
+    "ready_r04_v3_csv": {
+      "path": "data/processed/feature_store/biome/ready_r04_v3.csv",
+      "sha256": "29ed02f28a59d45969277b8500f610cb0ab8779f140edc66648ca2abed702460",
+      "rows": 599
+    },
+    "manifest_v2": {
+      "path": "data/reference/validation/ready_r04_v2.manifest.json",
+      "sha256": "5920541e57d063adbbbb85948b0dd73ca334da24c80cd9fc253031dd1587779a"
+    },
+    "manifest_v3": {
+      "path": "data/reference/validation/ready_r04_v3.manifest.json",
+      "sha256": "b4ad7a34ea08187a6268e9f9a202b8828ea8aca90c981aaeb0cd06d56ec14154"
+    }
+  },
+  "summary": {
+    "n_findings": 21,
+    "by_flag": {
+      "fora_dominio": 11,
+      "acima_faixa": 10
+    },
+    "by_ticket": {
+      "G6-TABLE-READY-DOMINIO": 11,
+      "G6-TABLE-READY-FAIXA": 10
+    },
+    "by_class": {
+      "29": 3,
+      "33": 7,
+      "25": 1,
+      "NaN": 10
+    },
+    "legacy_rows": 7475,
+    "v3_rows": 599,
+    "v3_max_agb_mg_ha": 456.2081336,
+    "v3_n_above_600": 0,
+    "v3_n_outside_domain": 0,
+    "v2_n_above_600": 0,
+    "v2_n_outside_domain": 0,
+    "finding_ids_in_v2": 0,
+    "finding_ids_in_v3": 0,
+    "all_findings_excluded_with_reason_v3": true,
+    "exclusion_reason_counts_v3": {
+      "unknown_class": 11,
+      "mapbiomas_class_missing": 10
+    },
+    "v3_plausibility": {
+      "min_mg_ha": 0.1,
+      "max_mg_ha": 500.0,
+      "n_flagged": 0,
+      "n": 599
+    },
+    "tables_unchanged": true
+  },
+  "findings": [
+    {
+      "row_index": 43,
+      "id": "ifn:MT_2175:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2018.0,
+      "ua": "MT_2175",
+      "class": 29.0,
+      "value_mg_ha": 4.617953753,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "fora_dominio"
+      ],
+      "reason": "fora_dominio: mapbiomas_class 29 fora do dominio canonico de vegetacao",
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "unknown_class",
+      "exclusion_reason_v3": "unknown_class"
+    },
+    {
+      "row_index": 98,
+      "id": "ifn:MA_816:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2017.0,
+      "ua": "MA_816",
+      "class": 33.0,
+      "value_mg_ha": 2.347547188,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "fora_dominio"
+      ],
+      "reason": "fora_dominio: mapbiomas_class 33 fora do dominio canonico de vegetacao",
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "unknown_class",
+      "exclusion_reason_v3": "unknown_class"
+    },
+    {
+      "row_index": 101,
+      "id": "ifn:PI_432:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2017.0,
+      "ua": "PI_432",
+      "class": 29.0,
+      "value_mg_ha": 12.084663189999999,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "fora_dominio"
+      ],
+      "reason": "fora_dominio: mapbiomas_class 29 fora do dominio canonico de vegetacao",
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "unknown_class",
+      "exclusion_reason_v3": "unknown_class"
+    },
+    {
+      "row_index": 111,
+      "id": "ifn:SP_317:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2020.0,
+      "ua": "SP_317",
+      "class": 33.0,
+      "value_mg_ha": 2.970960198,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "fora_dominio"
+      ],
+      "reason": "fora_dominio: mapbiomas_class 33 fora do dominio canonico de vegetacao",
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "unknown_class",
+      "exclusion_reason_v3": "unknown_class"
+    },
+    {
+      "row_index": 266,
+      "id": "ifn:RR_498_N:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2018.0,
+      "ua": "RR_498_N",
+      "class": 33.0,
+      "value_mg_ha": 351.3141157,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "fora_dominio"
+      ],
+      "reason": "fora_dominio: mapbiomas_class 33 fora do dominio canonico de vegetacao",
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "unknown_class",
+      "exclusion_reason_v3": "unknown_class"
+    },
+    {
+      "row_index": 342,
+      "id": "ifn:MG_684:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2020.0,
+      "ua": "MG_684",
+      "class": 29.0,
+      "value_mg_ha": 24.22415647,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "fora_dominio"
+      ],
+      "reason": "fora_dominio: mapbiomas_class 29 fora do dominio canonico de vegetacao",
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "unknown_class",
+      "exclusion_reason_v3": "unknown_class"
+    },
+    {
+      "row_index": 483,
+      "id": "ifn:AP_149:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2023.0,
+      "ua": "AP_149",
+      "class": 33.0,
+      "value_mg_ha": 50.68501228,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "fora_dominio"
+      ],
+      "reason": "fora_dominio: mapbiomas_class 33 fora do dominio canonico de vegetacao",
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "unknown_class",
+      "exclusion_reason_v3": "unknown_class"
+    },
+    {
+      "row_index": 643,
+      "id": "ifn:MA_24:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2018.0,
+      "ua": "MA_24",
+      "class": 33.0,
+      "value_mg_ha": 36.16351804,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "fora_dominio"
+      ],
+      "reason": "fora_dominio: mapbiomas_class 33 fora do dominio canonico de vegetacao",
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "unknown_class",
+      "exclusion_reason_v3": "unknown_class"
+    },
+    {
+      "row_index": 1289,
+      "id": "ifn:AC_330:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2018.0,
+      "ua": "AC_330",
+      "class": 33.0,
+      "value_mg_ha": 319.0106169,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "fora_dominio"
+      ],
+      "reason": "fora_dominio: mapbiomas_class 33 fora do dominio canonico de vegetacao",
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "unknown_class",
+      "exclusion_reason_v3": "unknown_class"
+    },
+    {
+      "row_index": 1324,
+      "id": "ifn:AM_1602:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2018.0,
+      "ua": "AM_1602",
+      "class": 33.0,
+      "value_mg_ha": 93.9639225,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "fora_dominio"
+      ],
+      "reason": "fora_dominio: mapbiomas_class 33 fora do dominio canonico de vegetacao",
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "unknown_class",
+      "exclusion_reason_v3": "unknown_class"
+    },
+    {
+      "row_index": 1325,
+      "id": "ifn:AM_1679:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2018.0,
+      "ua": "AM_1679",
+      "class": 25.0,
+      "value_mg_ha": 4.995897105,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "fora_dominio"
+      ],
+      "reason": "fora_dominio: mapbiomas_class 25 fora do dominio canonico de vegetacao",
+      "ticket": "G6-TABLE-READY-DOMINIO",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "unknown_class",
+      "exclusion_reason_v3": "unknown_class"
+    },
+    {
+      "row_index": 2965,
+      "id": "ifn:RO_168:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2014.0,
+      "ua": "RO_168",
+      "class": null,
+      "value_mg_ha": 1944.75045,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "acima_faixa"
+      ],
+      "reason": "acima_faixa: valor 1944.75 fora da faixa [0.0, 600.0] Mg ha-1",
+      "ticket": "G6-TABLE-READY-FAIXA",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "mapbiomas_class_missing",
+      "exclusion_reason_v3": "mapbiomas_class_missing"
+    },
+    {
+      "row_index": 3813,
+      "id": "ifn:AP_97:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2022.0,
+      "ua": "AP_97",
+      "class": null,
+      "value_mg_ha": 629.6762021,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "acima_faixa"
+      ],
+      "reason": "acima_faixa: valor 629.676 fora da faixa [0.0, 600.0] Mg ha-1",
+      "ticket": "G6-TABLE-READY-FAIXA",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "mapbiomas_class_missing",
+      "exclusion_reason_v3": "mapbiomas_class_missing"
+    },
+    {
+      "row_index": 6569,
+      "id": "ifn:MT_648:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2014.0,
+      "ua": "MT_648",
+      "class": null,
+      "value_mg_ha": 923.9323805,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "acima_faixa"
+      ],
+      "reason": "acima_faixa: valor 923.932 fora da faixa [0.0, 600.0] Mg ha-1",
+      "ticket": "G6-TABLE-READY-FAIXA",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "mapbiomas_class_missing",
+      "exclusion_reason_v3": "mapbiomas_class_missing"
+    },
+    {
+      "row_index": 6983,
+      "id": "ifn:AP_341:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2022.0,
+      "ua": "AP_341",
+      "class": null,
+      "value_mg_ha": 938.0331431,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "acima_faixa"
+      ],
+      "reason": "acima_faixa: valor 938.033 fora da faixa [0.0, 600.0] Mg ha-1",
+      "ticket": "G6-TABLE-READY-FAIXA",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "mapbiomas_class_missing",
+      "exclusion_reason_v3": "mapbiomas_class_missing"
+    },
+    {
+      "row_index": 6994,
+      "id": "ifn:AP_221:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2023.0,
+      "ua": "AP_221",
+      "class": null,
+      "value_mg_ha": 1046.045637,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "acima_faixa"
+      ],
+      "reason": "acima_faixa: valor 1046.05 fora da faixa [0.0, 600.0] Mg ha-1",
+      "ticket": "G6-TABLE-READY-FAIXA",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "mapbiomas_class_missing",
+      "exclusion_reason_v3": "mapbiomas_class_missing"
+    },
+    {
+      "row_index": 7026,
+      "id": "ifn:AP_222:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2023.0,
+      "ua": "AP_222",
+      "class": null,
+      "value_mg_ha": 685.6228449,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "acima_faixa"
+      ],
+      "reason": "acima_faixa: valor 685.623 fora da faixa [0.0, 600.0] Mg ha-1",
+      "ticket": "G6-TABLE-READY-FAIXA",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "mapbiomas_class_missing",
+      "exclusion_reason_v3": "mapbiomas_class_missing"
+    },
+    {
+      "row_index": 7052,
+      "id": "ifn:AP_140_B:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2023.0,
+      "ua": "AP_140_B",
+      "class": null,
+      "value_mg_ha": 675.9908461,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "acima_faixa"
+      ],
+      "reason": "acima_faixa: valor 675.991 fora da faixa [0.0, 600.0] Mg ha-1",
+      "ticket": "G6-TABLE-READY-FAIXA",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "mapbiomas_class_missing",
+      "exclusion_reason_v3": "mapbiomas_class_missing"
+    },
+    {
+      "row_index": 7053,
+      "id": "ifn:AP_140:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2023.0,
+      "ua": "AP_140",
+      "class": null,
+      "value_mg_ha": 640.6339786,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "acima_faixa"
+      ],
+      "reason": "acima_faixa: valor 640.634 fora da faixa [0.0, 600.0] Mg ha-1",
+      "ticket": "G6-TABLE-READY-FAIXA",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "mapbiomas_class_missing",
+      "exclusion_reason_v3": "mapbiomas_class_missing"
+    },
+    {
+      "row_index": 7062,
+      "id": "ifn:AP_307:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2022.0,
+      "ua": "AP_307",
+      "class": null,
+      "value_mg_ha": 798.9270427,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "acima_faixa"
+      ],
+      "reason": "acima_faixa: valor 798.927 fora da faixa [0.0, 600.0] Mg ha-1",
+      "ticket": "G6-TABLE-READY-FAIXA",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "mapbiomas_class_missing",
+      "exclusion_reason_v3": "mapbiomas_class_missing"
+    },
+    {
+      "row_index": 7457,
+      "id": "ifn:AM_3052_B:AGB_Chave",
+      "source": "IFN_SFB",
+      "year": 2021.0,
+      "ua": "AM_3052_B",
+      "class": null,
+      "value_mg_ha": 1667.309701,
+      "unit": "Mg ha-1",
+      "allometric_equation": "AGB_Chave",
+      "biomass_definition": null,
+      "flags": [
+        "acima_faixa"
+      ],
+      "reason": "acima_faixa: valor 1667.31 fora da faixa [0.0, 600.0] Mg ha-1",
+      "ticket": "G6-TABLE-READY-FAIXA",
+      "owner": "ciencia/dados",
+      "known_legacy_exception": true,
+      "in_ready_r04_v2": false,
+      "in_ready_r04_v3": false,
+      "exclusion_reason_v2": "mapbiomas_class_missing",
+      "exclusion_reason_v3": "mapbiomas_class_missing"
+    }
+  ],
+  "note": "Diagnostico read-only D-T43: 21 achados legados em ready.csv (10 acima_faixa >600 Mg/ha com mapbiomas_class ausente; 11 fora_dominio classes 25/29/33) foram excluidos de ready_r04_v2/v3 por mapbiomas_class_missing/unknown_class; v3 tem 599 linhas, max 456,21 Mg/ha, 0 >600 e 0 fora do dominio; nenhuma tabela alterada."
+}

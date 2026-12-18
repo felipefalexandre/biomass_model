@@ -1,10 +1,10 @@
-"""Passo 21 — auditoria read-only de rastreabilidade G7 (D-T41).
+"""Passo 21/22 — auditoria read-only de rastreabilidade G7 (D-T41/D-T44).
 
-Le ``data/reference/validation/g7_traceability_index_v1.json``, confere hashes
-dos JSONs de ``data/reference/validation/`` e ``data/manifests/``, hashes
-canonicos, documentos/ADRs/model cards/changelog, mencoes em docs e estado git
-de ``data/``; grava ``data/reference/validation/g7_traceability_v1.json``.
-G7 permanece parcial (promocao justificada so com G2 final).
+Le o indice versionado (v1 ou v2), confere hashes dos JSONs de
+``data/reference/validation/`` e ``data/manifests/``, hashes canonicos,
+documentos/ADRs/model cards/changelog, mencoes em docs e estado git de
+``data/``; grava o relatorio de auditoria (``g7_traceability_v1.json`` ou
+``g7_traceability_v2.json`` conforme o indice). G7 permanece parcial.
 """
 
 from __future__ import annotations
@@ -18,7 +18,6 @@ from biomass_model.audit_g7 import audit_g7_traceability
 
 REF = Path("data/reference/validation")
 DEFAULT_INDEX = REF / "g7_traceability_index_v1.json"
-DEFAULT_OUT = REF / "g7_traceability_v1.json"
 
 
 def _sha256(path: Path) -> str | None:
@@ -33,18 +32,36 @@ def _sha256(path: Path) -> str | None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--index", default=str(DEFAULT_INDEX))
-    parser.add_argument("--out", default=str(DEFAULT_OUT))
+    parser.add_argument("--index", default=None)
+    parser.add_argument("--out", default=None)
     parser.add_argument("--root", default=".")
     parser.add_argument("--date", default="2026-12-18")
     parser.add_argument("--no-git", action="store_true")
     args = parser.parse_args(argv)
+    root = Path(args.root)
+    index_arg = args.index
+    if index_arg is None:
+        v2 = root / (REF / "g7_traceability_index_v2.json")
+        index_arg = (
+            (REF / "g7_traceability_index_v2.json").as_posix()
+            if v2.exists() else DEFAULT_INDEX.as_posix()
+        )
+    index_path = Path(index_arg)
+    index_abs = index_path if index_path.is_absolute() else root / index_path
+    index_payload = json.loads(index_abs.read_text(encoding="utf-8"))
+    is_v2 = index_payload.get("schema_version") == "g7_traceability_index_v2"
+    out_arg = args.out
+    if out_arg is None:
+        out_arg = (
+            (REF / "g7_traceability_v2.json").as_posix() if is_v2
+            else (REF / "g7_traceability_v1.json").as_posix()
+        )
     report = audit_g7_traceability(
-        args.index, root=args.root, check_git=not args.no_git, date=args.date,
+        index_arg, root=root, check_git=not args.no_git, date=args.date,
     )
-    out = Path(args.out)
+    out = Path(out_arg)
     if not out.is_absolute():
-        out = Path(args.root) / out
+        out = root / out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
         json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
@@ -52,10 +69,12 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps({
         "out": out.as_posix(),
         "sha256": _sha256(out),
+        "schema_version": report["schema_version"],
         "status": report["status"],
         "g7_status": report["g7_status"],
         "index": report["index"],
         "n_files_checked": report["n_files_checked"],
+        "n_legacy_checked": report["n_legacy_checked"],
         "n_documents_checked": report["n_documents_checked"],
         "n_model_cards_checked": report["n_model_cards_checked"],
         "checks": report["checks"],
@@ -70,11 +89,10 @@ def main(argv: list[str] | None = None) -> int:
             p for p in report["undocumented_artifacts"]
             if p.startswith("data/reference/validation/")
         ],
-        "undocumented_manifests_count": int(sum(
-            1 for p in report["undocumented_artifacts"]
-            if p.startswith("data/manifests/")
-        )),
+        "legacy_undocumented_count": report["legacy_undocumented_count"],
+        "legacy_divergences": report["legacy_divergences"],
         "model_cards": report["model_cards"],
+        "excluded": report["excluded"],
         "git_state": {
             "checked": report["git_state"].get("checked"),
             "available": report["git_state"].get("available"),

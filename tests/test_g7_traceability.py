@@ -166,3 +166,83 @@ def test_g7_audit_detects_tampered_artifact_index_doc_card_and_unindexed(tmp_pat
     assert report["checks"]["required_documents_exist"] is False
     assert any(m["path"] == "ADR/README.md"
                for m in report["divergences"]["missing"])
+
+def test_g7_audit_v2_legacy_and_excluded_self_is_ok_and_tamper_diverges(tmp_path):
+    env = _setup_tmp(tmp_path)
+    val = tmp_path / "data/reference/validation"
+    (val / "g7_traceability_index_v1.json").write_text("{}", encoding="utf-8")
+    (val / "g7_traceability_v1.json").write_text("{}", encoding="utf-8")
+    (val / "g7_traceability_v2.json").write_text("{}", encoding="utf-8")
+    index = {
+        "schema_version": "g7_traceability_index_v2",
+        "date": "2026-12-18",
+        "excluded": [
+            "data/reference/validation/g7_traceability_index_v1.json",
+            "data/reference/validation/g7_traceability_index_v2.json",
+            "data/reference/validation/g7_traceability_v1.json",
+            "data/reference/validation/g7_traceability_v2.json",
+        ],
+        "legacy_policy": "legado congelado indexado como legacy/frozen",
+        "n_legacy_artifacts": 1,
+        "artifacts": [
+            {
+                "path": "data/reference/validation/a_v1.json",
+                "sha256": env["sha_a"],
+                "documented_in": ["docs/999_teste.md"],
+                "legacy": False, "frozen": False, "legacy_category": None,
+            },
+            {
+                "path": "data/reference/validation/card_v1.json",
+                "sha256": _sha(env["card"]),
+                "documented_in": [],
+                "legacy": False, "frozen": False, "legacy_category": None,
+            },
+            {
+                "path": "data/manifests/m_v1.json",
+                "sha256": _sha(env["m"]),
+                "documented_in": [],
+                "legacy": True, "frozen": True,
+                "legacy_category": "legacy_manifest_feature_store",
+            },
+        ],
+        "canonical_artifacts": [],
+        "required_documents": [{"path": "ADR/README.md", "kind": "adr_readme"}],
+        "model_cards": [{"path": "data/reference/validation/card_v1.json"}],
+    }
+    index_path = val / "g7_traceability_index_v2.json"
+    index_path.write_text(json.dumps(index), encoding="utf-8")
+    m_original = env["m"].read_bytes()
+    report = audit_g7_traceability(index_path, root=tmp_path, check_git=False)
+    assert report["schema_version"] == "g7_traceability_v2"
+    assert report["status"] == "ok"
+    assert report["n_legacy_checked"] == 1
+    assert report["checks"]["legacy_hashes_match"] is True
+    assert report["checks"]["hashes_match"] is True
+    assert report["checks"]["no_unindexed_json"] is True
+    assert report["legacy_undocumented_count"] == 1
+    assert report["legacy_undocumented"] == ["data/manifests/m_v1.json"]
+    assert report["undocumented_artifacts"] == [
+        "data/reference/validation/card_v1.json"
+    ]
+    assert report["divergences"]["unindexed_files"] == []
+    assert "data/reference/validation/g7_traceability_v2.json" in report["excluded"]
+    assert report["checks"]["model_cards_changelog_present"] is True
+    assert _sha(env["m"]) == _sha(env["m"])
+
+    # arquivo legado alterado -> divergente (legacy_hashes_match=false)
+    env["m"].write_text(json.dumps({"m": 2}), encoding="utf-8")
+    report_legacy = audit_g7_traceability(index_path, root=tmp_path, check_git=False)
+    assert report_legacy["status"] == "divergente"
+    assert report_legacy["checks"]["legacy_hashes_match"] is False
+    assert report_legacy["legacy_divergences"]["mismatches"] == [
+        "data/manifests/m_v1.json"
+    ]
+    env["m"].write_bytes(m_original)
+
+    # arquivo normal alterado -> divergente
+    env["a"].write_text(json.dumps({"a": 2}), encoding="utf-8")
+    report_normal = audit_g7_traceability(index_path, root=tmp_path, check_git=False)
+    assert report_normal["status"] == "divergente"
+    assert report_normal["checks"]["hashes_match"] is False
+    assert any(m["path"] == "data/reference/validation/a_v1.json"
+               for m in report_normal["divergences"]["hash_mismatches"])

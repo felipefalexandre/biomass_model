@@ -1589,3 +1589,57 @@ não de pseudo-réplicas. Detalhes e limitações: `docs/63`.
   e, se o runner fechar, reavaliar R-13/R-09 pelo protocolo D-T34; manter
   `python tools/audit_g7_traceability.py` após novos artefatos versionados.
 
+## Passo 22 concluído — ponto de retomada (2026-12-18)
+
+- **Decisões antes do código (`docs/135 §16`):** D-T43 (achados de `ready.csv` como
+  exceção conhecida legada + diagnóstico read-only por linha), D-T44 (política de legado
+  G7 + índice/auditoria v2 pós-commit), D-T45 (pacotes de contato R-06 dry-run) e
+  D-T7-passo22. Verificação: D-T24–D-T41 e D-T7-passo16..22 únicos (1 linha cada);
+  seções §10–§16 únicas.
+- **G6 — diagnóstico dos 21 achados de `ready.csv` (`D-T43`):** `qa_table_finding_rows`
+  em `src/biomass_model/qa.py` (+ teste em `tests/test_qa.py`) e
+  `tools/diagnose_g6_ready_findings.py` → `g6_ready_table_findings_v1.json`
+  (`04e92dea…`): 21 achados legados (10 `acima_faixa` >600 Mg/ha, `G6-TABLE-READY-FAIXA`;
+  11 `fora_dominio` classes 25/29/33, `G6-TABLE-READY-DOMINIO`), todos `IFN_SFB`
+  (2014–2023), dono `ciencia/dados`, `known_legacy_exception=true`; `ready.csv` legado
+  intocado (`912ae59b…`); os 21 estão ausentes de `ready_r04_v2/v3` com motivo
+  (`mapbiomas_class_missing` 10 / `unknown_class` 11); v3 tem 599 linhas, `max AGB
+  456,208 Mg/ha`, **0 >600 e 0 fora do domínio**; plausibilidade v3 min 0,1/max 500/
+  `n_flagged=0`; `tables_unchanged=true`. G6 permanece parcial.
+- **G7 — legado congelado e auditoria v2 (`D-T44`):** índice v2
+  `g7_traceability_index_v2.json` (`d2b56396…`): 1.427 JSONs + 5 canônicos + 13 docs
+  obrigatórios + 3 model cards; **1.390 legados** `legacy=true/frozen=true` (1.383
+  manifests de camadas + 7 validações antigas), excluindo a si próprio, índice v1 e
+  relatórios de auditoria v1/v2. `g7_traceability_v2.json` (hash pós-commit em
+  `docs/148 §6`): `schema_version=g7_traceability_v2`, `status=ok`, **`g7_status=parcial`**,
+  1.432 arquivos/1.390 legados conferidos, todos os checks true
+  (`legacy_hashes_match=true`), `undocumented_artifacts=[]` (não-legado) e
+  `legacy_undocumented_count=1.390`; auditoria reexecutada pós-commit registra
+  `git_state` limpo (`tracked_modified=[]`, `diff_names=[]`, `untracked_new_files=[]`);
+  teste `tests/test_g7_traceability.py` cobre v2 íntegro ok, legado sem divergência,
+  legado/normal alterado → divergente e arquivos excluídos. Nenhum artefato histórico
+  alterado; G7 não é completo.
+- **R-06 — pacotes de contato (`D-T45`):** `build_contact_packets` em
+  `validation/r06_intake.py` + `tools/build_r06_contact_packets.py` →
+  `r06_contact_packets_v1.json` (`496488dc…`): 10 pacotes (um por bloco do ledger v2
+  `ef507376…`), cada um com checklist CEOS pré-preenchido, 7 campos exigidos/faltantes
+  (coords ≤30 m/4–6 casas, área ≥0,25 ha, H/WD, período, licença, independência), dono,
+  prazo (2027-01-31/2027-02-10), template e `ingestion_command` (`tools/r06_intake.py`
+  com `--ledger-v3`), `data_acquired_claimed=false`/`data_acquired=false`; teste em
+  `tests/test_r06_intake.py` cobre todos os blocos/campos/hash. Retry read-only não
+  reexecutado (data do ambiente coincide com 2026-12-18; `ffa16629…` permanece; nenhum
+  ledger novo).
+- **D-T7:** matriz em `docs/148 §5`; retreino adiado; sem `d_t7_acceptance_v1`; promoção
+  impossível sem G2 final; 0 champion; R-17 sem registro/promoção; R-13/R-09 sem número
+  de aceitação (D-T17 ativo); R-24/D-T24/D-T31 inalterados; backlog R-10/R-18/R-19/R-17
+  mantido.
+- **Verificação:** suíte **373 passed** (`junit_p22_final.xml`, `sha256=9440d6c0…`);
+  +3 testes; 4 artefatos novos versionados em `data/reference/validation/`
+  (`g6_ready_table_findings_v1.json`, `r06_contact_packets_v1.json`,
+  `g7_traceability_index_v2.json`, `g7_traceability_v2.json`) com hashes em `docs/148`;
+  baseline em `docs/130`; `data/` rastreado limpo. **Próximo:** quando coordenadas/dados
+  reais chegarem, usar `tools/r06_intake.py` sem `--dry-run` (com `--real-data-confirmed`
+  só após confirmação real) para gerar ledger v3 e, se o runner fechar, reavaliar
+  R-13/R-09 pelo protocolo D-T34; reexecutar `audit_g7_traceability.py` após novos
+  artefatos versionados.
+

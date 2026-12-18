@@ -620,10 +620,127 @@ def build_dryrun_pre_intake_report(
     return report
 
 
+CONTACT_REQUIRED_FIELDS: list[dict[str, str]] = [
+    {"field": "coords", "ledger_key": "coords",
+     "rule": "<=30 m ou 4-6 casas decimais; latitude/longitude explicitos"},
+    {"field": "area_ha", "ledger_key": "area_ha",
+     "rule": "area de suporte >=0.25 ha por parcela (ou upscaled declarado)"},
+    {"field": "height", "ledger_key": "height",
+     "rule": "altura documentada/metodo declarado (tree_source_v1 se tree-level)"},
+    {"field": "wood_density", "ledger_key": "wood_density",
+     "rule": "WD documentada ou lookup GWDB com rank/source"},
+    {"field": "period", "ledger_key": "period",
+     "rule": "pos-2017 (>=2018); map_year avaliado no ceos-check"},
+    {"field": "license", "ledger_key": "license",
+     "rule": "licenca e proveniencia documentadas"},
+    {"field": "independent", "ledger_key": "independent",
+     "rule": "nunca usado em ajuste/hiperparametro/calibracao; fora do "
+             "buffer de 25 km; nunca holdout I08"},
+]
+
+
+def build_contact_packets(
+    ledger_v2_path: str | Path = "data/reference/validation/r06_block_ledger_v2.json",
+    *,
+    date: str | None = None,
+) -> dict[str, Any]:
+    """Pacotes de pedido prontos por bloco do ledger R-06 v2 (D-T45).
+
+    Somente leitura do ledger; nao simula resposta/acesso e nao afirma dado
+    adquirido. Cada pacote traz checklist CEOS pre-preenchido, campos
+    exigidos/faltantes, dono, prazo, template e comando de ingestao.
+    """
+    date = date or datetime.now(timezone.utc).date().isoformat()
+    ledger_path = Path(ledger_v2_path)
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    blocks = ledger.get("blocks") or []
+    packets: list[dict[str, Any]] = []
+    for block in blocks:
+        source_id = str(block.get("source_id"))
+        prefilled = dict(block.get("prefilled_ceos_checklist") or {})
+        required_fields = []
+        missing_fields = []
+        for spec in CONTACT_REQUIRED_FIELDS:
+            value = prefilled.get(spec["ledger_key"])
+            required_fields.append({
+                "field": spec["field"],
+                "rule": spec["rule"],
+                "prefilled_value": value,
+            })
+            missing_fields.append({
+                "field": spec["field"],
+                "rule": spec["rule"],
+                "value": "a_confirmar_pelo_respondente" if value is None
+                         else str(value),
+            })
+        ingestion_command = (
+            f"python tools/r06_intake.py --source-id {source_id} "
+            "--observations <observations.csv> --checklist <ceos_checklist.csv> "
+            "--raw <arquivo_bruto> --map-year <ano_do_mapa> "
+            "--ledger-v2 data/reference/validation/r06_block_ledger_v2.json "
+            "--ledger-v3 data/reference/validation/r06_block_ledger_v3.json "
+            f"--out <r06_intake_{source_id}_v1.json>"
+        )
+        packets.append({
+            "source_id": source_id,
+            "source": block.get("source"),
+            "owner": block.get("owner"),
+            "deadline": block.get("deadline"),
+            "license": block.get("license"),
+            "status": "blocked_aguardando_dados",
+            "data_acquired": False,
+            "what_is_missing": block.get("what_is_missing"),
+            "vacancies": block.get("vacancies"),
+            "prefilled_ceos_checklist": prefilled,
+            "required_fields": required_fields,
+            "missing_fields": missing_fields,
+            "request_template": block.get("request_template"),
+            "next_command": block.get("next_command"),
+            "ingestion_command": ingestion_command,
+            "ingestion_pipeline": block.get("response_ingestion_pipeline") or [
+                "ceos_source_checklist_v1",
+                "sha256_brutos",
+                "ingestao_canonica_area_coords_H_WD_periodo",
+                "tree_source_v1_tree_reproducible_true_se_tree_level",
+                "validation_source_eval_loso_preprocess_treino_baseline_identica",
+                "tools/run_g2_acceptance.py",
+            ],
+            "real_data_confirmed_required_for_close": True,
+        })
+    return {
+        "schema_version": "r06_contact_packets_v1",
+        "date": date,
+        "ticket": "R-06/D-T45 (Passo 22)",
+        "source_ledger": {
+            "path": ledger_path.as_posix(),
+            "sha256": _sha256_file(ledger_path),
+            "schema_version": ledger.get("schema_version"),
+            "n_blocks": len(blocks),
+        },
+        "required_checklist_dimensions": [
+            {"field": spec["field"], "ledger_key": spec["ledger_key"],
+             "rule": spec["rule"]}
+            for spec in CONTACT_REQUIRED_FIELDS
+        ],
+        "n_sources": len(blocks),
+        "n_packets": len(packets),
+        "source_ids": [p["source_id"] for p in packets],
+        "data_acquired_claimed": False,
+        "blocked_status": True,
+        "packets": packets,
+        "note": "Pacotes derivados do ledger v2: checklist CEOS pre-preenchido, "
+                "campos exigidos/faltantes, dono, prazo, template e comando de "
+                "ingestao; nenhum acesso/login simulado; nenhum dado adquirido; "
+                "intake segue bloqueio formal e G2 permanece draft/blocked",
+    }
+
+
 __all__ = [
     "INTAKE_SCHEMA_VERSION",
     "LEDGER_V3_SCHEMA_VERSION",
+    "CONTACT_REQUIRED_FIELDS",
     "build_ceos_check",
+    "build_contact_packets",
     "build_dryrun_pre_intake_report",
     "build_ledger_v3",
     "compute_loso",

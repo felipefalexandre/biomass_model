@@ -1,9 +1,12 @@
-"""Passo 21 — constroi o indice versionado de rastreabilidade G7 (D-T41).
+"""Passo 21/22 — indice versionado de rastreabilidade G7 (D-T41/D-T44).
 
-Indexa SHA-256 de todos os JSONs de ``data/reference/validation/`` e
-``data/manifests/`` (exceto o proprio indice e o relatorio de auditoria),
-os hashes canonicos (registry/reissue/ready) e os documentos/ADRs/model cards
-exigidos. Nao altera nenhum artefato indexado.
+Indexa SHA-256 dos JSONs de ``data/reference/validation/`` e
+``data/manifests/`` (exceto o proprio indice e os relatorios de auditoria
+gerados), hashes canonicos (registry/reissue/ready) e documentos/ADRs/model
+cards exigidos. Na versao 2, os 1.383 manifests de camadas e as 7 validacoes
+antigas sem mencao em docs sao marcados como legado congelado
+(``legacy=true``/``frozen=true``), sem reprocessamento. Nao altera nenhum
+artefato indexado.
 """
 
 from __future__ import annotations
@@ -14,7 +17,6 @@ import json
 from pathlib import Path
 
 REF = Path("data/reference/validation")
-DEFAULT_OUT = REF / "g7_traceability_index_v1.json"
 
 CANONICAL = [
     ("registry", "data/reference/model_registry/registry.json"),
@@ -25,7 +27,7 @@ CANONICAL = [
      "data/processed/feature_store/biome/ready_r04_v3.manifest.json"),
 ]
 
-REQUIRED_DOCUMENTS = [
+_REQUIRED_V1 = [
     ("adr_readme", "ADR/README.md"),
     ("adr", "ADR/0027-hierarquia-referencia.md"),
     ("adr", "ADR/0028-produto-poligono.md"),
@@ -38,6 +40,12 @@ REQUIRED_DOCUMENTS = [
     ("doc", "docs/135_decisions_p_passo10.md"),
     ("doc", "docs/146_passo20_qa_sweep_retry_r06_drill.md"),
 ]
+REQUIRED_DOCUMENTS_V1 = list(_REQUIRED_V1)
+REQUIRED_DOCUMENTS_V2 = [
+    *_REQUIRED_V1,
+    ("doc", "docs/147_passo21_g6_triage_qa_tables_r06_intake_g7_audit.md"),
+    ("doc", "docs/148_passo22_g6_findings_g7_legacy_r06_packets.md"),
+]
 
 MODEL_CARDS = [
     "data/reference/validation/model_card_produto_c_paragominas_2018_v1.json",
@@ -45,10 +53,26 @@ MODEL_CARDS = [
     "data/reference/validation/model_card_reissue_v2.json",
 ]
 
-EXCLUDED = [
+EXCLUDED_V1 = [
     "data/reference/validation/g7_traceability_index_v1.json",
     "data/reference/validation/g7_traceability_v1.json",
 ]
+EXCLUDED_V2 = [
+    "data/reference/validation/g7_traceability_index_v1.json",
+    "data/reference/validation/g7_traceability_index_v2.json",
+    "data/reference/validation/g7_traceability_v1.json",
+    "data/reference/validation/g7_traceability_v2.json",
+]
+
+LEGACY_VALIDATION = {
+    "data/reference/validation/frozen_pre2017_manifest.json",
+    "data/reference/validation/frozen_pre2017_proximity_summary.json",
+    "data/reference/validation/landsat_evaluation_summary.json",
+    "data/reference/validation/landsat_train_manifest.json",
+    "data/reference/validation/ornl_inventory_audit.json",
+    "data/reference/validation/rainfor_audit.json",
+    "data/reference/validation/validation_proximity_summary.json",
+}
 
 
 def _sha256(path: Path) -> str:
@@ -62,11 +86,20 @@ def _sha256(path: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", default=".")
-    parser.add_argument("--out", default=str(DEFAULT_OUT))
+    parser.add_argument("--version", type=int, choices=(1, 2), default=2)
+    parser.add_argument("--out", default=None)
     parser.add_argument("--date", default="2026-12-18")
     parser.add_argument("--docs", default="docs")
     args = parser.parse_args(argv)
     root = Path(args.root)
+    version = int(args.version)
+    out_rel = args.out or (
+        REF / f"g7_traceability_index_v{version}.json"
+    ).as_posix()
+    excluded = EXCLUDED_V1 if version == 1 else EXCLUDED_V2
+    required_spec = (
+        REQUIRED_DOCUMENTS_V1 if version == 1 else REQUIRED_DOCUMENTS_V2
+    )
     docs_texts = {
         p.relative_to(root).as_posix(): p.read_text(encoding="utf-8", errors="replace")
         for p in sorted((root / args.docs).glob("*.md"))
@@ -76,25 +109,34 @@ def main(argv: list[str] | None = None) -> int:
         prefix = sha[:8]
         return [rel for rel, text in docs_texts.items() if prefix in text]
 
+    excluded_set = {Path(x).as_posix() for x in excluded}
     artifacts = []
-    for pattern, exclude in (
-        ("data/reference/validation/*.json", {
-            "data/reference/validation/g7_traceability_index_v1.json",
-            "data/reference/validation/g7_traceability_v1.json",
-        }),
-        ("data/manifests/*.json", set()),
-    ):
+    for pattern in ("data/reference/validation/*.json", "data/manifests/*.json"):
         for p in sorted(root.glob(pattern)):
             rel = p.relative_to(root).as_posix()
-            if rel in exclude:
+            if rel in excluded_set:
                 continue
             sha = _sha256(p)
-            artifacts.append({
+            doc_refs = documented_in(sha)
+            legacy = False
+            legacy_category = None
+            if version == 2:
+                if rel.startswith("data/manifests/") and not doc_refs:
+                    legacy = True
+                    legacy_category = "legacy_manifest_feature_store"
+                elif rel in LEGACY_VALIDATION:
+                    legacy = True
+                    legacy_category = "legacy_validation"
+            entry = {
                 "path": rel,
                 "sha256": sha,
                 "bytes": int(p.stat().st_size),
-                "documented_in": documented_in(sha),
-            })
+                "documented_in": doc_refs,
+                "legacy": bool(legacy),
+                "frozen": bool(legacy),
+                "legacy_category": legacy_category,
+            }
+            artifacts.append(entry)
     canonical = []
     for role, rel in CANONICAL:
         p = root / rel
@@ -107,7 +149,7 @@ def main(argv: list[str] | None = None) -> int:
             "documented_in": documented_in(sha),
         })
     required_documents = []
-    for kind, rel in REQUIRED_DOCUMENTS:
+    for kind, rel in required_spec:
         p = root / rel
         required_documents.append({
             "path": rel, "kind": kind, "exists": p.exists(),
@@ -119,33 +161,48 @@ def main(argv: list[str] | None = None) -> int:
             "path": rel, "exists": p.exists(),
             "sha256": _sha256(p) if p.exists() else None,
         })
+    n_legacy = int(sum(1 for a in artifacts if a.get("legacy")))
     index = {
-        "schema_version": "g7_traceability_index_v1",
+        "schema_version": (
+            "g7_traceability_index_v1" if version == 1
+            else "g7_traceability_index_v2"
+        ),
         "date": args.date,
-        "ticket": "G7/D-T41 (Passo 21)",
+        "ticket": "G7/D-T41 (Passo 21)" if version == 1 else "G7/D-T44 (Passo 22)",
         "scope": "JSONs de data/reference/validation/ + data/manifests/; "
                  "hashes canonicos registry/reissue_v1/reissue_v2/ready_r04_v3; "
                  "ADRs/docs/model cards/changelog",
+        "exclude_self": bool(version == 2),
         "documented_policy": "documented_in lista docs/*.md que contem o prefixo "
-                             "de 8 hex do SHA-256; artefatos sem mencao sao "
-                             "inventariados como undocumented (informativo, nao "
-                             "divergencia); G7 permanece parcial",
+                             "de 8 hex do SHA-256; nao-legado sem mencao e "
+                             "inventariado como undocumented (informativo)",
         "n_artifacts": len(artifacts),
+        "n_legacy_artifacts": n_legacy,
         "artifacts": artifacts,
         "canonical_artifacts": canonical,
         "required_documents": required_documents,
         "model_cards": model_cards,
-        "excluded": EXCLUDED,
+        "excluded": excluded,
     }
-    out = root / args.out
+    if version == 2:
+        index["legacy_policy"] = (
+            "1.383 manifests de camadas do feature store e 7 validacoes antigas "
+            "sao legado congelado: indexados com legacy=true/frozen=true e "
+            "conferidos por hash, sem exigir mencao em docs e sem reprocessamento; "
+            "o indice exclui a si proprio e aos indices/relatorios de auditoria "
+            "gerados para evitar auto-referencia; G7 permanece parcial"
+        )
+    out = root / out_rel
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(
         json.dumps(index, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     print(json.dumps({
-        "out": out.relative_to(root).as_posix() if out.is_relative_to(root) else out.as_posix(),
+        "out": out_rel,
         "sha256": _sha256(out),
+        "schema_version": index["schema_version"],
         "n_artifacts": len(artifacts),
+        "n_legacy_artifacts": n_legacy,
         "n_documented": int(sum(1 for a in artifacts if a["documented_in"])),
         "n_canonical": len(canonical),
         "n_required_documents": len(required_documents),
@@ -153,6 +210,7 @@ def main(argv: list[str] | None = None) -> int:
             d["path"] for d in required_documents if not d["exists"]
         ],
         "model_cards_missing": [c["path"] for c in model_cards if not c["exists"]],
+        "excluded": excluded,
     }, indent=2, ensure_ascii=False))
     return 0
 

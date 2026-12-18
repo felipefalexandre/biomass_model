@@ -832,10 +832,122 @@ def qa_table_sweep(table_specs) -> dict[str, Any]:
     }
 
 
+def qa_table_finding_rows(
+    frame: pd.DataFrame,
+    *,
+    value_col: str,
+    unit_label: str = "Mg ha-1",
+    id_col: str = "observation_id",
+    source_col: str = "source",
+    year_col: str = "year",
+    ua_col: str | None = "ua",
+    class_col: str = "mapbiomas_class",
+    equation_col: str | None = "allometric_equation",
+    definition_col: str | None = "biomass_definition",
+    max_agbd: float = 600.0,
+    min_agbd: float = 0.0,
+    domain_classes=None,
+) -> dict[str, Any]:
+    """Detalhe read-only por linha de achados (>faixa e fora do dominio).
+
+    Reutiliza a politica do QA de tabelas: cada linha recebe ``flags`` e
+    ``reason``; nenhuma linha e removida/alterada. Serve ao diagnostico dos
+    achados legados de ``ready.csv`` (D-T43).
+    """
+    domain = (tuple(domain_classes) if domain_classes is not None
+              else canonical_domain_classes())
+    values = pd.to_numeric(frame[value_col], errors="coerce")
+    cls = (
+        pd.to_numeric(frame[class_col], errors="coerce")
+        if class_col in frame.columns
+        else pd.Series(np.nan, index=frame.index)
+    )
+
+    def _pick(idx: Any, col: str | None) -> Any:
+        if not col or col not in frame.columns:
+            return None
+        val = frame.at[idx, col]
+        if val is None:
+            return None
+        try:
+            if pd.isna(val):
+                return None
+        except (TypeError, ValueError):
+            pass
+        if isinstance(val, (np.integer,)):
+            return int(val)
+        if isinstance(val, (np.floating, float)):
+            out = float(val)
+            return out
+        if isinstance(val, (int,)):
+            return int(val)
+        return str(val)
+
+    rows: list[dict[str, Any]] = []
+    for idx in frame.index:
+        value = values.loc[idx]
+        class_value = cls.loc[idx]
+        flags: list[str] = []
+        reasons: list[str] = []
+        if np.isfinite(value) and (
+            float(value) > float(max_agbd) or float(value) < float(min_agbd)
+        ):
+            flag = "acima_faixa" if float(value) > float(max_agbd) else "abaixo_faixa"
+            flags.append(flag)
+            reasons.append(
+                f"{flag}: valor {float(value):.6g} fora da faixa "
+                f"[{min_agbd}, {max_agbd}] {unit_label}"
+            )
+        if pd.notna(class_value) and float(class_value) not in domain:
+            flags.append("fora_dominio")
+            cls_display = (
+                int(float(class_value))
+                if float(class_value).is_integer() else float(class_value)
+            )
+            reasons.append(
+                f"fora_dominio: mapbiomas_class {cls_display} fora do dominio "
+                "canonico de vegetacao"
+            )
+        if not flags:
+            continue
+        rows.append({
+            "row_index": int(idx) if isinstance(idx, (int, np.integer)) else str(idx),
+            "id": _pick(idx, id_col),
+            "source": _pick(idx, source_col),
+            "year": _pick(idx, year_col),
+            "ua": _pick(idx, ua_col),
+            "class": _pick(idx, class_col),
+            "value_mg_ha": _pick(idx, value_col),
+            "unit": unit_label,
+            "allometric_equation": _pick(idx, equation_col),
+            "biomass_definition": _pick(idx, definition_col),
+            "flags": flags,
+            "reason": "; ".join(reasons),
+        })
+    by_flag: dict[str, int] = {}
+    for row in rows:
+        for flag in row["flags"]:
+            by_flag[flag] = by_flag.get(flag, 0) + 1
+    return {
+        "schema_version": "qa_table_finding_rows_v1",
+        "value_col": value_col,
+        "unit": unit_label,
+        "min_agbd": float(min_agbd),
+        "max_agbd": float(max_agbd),
+        "domain_classes": [int(c) for c in domain],
+        "n": int(len(rows)),
+        "by_flag": by_flag,
+        "rows": rows,
+        "note": "Detalhe read-only: cada linha tem flags e reason; nenhuma linha "
+                "e removida ou alterada.",
+    }
+
+
 __all__ = [
     "qa_predictions",
     "qa_raster_map",
     "qa_raster_sweep",
     "triage_raster_sweep",
     "qa_table_sweep",
+    "qa_table_finding_rows",
 ]

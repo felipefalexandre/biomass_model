@@ -293,3 +293,44 @@ def test_r06_dryrun_pre_intake_report_references_ledger_and_runner(tmp_path):
     )
     assert out.exists()
     assert all(len(h) == 64 for h in report["stage_hashes"].values())
+
+def test_r06_contact_packets_cover_all_ledger_blocks_without_claiming_data():
+    import hashlib
+    from pathlib import Path
+    from biomass_model.validation.r06_intake import build_contact_packets
+
+    ledger_path = Path("data/reference/validation/r06_block_ledger_v2.json")
+    before = hashlib.sha256(ledger_path.read_bytes()).hexdigest()
+    payload = build_contact_packets(ledger_path, date="2026-12-18")
+    after = hashlib.sha256(ledger_path.read_bytes()).hexdigest()
+    assert before == after
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    ledger_ids = [str(b["source_id"]) for b in ledger["blocks"]]
+    assert payload["schema_version"] == "r06_contact_packets_v1"
+    assert payload["n_sources"] == 10
+    assert payload["n_packets"] == 10
+    assert payload["source_ids"] == ledger_ids
+    assert payload["source_ledger"]["sha256"] == before
+    assert payload["source_ledger"]["n_blocks"] == 10
+    assert payload["data_acquired_claimed"] is False
+    assert payload["blocked_status"] is True
+    blocks = {str(b["source_id"]): b for b in ledger["blocks"]}
+    required_fields = {"coords", "area_ha", "height", "wood_density",
+                       "period", "license", "independent"}
+    for packet in payload["packets"]:
+        sid = packet["source_id"]
+        block = blocks[sid]
+        assert packet["status"] == "blocked_aguardando_dados"
+        assert packet["data_acquired"] is False
+        assert packet["owner"] == block["owner"]
+        assert packet["deadline"] == block["deadline"]
+        assert packet["license"] == block["license"]
+        assert packet["prefilled_ceos_checklist"] == block["prefilled_ceos_checklist"]
+        assert required_fields <= {f["field"] for f in packet["required_fields"]}
+        assert required_fields <= {f["field"] for f in packet["missing_fields"]}
+        assert all(f["rule"] for f in packet["missing_fields"])
+        assert packet["request_template"]
+        assert "tools/r06_intake.py" in packet["ingestion_command"]
+        assert f"--source-id {sid}" in packet["ingestion_command"]
+        assert "--ledger-v3" in packet["ingestion_command"]
+        assert packet["real_data_confirmed_required_for_close"] is True

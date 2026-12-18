@@ -280,3 +280,42 @@ def test_qa_table_sweep_aggregates_and_flags_without_modifying(tmp_path):
     failed = qa_table_sweep([{"path": unreadable, "qa": qa_kwargs}])
     assert failed["status"] == "fail"
     assert failed["by_flag"]["table_unreadable"] == 1
+
+def test_qa_table_finding_rows_flags_above_range_and_outside_domain_without_modifying(tmp_path):
+    import hashlib
+    from biomass_model.qa import qa_table_finding_rows
+
+    path = tmp_path / "ready_legacy.csv"
+    pd.DataFrame({
+        "observation_id": ["ok", "big", "c25", "c29", "c33"],
+        "source": ["IFN_SFB"] * 5,
+        "year": [2018, 2023, 2018, 2017, 2018],
+        "ua": ["AM_1", "RO_168", "AM_1679", "MT_2175", "AC_330"],
+        "mapbiomas_class": [3, np.nan, 25, 29, 33],
+        "agb_mg_ha": [100.0, 1944.75, 5.0, 4.62, 319.01],
+        "allometric_equation": ["AGB_Chave"] * 5,
+        "biomass_definition": ["aboveground woody"] * 5,
+    }).to_csv(path, index=False)
+    before = hashlib.sha256(path.read_bytes()).hexdigest()
+    frame = pd.read_csv(path)
+    detail = qa_table_finding_rows(frame, value_col="agb_mg_ha")
+    after = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert before == after
+    assert detail["schema_version"] == "qa_table_finding_rows_v1"
+    assert detail["n"] == 4
+    assert detail["by_flag"] == {"acima_faixa": 1, "fora_dominio": 3}
+    by_id = {r["id"]: r for r in detail["rows"]}
+    assert set(by_id) == {"big", "c25", "c29", "c33"}
+    big = by_id["big"]
+    assert big["flags"] == ["acima_faixa"]
+    assert "acima_faixa" in big["reason"]
+    assert big["unit"] == "Mg ha-1"
+    assert big["ua"] == "RO_168" and big["year"] == 2023
+    assert big["allometric_equation"] == "AGB_Chave"
+    assert big["biomass_definition"] == "aboveground woody"
+    for pid, cls in (("c25", 25), ("c29", 29), ("c33", 33)):
+        row = by_id[pid]
+        assert row["flags"] == ["fora_dominio"]
+        assert row["class"] == cls
+        assert "fora_dominio" in row["reason"]
+        assert str(cls) in row["reason"]

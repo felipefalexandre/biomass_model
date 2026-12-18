@@ -18,6 +18,8 @@ from pathlib import Path
 from typing import Any
 
 TRACEABILITY_SCHEMA_VERSION = "g7_traceability_v1"
+TRACEABILITY_V2_SCHEMA_VERSION = "g7_traceability_v2"
+VALID_INDEX_SCHEMAS = ("g7_traceability_index_v1", "g7_traceability_index_v2")
 
 
 def _sha256_file(path: Path) -> str | None:
@@ -93,16 +95,21 @@ def audit_g7_traceability(
         index_p = root_p / index_p
     index = json.loads(index_p.read_text(encoding="utf-8"))
     date = date or datetime.now(timezone.utc).date().isoformat()
-    if index.get("schema_version") != "g7_traceability_index_v1":
+    if index.get("schema_version") not in VALID_INDEX_SCHEMAS:
         raise ValueError(
             f"indice G7 invalido: {index.get('schema_version')!r}"
         )
+    is_v2 = index.get("schema_version") == "g7_traceability_index_v2"
+    out_schema = TRACEABILITY_V2_SCHEMA_VERSION if is_v2 else TRACEABILITY_SCHEMA_VERSION
 
     items: list[dict[str, Any]] = []
     mismatches: list[dict[str, Any]] = []
     missing: list[dict[str, Any]] = []
     documented_mismatches: list[dict[str, Any]] = []
     documented_undocumented: list[str] = []
+    legacy_undocumented: list[str] = []
+    legacy_mismatches: list[str] = []
+    legacy_missing: list[str] = []
     docs_text: dict[str, str] = {}
 
     def _doc_text(rel: str) -> str | None:
@@ -126,9 +133,12 @@ def audit_g7_traceability(
         expected = str(entry.get("sha256"))
         p = root_p / rel
         actual = _sha256_file(p)
+        is_legacy = bool(entry.get("legacy")) or bool(entry.get("frozen"))
         item = {
             "path": rel,
             "role": entry.get("role") or entry.get("kind") or "artifact",
+            "legacy": is_legacy,
+            "legacy_category": entry.get("legacy_category"),
             "expected_sha256": expected,
             "actual_sha256": actual,
             "bytes_expected": entry.get("bytes"),
@@ -139,11 +149,15 @@ def audit_g7_traceability(
         }
         if not p.exists():
             missing.append({"path": rel, "kind": item["role"]})
+            if is_legacy:
+                legacy_missing.append(rel)
         elif actual != expected:
             mismatches.append({
                 "path": rel, "expected_sha256": expected,
                 "actual_sha256": actual,
             })
+            if is_legacy:
+                legacy_mismatches.append(rel)
         docs_refs = list(entry.get("documented_in") or [])
         if docs_refs:
             prefix = expected[:8]
@@ -160,7 +174,10 @@ def audit_g7_traceability(
                     })
             item["documented_checks"] = doc_hits
         else:
-            documented_undocumented.append(rel)
+            if is_legacy:
+                legacy_undocumented.append(rel)
+            else:
+                documented_undocumented.append(rel)
         items.append(item)
 
     required_docs: list[dict[str, Any]] = []
@@ -259,10 +276,12 @@ def audit_g7_traceability(
         or git_state.get("historical_artifacts_altered")
     )
     status = "divergente" if has_divergence else "ok"
+    n_legacy_checked = int(sum(1 for i in items if i.get("legacy")))
+    has_legacy_divergence = bool(legacy_mismatches or legacy_missing)
     return {
-        "schema_version": TRACEABILITY_SCHEMA_VERSION,
+        "schema_version": out_schema,
         "date": date,
-        "ticket": "G7/D-T41 (Passo 21)",
+        "ticket": "G7/D-T41 (Passo 21)" if not is_v2 else "G7/D-T44 (Passo 22)",
         "status": status,
         "g7_status": "parcial",
         "partial_note": "G7 permanece parcial: rastreabilidade dos artefatos "
@@ -271,14 +290,25 @@ def audit_g7_traceability(
         "index": {
             "path": index_p.as_posix(),
             "sha256": _sha256_file(index_p),
+            "schema_version": index.get("schema_version"),
             "n_artifacts_indexed": len(index.get("artifacts", [])),
             "n_canonical_indexed": len(index.get("canonical_artifacts", [])),
+            "n_legacy_indexed": int(index.get(
+                "n_legacy_artifacts",
+                sum(1 for a in index.get("artifacts", []) if a.get("legacy")),
+            )),
         },
+        "legacy_policy": index.get("legacy_policy") or (
+            "v1: artefatos sem mencao em docs sao inventariados como undocumented "
+            "(informativo)"
+        ),
         "n_files_checked": len(items),
+        "n_legacy_checked": n_legacy_checked,
         "n_documents_checked": len(required_docs),
         "n_model_cards_checked": len(model_cards),
         "checks": {
             "hashes_match": len(mismatches) == 0 and len(missing) == 0,
+            "legacy_hashes_match": not has_legacy_divergence,
             "documented_hashes_match": len(documented_mismatches) == 0,
             "required_documents_exist": all(d["exists"] for d in required_docs),
             "model_cards_changelog_present": all(
@@ -295,13 +325,24 @@ def audit_g7_traceability(
         "required_documents": required_docs,
         "model_cards": model_cards,
         "undocumented_artifacts": documented_undocumented,
+        "legacy_undocumented_count": int(len(legacy_undocumented)),
+        "legacy_undocumented": legacy_undocumented,
+        "legacy_divergences": {
+            "mismatches": legacy_mismatches,
+            "missing": legacy_missing,
+        },
         "unindexed_files": unindexed,
         "excluded": sorted(excluded),
         "git_state": git_state,
-        "note": "Auditoria read-only D-T41: nenhum artefato historico e alterado "
-                "para passar; novos arquivos nao rastreados em data/ sao "
-                "evidencia nova, nao modificacao historica.",
+        "note": "Auditoria read-only D-T41/D-T44: nenhum artefato historico e "
+                "alterado para passar; novos arquivos nao rastreados em data/ "
+                "sao evidencia nova, nao modificacao historica; legado congelado "
+                "e conferido por hash sem exigir mencao em docs.",
     }
 
 
-__all__ = ["TRACEABILITY_SCHEMA_VERSION", "audit_g7_traceability"]
+__all__ = [
+    "TRACEABILITY_SCHEMA_VERSION",
+    "TRACEABILITY_V2_SCHEMA_VERSION",
+    "audit_g7_traceability",
+]
